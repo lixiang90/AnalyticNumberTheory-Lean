@@ -4,6 +4,7 @@ import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
 import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
 import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
+import AnalyticNumberTheory.AnalyticTools.FiniteFourierSpecialization
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -179,6 +180,28 @@ $$`\eta_R=\frac{-1+\tau_p}{2},\qquad \eta_N=\frac{-1-\tau_p}{2}.`
 {docstring sum_eq_zero_add_legendreClasses}
 
 {docstring prod_mul_legendreClass}
+
+# 用加法特征计算有限卷积
+%%%
+tag := "finite-fourier-specialization"
+file := "finite-fourier-specialization"
+%%%
+
+设 $`G` 是有限交换群，$`\psi(g+h)=\psi(g)\psi(h)` 是加法特征。对系数映射 $`\varphi:R\to S` 和群代数元素 $`F=\sum_{g\in G} f_g[g]`，在 $`\psi` 处取值就是有限和
+
+$$`\widehat F(\psi)=\sum_{g\in G}\varphi(f_g)\psi(g).`
+
+因为 $`[g][h]=[g+h]`，这个取值保持乘法。于是对系数的卷积，只需将各自的 Fourier 值相乘。
+
+{docstring AnalyticNumberTheory.AnalyticTools.finiteFourierEval_single}
+
+{docstring AnalyticNumberTheory.AnalyticTools.finiteFourierEval_eq_sum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.finiteFourierEval_mul}
+
+例如，取 $`R=\mathbb Z[X]`，把 $`\prod_{a\in A}(X[0]-[a])` 按此法求值，就得到 $`\prod_{a\in A}(\varphi(X)-\psi(a))`。这样可以先在整系数环内展开，最后再选取具体的单位根。
+
+{docstring AnalyticNumberTheory.AnalyticTools.finiteFourierEval_prod_sub}
 
 # 单位根的弦长乘积
 %%%

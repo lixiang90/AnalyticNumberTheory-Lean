@@ -10,6 +10,7 @@ import AnalyticNumberTheory.DirichletSeries.SpectrumEquivalence
 import AnalyticNumberTheory.DirichletSeries.FrequencyDensity
 import AnalyticNumberTheory.DirichletSeries.AbscissaExamples
 import AnalyticNumberTheory.DirichletSeries.OrdinaryCahen
+import AnalyticNumberTheory.DirichletSeries.OrdinaryCoefficientNorms
 import AnalyticNumberTheory.DirichletSeries.CahenPrefixes
 import AnalyticNumberTheory.DirichletSeries.CahenTails
 import AnalyticNumberTheory.DirichletSeries.FrequencyMeanValues
@@ -224,6 +225,20 @@ $$`\sigma_a=\limsup_{n\to\infty}\frac{\log U_n}{\lambda_n},
 {docstring DirichletFrequency.abscissae_eq_bot_of_eventually_zero}
 
 {docstring DirichletFrequency.superexponential_abscissae}
+
+# 逐项趋零与系数取模后的收敛横坐标
+%%%
+tag := "ordinary-coefficient-norms"
+file := "ordinary-coefficient-norms"
+%%%
+
+按自然次序求和的 Dirichlet 级数若在 $`s` 收敛，相邻两个部分和的差 $`a_{n+1}(n+1)^{-s}` 必须趋于零。只要找到一个子列，其项的模始终大于某个正常数，就能排除该点的收敛性。
+
+{docstring DirichletConvergesAt.tendsto_succ_term}
+
+记 $`\sigma_a(a)` 为绝对收敛横坐标，$`\sigma_c(a)` 为普通收敛横坐标。由于非负实项的有界部分和必收敛，在实轴上对系数逐项取模可得 $`\sigma_a(a)=\sigma_c(|a|)`。这里允许横坐标取两个无穷值。
+
+{docstring abscissaOfAbsConv_eq_abscissaOfConvergence_norm}
 
 # 指数的密度与绝对收敛
 %%%

@@ -9,6 +9,9 @@ import AnalyticNumberTheory.DirichletLFunctions.LegendreSineProducts
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticCyclotomicProducts
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticCyclotomicNorm
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
+import AnalyticNumberTheory.DirichletLFunctions.HurwitzCharacterInversion
+import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaExpansion
+import AnalyticNumberTheory.DirichletLFunctions.CharacterAbscissae
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -29,6 +32,65 @@ file := "dirichlet-functional-equation"
 归一化 Gauss 和给出的根数决定相位。它的模为一，所以对函数方程两边取绝对值时，根数这一项消失。
 
 {docstring norm_rootNumber_primitive}
+
+# Hurwitz ζ 函数与 Dirichlet 特征的相互反演
+%%%
+tag := "hurwitz-character-inversion"
+file := "hurwitz-character-inversion"
+%%%
+
+把正整数按模 $`q` 的剩余类分组，便可用有理平移处的 Hurwitz ζ 函数表示 $`L(s,\chi)`。取正代表元 $`1\le r\le q`，这一展开是
+
+$$`L(s,\chi)=q^{-s}\sum_{r=1}^{q}\chi(r)\,\zeta(s,r/q).`
+
+{docstring LFunction_eq_sum_hurwitzZeta}
+
+反过来，若 $`(a,q)=1`，将各个展开乘以 $`\overline{\chi(a)}`，再对全部模 $`q` 的特征求和。特征正交性选出剩余类 $`a` 并乘以 $`\varphi(q)`，得到
+
+$$`\zeta(s,a/q)=\frac{q^s}{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(a)}\,L(s,\chi).`
+
+在 $`\operatorname{Re}s>1`，这两式是绝对收敛级数的重排。有限变换也适用于解析延拓，Lean 定理直接使用库中延拓函数的取值。
+
+{docstring hurwitzZeta_eq_sum_LFunction}
+
+# 周期 ζ 函数与 Gauss 和展开
+%%%
+tag := "additive-zeta-expansion"
+file := "additive-zeta-expansion"
+%%%
+
+记 $`F(s,\alpha)=\sum_{n\ge1}e^{2\pi i n\alpha}n^{-s}`。对于模 $`q` 的周期系数 $`f`，把有限 Fourier 反演逐项代入，就把其 L 函数写成 $`q^{-1}\sum_k\widehat f(k)F(s,k/q)`。若 $`\sum f=0`，零频率消失，公式在 $`s=1` 也成立。
+
+{docstring periodicLFunction_eq_sum_expZeta}
+
+取 $`f=\chi` 时，频率 $`k` 的系数是 $`G(\chi,-k)/q`。这个公式也包括非本原特征。
+
+{docstring LFunction_eq_gauss_sum_expZeta}
+
+当 $`\chi` 本原时，Gauss 和随频率按共轭特征缩放。用 $`\tau(\chi)\tau(\bar\chi)=\chi(-1)q` 化简，得到
+$$`L(s,\chi)=\frac1{\tau(\bar\chi)}\sum_{k\bmod q}\bar\chi(k)F(s,k/q).`
+
+{docstring LFunction_eq_inv_gauss_mul_expZeta}
+
+# Dirichlet 特征级数的收敛横坐标
+%%%
+tag := "character-convergence-abscissae"
+file := "character-convergence-abscissae"
+%%%
+
+对非主特征 $`\chi`，一整周期的系数和为零。Abel 分部求和给出的截断余项中含有 $`N^{-\operatorname{Re}s}`，所以在 $`\operatorname{Re}s>0` 的每一点，按自然次序的部分和都收敛到 $`L(s,\chi)`。
+
+{docstring tendsto_dirichletPartialSum_LFunction}
+
+对每个特征都有 $`\chi(kq+1)=1`。当 $`\operatorname{Re}s\le0` 时，这个子列上的项的模至少为一，与{ref "ordinary-coefficient-norms"}[逐项趋零条件]矛盾。因而非主特征的普通收敛域恰为开右半平面。
+
+{docstring not_dirichletConvergesAt_character_of_nonpos}
+
+{docstring dirichletConvergesAt_character_iff}
+
+每个特征的绝对收敛横坐标都是一。主特征的系数为零或一，取模保持系数，所以其普通收敛横坐标也是一。非主特征的普通收敛横坐标为零。
+
+{docstring abscissaOfConvergence_character}
 
 # 用分圆对数计算原始特征的 L 值
 %%%

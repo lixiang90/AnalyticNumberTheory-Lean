@@ -29,6 +29,10 @@ import AnalyticNumberTheory.DirichletLFunctions.ReflectedCharacterGrowth
 import AnalyticNumberTheory.DirichletLFunctions.ZeroReciprocalDivergence
 import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroSymmetry
 import AnalyticNumberTheory.DirichletLFunctions.ZeroOrdinateTails
+import AnalyticNumberTheory.DirichletLFunctions.LocalCharacterZeroPoles
+import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroPartialFractions
+import AnalyticNumberTheory.DirichletLFunctions.TwoPointZeroExpansion
+import AnalyticNumberTheory.DirichletLFunctions.OrdinaryHadamardProduct
 import AnalyticNumberTheory.DirichletLFunctions.PoissonZeroMass
 import AnalyticNumberTheory.DirichletLFunctions.RealZeroExpansion
 import AnalyticNumberTheory.DirichletLFunctions.HadamardConstants
@@ -834,6 +838,69 @@ $$`\sum_{|\gamma-t|\ge r}\frac{m_\rho}{(\gamma-t)^2}\ll(1+r^{-2})\log\!\bigl(q(|
 {docstring AnalyticNumberTheory.DirichletLFunctions.primitive_zero_inverse_square_tail}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.primitive_zero_unit_inverse_square_tail}
+
+# 普通 L 函数的哈达玛乘积
+%%%
+tag := "ordinary-character-hadamard-product"
+file := "ordinary-character-hadamard-product"
+%%%
+
+设 $`z=(s+\kappa)/2`。从对称补全函数恢复 $`L(s,\chi)` 时，所乘的因子是 $`(\pi/q)^z/\Gamma(z)`。伽马倒数的魏尔斯特拉斯乘积给出所有平凡零点，补全函数的一阶典范乘积给出其余零点。两个乘积可以相乘，得到在整个复平面成立的公式，包括平凡零点本身。
+
+指数因子中的线性式为 $`(\gamma_{\rm E}+\log(\pi/q))z+B_\chi s`，外面还要乘 $`z\,\xi(0,\chi)`。偶特征在原点的单零点正来自这个 $`z`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_eq_exp_mul_characterXi_mul_invGamma}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_LFunction_hadamard_with_trivial_zeros}
+
+# 两点间的对数导数差
+%%%
+tag := "two-point-character-zero-expansion"
+file := "two-point-character-zero-expansion"
+%%%
+
+在两个不为零的点 $`s,u` 分别计算补全函数的对数导数。相减后，哈达玛常数和每项中的中心化常数都抵消，得到
+$$`\frac{\xi'}{\xi}(s)-\frac{\xi'}{\xi}(u)=\sum_\rho m_\rho\left(\frac1{s-\rho}-\frac1{u-\rho}\right).`
+这一级数绝对收敛。将求和写成对互异零点的和，便于随后按高度截断，而无需先选定枚举顺序。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasSum_characterXi_centered_poles}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasSum_characterXi_two_point_poles}
+
+# 平凡零点与非平凡零点的部分分式
+%%%
+tag := "trivial-and-nontrivial-character-poles"
+file := "trivial-and-nontrivial-character-poles"
+%%%
+
+设 $`L(s,\chi)\ne0`。从补全函数的部分分式减去伽马对数导数后，可把 $`L'/L` 中的各项直接对应到两类零点上。平凡零点的首项是 $`1/(s+\kappa)`，其余部分为
+$$`\sum_{n=1}^\infty\left(\frac{1}{s+\kappa+2n}-\frac{1}{2n}\right).`
+非平凡零点给出 $`\sum_\rho m_\rho((s-\rho)^{-1}+\rho^{-1})`。两部分都绝对收敛，剩下的常数为 $`B_\chi+(\gamma_{\rm E}+\log(\pi/q))/2`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasSum_trivial_zero_poles}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_LFunction_eq_trivial_add_nontrivial_poles}
+
+# 保留单位高度窗口中的极点
+%%%
+tag := "local-character-zero-poles"
+file := "local-character-zero-poles"
+%%%
+
+在 $`s=\sigma+it` 处只保留 $`|\gamma-t|\le1` 的零点。这是包含两个端点的有限集。把 $`2+it` 作为比较点，在窗口以外，对数导数差中的每项含有两个分母。它们都至少有 $`|\gamma-t|` 这么大。
+
+因此，对原始特征可得
+$$`\left|\frac{\xi'}{\xi}(s)-\sum_{|\gamma-t|\le1}\frac{m_\rho}{s-\rho}\right|
+ \ll (1+|\sigma-2|)\log\!\bigl(q(|t|+2)\bigr).`
+在任一固定的有界竖带内，这一估计对所有非零点一致，即使考察点任意接近一个非平凡零点。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterZeroWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.mem_characterZeroWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_characterXi_sub_window}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_characterXi_local_zero_bound}
 
 # 按导子计数零点
 %%%

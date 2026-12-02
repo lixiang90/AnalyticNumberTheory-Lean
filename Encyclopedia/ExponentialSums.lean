@@ -2,6 +2,7 @@ import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
+import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
 import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
@@ -152,6 +153,32 @@ $$`e(-qk^2/4)\int_{-kq/2}^{q-kq/2} e(t^2/q)\,dt.`
 {docstring legendreGaussSum_one_eq}
 
 {docstring completeQuadraticSum_prime_eq}
+
+# 二次高斯周期
+%%%
+tag := "quadratic-gaussian-periods"
+file := "quadratic-gaussian-periods"
+%%%
+
+设 $`p` 是奇素数，$`\zeta=e^{2\pi i/p}`。把非零剩余类拆成二次剩余 $`R` 和非剩余 $`N`，相应的二次高斯周期为 $`\eta_R=\sum_{a\in R}\zeta^a` 和 $`\eta_N=\sum_{a\in N}\zeta^a`。所有非平凡 $`p` 次单位根之和为 $`-1`，而两周期之差是{ref "quadratic-gauss-evaluation"}[Legendre 高斯和] $`\tau_p`。因此
+
+$$`\eta_R=\frac{-1+\tau_p}{2},\qquad \eta_N=\frac{-1-\tau_p}{2}.`
+
+比如 $`p=5` 时，$`R=\{1,4\}`，所以 $`2\cos(2\pi/5)=(\sqrt5-1)/2`。当 $`p\equiv3\pmod4` 时，$`\tau_p=i\sqrt p`，两个周期互为共轭。
+
+{docstring quadraticPeriod}
+
+{docstring quadraticPeriod_add}
+
+{docstring quadraticPeriod_sub}
+
+{docstring quadraticPeriod_values}
+
+乘以非零平方数分别置换两类，乘以非平方数则交换两类。对这两类上的任意有限乘积都可以这样换元。
+
+{docstring sum_eq_zero_add_legendreClasses}
+
+{docstring prod_mul_legendreClass}
 
 # 单位根的弦长乘积
 %%%

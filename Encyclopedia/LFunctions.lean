@@ -7,6 +7,7 @@ import AnalyticNumberTheory.DirichletLFunctions.ParityLogValues
 import AnalyticNumberTheory.DirichletLFunctions.LegendreSpecialValues
 import AnalyticNumberTheory.DirichletLFunctions.LegendreSineProducts
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticCyclotomicProducts
+import AnalyticNumberTheory.DirichletLFunctions.QuadraticCyclotomicNorm
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
@@ -160,6 +161,24 @@ $$`P_R(1)P_N(1)=p.`
 {docstring legendreSineRatio_eq_norm_classPolynomials}
 
 {docstring norm_eval_one_residue_lt_nonresidue}
+
+# 二次正弦乘积比的整数范数方程
+%%%
+tag := "quadratic-cyclotomic-norm"
+file := "quadratic-cyclotomic-norm"
+%%%
+
+对 $`p\equiv1\pmod4` 的素数，把{ref "quadratic-cyclotomic-descent"}[整系数多项式表示]中的 $`X` 取为一，设 $`y=Y(1), z=Z(1)`。由{ref "quadratic-cyclotomic-products"}[两个分圆因子在一处的乘积]等于 $`p`，得到
+
+$$`y^2-pz^2=4p,\qquad Q=\frac{y+\sqrt p\,z}{y-\sqrt p\,z}.`
+
+分子与分母乘积为正，所以这里的商为正。又因为非剩余类因子的模严格较大，两者相等的情形不可能发生，故 $`z\ne0`。因此正弦乘积比 $`Q` 是二次域中的元素，$`L(1,\chi_p)` 则等于它的实对数除以 $`\sqrt p`。
+
+{docstring exists_int_quadraticClassPolynomials_nonzero}
+
+{docstring exists_int_legendreSineRatio_norm}
+
+以 $`p=5` 为例，可取 $`y=5,\ z=1`，于是 $`y^2-5z^2=20`，而 $`Q=(5+\sqrt5)/(5-\sqrt5)=(3+\sqrt5)/2`。
 
 # 按导子计数零点
 %%%

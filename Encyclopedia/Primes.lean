@@ -30,6 +30,7 @@ import AnalyticNumberTheory.PrimeDistribution.PrimeNumberTheorem
 import AnalyticNumberTheory.PrimeDistribution.LeastPrime
 import AnalyticNumberTheory.PrimeDistribution.LeastPrimeSubexponential
 import AnalyticNumberTheory.PrimeDistribution.ReciprocalTotient
+import AnalyticNumberTheory.PrimeDistribution.PrimeHarmonicIntervals
 import VersoManual
 
 open Verso.Genre Manual
@@ -61,6 +62,27 @@ $$`|\psi(x)-x|\le Cx\exp(-c\sqrt{\log x}).`
 对任意固定的 $`ε>0`，把{ref "primes-in-progressions"}[Siegel–Walfisz 定理]中的截点取作 $`x=\exp(Cq^ε)`，可以使主项压过误差。取充分大的常数 $`C`，此结论对每个正模数和每个简化剩余类都成立。
 
 {docstring leastPrimeAP_le_exp_rpow}
+
+# 两个截点之间的素数倒数和
+%%%
+tag := "prime-harmonic-intervals"
+file := "prime-harmonic-intervals"
+%%%
+
+对实数 $`2\le y\le x`，记 $`H(y,x)=\sum_{y<r\le x,\ r\ {\rm prime}}1/r`。把 Mertens 第二定理分别用于两个截点，Meissel–Mertens 常数在相减时消去。若 $`2B/\log t` 是单个截点的余项界，则
+
+$$`\left|H(y,x)-\log\frac{\log x}{\log y}\right|\le\frac{4B}{\log y}.`
+
+{docstring abs_prime_harmonic_interval_sub_log_ratio_le}
+
+固定 $`a>0`。在 $`a` 处沿对数曲线的切线取上界，便能把两个截点的影响写成线性差：
+
+$$`H(y,x)\le \log a+
+ \frac{(\log x)/a-\log y+4B}{\log y}.`
+
+取 $`a=\sqrt e`，首项恰好是一半。只要 $`\log y-(\log x)/\sqrt e` 超过误差常数，区间内素数倒数之和就严格小于一半。
+
+{docstring prime_harmonic_interval_le_log_tangent}
 
 # 欧拉函数的倒数与 Mertens 乘积
 %%%

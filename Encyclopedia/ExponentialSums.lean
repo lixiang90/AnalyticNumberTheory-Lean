@@ -17,6 +17,7 @@ import AnalyticNumberTheory.ExponentialSums.RationalMeshDistances
 import AnalyticNumberTheory.ExponentialSums.FiniteDifferenceSpectrum
 import AnalyticNumberTheory.AnalyticTools.CyclicConvolution
 import AnalyticNumberTheory.AnalyticTools.ResidueSawtooth
+import AnalyticNumberTheory.AnalyticTools.ResidueSawtoothVariance
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixMeshError
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
@@ -429,6 +430,26 @@ file := "residue-sawtooth"
 {docstring AnalyticNumberTheory.AnalyticTools.sawtooth_sub_grid_eq_residueSawtooth}
 
 {docstring AnalyticNumberTheory.AnalyticTools.norm_residueSawtooth_le_half}
+
+# 离散锯齿函数的精确方差
+%%%
+tag := "residue-sawtooth-variance"
+file := "residue-sawtooth-variance"
+%%%
+
+模 $`q` 的最小非负代表元等距分布在 $`0,\ldots,q-1`，平均数为 $`(q-1)/2`。将{ref "residue-sawtooth"}[网格锯齿函数]向上平移 $`1/(2q)`，得到零均值数组
+
+$$`B_q^0(a)=\frac{a_0-(q-1)/2}{q}.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.centeredResidueSawtooth}
+
+{docstring AnalyticNumberTheory.AnalyticTools.centeredResidueSawtooth_eq_add_const}
+
+{docstring AnalyticNumberTheory.AnalyticTools.sum_centeredResidueSawtooth}
+
+展开平方并代入 $`\sum_{n=0}^{q-1}n` 与 $`\sum_{n=0}^{q-1}n^2` 的公式，便有 $`\sum_a|B_q^0(a)|^2=(q^2-1)/(12q)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.sum_sq_norm_centeredResidueSawtooth}
 
 # 二次剩余类的分圆因子
 %%%

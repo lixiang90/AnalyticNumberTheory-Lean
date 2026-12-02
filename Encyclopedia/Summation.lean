@@ -5,6 +5,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
 import AnalyticNumberTheory.AnalyticTools.Summation.LinearPrefixWeights
 import AnalyticNumberTheory.AnalyticTools.Summation.TriangularDifferences
 import AnalyticNumberTheory.AnalyticTools.Summation.Multiples
+import AnalyticNumberTheory.AnalyticTools.ResiduePrefixEnergy
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
@@ -146,6 +147,20 @@ file := "interval-multiples"
 取 $`M=0`，便得到从一开始的正整数和。这个形式适合把{ref "character-conductor-mobius"}[导子降阶公式]用于有截止条件的和。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Icc_on_multiples}
+
+# 用整个周期的平方和估计短部分和
+%%%
+tag := "residue-prefix-energy"
+file := "residue-prefix-energy"
+%%%
+
+给定模 $`q` 的复数组 $`F`，若 $`r\le q`，前 $`r` 个自然数落在互异剩余类中。由 Cauchy–Schwarz 不等式，
+
+$$`\left|\sum_{n=0}^{r-1}F(n)\right|\le \sqrt r\left(\sum_{a\bmod q}|F(a)|^2\right)^{1/2}.`
+
+证明只需在首个区间上使用 Cauchy–Schwarz，再将非负平方和补充至整个周期。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_sum_residue_prefix_le_sqrt_energy}
 
 # 倒数权部分和的极限与余项
 %%%

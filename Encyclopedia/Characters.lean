@@ -30,6 +30,8 @@ import AnalyticNumberTheory.DirichletLFunctions.TriangularInduction
 import AnalyticNumberTheory.DirichletLFunctions.EvenTriangularInduction
 import AnalyticNumberTheory.DirichletLFunctions.CharacterConvolutionEnergy
 import AnalyticNumberTheory.DirichletLFunctions.CenteredCharacterEnergy
+import AnalyticNumberTheory.DirichletLFunctions.CenteredTriangularBounds
+import AnalyticNumberTheory.DirichletLFunctions.CharacterPrefixVariance
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -852,6 +854,46 @@ $$`\sum_{a\bmod q}|S_\chi(a)-A(\chi)|^2\le q^2/4.`
 例如，任选正数 $`V`，偏离均值至少 $`V` 的剩余类数由这个平方和除以 $`V^2` 控制。
 
 {docstring sum_sq_norm_centeredCharacterPrefix_le}
+
+# 减去线性项后的三角权和
+%%%
+tag := "centered-triangular-bounds"
+file := "centered-triangular-bounds"
+%%%
+
+设 $`\chi` 为模 $`q` 的本原非主特征，令 $`r=N\bmod q`。三角权和减去 $`N A(\chi)` 后，以 $`q` 为周期。在前 $`r` 项上应用{ref "residue-prefix-energy"}[短部分和的平方和估计]与{ref "centered-character-energy"}[中心化特征和界]，得到
+
+$$`|W_\chi(N)-N A(\chi)|\le \tfrac q2\sqrt r.`
+
+在每个完整周期的末端 $`r=0`，这个误差恰好消失。
+
+{docstring norm_triangularCharacterSum_sub_mean_le}
+
+对相邻整数之间的实截点插值，可得 $`|W_\chi(x)-xA(\chi)|\le q\sqrt q/2`。这对两种奇偶性都成立。特别地，对奇特征，线性主项为 $`x\tau(\chi)L(1,\chi^{-1})/(\pi i)`，余项由一个与 $`x` 无关的常数控制。
+
+{docstring norm_triangularCharacterSumReal_sub_mean_le}
+
+{docstring norm_triangularCharacterSumReal_sub_odd_main_le}
+
+# 素数模不完全特征和的精确方差
+%%%
+tag := "character-prefix-variance"
+file := "character-prefix-variance"
+%%%
+
+当 $`\chi` 非主时，$`\sum_a\chi(a)=0`，所以把离散锯齿函数加上一个常数不会改变与 $`\chi` 的卷积。用{ref "residue-sawtooth-variance"}[精确中心化的锯齿数组]代替原数组，便可改进一个周期的平方和界。
+
+{docstring centeredCharacterPrefix_eq_neg_centeredConvolution}
+
+对于任意本原非主特征，$`\sum_{a\bmod q}|S_\chi(a)-A(\chi)|^2\le(q^2-1)/12`。若模数是素数 $`p`，每个非主特征都是本原特征，且零均值锯齿数组的全部傅里叶能量都在非零频率上。因此有精确等式
+
+$$`\sum_{a\bmod p}|S_\chi(a)-A(\chi)|^2=\frac{p^2-1}{12}.`
+
+例如模 $`5` 的二次特征的部分和在一周期内依次为 $`0,1,0,-1,0`，平均为零，平方和等于二。
+
+{docstring sum_sq_norm_centeredCharacterPrefix_le_variance}
+
+{docstring sum_sq_norm_centeredCharacterPrefix_of_prime}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

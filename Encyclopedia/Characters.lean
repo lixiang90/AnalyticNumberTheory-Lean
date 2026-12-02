@@ -19,6 +19,8 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMidpoint
 import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierHarmonics
 import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierInversion
 import AnalyticNumberTheory.DirichletLFunctions.CharacterTrigonometricSeries
+import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierMeshError
+import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierNonuniformity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -634,6 +636,42 @@ $$`S_\chi^*(y)=\frac{\tau(\chi)}{\pi i}\left(L(1,\chi^{-1})-\lim_{H\to\infty}\su
 {docstring characterFourierPartialSum_odd}
 
 {docstring tendsto_characterCosineSeries_of_odd}
+
+# 整数截点的特征和误差界
+%%%
+tag := "character-fourier-mesh-error"
+file := "character-fourier-mesh-error"
+%%%
+
+对每个模 $`q` 的非主特征，由左右极限定义的阶梯函数中值等于{ref "cyclic-prefix-mesh-error"}[周期部分和的中值]。取任意整数 $`k` 为截点，最后一项 $`\chi(k)` 的权重为一半。
+
+{docstring characterSummatoryMidpoint_eq_cyclicPrefix}
+
+{docstring characterSummatoryMidpoint_on_grid}
+
+记 $`T_H` 为{ref "character-fourier-harmonics"}[成对频率的有限 Gauss 展开]。由 $`|\chi(a)|\le1`，对所有 $`H\ge1` 和整数 $`k` 有
+
+$$`\left|T_H(\chi,k/q)-\left(S_\chi(k/q)-\tfrac12\chi(k)\right)\right|\le\frac{12qH_{q-1}}{H}\le\frac{12q(1+\log q)}{H}.`
+
+例如两个截点相差 $`q` 时，半权部分和和截断多项式各自取同一个值。
+
+{docstring norm_characterFourierPartialSum_sub_midpoint_on_grid_le}
+
+{docstring norm_characterFourierPartialSum_sub_halfWeighted_le_log}
+
+# 跳点附近的一致收敛问题
+%%%
+tag := "character-fourier-nonuniformity"
+file := "character-fourier-nonuniformity"
+%%%
+
+因为 $`\chi(1)=1`，特征部分和的第一个正网格点 $`y=1/q` 一定是跳点。此处的对称值是 $`1/2`，而整个开区间 $`1/q<y<2/q` 上的值都是一。
+
+{docstring not_continuousAt_characterSummatoryMidpoint}
+
+每个傅里叶截断都是连续的三角多项式，连续函数的一致极限仍然连续。因此它们在全体实数上逐点收敛，却无法在全体实数上一致收敛。{ref "character-fourier-mesh-error"}[整数截点上的统一误差界]利用了网格处的精确消去。
+
+{docstring not_tendstoUniformly_characterFourierPartialSum}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

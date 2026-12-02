@@ -59,18 +59,21 @@ theorem tendsto_cyclicPrefixSineApprox (F : ZMod q → ℂ) (hz : ∑ a, F a = 0
     sum_neg_distrib, sub_eq_add_neg] using
     (tendsto_const_nhds (x := -(∑ a, F a * (a.val : ℂ))/q)).add hsum
 
+/-- The finite approximation error is the sum of the translated scalar sine errors, including coincident grid points. -/
+theorem cyclicPrefixSineApprox_sub_midpoint_eq_sum (F : ZMod q → ℂ) (hz : ∑ a, F a = 0)
+    (H : ℕ) (y : ℝ) :
+    cyclicPrefixSineApprox F H y-residueStepMidpoint (fun a => cyclicPrefix F (a+1)) y =
+      ∑ a, F a * ((midpointSawtooth (y-(a.val : ℝ)/q)+sawtoothSineSum H (y-(a.val : ℝ)/q) : ℝ) : ℂ) := by
+  rw [cyclicPrefixSineApprox, residueStepMidpoint_cyclicPrefix_eq_sawtooth F hz]
+  simp only [Complex.ofReal_add, mul_add, sum_add_distrib]
+  ring
+
 /-- For finite cutoff H the error is controlled separately by the distances to the translated jumps. -/
 theorem norm_cyclicPrefixSineApprox_sub_midpoint_le (F : ZMod q → ℂ) (hz : ∑ a, F a = 0)
     (H : ℕ) (y : ℝ) :
     ‖cyclicPrefixSineApprox F H y-residueStepMidpoint (fun a => cyclicPrefix F (a+1)) y‖ ≤
       ∑ a, ‖F a‖ * (6/(1+(H : ℝ)*distToInt (y-(a.val : ℝ)/q))) := by
-  let r (a : ZMod q) : ℝ := (a.val : ℝ)/q
-  have he : cyclicPrefixSineApprox F H y-residueStepMidpoint (fun a => cyclicPrefix F (a+1)) y =
-      ∑ a, F a * ((midpointSawtooth (y-r a)+sawtoothSineSum H (y-r a) : ℝ) : ℂ) := by
-    rw [cyclicPrefixSineApprox, residueStepMidpoint_cyclicPrefix_eq_sawtooth F hz]
-    simp only [Complex.ofReal_add, mul_add, sum_add_distrib, r]
-    ring
-  rw [he]
+  rw [cyclicPrefixSineApprox_sub_midpoint_eq_sum F hz]
   refine (norm_sum_le _ _).trans (sum_le_sum fun a _ => ?_)
   rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_left (abs_midpointSawtooth_add_sineSum_le H _) (norm_nonneg _)

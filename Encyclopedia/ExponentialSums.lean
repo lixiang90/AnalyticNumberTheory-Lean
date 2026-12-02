@@ -13,6 +13,8 @@ import AnalyticNumberTheory.AnalyticTools.FiniteFourierSpecialization
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixFourier
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSawtooth
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSineSeries
+import AnalyticNumberTheory.ExponentialSums.RationalMeshDistances
+import AnalyticNumberTheory.AnalyticTools.CyclicPrefixMeshError
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -334,6 +336,44 @@ $$`|T_H(y)-S_f^*(y)|\le\sum_a |f(a)|\,\frac{6}{1+H\|y-a_0/q\|}.`
 在网格点，恰好落在整数上的那一项误差实际为零。离开所有网格点后，每个分母都随截断高度增大而增大。
 
 {docstring AnalyticNumberTheory.AnalyticTools.norm_cyclicPrefixSineApprox_sub_midpoint_le}
+
+# 有理网格上到整数的距离
+%%%
+tag := "rational-mesh-distances"
+file := "rational-mesh-distances"
+%%%
+
+记 $`\|x\|` 为到最近整数的距离。对任意整数 $`k`，$`\|k/q\|` 只取决于 $`k\bmod q`。以任何网格点 $`k/q` 为中心，考察到其他各格的距离倒数，得到
+
+$$`\sum_{\substack{a\bmod q\\a\ne k\bmod q}}\frac1{\|(k-a_0)/q\|}\le 2q H_{q-1}.`
+
+其中 $`H_m=\sum_{j=1}^{m}1/j`。证明把代表元 $`a_0` 与 $`q-a_0` 配对。Lean 中零的倒数为零，故有限和可以写成对全部剩余类求和。
+
+{docstring distToInt_int_div_eq_residue}
+
+{docstring sum_inv_distToInt_grid_le}
+
+{docstring sum_inv_distToInt_sub_grid_le}
+
+# 网格点处的周期部分和截断误差
+%%%
+tag := "cyclic-prefix-mesh-error"
+file := "cyclic-prefix-mesh-error"
+%%%
+
+对于{ref "cyclic-prefix-sine-series"}[周期部分和的正弦逼近]，有限截断的误差恰好是各个平移正弦和误差的加权和。当一个平移量落在整数上时，它的对称锯齿值和每一个正弦部分和都等于零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclicPrefixSineApprox_sub_midpoint_eq_sum}
+
+因此当 $`H\ge1` 时，可用 $`6/(H\|y-a_0/q\|)` 控制其余各项。在 $`y=k/q` 上，利用{ref "rational-mesh-distances"}[网格距离倒数的调和和估计]，若 $`|f(a)|\le B`，则
+
+$$`|T_H(k/q)-S_f^*(k/q)|\le \frac{12BqH_{q-1}}H.`
+
+这个误差界适用于全部整数 $`k`，其常数与选取的网格点无关。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_cyclicPrefixSineApprox_sub_midpoint_le_inv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_cyclicPrefixSineApprox_sub_midpoint_on_grid_le}
 
 # 二次剩余类的分圆因子
 %%%

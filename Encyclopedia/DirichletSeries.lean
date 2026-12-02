@@ -2,6 +2,7 @@ import AnalyticNumberTheory.RiemannZeta.MoebiusBoundary
 import AnalyticNumberTheory.DirichletSeries.RamachandraPolarDecay
 import AnalyticNumberTheory.DirichletSeries.Ramachandra
 import AnalyticNumberTheory.DirichletSeries.EulerProduct
+import AnalyticNumberTheory.DirichletSeries.LocalEulerZeros
 import AnalyticNumberTheory.DirichletLFunctions.PrimeEulerRemainders
 import AnalyticNumberTheory.PrimeDistribution.BoundaryEulerProducts
 import AnalyticNumberTheory.DirichletSeries.FrequencyUniqueness
@@ -63,6 +64,30 @@ $$`R_p(s)=-\log(1-z_p)-z_p.`
 对有限个素数，线性项与余项相加后取指数，就精确恢复各 Euler 因子的乘积。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exp_primeSum_add_logRemainder}
+
+# 单个 Euler 因子的零点列
+%%%
+tag := "local-euler-zero-lattice"
+file := "local-euler-zero-lattice"
+%%%
+
+令 $`E(s)=1-ap^{-s}`，其中 $`p>1`。若 $`a=0`，这个因子恒等于一。若 $`a\ne0`，其零点由 $`p^s=a` 给出，恰为
+$$`s=\frac{\log a+2\pi i k}{\log p},\qquad k\in\mathbb Z.`
+这里 $`\log a` 取复对数主值。所有零点的实部均为 $`\log|a|/\log p`，相邻虚部相差 $`2\pi/\log p`。在每个零点直接求导得到 $`E'(s)=\log p`，故它们都是单零点。
+
+{docstring localEulerFactor}
+
+{docstring localEulerFactor_eq_zero_iff}
+
+{docstring localEulerFactor_eq_zero_iff_lattice}
+
+{docstring localEulerFactor_zero_re}
+
+{docstring hasDerivAt_localEulerFactor_at_zero}
+
+{docstring analyticAt_localEulerFactor}
+
+{docstring analyticOrderAt_localEulerFactor}
 
 # 临界边界上的有序 Euler 乘积
 %%%

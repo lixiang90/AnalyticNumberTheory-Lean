@@ -19,6 +19,7 @@ import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquationPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterThetaReflection
 import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroDerivatives
+import AnalyticNumberTheory.DirichletLFunctions.LevelEulerZeroOrders
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -377,6 +378,24 @@ $$`L'(z,\chi)=\Lambda(z,\chi)\frac{(-1)^nn!}{2\pi^n}.`
 {docstring analyticOrderAt_LFunction_trivial_zero}
 
 {docstring isPrimitive_LFunction_eq_zero_iff}
+
+# 升模产生的零点及其重数
+%%%
+tag := "level-euler-zero-orders"
+file := "level-euler-zero-orders"
+%%%
+
+由模 $`d` 的特征 $`\chi` 诱导出模 $`q` 的特征，且 $`d\mid q`。升模将原 L 函数乘以 $`\prod_{p\mid q}(1-\chi(p)p^{-s})`。在正则点 $`s`，每个满足 $`p^s=\chi(p)` 的素数恰贡献一重零点。只要等式成立，就有 $`|\chi(p)|=1`，于是 $`\operatorname{Re}s=0`。这给出了整条虚轴上的重数，包括不同局部因子与原函数在原点同时消失的情形。
+
+{docstring levelEulerZeroPrimes}
+
+{docstring levelEulerZeroPrimes_eq_empty_of_re_ne_zero}
+
+{docstring LFunction_changeLevel_eq_zero_iff}
+
+{docstring analyticOrderAt_LFunction_changeLevel}
+
+{docstring LFunction_changeLevel_off_imaginary_axis}
 
 # 按导子计数零点
 %%%

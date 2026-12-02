@@ -14,6 +14,7 @@ import AnalyticNumberTheory.AnalyticTools.CyclicPrefixFourier
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSawtooth
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSineSeries
 import AnalyticNumberTheory.ExponentialSums.RationalMeshDistances
+import AnalyticNumberTheory.ExponentialSums.FiniteDifferenceSpectrum
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixMeshError
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
@@ -374,6 +375,24 @@ $$`|T_H(k/q)-S_f^*(k/q)|\le \frac{12BqH_{q-1}}H.`
 {docstring AnalyticNumberTheory.AnalyticTools.norm_cyclicPrefixSineApprox_sub_midpoint_le_inv}
 
 {docstring AnalyticNumberTheory.AnalyticTools.norm_cyclicPrefixSineApprox_sub_midpoint_on_grid_le}
+
+# 差集上的有限傅里叶估计
+%%%
+tag := "finite-difference-spectrum"
+file := "finite-difference-spectrum"
+%%%
+
+给定模 $`q` 的函数 $`F` 和有限样本点 $`u_i`，记 $`T(k)=\sum_i e(ku_i/q)`。对每个差 $`u_i-u_j` 使用有限 Fourier 反演，再交换有限求和顺序，就有
+
+$$`q\sum_{i,j}F(u_i-u_j)=\sum_{k\bmod q}\widehat F(k)|T(k)|^2.`
+
+{docstring sum_differences_mul_level_eq_dft}
+
+若样本点两两不同，则 $`\sum_k|T(k)|^2=q\,\#\{i\}`。因此只要 $`|\widehat F(k)|\le B` 对所有频率成立，差集上总和的绝对值就至多为 $`B\,\#\{i\}`。证明在频率一侧用到了平方权的非负性。
+
+{docstring sum_sq_norm_sample_phase}
+
+{docstring norm_sum_differences_le_of_dft}
 
 # 二次剩余类的分圆因子
 %%%

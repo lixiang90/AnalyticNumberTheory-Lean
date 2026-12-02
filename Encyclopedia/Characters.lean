@@ -23,6 +23,8 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierMeshError
 import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierNonuniformity
 import AnalyticNumberTheory.DirichletLFunctions.TriangularCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.TriangularModFour
+import AnalyticNumberTheory.DirichletLFunctions.EvenTriangularBound
+import AnalyticNumberTheory.DirichletLFunctions.TriangularInterpolation
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -721,6 +723,44 @@ file := "triangular-character-mod-four"
 {docstring triangularCharacterSum_chiFour_four_mul}
 
 {docstring tendsto_norm_triangularCharacterSum_chiFour}
+
+# 本原偶特征的三角权平方根界
+%%%
+tag := "even-triangular-character-bound"
+file := "even-triangular-character-bound"
+%%%
+
+若 $`\chi` 为模 $`q` 的本原偶非主特征，则在 $`0\le N\le q` 上，
+
+$$`\left|\sum_{n=1}^N(N-n)\chi(n)\right|\le\tfrac12 N\sqrt q.`
+
+在区间 $`0,\ldots,N-1` 中按{ref "triangular-differences"}[有序点对的差]计数，便得到三角权和的两倍。因为这些点的剩余类互异，而本原特征的每个 Gauss 和的模都至多为 $`\sqrt q`，可直接应用{ref "finite-difference-spectrum"}[差集的傅里叶估计]。
+
+{docstring norm_triangularCharacterSum_le_of_le_level}
+
+偶特征的三角权和{ref "triangular-character-sums"}[以模数为周期]。把 $`N` 化到首个周期内，便得到适用于所有自然数截点的界 $`|W_\chi(N)|\le\tfrac12\sqrt q\min(q,N)`。
+
+{docstring norm_triangularCharacterSum_le_sqrt_mul_min}
+
+# 三角权和在实截点的插值
+%%%
+tag := "triangular-character-interpolation"
+file := "triangular-character-interpolation"
+%%%
+
+设 $`W_\chi(x)=\sum_{n\le x}(x-n)\chi(n)`。从整数 $`N` 移到 $`N+1` 时，这个和的增量正好是到 $`N` 为止的普通特征和。
+
+{docstring triangularCharacterSumReal}
+
+{docstring triangularCharacterSum_succ}
+
+{docstring triangularCharacterSumReal_natCast}
+
+若 $`x=N+t`，其中 $`N=\lfloor x\rfloor` 且 $`0\le t<1`，则 $`W_\chi(x)=(1-t)W_\chi(N)+tW_\chi(N+1)`。两个权重非负，和为一。因此整数处的界 $`C\min(B,N)` 可原样延拓为所有非负实数处的界 $`C\min(B,x)`。
+
+{docstring triangularCharacterSumReal_eq_interpolation}
+
+{docstring norm_triangularCharacterSumReal_le_of_nat}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

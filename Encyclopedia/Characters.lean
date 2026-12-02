@@ -21,6 +21,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.OddCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.LeastQuadraticNonresidue
+import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueCounts
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import VersoManual
@@ -454,6 +455,31 @@ $$`N_p<\sqrt p\log p+1.`
 {docstring legendreCharacter_eq_one_of_lt_leastQuadraticNonresidue}
 
 {docstring leastQuadraticNonresidue_lt_sqrt_mul_log_add_one}
+
+# 截至任意高度的二次剩余计数
+%%%
+tag := "quadratic-residue-counts"
+file := "quadratic-residue-counts"
+%%%
+
+设 $`p` 是奇素数。记 $`R_p(X),S_p(X)` 分别为 $`1\le n\le X` 内 Legendre 符号等于 $`1,-1` 的整数个数。区间中还有 $`\lfloor X/p\rfloor` 个 $`p` 的倍数，其符号等于零。于是
+
+$$`R_p(X)+S_p(X)=X-\lfloor X/p\rfloor,\qquad
+R_p(X)-S_p(X)=\sum_{n\le X}\left(\frac np\right).`
+
+{docstring legendreCount}
+
+{docstring legendreCount_add_nonresidues_add_multiples}
+
+{docstring sum_legendreCharacter_eq_count_sub}
+
+对右边的特征和应用{ref "odd-primitive-character-sums"}[奇模 Pólya–Vinogradov 界]。两个计数与 $`(X-\lfloor X/p\rfloor)/2` 的距离都严格小于 $`\sqrt p\log p/2`。在第一个周期中取 $`X<p`，中心便是 $`X/2`。例如 $`p=7,X=10` 时，五个整数的符号为正，四个为负，余下的 $`7` 的符号为零。
+
+{docstring abs_legendreCount_sub_lt}
+
+{docstring legendreCount_discrepancy}
+
+{docstring legendreCount_discrepancy_of_lt}
 
 # 从特征和到 L 函数的截断误差
 %%%

@@ -6,6 +6,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CyclotomicLogValues
 import AnalyticNumberTheory.DirichletLFunctions.ParityLogValues
 import AnalyticNumberTheory.DirichletLFunctions.LegendreSpecialValues
 import AnalyticNumberTheory.DirichletLFunctions.LegendreSineProducts
+import AnalyticNumberTheory.DirichletLFunctions.QuadraticCyclotomicProducts
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
@@ -137,6 +138,28 @@ $$`L(1,\chi_p)=\frac{1}{\sqrt p}\log\frac{P_N}{P_R}.`
 {docstring legendre_LFunction_one_eq_log_sineRatio}
 
 {docstring one_lt_legendreSineRatio}
+
+# 分圆因子在一处的值与弦长
+%%%
+tag := "quadratic-cyclotomic-products"
+file := "quadratic-cyclotomic-products"
+%%%
+
+记 $`P_R,P_N` 为二次剩余、非剩余对应的{ref "quadratic-class-polynomials"}[分圆因子]。在 $`X=1` 处，两个多项式的值分别为复数乘积 $`\prod(1-\zeta^a)`。合并两组因子，{ref "cyclotomic-chord-products"}[完整的单位根乘积]给出
+
+$$`P_R(1)P_N(1)=p.`
+
+{docstring prod_legendreClasses_eq_reps}
+
+{docstring eval_one_quadraticClassPolynomial}
+
+{docstring eval_one_quadraticClassPolynomial_mul}
+
+每个因子的模是弦长 $`2\sin(\pi a/p)`。在两组绝对值之比中，出现的因子 $`2` 个数相同，因此 $`|P_N(1)|/|P_R(1)|` 恰好等于{ref "legendre-sine-products"}[正弦乘积比] $`Q`。对 $`p\equiv1\pmod4`，这说明 $`|P_N(1)|>|P_R(1)|`。
+
+{docstring legendreSineRatio_eq_norm_classPolynomials}
+
+{docstring norm_eval_one_residue_lt_nonresidue}
 
 # 按导子计数零点
 %%%

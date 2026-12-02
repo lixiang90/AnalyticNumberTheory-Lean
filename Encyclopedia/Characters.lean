@@ -12,6 +12,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
 import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -116,6 +117,34 @@ file := "conductor-congruences"
 若只想判定本原性，每个素因子 $`p\mid q` 只需检验模 $`q/p` 的剩余类 $`1`。当且仅当对每个这样的 $`p` 都存在 $`a\equiv1\pmod{q/p}`、$`(a,q)=1` 且 $`\chi(a)\ne1`，特征 $`\chi` 本原。若导子是 $`q` 的真因子，从 $`q/f` 取一个素因子就会在检验中发现它。
 
 {docstring isPrimitive_iff_exists_nontrivial_on_prime_quotients}
+
+# 本原特征的正交关系
+%%%
+tag := "primitive-character-orthogonality"
+file := "primitive-character-orthogonality"
+%%%
+
+{index}[本原特征的正交关系]固定模数 $`q`，令 $`C_q(a,b)` 为只对本原特征求和的 $`\sum_\chi \chi(a)\overline{\chi(b)}`。若 $`a,b` 均与 $`q` 互素，把全部模 $`q` 的特征按导子分组，可得 $`\sum_{d\mid q}C_d(a,b)`。由完整的特征正交关系，这个和在 $`a\equiv b\pmod q` 时为 $`\varphi(q)`，其余为零。
+
+{docstring primitiveCharacterCorrelation}
+
+{docstring sum_divisors_primitiveCharacterCorrelation}
+
+对模数作 Möbius 反演，记 $`g=(q,|b-a|)`，得到
+$$` C_q(a,b)=\sum_{d\mid g}\mu(q/d)\varphi(d).`
+若任一自变量与 $`q` 不互素，则原和逐项为零。由 $`|\mu|\le1` 和 $`\sum_{d\mid g}\varphi(d)=g`，总有 $`|C_q(a,b)|\le g`。当 $`g=1` 且两者皆为单位时，公式只剩 $`\mu(q)`。例如模 $`5` 的三个本原特征在 $`a=b=1` 时给出 $`3`，而在 $`(a,b)=(1,2)` 时相关和为 $`-1`。
+
+{docstring primitiveCharacterCorrelation_eq_sum}
+
+{docstring primitiveCharacterCorrelation_eq_zero_of_nonunit}
+
+{docstring norm_primitiveCharacterCorrelation_le}
+
+{docstring primitiveCharacterCorrelation_of_coprime_sub}
+
+若再指定 $`\chi(-1)=s`，其中 $`s=\pm1`，可用 $`(1+s\chi(-1))/2` 筛选相应的奇偶性，所得相关和为 $`(C_q(a,b)+sC_q(-a,b))/2`。
+
+{docstring primitiveCharacterCorrelation_parity}
 
 # 用一个特征值判定素数幂模数的本原性
 %%%

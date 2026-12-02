@@ -2,6 +2,7 @@ import AnalyticNumberTheory.PrimeDistribution.PageProgressions
 import AnalyticNumberTheory.PrimeDistribution.PageExceptionalExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.PrincipalCharacterMainTerm
 import AnalyticNumberTheory.PrimeDistribution.SiegelWalfisz
+import AnalyticNumberTheory.PrimeDistribution.ProgressionDiscrepancies
 import VersoManual
 
 open Verso.Genre Manual
@@ -29,6 +30,26 @@ $$`\left|\psi(x;q,a)-\frac{x}{\varphi(q)}\right|\le Cx\exp(-c\sqrt{\log x}).`
 {docstring perron_twist_halfInteger_error_le}
 
 这一模数范围足以处理{ref "goldbach"}[三元 Goldbach 问题]的主弧：主弧分母的截点可以选为对数的固定次幂。
+
+# 固定同余类的素数计数偏差
+%%%
+tag := "fixed-prime-class-discrepancy"
+file := "fixed-prime-class-discrepancy"
+%%%
+
+{index}[同余类中的素数]固定 $`q\ge1` 和 $`(a,q)=1`。对实权 $`W`，比较同余类中的素数与全体素数的平均贡献，令
+
+$$`D_W(x)=\sum_{\substack{p\le x\\p\equiv a\pmod q}}W(p)-\frac1{\varphi(q)}\sum_{p\le x}W(p).`
+
+{docstring primeClassSum}
+
+{docstring partialSum_centeredPrimeCoeff}
+
+取 $`W(p)=1` 得到计数函数 $`\pi` 的偏差，取 $`W(p)=\log p` 得到 Chebyshev 函数 $`\theta` 的偏差。Siegel–Walfisz 定理给出每一类的主项与误差；将模 $`q` 和模 $`1` 的估计相减，主项正好相消。由于 $`q` 已经固定，最终 $`q\le\log x`，指数衰减可以吸收 $`(\log x)^2`。两种权重均满足 $`D_W(x)=O_{q,a}(x/\log^2x)`。
+
+{docstring centeredPrimeCoeff_count_isBigO}
+
+{docstring centeredPrimeCoeff_log_isBigO}
 
 # Page 定理与例外导子
 %%%

@@ -20,6 +20,7 @@ import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.OddCharacterSums
+import AnalyticNumberTheory.DirichletLFunctions.LeastQuadraticNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import VersoManual
@@ -425,6 +426,34 @@ Fourier 展开中，非零频率 $`a` 的贡献由 $`1/\sin(\pi a/q)` 控制。�
 {docstring sum_inv_sin_pi_div_lt_of_odd}
 
 {docstring polya_vinogradov_primitive_odd}
+
+# 最小二次非剩余
+%%%
+tag := "least-quadratic-nonresidue"
+file := "least-quadratic-nonresidue"
+%%%
+
+{index}[最小二次非剩余]设 $`p` 是奇素数，记 $`N_p` 为模 $`p` 的最小正二次非剩余。模 $`p` 的平方映射在非零元上是二对一的，因而第一周期内一定有非剩余。取自然数代表中的最小值，得到 $`2\le N_p<p`。
+
+{docstring leastQuadraticNonresidue}
+
+{docstring leastQuadraticNonresidue_spec}
+
+{docstring two_le_leastQuadraticNonresidue}
+
+每个小于 $`N_p` 的非负整数都是模 $`p` 的平方。若 $`N_p=ab` 是两个更小正整数的积，$`a,b` 都是平方，乘积也是平方。因此 $`N_p` 本身必为素数。例如模 $`7` 的非零平方为 $`1,2,4`，所以 $`N_7=3`。
+
+{docstring isSquare_of_lt_leastQuadraticNonresidue}
+
+{docstring leastQuadraticNonresidue_prime}
+
+在 $`1\le n<N_p` 上，Legendre 特征恒等于一，区间和恰为 $`N_p-1`。对这个和使用{ref "odd-primitive-character-sums"}[奇模本原特征和界]，得到
+
+$$`N_p<\sqrt p\log p+1.`
+
+{docstring legendreCharacter_eq_one_of_lt_leastQuadraticNonresidue}
+
+{docstring leastQuadraticNonresidue_lt_sqrt_mul_log_add_one}
 
 # 从特征和到 L 函数的截断误差
 %%%

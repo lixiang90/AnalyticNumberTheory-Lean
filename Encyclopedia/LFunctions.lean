@@ -21,6 +21,8 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterThetaReflection
 import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.LevelEulerZeroOrders
 import AnalyticNumberTheory.DirichletLFunctions.CriticalStripVerticalOrder
+import AnalyticNumberTheory.DirichletLFunctions.CharacterVerticalOrder
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveStripGrowth
 import AnalyticNumberTheory.DirichletLFunctions.LeftVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.ReflectionStripAsymptotic
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
@@ -446,6 +448,36 @@ file := "critical-character-vertical-order"
 {docstring hasVerticalOrder_LFunction_right_iff}
 
 {docstring verticalOrder_LFunction_right}
+
+# 原始特征在任意固定竖直带的增长
+%%%
+tag := "primitive-character-strip-growth"
+file := "primitive-character-strip-growth"
+%%%
+
+对模数大于一的原始特征，每个闭竖直带 $`a\le\operatorname{Re}s\le b` 上都存在统一的 $`A,M`，使 $`|L(s,\chi)|\le A(|\operatorname{Im}s|+2)^M`。在带的左部，高处用反射公式归入绝对收敛区域；在有界高度，整函数的连续性给出统一控制。
+
+{docstring primitiveLFunction_strip_power}
+
+# 原始特征的增长阶函数
+%%%
+tag := "primitive-character-order-function"
+file := "primitive-character-order-function"
+%%%
+
+对模数大于一的原始特征，$`\mu_\chi(\sigma)` 在实轴上凸、连续且单调不增。取左极限可将精确公式 $`\mu_\chi(\sigma)=1/2-\sigma` 延伸到 $`\sigma=0`。结合右半平面中的结果，得到 $`\mu_\chi(0)=1/2` 和 $`\mu_\chi(1)=0`。
+
+Lindelöf 猜想要求临界线上每个正指数都容许。下列等价命题说明，这一猜想等价于 $`\mu_\chi(\sigma)=0` 对每个 $`\sigma\ge1/2` 成立。Lean 证明的是两种表述之间的等价性。
+
+{docstring convexOn_primitiveLFunction_verticalOrder}
+
+{docstring continuous_primitiveLFunction_verticalOrder}
+
+{docstring primitiveLFunction_verticalOrder_of_nonpos}
+
+{docstring antitone_primitiveLFunction_verticalOrder}
+
+{docstring primitiveLFunction_lindelof_iff}
 
 # 按导子计数零点
 %%%

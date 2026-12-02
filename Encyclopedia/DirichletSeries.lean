@@ -17,6 +17,7 @@ import AnalyticNumberTheory.DirichletSeries.CahenTails
 import AnalyticNumberTheory.DirichletSeries.FrequencyMeanValues
 import AnalyticNumberTheory.DirichletSeries.FrequencyVerticalOrder
 import AnalyticNumberTheory.DirichletSeries.VerticalPowerComparison
+import AnalyticNumberTheory.DirichletSeries.StripOrderConvexity
 import AnalyticNumberTheory.DirichletSeries.EventualLandau
 import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
 import AnalyticNumberTheory.DirichletSeries.BoundarySectors
@@ -465,6 +466,16 @@ file := "vertical-two-sided-power-comparison"
 {docstring hasVerticalOrder_iff_of_power_bounds}
 
 {docstring verticalOrder_eq_of_power_bounds}
+
+# 逐带多项式控制与增长阶的凸性
+%%%
+tag := "global-vertical-order-convexity"
+file := "global-vertical-order-convexity"
+%%%
+
+若整函数在每个固定闭竖直带上都满足一个多项式增长估计，则其竖直增长阶在整个实轴上是凸函数。证明把 Phragmén–Lindelöf 插值用于任意三个实部，再比较两条相邻割线的斜率。各带可以使用不同的常数和幂指数。
+
+{docstring convexOn_verticalOrder_of_strip_power}
 
 # 广义 Dirichlet 级数的逐项微分
 %%%

@@ -14,6 +14,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterPrefixSpectrum
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSumLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMean
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepParity
+import AnalyticNumberTheory.DirichletLFunctions.CharacterStepFourier
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -517,6 +518,28 @@ $$`A(\chi)=\frac{\tau(\chi)}{\pi i}\,L(1,\chi^{-1}).`
 例如模 $`4` 的非主特征在一个周期中的阶梯高度依次为 $`0,1,1,0`，因而 $`A(\chi)=1/2`。
 
 {docstring characterPrefixMean_eq_gauss_mul_LFunction_of_odd}
+
+# 部分和阶梯函数的 Fourier 系数
+%%%
+tag := "character-step-fourier"
+file := "character-step-fourier"
+%%%
+
+令 $`F_\chi` 为{ref "character-step-mean"}[特征部分和的周期阶梯函数]，将第 $`n` 个系数记作 $`\int_0^1 F_\chi(y)e^{-2\pi iny}\,dy`。零频率就是平均值 $`A(\chi)`。
+
+{docstring fourierCoeffOn_characterSummatoryStep_zero}
+
+若 $`\chi` 非主，区间右端项也计入时，网格高度等于{ref "cyclic-prefix-fourier"}[周期部分和]向前平移一格的值。因此网格积分中的指数因子与部分和的差分因子相消，得到
+
+$$`\widehat{F_\chi}(n)=\frac{G(\chi,-n)}{2\pi i n}\qquad(n\in\mathbb Z,\ n\ne0).`
+
+这里整数 $`n` 可以是模数的倍数。若 $`\chi` 本原，分子又可写成 $`\overline{\chi(-n)}\tau(\chi)`。
+
+{docstring characterSum_Icc_eq_cyclicPrefix_next}
+
+{docstring fourierCoeffOn_characterSummatoryStep}
+
+{docstring fourierCoeffOn_characterSummatoryStep_of_primitive}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

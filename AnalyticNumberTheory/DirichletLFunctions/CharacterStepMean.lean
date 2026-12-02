@@ -45,7 +45,8 @@ theorem characterPrefixMean_eq_grid (χ : DirichletCharacter ℂ q) :
     characterPrefixMean χ = (q : ℂ)⁻¹ * ∑ a : ZMod q, ∑ n ∈ Icc 1 a.val, χ n :=
   integral_residueStep _
 
-private theorem inclusive_eq_cyclicPrefix_next {χ : DirichletCharacter ℂ q} (hn : χ ≠ 1) (a : ZMod q) :
+/-- The inclusive sum ending at a equals the cyclic prefix at a+1 for every nonprincipal character. -/
+theorem characterSum_Icc_eq_cyclicPrefix_next {χ : DirichletCharacter ℂ q} (hn : χ ≠ 1) (a : ZMod q) :
     (∑ n ∈ Icc 1 a.val, χ n) = cyclicPrefix (fun n => χ n) (a+1) := by
   have hz : (∑ n ∈ range q, χ n) = 0 := by simp [sum_range_eq, hn]
   have hI : (range (a.val+1)).erase 0 = Icc 1 a.val := by
@@ -64,7 +65,7 @@ theorem characterPrefixMean_eq_neg_first_moment {χ : DirichletCharacter ℂ q} 
   have hshift := Equiv.sum_comp (Equiv.addRight (1 : ZMod q)) (cyclicPrefix (fun n => χ n))
   change (∑ a : ZMod q, cyclicPrefix (fun n => χ n) (a+1)) = ∑ a : ZMod q, cyclicPrefix (fun n => χ n) a at hshift
   rw [characterPrefixMean_eq_grid]
-  simp_rw [inclusive_eq_cyclicPrefix_next hn]
+  simp_rw [characterSum_Icc_eq_cyclicPrefix_next hn]
   rw [hshift, sum_cyclicPrefix_eq_neg_first_moment _ hz, characterResidueMoment]
   simp only [mul_comm (χ _), div_eq_mul_inv, mul_neg, neg_mul]
   ring

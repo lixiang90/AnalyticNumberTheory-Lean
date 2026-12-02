@@ -3,6 +3,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.ReciprocalMean
 import AnalyticNumberTheory.AnalyticTools.Summation.MidpointHarmonic
 import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
+import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
 import VersoManual
 
 open Verso.Genre Manual
@@ -58,6 +59,25 @@ file := "periodic-step-mean"
 {docstring AnalyticNumberTheory.AnalyticTools.integral_residueStep_mul}
 
 {docstring AnalyticNumberTheory.AnalyticTools.integral_residueStep}
+
+# 阶梯函数的连续与离散 Fourier 系数
+%%%
+tag := "periodic-step-fourier"
+file := "periodic-step-fourier"
+%%%
+
+设数组 $`F(a)` 定义在模 $`q` 的剩余类上，在每个长度为 $`1/q` 的网格区间内保持常值，得到{ref "periodic-step-mean"}[阶梯函数] $`S`。对 $`c\ne0` 逐格积分，有
+
+$$`\int_0^1 S(y)e^{cy}\,dy=
+ \frac{e^{c/q}-1}{c}\sum_{j=0}^{q-1}F(j)e^{cj/q}.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_residueStep_mul_cexp}
+
+在 $`c=-2\pi i n` 处，左侧就是区间 $`[0,1]` 上的第 $`n` 个 Fourier 系数。右侧的有限和为数组的离散 Fourier 系数 $`\widehat F(n\bmod q)`。若非零整数 $`n` 是 $`q` 的倍数，积分前的因子为零，所以这个连续 Fourier 系数也为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourierCoeffOn_unit_eq_cexp}
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourierCoeffOn_residueStep}
 
 # 倒数权部分和的极限与余项
 %%%

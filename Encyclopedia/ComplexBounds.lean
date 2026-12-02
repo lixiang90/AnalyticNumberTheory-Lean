@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogDerivativeResidues
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.PoleSumSelection
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.BinomialRemainder
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.WeightedArgumentPrinciple
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalLogMean
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.Jensen
@@ -32,6 +33,27 @@ file := "complex-bounds"
 若已知内外两个同心圆上的最大模，Hadamard 三圆定理还给出中间圆上的界。正最大模的对数关于半径的对数具有凸性。
 
 {docstring hadamard_three_circles_log_convex}
+
+# 复指数二项式展开的最优余项
+%%%
+tag := "complex-binomial-remainder"
+file := "binomial-remainder"
+%%%
+
+{index}[复指数二项式余项]取复数 $`m,s`，设 $`|s|\le\tfrac12`、$`|ms|\le2`。对主值复幂，有
+$$`\big|(1+s)^m-1-ms\big|\le\frac{13}{5}\,|m|(|m|+1)|s|^2.`
+常数 $`13/5` 可以达到。取 $`m=-4`、$`s=-1/2`，左边等于 $`16-1-2=13`，而 $`|m|(|m|+1)|s|^2=5`。
+
+{docstring norm_cpow_one_add_sub_linear_le}
+
+{docstring binomial_remainder_constant_optimal}
+
+令 $`f(u)=(1+us)^m`，其中 $`0\le u\le1`。二阶导数含有 $`(1+us)^{m-2}`。因为 $`|(m-2)s|\le3` 且 $`|1+us|\ge1-u/2`，函数
+$$`u\longmapsto\Re\!\big((m-2)\log(1+us)\big)+6\log(1-u/2)`
+的导数非正。在 $`u=0` 处取值为零，故 $`|(1+us)^{m-2}|\le(1-u/2)^{-6}`。把这个界代入带权余项 $`\int_0^1(1-u)f''(u)\,du`，得到系数
+$$`\int_0^1\frac{1-u}{(1-u/2)^6}\,du=\frac{13}{5}.`
+
+{docstring norm_cpow_scaled_le_inv_six}
 
 # 一条射线上的有限极点和
 %%%

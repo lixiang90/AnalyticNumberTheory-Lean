@@ -10,6 +10,9 @@ import AnalyticNumberTheory.DirichletLFunctions.ArchimedeanRealPart
 import AnalyticNumberTheory.DirichletLFunctions.StechkinZeroSum
 import AnalyticNumberTheory.DirichletLFunctions.ExceptionalConductorSpacing
 import AnalyticNumberTheory.DirichletLFunctions.FamilyZeroRepulsion
+import AnalyticNumberTheory.DirichletLFunctions.RealAxisZeroPoles
+import AnalyticNumberTheory.DirichletLFunctions.ExplicitExceptionalRealZero
+import AnalyticNumberTheory.DirichletLFunctions.LowRealCharacterZeros
 import VersoManual
 
 open Verso.Genre Manual
@@ -164,6 +167,56 @@ $$`\frac{2\sqrt2}{7/20+67/1000}>\frac2{7/20}+(2\sqrt2+1)\alpha+\frac1{1000}.`
 {docstring AnalyticNumberTheory.DirichletLFunctions.stechkinLogCoefficient_le}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.complex_character_explicit_zero_free}
+
+# 同时保留两个零点的极点
+%%%
+tag := "real-axis-poles-of-two-zeros"
+file := "real-axis-poles-of-two-zeros"
+%%%
+
+在实点 $`\sigma>1` 估计对数导数时，零点 $`\rho=\beta+i\gamma` 贡献的极点实部为
+$$`P_\sigma(\rho)=\frac{\sigma-\beta}{(\sigma-\beta)^2+\gamma^2}.`
+给定同模数的两个非主实特征，各从中选取一个零点。若它们来自同一特征，可以选取两个不同的位置，也可以选取一个重数至少为二的零点两次。两项之和至多是 $`1/(\sigma-1)+k\alpha\log q+O(1+\log\log(q+2))`，其中 $`1<\sigma\le2`。同一特征有 $`k=1`，不同特征有 $`k=3`。后一种情形利用 $`\chi,\psi,\chi\psi` 都是非主特征。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.realAxisZeroPole}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.realAxisZeroPole_eq}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_character_pair_pole_inequality}
+
+# 固定模数下例外实零点的显式区间
+%%%
+tag := "explicit-fixed-level-exceptional-real-zero"
+file := "explicit-fixed-level-exceptional-real-zero"
+%%%
+
+固定充分大的模数 $`q`。考察模 $`q` 的全部实特征，把各自的实零点按重数计入。在区间
+$$`1-\frac{23}{250\log q}\le\beta<1`
+中，合计至多有一个零点。若它存在，它来自唯一的非主实特征，且重数为一。这里 $`23/250>1/11`。
+
+取 $`\sigma=1+1/\log q`。如果区间内有两个零点，每个极点至少贡献 $`(\log q)/(1+23/250)`。即使采用两个不同特征给出的系数 $`3\alpha`，仍有 $`2/(1+23/250)>1+3\alpha+1/1000`，从而得到矛盾。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.eventually_loglog_level_le_log}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_LFunction_real_nonzero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fixed_level_explicit_exceptional_real_zero}
+
+# 实特征的低高度无零矩形
+%%%
+tag := "explicit-low-real-character-rectangle"
+file := "explicit-low-real-character-rectangle"
+%%%
+
+对充分大的 $`q`，把实轴上的例外区间扩展为矩形
+$$`1-\frac{23}{250\log q}\le\Re s<1,\qquad |\Im s|\le\frac{3}{5\log q}.`
+所有模 $`q` 的实特征在这个矩形中合计至多有一个零点。它只能是实轴上的单零点。若有非实零点，共轭对称性会给出第二个零点。两者在实测试点处的极点贡献相等，已经超过同一特征的对数导数上界。主特征的有限欧拉因子在右半平面不为零，故在任何固定高度区间，它还与所有其他模数的主特征共享一条无零带。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_LFunction_bounded_height_zero_free}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_character_low_rectangle_zero_is_real}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fixed_level_low_rectangle_unique}
 
 # 对其他原特征的复零点
 %%%

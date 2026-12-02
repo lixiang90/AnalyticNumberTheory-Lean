@@ -6,6 +6,7 @@ import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
+import AnalyticNumberTheory.DirichletLFunctions.GaussSumCorrelations
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -408,6 +409,29 @@ $$`|G_q(\chi,a)|=\frac{\varphi(q)}{\varphi(d)}\sqrt f.`
 {docstring norm_gaussSum_frequency}
 
 {docstring gaussSum_frequency_ne_zero_iff}
+
+# 不同频率的 Gauss 和在特征族上的相关
+%%%
+tag := "gauss-sum-correlations"
+file := "gauss-sum-correlations"
+%%%
+
+固定模数 $`q\ge1`，令 $`G(\chi,r)=\sum_{u\bmod q}\chi(u)e^{2\pi i ru/q}`。将两个频率处的 Gauss 和相乘，对第二项取复共轭，再对模 $`q` 的所有特征求和，得到
+
+$$`\sum_{\chi\bmod q}G(\chi,r)\overline{G(\chi,h)}
+     =\varphi(q)c_q(r-h).`
+
+这里 $`c_q(t)` 是单位剩余类上的指数和。将左侧展开后，特征正交性消去两个不同单位的交叉项。每个对角项留下 $`\varphi(q)` 倍的指数因子，其频率为 $`r-h`。同样的证明可用于单位群上的任意两个复值权函数。
+
+{docstring character_unit_transform_inner}
+
+{docstring sum_gaussSum_mul_conj}
+
+对整数频率，把 Ramanujan 和写成 $`\sum_{d\mid(q,r-h)}d\,\mu(q/d)` 就得到纯算术公式。在对角线 $`r=h` 上，$`c_q(0)=\varphi(q)`，故总平方模始终是 $`\varphi(q)^2`，包括频率与模数不互素的情形。
+
+{docstring sum_gaussSum_mul_conj_eq_divisors}
+
+{docstring sum_norm_gaussSum_sq}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

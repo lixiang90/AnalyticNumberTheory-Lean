@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.AnalyticTools.MellinJordanInversion
+import AnalyticNumberTheory.ExponentialSums.FiniteIntervalPoisson
 import VersoManual
 
 open Verso.Genre Manual
@@ -18,6 +19,26 @@ file := "fourier-mellin"
 {index}[Mellin 变换]Mellin 变换的核为 $`t^{s-1}`，它适合处理伸缩。对 $`t>0` 展开 $`1/(e^t-1)=\sum_{n\ge1}e^{-nt}`，在积分中作代换 $`u=nt`，每一项贡献 $`n^{-s}\Gamma(s)`。当 $`\operatorname{Re}(s)>1` 时，可以交换求和与积分，于是得到 $`\Gamma(s)\zeta(s)`。
 
 {docstring mellin_inv_exp_sub_one_eq_gamma_mul_zeta}
+
+# 有限区间上的 Poisson 求和
+%%%
+tag := "finite-interval-poisson"
+file := "finite-interval-poisson"
+%%%
+
+{index}[Poisson 求和]设 $`q` 为正整数，$`F` 在 $`[0,q]` 上有连续的一阶导数，且 $`F(0)=F(q)`。取 $`e(t)=\exp(2\pi i t)`，则
+
+$$`\sum_{r=0}^{q-1} F(r)=\sum_{k\in\mathbb Z}\int_0^q F(t)e(-kt)\,dt.`
+
+右侧绝对收敛。左侧取 $`r=0,\ldots,q-1`，共同端点值恰好计入一次。
+
+{docstring AnalyticNumberTheory.ExponentialSums.hasSum_finiteIntervalPoisson}
+
+将单位区间上的函数 $`G(t)=\sum_{r=0}^{q-1}F(t+r)` 首尾相接，得到圆上的连续函数。由于 $`G(0)=G(1)`，对第 $`k\ne0` 个 Fourier 系数分部积分时，端点项消失。余项含有 $`1/k` 和 $`G'` 的 Fourier 系数。两列都平方可和，故 $`G` 的 Fourier 系数绝对可和。把 Fourier 级数在零点求值即得公式。这一论证只需要原函数的两个端点值相等。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_fourierCoeffOn_of_equal_endpoints}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_fourierCoeffOn_of_equal_endpoints}
 
 # 从 Fourier 反演到竖线积分
 %%%

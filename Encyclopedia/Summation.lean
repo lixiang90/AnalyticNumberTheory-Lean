@@ -2,6 +2,8 @@ import AnalyticNumberTheory.AnalyticTools.Summation.Abel
 import AnalyticNumberTheory.AnalyticTools.Summation.ReciprocalMean
 import AnalyticNumberTheory.AnalyticTools.Summation.MidpointHarmonic
 import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
+import AnalyticNumberTheory.AnalyticTools.Summation.LinearPrefixWeights
+import AnalyticNumberTheory.AnalyticTools.Summation.TriangularDifferences
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
@@ -97,6 +99,38 @@ file := "periodic-step-limits"
 {docstring AnalyticNumberTheory.AnalyticTools.residueStepMidpoint}
 
 {docstring AnalyticNumberTheory.AnalyticTools.residueStepMidpoint_eq_cells}
+
+# 线性权与周期部分和
+%%%
+tag := "linear-prefix-weights"
+file := "linear-prefix-weights"
+%%%
+
+权重 $`N-n` 给出了第 $`n` 项出现于多少个先前的部分和。因此任何环中的序列都满足
+
+$$`\sum_{n=1}^{N}(N-n)f(n)=\sum_{k=0}^{N-1}\sum_{n=1}^{k}f(n).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_linearWeight_eq_sum_prefix}
+
+若 $`f` 定义在模 $`q` 的剩余类上，任意连续 $`q` 项的和都等于完整剩余系的和。当这个和为零时，自然数截点的部分和可以直接化为{ref "cyclic-prefix-fourier"}[有限循环群上的部分和]。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_range_eq_cyclicPrefix}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_range_add_modulus}
+
+# 区间差的重数与三角权
+%%%
+tag := "triangular-differences"
+file := "triangular-differences"
+%%%
+
+在整数区间 $`0,\ldots,N-1` 中，正差 $`n` 恰由 $`N-n` 个有序对给出，负差 $`-n` 的重数相同。若周期权 $`f` 满足 $`f(-a)=f(a)` 与 $`f(0)=0`，则
+
+$$`\sum_{0\le i,j<N} f(i-j)=2\sum_{n=1}^N(N-n)f(n).`
+
+这里取差之后才归约到模 $`q` 的剩余类，因此等式也适用于 $`N>q`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_interval_differences_even}
 
 # 倒数权部分和的极限与余项
 %%%

@@ -21,6 +21,8 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierInversion
 import AnalyticNumberTheory.DirichletLFunctions.CharacterTrigonometricSeries
 import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierMeshError
 import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierNonuniformity
+import AnalyticNumberTheory.DirichletLFunctions.TriangularCharacterSums
+import AnalyticNumberTheory.DirichletLFunctions.TriangularModFour
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -675,6 +677,50 @@ file := "character-fourier-nonuniformity"
 每个傅里叶截断都是连续的三角多项式，连续函数的一致极限仍然连续。因此它们在全体实数上逐点收敛，却无法在全体实数上一致收敛。{ref "character-fourier-mesh-error"}[整数截点上的统一误差界]利用了网格处的精确消去。
 
 {docstring not_tendstoUniformly_characterFourierPartialSum}
+
+# 三角权特征和的线性项
+%%%
+tag := "triangular-character-sums"
+file := "triangular-character-sums"
+%%%
+
+设 $`W_\chi(N)=\sum_{n=1}^{N}(N-n)\chi(n)`。对非主特征，每个自然数截点的部分和都等于{ref "cyclic-prefix-fourier"}[周期部分和]在相应剩余类的值。把这些部分和再加一次，就得到三角权和。
+
+{docstring triangularCharacterSum}
+
+{docstring characterSum_Icc_eq_cyclicPrefix_nat}
+
+{docstring triangularCharacterSum_eq_sum_cyclicPrefix}
+
+设 $`A(\chi)` 是{ref "character-step-mean"}[特征部分和阶梯函数的平均值]。任意完整的一段 $`q` 个截点贡献 $`qA(\chi)`。因此
+
+$$`W_\chi(N+q)=W_\chi(N)+qA(\chi),\qquad W_\chi(kq)=kqA(\chi).`
+
+减去线性项 $`N A(\chi)` 后所得序列以 $`q` 为周期。对偶的非主特征，平均值为零，原来的三角权和已经是周期序列。
+
+{docstring triangularCharacterSum_add_level}
+
+{docstring triangularCharacterSum_sub_mean_periodic}
+
+{docstring triangularCharacterSum_periodic_of_even}
+
+{docstring triangularCharacterSum_mul_level}
+
+# 模四奇特征的三角权和
+%%%
+tag := "triangular-character-mod-four"
+file := "triangular-character-mod-four"
+%%%
+
+模四的本原奇特征 $`\chi_4` 在剩余类 $`0,1,2,3` 上的值依次是 $`0,1,0,-1`，所以一个周期内的部分和依次是 $`0,1,1,0`。其平均值为 $`1/2`。
+
+{docstring characterPrefixMean_chiFour}
+
+{ref "triangular-character-sums"}[完整周期的增量公式]随即给出 $`W_{\chi_4}(4k)=2k`。即使把模数固定为四，这些三角权和的绝对值也趋于无穷。对奇特征作全范围估计时，这个例子说明了保留线性主项的必要性。
+
+{docstring triangularCharacterSum_chiFour_four_mul}
+
+{docstring tendsto_norm_triangularCharacterSum_chiFour}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

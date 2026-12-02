@@ -2,6 +2,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CoprimeCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
+import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -136,6 +137,28 @@ n\bmod 8&1&3&5&7\\ \hline
 {docstring not_isPrimitive_odd_prime_pow_of_isReal}
 
 {docstring not_isPrimitive_two_pow_of_isReal}
+
+# 哪些模数有实本原特征
+%%%
+tag := "real-primitive-conductors"
+file := "real-primitive-conductors"
+%%%
+
+{index}[实本原特征的导子]把正整数 $`q` 写成 $`2^a m`，其中 $`m` 为奇数。模 $`q` 有实本原特征，当且仅当 $`m` 无平方因子，且 $`a` 等于 $`0,2,3` 之一。满足这两个条件时，其个数为
+$$`\begin{cases}2,&a=3,\\1,&a=0\ \text{或}\ 2.\end{cases}`
+例如模 $`20=4\cdot5` 有一个，模 $`40=8\cdot5` 有两个，模 $`18=2\cdot3^2` 没有。模 $`1` 也包含在此分类中，给出唯一的主特征。
+
+{docstring exists_real_primitive_iff_prime_exponents}
+
+{docstring realPrimitiveCharCount_of_exists}
+
+按{ref "prime-power-character-factors"}[素数幂分解]来构造这些特征。在每个奇素数处只能选 Legendre 符号，在模 $`4` 处只能选 $`\chi_4`，在模 $`8` 处可任选 $`\chi_8,\chi'_8` 之一。将所选特征相乘就得到模 $`q` 的实本原特征。反过来，每个实本原特征唯一确定这些选择，所以总数等于各处选择数的乘积。各素数幂处的排除与计数见{ref "real-prime-power-characters"}[实本原特征的局部分类]。
+
+{docstring realPrimitiveLocalEquiv}
+
+{docstring realPrimitiveCharCount_eq_prod_primePowers}
+
+{docstring realPrimitiveCharCount_prime_power}
 
 # 从特征和到 L 函数的截断误差
 %%%

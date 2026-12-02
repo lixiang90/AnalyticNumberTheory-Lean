@@ -3,6 +3,7 @@ import AnalyticNumberTheory.DirichletSeries.RamachandraPolarDecay
 import AnalyticNumberTheory.DirichletSeries.Ramachandra
 import AnalyticNumberTheory.DirichletSeries.EulerProduct
 import AnalyticNumberTheory.DirichletLFunctions.PrimeEulerRemainders
+import AnalyticNumberTheory.PrimeDistribution.BoundaryEulerProducts
 import AnalyticNumberTheory.DirichletSeries.FrequencyUniqueness
 import AnalyticNumberTheory.DirichletSeries.SpectrumUniqueness
 import AnalyticNumberTheory.DirichletSeries.SpectrumEquivalence
@@ -61,6 +62,28 @@ $$`R_p(s)=-\log(1-z_p)-z_p.`
 对有限个素数，线性项与余项相加后取指数，就精确恢复各 Euler 因子的乘积。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exp_primeSum_add_logRemainder}
+
+# 临界边界上的有序 Euler 乘积
+%%%
+tag := "character-boundary-euler-product"
+file := "character-boundary-euler-product"
+%%%
+
+{index}[边界 Euler 乘积]对每个非主 Dirichlet 特征 $`\chi\bmod q` 和每个实数 $`t`，令 $`s=1+it`。按素数递增次序截断，有
+
+$$`\lim_{N\to\infty}\prod_{p\le N}(1-\chi(p)p^{-s})^{-1}=L(s,\chi).`
+
+证明将有限乘积写成指数，指数中的{ref "prime-character-series"}[一次素数项]在边界上按序收敛，{ref "prime-euler-log-remainders"}[其余各项]在闭半平面绝对一致收敛。在 $`\Re s>1`，经典 Euler 乘积给出这个指数的值。从右侧让 $`s+u` 趋于 $`s`，使用{ref "ordinary-abel-boundary"}[Abel 边界定理]与余项的连续性，便得到边界处的等式。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.LFunction_eq_exp_primeSums_of_re_eq_one}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_primeEulerProduct_of_re_eq_one}
+
+特别是 $`t=0` 时，$`\sum_{n\le N}\chi(n)/n` 与 $`\prod_{p\le N}(1-\chi(p)/p)^{-1}` 都趋于 $`L(1,\chi)`。例如，取模 $`3` 的非主特征，这个乘积趋于{ref "legendre-special-values"}[显式值] $`\pi/(3\sqrt3)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_primeEulerProduct_one}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.harmonicSum_sub_primeEulerProduct_tendsto_zero}
 
 # 广义 Dirichlet 级数的收敛半平面
 %%%

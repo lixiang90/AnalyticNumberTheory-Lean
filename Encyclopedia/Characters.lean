@@ -16,6 +16,9 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMean
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepParity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepFourier
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMidpoint
+import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierHarmonics
+import AnalyticNumberTheory.DirichletLFunctions.CharacterFourierInversion
+import AnalyticNumberTheory.DirichletLFunctions.CharacterTrigonometricSeries
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -561,6 +564,76 @@ $$`S_\chi(y)=A(\chi)-\sum_{a\bmod q}\chi(a)\psi(y-a_0/q),`
 若 $`qy=m\in\mathbb Z`，特征和在该点的跳量为 $`\chi(m)`，故 $`S_\chi^*(y)=S_\chi(y)-\chi(m)/2`。在非网格点两者相等。特别地，当 $`m` 与 $`q` 不互素时，网格点的半权修正本身也等于零。
 
 {docstring characterSummatoryMidpoint_eq_step_sub_half}
+
+# 傅里叶截断与 Gauss 和
+%%%
+tag := "character-fourier-harmonics"
+file := "character-fourier-harmonics"
+%%%
+
+写 $`e(t)=\exp(2\pi i t)`。对整数 $`k`，把 $`e(k(y-a_0/q))` 按模 $`q` 的特征值加权求和，依赖 $`y` 的部分可以提出，剩下的正是 $`G(\chi,-k)`。这个有限恒等式也适用于非本原特征。
+
+{docstring sum_character_translated_phase}
+
+正弦给出正负两个频率之差，余弦给出两者之和。对平移后的正弦求加权和，第 $`n` 次谐波便等于
+
+$$`\frac{G(\chi,-n)e(ny)-G(\chi,n)e(-ny)}{2\pi i n}.`
+
+{docstring sine_harmonic_eq_phases}
+
+{docstring cosine_harmonic_eq_phases}
+
+{docstring sum_character_sine_harmonic}
+
+把 $`1\le n\le H` 的谐波加到常数项 $`A(\chi)` 上，记结果为 $`T_H(\chi,y)`。若 $`\chi` 非主，这个有限和等于用{ref "cyclic-prefix-sine-series"}[平移正弦多项式]逼近特征部分和所得到的表达式。
+
+{docstring characterFourierPartialSum}
+
+{docstring characterFourierPartialSum_eq_sineApprox}
+
+# 特征部分和的逐点 Fourier 反演
+%%%
+tag := "character-fourier-inversion"
+file := "character-fourier-inversion"
+%%%
+
+对每个非主特征，{ref "character-fourier-harmonics"}[对称 Gauss 多项式]恰好是用积分定义的傅里叶系数在 $`-H\le n\le H` 上的截断。让 $`H` 沿自然数趋于无穷，便得到
+
+$$`\lim_{H\to\infty}T_H(\chi,y)=\tfrac12\bigl(S_\chi(y-0)+S_\chi(y+0)\bigr).`
+
+这个等式对所有实数 $`y` 成立。若 $`qy=m` 为整数，其值为包括末项的部分和减去 $`\chi(m)/2`；其余各点取通常的阶梯函数值。
+
+{docstring characterFourierPartialSum_eq_coefficients}
+
+{docstring tendsto_characterFourierPartialSum}
+
+有限截断的误差由 $`\sum_a6/(1+H\|y-a_0/q\|)` 控制，其中 $`\|t\|` 是 $`t` 到最近整数的距离。这个写法保留了靠近跳点时误差对位置的依赖。
+
+{docstring norm_characterFourierPartialSum_sub_midpoint_le}
+
+# 本原特征的正弦与余弦展开
+%%%
+tag := "character-trigonometric-series"
+file := "character-trigonometric-series"
+%%%
+
+设 $`\tau(\chi)=G(\chi,1)`。若 $`\chi` 为偶的本原非主特征，正负两个频率的 Gauss 和相同，{ref "character-fourier-inversion"}[对称傅里叶展开]因而只含正弦项，且常数项为零。
+
+$$`S_\chi^*(y)=\frac{\tau(\chi)}{\pi}\lim_{H\to\infty}\sum_{n=1}^{H}\frac{\overline{\chi(n)}}n\sin(2\pi ny).`
+
+{docstring characterFourierPartialSum_even}
+
+{docstring tendsto_characterSineSeries_of_even}
+
+若 $`\chi` 为奇的本原特征，正负频率的 Gauss 和互为相反数。配对给出余弦项，其常数项则由{ref "character-step-parity"}[积分平均与一次 L 值]给出。
+
+$$`S_\chi^*(y)=\frac{\tau(\chi)}{\pi i}\left(L(1,\chi^{-1})-\lim_{H\to\infty}\sum_{n=1}^{H}\frac{\overline{\chi(n)}}n\cos(2\pi ny)\right).`
+
+这两个极限均按自然频率顺序求和，在网格点也取左右极限的平均。
+
+{docstring characterFourierPartialSum_odd}
+
+{docstring tendsto_characterCosineSeries_of_odd}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

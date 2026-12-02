@@ -2,6 +2,7 @@ import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
+import AnalyticNumberTheory.ExponentialSums.PrimitiveRootPowerSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
 import AnalyticNumberTheory.ExponentialSums.QuadraticClassPolynomials
 import AnalyticNumberTheory.ExponentialSums.QuadraticCyclotomicDescent
@@ -204,6 +205,25 @@ $$`\widehat F(\psi)=\sum_{g\in G}\varphi(f_g)\psi(g).`
 例如，取 $`R=\mathbb Z[X]`，把 $`\prod_{a\in A}(X[0]-[a])` 按此法求值，就得到 $`\prod_{a\in A}(\varphi(X)-\psi(a))`。这样可以先在整系数环内展开，最后再选取具体的单位根。
 
 {docstring AnalyticNumberTheory.AnalyticTools.finiteFourierEval_prod_sub}
+
+# 单位指数上的单位根幂和
+%%%
+tag := "primitive-root-power-sums"
+file := "primitive-root-power-sums"
+%%%
+
+设 $`\zeta` 是一个本原 $`d` 次单位根。令指数 $`k` 遍历模 $`d` 的单位，则 $`\zeta^k` 恰好遍历所有本原 $`d` 次单位根，各一次。这个参数化也适用于整环中的加权和。
+
+{docstring sum_primitiveRoots_eq_sum_unit_powers}
+
+在复数域中，改选本原根只会重新排列指数。取标准本原根 $`e^{2\pi i/d}` 时，所得的和是频率一处的 Ramanujan 和，等于 $`\mu(d)`。若 $`d\mid q`，把模 $`q` 的单位约化到模 $`d`，每个单位有 $`\varphi(q)/\varphi(d)` 个原像，故
+
+$$`\sum_{k\bmod q,\ (k,q)=1}\zeta^k
+   =\frac{\varphi(q)}{\varphi(d)}\mu(d).`
+
+{docstring sum_unit_powers_of_primitiveRoot}
+
+{docstring sum_unit_powers_of_order_dvd}
 
 # 二次剩余类的分圆因子
 %%%

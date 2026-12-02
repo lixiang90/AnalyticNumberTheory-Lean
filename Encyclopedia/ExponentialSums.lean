@@ -4,12 +4,15 @@ import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
 import AnalyticNumberTheory.ExponentialSums.PrimitiveRootPowerSums
 import AnalyticNumberTheory.ExponentialSums.SawtoothSineLimits
+import AnalyticNumberTheory.ExponentialSums.SawtoothJumpLimits
 import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
 import AnalyticNumberTheory.ExponentialSums.QuadraticClassPolynomials
 import AnalyticNumberTheory.ExponentialSums.QuadraticCyclotomicDescent
 import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
 import AnalyticNumberTheory.AnalyticTools.FiniteFourierSpecialization
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixFourier
+import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSawtooth
+import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSineSeries
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -273,6 +276,64 @@ file := "midpoint-sawtooth"
 {docstring abs_midpointSawtooth_add_sineSum_le}
 
 {docstring tendsto_sawtoothSineSum}
+
+# 用锯齿函数表示周期部分和
+%%%
+tag := "cyclic-prefix-sawtooth"
+file := "cyclic-prefix-sawtooth"
+%%%
+
+设模 $`q` 上的复权 $`f(a)` 满足 $`\sum_a f(a)=0`，把部分和延拓成右连续阶梯函数 $`S_f`，使其在 $`j/q` 处取包括第 $`j` 项的和。记 $`a_0` 为 $`a` 的最小非负代表元。在首个周期内，按 $`a_0\le j` 选取剩余类，正好给出到 $`j` 的通常部分和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.sum_residues_val_le}
+
+记 $`\psi(t)=\{t\}-1/2`，则对每个实数 $`y` 都有
+
+$$`S_f(y)=-\frac1q\sum_a a_0 f(a)-\sum_a f(a)\psi(y-a_0/q).`
+
+在两个相邻网格点之间，右侧各线性项的斜率之和是零。越过 $`a_0/q` 时，右侧跃升 $`f(a)`，而常数项固定了整个阶梯函数的平均高度。
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStep_cyclicPrefix_eq_sawtooth}
+
+# 平移锯齿函数的左右极限
+%%%
+tag := "translated-sawtooth-limits"
+file := "translated-sawtooth-limits"
+%%%
+
+平移 $`r` 后，$`\psi(t-r)` 在 $`r+\mathbb Z` 处有跳跃。其右极限处处等于 $`\psi(y-r)`，在跳点处等于 $`-1/2`。左极限在跳点处等于 $`1/2`，在其余各点也等于函数值。
+
+{docstring tendsto_sawtooth_sub_right}
+
+{docstring tendsto_sawtooth_sub_left}
+
+于是{ref "midpoint-sawtooth"}[正弦级数给出的对称值] $`\psi^*(x)` 恰好等于两个单侧极限的算术平均。
+
+{docstring midpointSawtooth_eq_limits}
+
+# 周期部分和在跳点的正弦逼近
+%%%
+tag := "cyclic-prefix-sine-series"
+file := "cyclic-prefix-sine-series"
+%%%
+
+设 $`S_f` 为{ref "cyclic-prefix-sawtooth"}[零和周期权的累加阶梯函数]，记其左右极限的平均为 $`S_f^*(y)`。在锯齿表示中，对每一项取左右极限的平均，便可将 $`\psi` 全部换成 $`\psi^*`。这一步保留了网格点处的半跳跃。
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStepMidpoint_cyclicPrefix_eq_sawtooth}
+
+把每个 $`-\psi^*(y-a_0/q)` 换成前 $`H` 项调和正弦和，得到 $`T_H(y)`。因为模 $`q` 只有有限个剩余类，可逐项取极限，故对每个 $`y` 均有 $`T_H(y)\to S_f^*(y)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclicPrefixSineApprox}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_cyclicPrefixSineApprox}
+
+更精确地，记 $`\|t\|` 为到最近整数的距离，则
+
+$$`|T_H(y)-S_f^*(y)|\le\sum_a |f(a)|\,\frac{6}{1+H\|y-a_0/q\|}.`
+
+在网格点，恰好落在整数上的那一项误差实际为零。离开所有网格点后，每个分母都随截断高度增大而增大。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_cyclicPrefixSineApprox_sub_midpoint_le}
 
 # 二次剩余类的分圆因子
 %%%

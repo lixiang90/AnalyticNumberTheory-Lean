@@ -15,6 +15,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterSumLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMean
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepParity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterStepFourier
+import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMidpoint
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -540,6 +541,26 @@ $$`\widehat{F_\chi}(n)=\frac{G(\chi,-n)}{2\pi i n}\qquad(n\in\mathbb Z,\ n\ne0).
 {docstring fourierCoeffOn_characterSummatoryStep}
 
 {docstring fourierCoeffOn_characterSummatoryStep_of_primitive}
+
+# 特征部分和在网格点的半权
+%%%
+tag := "character-step-midpoint"
+file := "character-step-midpoint"
+%%%
+
+令 $`S_\chi(y)` 为以 $`q y` 为截点的右连续周期部分和，$`S_\chi^*(y)` 为左右极限的平均。对于非主特征，在首个周期外也有
+
+$$`S_\chi(y)=A(\chi)-\sum_{a\bmod q}\chi(a)\psi(y-a_0/q),`
+
+其中 $`a_0` 是最小非负代表元，$`A(\chi)` 是{ref "character-step-mean"}[部分和的积分平均]。
+
+{docstring characterSummatoryMidpoint}
+
+{docstring characterSummatoryStep_eq_sawtooth}
+
+若 $`qy=m\in\mathbb Z`，特征和在该点的跳量为 $`\chi(m)`，故 $`S_\chi^*(y)=S_\chi(y)-\chi(m)/2`。在非网格点两者相等。特别地，当 $`m` 与 $`q` 不互素时，网格点的半权修正本身也等于零。
+
+{docstring characterSummatoryMidpoint_eq_step_sub_half}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

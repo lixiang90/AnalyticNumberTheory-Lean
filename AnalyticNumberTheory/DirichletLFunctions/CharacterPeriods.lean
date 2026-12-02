@@ -1,5 +1,5 @@
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
-import Mathlib.Algebra.Ring.Periodic
+import AnalyticNumberTheory.AnalyticTools.ArithmeticPeriods
 import Mathlib.RingTheory.Radical.NatInt
 
 /-! # The least period of a Dirichlet character
@@ -23,13 +23,6 @@ private theorem char_period_level (χ : DirichletCharacter ℂ q) :
   intro a
   simp
 
-private theorem eq_of_period_of_modEq {F : ℤ → ℂ} {d : ℕ} (h : Function.Periodic F (d : ℤ))
-    {x y : ℤ} (hxy : x ≡ y [ZMOD (d : ℤ)]) : F x = F y := by
-  obtain ⟨k, hk⟩ := hxy.dvd
-  have he : y = x + k * (d : ℤ) := by rw [mul_comm]; omega
-  rw [he]
-  simpa only [Int.cast_id] using (h.int_mul k x).symm
-
 /-- A period which divides the level allows the character to descend to that divisor. -/
 theorem factorsThrough_of_character_period {d : ℕ} (χ : DirichletCharacter ℂ q) (hd : d ∣ q)
     (h : Function.Periodic (fun a : ℤ => χ a) (d : ℤ)) : χ.FactorsThrough d := by
@@ -45,7 +38,7 @@ theorem factorsThrough_of_character_period {d : ℕ} (χ : DirichletCharacter �
     apply (ZMod.intCast_eq_intCast_iff _ _ _).mp
     simpa only [Int.cast_natCast, Int.cast_one] using hred
   simpa only [MulChar.coe_toUnitHom, Units.val_one, Int.cast_natCast, ZMod.natCast_zmod_val,
-    Int.cast_one, map_one] using eq_of_period_of_modEq h hmod
+    Int.cast_one, map_one] using AnalyticTools.eq_of_int_modEq_of_period h hmod
 
 /-- Every additive period of the character on the integers is divisible by its conductor. -/
 theorem conductor_dvd_character_period (χ : DirichletCharacter ℂ q) {T : ℕ}

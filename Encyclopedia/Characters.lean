@@ -8,6 +8,7 @@ import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
+import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -189,6 +190,28 @@ $$`T_{\min}(\chi)=\operatorname{lcm}\bigl(f,\operatorname{rad}(q)\bigr).`
 {docstring isLeast_character_period_of_squarefree}
 
 {docstring characterPeriod_eq_prod_primePower}
+
+# 周期完全积性函数与 Dirichlet 特征
+%%%
+tag := "periodic-multiplicative-functions"
+file := "periodic-multiplicative-functions"
+%%%
+
+{index}[周期完全积性函数]设 $`F` 是整数上不恒为零的完全积性函数，取值于复数，且有一个正周期 $`q`。它有唯一的最小正周期 $`m`，并且 $`m\mid q`。事实上，任一周期 $`T` 除以 $`m` 所得的非负余数仍是周期，最小性迫使余数为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.exists_isLeast_nat_period}
+
+若素数 $`p\mid m`，就有
+$$`F(p)F(n+m/p)=F(pn+m)=F(pn)=F(p)F(n).`
+若 $`F(p)\ne0`，约去它便得到更小的正周期 $`m/p`，所以 $`F(p)=0`。因此 $`F` 在模 $`m` 的每个非单位上取零。另一方面，若 $`n` 是单位，取模 $`m` 的逆元 $`u`，便有 $`F(n)F(u)=F(1)=1`。把 $`F` 降到剩余类上，就得到模 $`m` 的一个 Dirichlet 特征。每个剩余类都有整数代表，所以这个特征唯一。
+
+{docstring period_div_of_mulHom_ne_zero}
+
+{docstring mulHom_prime_eq_zero_of_least_period}
+
+{docstring characterOfLeastNatPeriod_nat}
+
+{docstring exists_character_of_periodic_completelyMultiplicative}
 
 # Jacobi 符号、导子与本原特征
 %%%

@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
+import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -62,6 +63,30 @@ $$`|Q_q(a,b)|^2=q\sum_{\substack{h\bmod q\\2ah\equiv0\pmod q}}e_q(ah^2+bh).`
 {docstring completeExpSum_as_residue_sum}
 
 {docstring norm_completeExpSum_quadratic}
+
+# 二次指数和的公因子约化
+%%%
+tag := "quadratic-modulus-reduction"
+file := "quadratic-modulus-reduction"
+%%%
+
+沿用{ref "complete-quadratic-sums"}[完全二次指数和]的记号。若 $`q=gd`，在模 $`gd` 的一个完全剩余系中，每个模 $`d` 的剩余类出现 $`g` 次。同时 $`e_{gd}(gt)=e_d(t)`。因此有复数恒等式
+
+$$`Q_{gd}(ga,gb)=gQ_d(a,b).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.sum_residues_comp_reduction}
+
+{docstring stdAddChar_mul_comp_reduction}
+
+{docstring completeQuadraticSum_scale}
+
+若只知道首项系数是 $`ga`，把求和变量平移 $`d` 后，每一项都乘上 $`e_g(b)`。当 $`g\nmid b` 时，这迫使 $`Q_{gd}(ga,b)=0`。
+
+{docstring completeQuadraticSum_eq_zero_of_not_dvd}
+
+对任意 $`a,b`，取 $`g=(a,q)`、$`d=q/g`。若 $`g\mid b`，写 $`t=b/g`。当 $`d` 为奇数时，模长为 $`g\sqrt d`。当 $`d` 为偶数时，$`d/2+t` 为偶数给出 $`g\sqrt{2d}`，为奇数给出零。例如 $`Q_{12}(2,1)` 因 $`2\nmid1` 消失，$`Q_{12}(2,4)` 则在约化到模 $`6` 后消失，而 $`|Q_{12}(2,2)|=2\sqrt{12}`。取 $`a=0` 也恢复了线性相位的正交关系。
+
+{docstring norm_completeQuadraticSum_gcd}
 
 # 线性素数指数和的权重
 %%%

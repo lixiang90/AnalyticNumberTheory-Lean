@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.AnalyticTools.Summation.Abel
 import AnalyticNumberTheory.AnalyticTools.Summation.ReciprocalMean
+import AnalyticNumberTheory.AnalyticTools.Summation.MidpointHarmonic
 import VersoManual
 
 open Verso.Genre Manual
@@ -41,3 +42,23 @@ $$`|S(x)-M|\le\frac{K}{\log^2x}+\frac{K}{\log x}.`
 {docstring exists_partialSum_div_sub_le_of_log_sq}
 
 {docstring exists_partialSum_div_sub_isBigO_inv_log}
+
+# 调和和的半整数端点界
+%%%
+tag := "harmonic-midpoint-bound"
+file := "harmonic-midpoint-bound"
+%%%
+
+{index}[调和和]在以正整数 $`j` 为中点、长度为一的区间上，$`1/t` 的积分严格大于中点值 $`1/j`。两端的对数相减，便有
+
+$$`\frac1j<\log(2j+1)-\log(2j-1).`
+
+取 $`j=1,\ldots,m` 并求和，中间项完全抵消，故对每个 $`m\ge1`，
+
+$$`\sum_{j=1}^m\frac1j<\log(2m+1).`
+
+Lean 证明使用 $`2u/(u+2)<\log(1+u)`，取 $`u=2/(2j-1)`，直接得到同一个逐项严格不等式。
+
+{docstring inv_succ_lt_log_odd_sub}
+
+{docstring sum_Icc_inv_lt_log_two_mul_add_one}

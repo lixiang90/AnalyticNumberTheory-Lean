@@ -28,6 +28,10 @@ import AnalyticNumberTheory.DirichletLFunctions.SubcriticalCharacterGrowth
 import AnalyticNumberTheory.DirichletLFunctions.ReflectedCharacterGrowth
 import AnalyticNumberTheory.DirichletLFunctions.ZeroReciprocalDivergence
 import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroSymmetry
+import AnalyticNumberTheory.DirichletLFunctions.ZeroOrdinateTails
+import AnalyticNumberTheory.DirichletLFunctions.PoissonZeroMass
+import AnalyticNumberTheory.DirichletLFunctions.RealZeroExpansion
+import AnalyticNumberTheory.DirichletLFunctions.HadamardConstants
 import AnalyticNumberTheory.DirichletLFunctions.ConductorCompletion
 import AnalyticNumberTheory.DirichletLFunctions.ZeroConvergenceExponent
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration
@@ -772,6 +776,64 @@ file := "regrouping-and-reflecting-character-zeros"
 {docstring AnalyticNumberTheory.DirichletLFunctions.primitiveZeroReflection}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.tsum_reflect}
+
+# 哈达玛指数因子的实部
+%%%
+tag := "real-hadamard-constant"
+file := "real-hadamard-constant"
+%%%
+
+设 $`B_\chi=\xi'(0,\chi)/\xi(0,\chi)`，其中 $`\xi` 含导子因子。函数方程与共轭给出 $`\xi'(1,\chi)/\xi(1,\chi)=-\overline{B_\chi}`。对 $`\rho=\beta+i\gamma`，有 $`\operatorname{Re}(1/\rho)=\beta/|\rho|^2`。因此零点倒数的实部可以绝对求和。在点一计算中心化的部分分式，再对零点作 $`\rho\mapsto1-\bar\rho` 的置换，得到 $`\operatorname{Re}B_\chi=-\sum_\rho\operatorname{Re}(1/\rho)<0`。这里每个零点按重数出现。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_characterXi_star_conj}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_characterXi_one}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.summable_re_inv}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_characterXi_hadamard_constant}
+
+# 用零点表示对数导数的实部
+%%%
+tag := "real-logarithmic-derivative"
+file := "real-logarithmic-derivative"
+%%%
+
+写 $`s=\sigma+it`，取原始特征的一个非平凡零点 $`\rho=\beta+i\gamma`。它对 $`\operatorname{Re}(\xi'/\xi)(s)` 的贡献是
+$$`m_\rho\,\frac{\sigma-\beta}{(\sigma-\beta)^2+(t-\gamma)^2}.`
+哈达玛指数的实部恰好抵消中心化时引入的常数。由此得到在每个非零点绝对收敛的级数，求和的指标是互不相同的零点。转到通常的 $`L` 函数时还要计入 $`\tfrac12\log(q/\pi)` 和对数伽马导数的实部。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasSum_re_logDeriv_characterXi}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.neg_re_logDeriv_LFunction_eq_zero_sum}
+
+# 指定高度附近的加权零点数
+%%%
+tag := "poisson-weighted-zero-count"
+file := "poisson-weighted-zero-count"
+%%%
+
+在 $`s=2+it` 处，每个非平凡零点都满足 $`1<2-\beta<2`。这使实部展开中的每项都为正，并给出
+$$`\sum_\rho\frac{m_\rho}{1+(\gamma-t)^2}\ll\log\!\bigl(q(|t|+2)\bigr).`
+同一条直线上，欧拉乘积控制 $`L'/L`，伽马因子贡献至多一个对数。这也控制了复数 $`\xi'/\xi` 的整个模长。两个估计的常数对原始特征、导子和实高度一致。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_characterXi_two_le}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitive_zero_ordinate_weight_bound}
+
+# 高度窗口以外的零点倒数平方和
+%%%
+tag := "inverse-square-ordinate-tail"
+file := "inverse-square-ordinate-tail"
+%%%
+
+令 $`r>0`，只对 $`|\gamma-t|\ge r` 的零点求和。由 $`1+u^{-2}\le 1+r^{-2}`（$`|u|\ge r`），加权零点数给出
+$$`\sum_{|\gamma-t|\ge r}\frac{m_\rho}{(\gamma-t)^2}\ll(1+r^{-2})\log\!\bigl(q(|t|+2)\bigr).`
+单位窗口的界适用于任意实高度，包括高度恰好等于某个零点虚部的情形。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitive_zero_inverse_square_tail}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitive_zero_unit_inverse_square_tail}
 
 # 按导子计数零点
 %%%

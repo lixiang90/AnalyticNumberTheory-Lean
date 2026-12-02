@@ -3,6 +3,7 @@ import AnalyticNumberTheory.PrimeDistribution.PageExceptionalExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.PrincipalCharacterMainTerm
 import AnalyticNumberTheory.PrimeDistribution.SiegelWalfisz
 import AnalyticNumberTheory.PrimeDistribution.ProgressionDiscrepancies
+import AnalyticNumberTheory.PrimeDistribution.MertensProgressions
 import VersoManual
 
 open Verso.Genre Manual
@@ -50,6 +51,32 @@ $$`D_W(x)=\sum_{\substack{p\le x\\p\equiv a\pmod q}}W(p)-\frac1{\varphi(q)}\sum_
 {docstring centeredPrimeCoeff_count_isBigO}
 
 {docstring centeredPrimeCoeff_log_isBigO}
+
+# 算术级数中的 Mertens 公式
+%%%
+tag := "mertens-progressions"
+file := "mertens-progressions"
+%%%
+
+{index}[Mertens 公式]固定 $`q\ge1` 和 $`(a,q)=1`。同余类 $`p\equiv a\pmod q` 中的素数满足
+
+$$`\sum_{\substack{p\le x\\p\equiv a\pmod q}}\frac{\log p}{p}=\frac{\log x}{\varphi(q)}+O_{q,a}(1),`
+
+$$`\sum_{\substack{p\le x\\p\equiv a\pmod q}}\frac1p=\frac{\log\log x}{\varphi(q)}+A(q,a)+O_{q,a}\!\left(\frac1{\log x}\right).`
+
+{docstring mertens_first_progression}
+
+{docstring mertens_second_progression}
+
+证明先取{ref "fixed-prime-class-discrepancy"}[计数偏差]，以消去全体素数的主项，再施以{ref "reciprocal-mean"}[倒数加权的 Abel 求和]。偏差的加权和收敛到常数，尾项为 $`O_{q,a}(1/\log x)`。把全体素数的 Mertens 公式加回来，就得到上述两式。
+
+{docstring partialSum_centeredPrimeCoeff_div}
+
+这里的 $`A(q,a)` 等于倒数素数和减去 $`\log\log x/\varphi(q)` 后的极限。这样的定义同时给出常数的唯一性。
+
+{docstring progressionMertensConstant}
+
+{docstring tendsto_primeClassSum_sub_log_log}
 
 # Page 定理与例外导子
 %%%

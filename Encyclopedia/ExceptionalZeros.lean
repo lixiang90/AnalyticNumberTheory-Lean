@@ -29,6 +29,9 @@ import AnalyticNumberTheory.DirichletLFunctions.ConductorVinogradovRegion
 import AnalyticNumberTheory.DirichletLFunctions.GrowthProfileDisks
 import AnalyticNumberTheory.DirichletLFunctions.GrowthZeroFreeAtHeight
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthZeroFreeRegion
+import AnalyticNumberTheory.DirichletLFunctions.ExceptionalZeroWindow
+import AnalyticNumberTheory.DirichletLFunctions.ExceptionalHadamardConstant
+import AnalyticNumberTheory.DirichletLFunctions.FamilyHadamardConstants
 import VersoManual
 
 open Verso.Genre Manual
@@ -452,6 +455,44 @@ $$`\sigma\ge1-c\left(\frac{\varphi(q,2|t|+1)}{\theta(q,2|t|+1)}+\log(2q)\right)^
 {docstring AnalyticNumberTheory.DirichletLFunctions.zero_free_region_of_high_ordinate_bound}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.zero_free_region_of_primitive_strip_growth}
+
+# 近一圆盘中的简单实零点
+%%%
+tag := "simple-real-zero-in-the-near-one-window"
+file := "simple-real-zero-in-the-near-one-window"
+%%%
+
+存在绝对常数 $`0<a\le1/2`，使得半径 $`a/\log(3q)` 的近一窗口至多含一个零点。若窗口非空，特征一定是非主实特征，该点在实轴上且重数为一。对实零点而言，圆盘条件恰好给出左端点也包含在内的实区间。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.one_sub_re_le_of_nearOneZeroWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_mem_nearOneZeroWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_zero_window_classification}
+
+# Hadamard 常数中的例外零点项
+%%%
+tag := "exceptional-term-of-the-hadamard-constant"
+file := "exceptional-term-of-the-hadamard-constant"
+%%%
+
+设 $`\chi` 是模 $`q\ge3` 的原始特征。若 $`[1-a/\log(3q),1)` 中没有实零点，则 $`|B(\chi)|\ll\log^2 q`。若有零点 $`\beta`，则它是唯一的简单实零点，并且
+$$`\left|B(\chi)+\frac1{1-\beta}\right|\ll\log^2 q.`
+两个界控制整个复常数。负号来自 $`\xi'/\xi(1,\chi)=-\overline{\xi'/\xi(0,\chi)}`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hadamard_constant_exceptional_dichotomy}
+
+# 一族原始特征的 Hadamard 常数
+%%%
+tag := "hadamard-constants-in-primitive-families"
+file := "hadamard-constants-in-primitive-families"
+%%%
+
+对非实原始特征，一致地有 $`|B(\chi)|\ll\log^2 q`。在所有 $`3\le q\le Q` 的原始特征中，可选出至多一个例外指标，使其余特征都满足 $`|B(\chi)|\le C\log^2 q+K\log(Q+2)`。证明用 Landau–Page 定理控制每个非例外特征的 $`1/(1-\beta)` 项。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_hadamard_constant_nonreal}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hadamard_constant_page_family}
 
 # 对其他原特征的复零点
 %%%

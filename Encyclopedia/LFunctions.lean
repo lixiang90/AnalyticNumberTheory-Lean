@@ -87,6 +87,7 @@ import AnalyticNumberTheory.DirichletLFunctions.VinogradovDiskGrowth
 import AnalyticNumberTheory.DirichletLFunctions.HybridVinogradovDisks
 import AnalyticNumberTheory.DirichletLFunctions.NearOneEulerFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthHypotheses
+import AnalyticNumberTheory.DirichletLFunctions.NearOneZeroWindow
 import VersoManual
 
 open Verso.Genre Manual
@@ -1504,6 +1505,20 @@ file := "primitive-growth-in-variable-strips"
 {docstring AnalyticNumberTheory.DirichletLFunctions.log_two_level_le_stripGrowthDenom}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_bound_of_primitive_strip_growth}
+
+# 用最近的零点估计 Hadamard 常数
+%%%
+tag := "hadamard-constant-and-nearest-poles"
+file := "hadamard-constant-and-nearest-poles"
+%%%
+
+在 $`|\Im\rho|\le1` 的零点中，保留 $`|1-\rho|\le\delta` 的项。其余各项在 $`s=1` 的极部至多为重数除以 $`\delta`，而窗口内的总重数为 $`O(\log(2q))`。所以从 $`\xi'/\xi(1,\chi)` 中减去保留的极部后，余项是 $`O((1+\delta^{-1})\log(2q))`。函数方程把这一估计转到 Hadamard 乘积的线性系数 $`B(\chi)=\xi'/\xi(0,\chi)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.nearOneZeroWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterXi_near_one_pole_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hadamard_constant_near_one_pole_bound}
 
 # 按导子计数零点
 %%%

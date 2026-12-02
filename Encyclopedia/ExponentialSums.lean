@@ -3,6 +3,7 @@ import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
 import AnalyticNumberTheory.ExponentialSums.PrimitiveRootPowerSums
+import AnalyticNumberTheory.ExponentialSums.SawtoothSineLimits
 import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
 import AnalyticNumberTheory.ExponentialSums.QuadraticClassPolynomials
 import AnalyticNumberTheory.ExponentialSums.QuadraticCyclotomicDescent
@@ -250,6 +251,28 @@ $$`(e_q(k)-1)\widehat P(k)=\widehat f(k),\qquad
 {docstring AnalyticNumberTheory.AnalyticTools.dft_cyclicPrefix_mul}
 
 {docstring AnalyticNumberTheory.AnalyticTools.dft_cyclicPrefix_of_ne_zero}
+
+# 锯齿函数在跳点的 Fourier 值
+%%%
+tag := "midpoint-sawtooth"
+file := "midpoint-sawtooth"
+%%%
+
+取 $`\psi(x)=\{x\}-1/2`。在整数处，其左极限为 $`1/2`，右极限为 $`-1/2`。把这些点的函数值取为两者的平均数零，所得函数 $`\psi^*` 仍以一为周期。
+
+{docstring midpointSawtooth}
+
+{docstring midpointSawtooth_intCast}
+
+{docstring midpointSawtooth_periodic}
+
+令 $`P_H(x)=\sum_{n=1}^{H}\sin(2\pi n x)/(\pi n)`。每个部分和在整数处都恰好为零。对其余各点，记 $`\|x\|` 为到最近整数的距离，误差满足 $`|\psi^*(x)+P_H(x)|\le6/(1+H\|x\|)`。因此依频率自然顺序求和，对每个实数 $`x` 都有 $`P_H(x)\to-\psi^*(x)`。
+
+{docstring sawtoothSineSum_intCast}
+
+{docstring abs_midpointSawtooth_add_sineSum_le}
+
+{docstring tendsto_sawtoothSineSum}
 
 # 二次剩余类的分圆因子
 %%%

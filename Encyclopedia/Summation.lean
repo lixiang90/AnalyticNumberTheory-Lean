@@ -4,6 +4,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.MidpointHarmonic
 import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
+import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
 import VersoManual
 
 open Verso.Genre Manual
@@ -78,6 +79,24 @@ $$`\int_0^1 S(y)e^{cy}\,dy=
 {docstring AnalyticNumberTheory.AnalyticTools.fourierCoeffOn_unit_eq_cexp}
 
 {docstring AnalyticNumberTheory.AnalyticTools.fourierCoeffOn_residueStep}
+
+# 周期阶梯函数在网格两侧的极限
+%%%
+tag := "periodic-step-limits"
+file := "periodic-step-limits"
+%%%
+
+把模 $`q` 的一组高度 $`F(j)` 延拓为{ref "periodic-step-mean"}[右连续的阶梯函数]。在点 $`y` 附近，从右边接近时读到第 $`\lfloor qy\rfloor` 格的高度，从左边接近时读到第 $`\lceil qy\rceil-1` 格的高度。网格外这两个指标相同，在网格上它们相差一。
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_residueStep_right}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_residueStep_left}
+
+左右极限的算术平均给出对称取值。例如高度在 $`j/q` 处从 $`u` 跳至 $`v`，则该点的对称取值为 $`(u+v)/2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStepMidpoint}
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStepMidpoint_eq_cells}
 
 # 倒数权部分和的极限与余项
 %%%

@@ -2,6 +2,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CoprimeCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveRootRepresentatives
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
@@ -454,6 +455,32 @@ Fourier 展开中，非零频率 $`a` 的贡献由 $`1/\sin(\pi a/q)` 控制。�
 {docstring sum_inv_sin_pi_div_lt_of_odd}
 
 {docstring polya_vinogradov_primitive_odd}
+
+# 素数模数的原根及其最小正代表
+%%%
+tag := "primitive-root-representatives"
+file := "primitive-root-representatives"
+%%%
+
+若 $`g` 的乘法阶是 $`p-1`，则它的幂遍历模素数 $`p` 的所有非零剩余类，称 $`g` 为模 $`p` 的原根。有限域的乘法群是循环群，因此原根存在。
+
+{docstring exists_primitiveRoot_prime_field}
+
+把域里的每个原根换成 $`1,\ldots,p-1` 中的唯一代表，任意权函数的有限和都保持相等。原根的正代表共有 $`\varphi(p-1)` 个。
+
+{docstring primitiveRootReps}
+
+{docstring sum_primitiveRoots_eq_sum_reps}
+
+{docstring card_primitiveRootReps}
+
+记 $`g(p)` 为这些代表的最小值。例如模 $`7` 的原根为 $`3,5`，所以 $`g(7)=3`。定义也涵盖 $`p=2`，其单位群只有一个元素，故 $`g(2)=1`。
+
+{docstring leastPrimitiveRoot}
+
+{docstring leastPrimitiveRoot_spec}
+
+{docstring not_isPrimitiveRoot_of_lt_leastPrimitiveRoot}
 
 # 最小二次非剩余
 %%%

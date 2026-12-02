@@ -33,6 +33,12 @@ import AnalyticNumberTheory.DirichletLFunctions.LocalCharacterZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.OrdinaryLocalZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.SymmetricGoodOrdinates
 import AnalyticNumberTheory.DirichletLFunctions.CharacterLogExpansion
+import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroIntervals
+import AnalyticNumberTheory.DirichletLFunctions.CharacterArgumentCount
+import AnalyticNumberTheory.DirichletLFunctions.CharacterCompletedLogarithm
+import AnalyticNumberTheory.DirichletLFunctions.CharacterHalfContour
+import AnalyticNumberTheory.DirichletLFunctions.CharacterGammaPhase
+import AnalyticNumberTheory.DirichletLFunctions.CharacterArgument
 import AnalyticNumberTheory.DirichletLFunctions.HorizontalLogVariation
 import AnalyticNumberTheory.DirichletLFunctions.HorizontalCharacterLog
 import AnalyticNumberTheory.DirichletLFunctions.CharacterLogWindow
@@ -1118,6 +1124,105 @@ $$`\log L(s,\chi)=\log(s+\kappa)+\sum_{|\gamma-t|\le1}m_\rho\log(s-\rho)+O\!\lef
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_characterLogRemainder_three}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.characterWindowLog_local_zero_expansion}
+
+# 临界线两端的辐角差
+%%%
+tag := "symmetric-character-argument"
+file := "symmetric-character-argument"
+%%%
+
+设 $`\chi` 为模 $`q\ge2` 的原始特征。在临界线两端沿各自的水平线，从欧拉乘积半平面延拓对数，记
+$$`S(T,\chi)=\frac{\Im\log L(\tfrac12+iT,\chi)-\Im\log L(\tfrac12-iT,\chi)}{\pi}.`
+复特征在两个高度的辐角需要分别计算。局部零点展开中，每个主辐角的绝对值至多为 $`\pi`。邻近零点按重数合计为 $`O(\log(q(|T|+2)))`，由此得到同阶的辐角界。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterArgumentS}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.abs_im_characterWindowLog_le}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.abs_characterArgumentS_le}
+
+# 导子与伽马因子的相位
+%%%
+tag := "symmetric-character-gamma-phase"
+file := "symmetric-character-gamma-phase"
+%%%
+
+写 $`\kappa=0` 或 $`1` 为特征的奇偶指标，取 $`a=(1/2+\kappa)/2`。在右半平面选取沿正实轴为实数的 $`\log\Gamma`。共轭对称性使上下两个端点的伽马辐角差等于上端辐角的两倍。加入导子得到
+$$`\Phi_\chi(T)=\frac{T}{\pi}\log\frac q\pi+\frac{2}{\pi}\Im\log\Gamma(a+iT/2).`
+斯特林展开给出 $`\Phi_\chi(T)=\frac T\pi\log\frac{qT}{2\pi e}+\frac{2\kappa-1}{4}+O(T^{-1})`。余项常数对模数和特征一致。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stirlingLogGamma_conj_of_re_pos}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterGammaPhase}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterGammaPhase_asymptotic}
+
+{docstring AnalyticNumberTheory.RiemannZeta.stirlingLogGamma_vertical_strip_im_asymptotic}
+
+# 零点计数的右半围道
+%%%
+tag := "right-half-character-counting-contour"
+file := "right-half-character-counting-contour"
+%%%
+
+设 $`T>0`，两条水平边均不含非平凡零点。对完成函数在矩形上用辐角原理，函数方程把左半边反射到右半边，并给出显式导子项。再把共轭特征的积分转回原特征，得到
+$$`\pi N_\chi(T)=H_\chi(-T)-H_\chi(T)+\int_{-T}^T\Re D_\chi(2+it)\,dt+T\log q,`
+其中 $`D_\chi=\Lambda_\chi'/\Lambda_\chi` 是除去导子幂后的完成函数的对数导数，$`H_\chi(t)=\int_{1/2}^2\Im D_\chi(x+it)\,dx`。这一步对复特征同样成立。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zeroCountL_right_half_contours}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_completedLFunction_star_conj}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zeroCountL_half_contour}
+
+# 完成函数对数的原函数
+%%%
+tag := "completed-character-logarithmic-primitives"
+file := "completed-character-logarithmic-primitives"
+%%%
+
+在 $`\Re s>0` 写 $`z=(s+\kappa)/2`，伽马因子的解析对数为 $`-z\log\pi+\log\Gamma(z)`。沿避开零点高度的水平线，把这个对数加到欧拉归一化的 $`\log L(s,\chi)` 上，即可积分完成函数的对数导数。在 $`\Re s>1` 两个对数分支相合，因此矩形右上角和右下角的端点值可以逐项抵消。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasDerivAt_characterWindowLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterArchimedeanLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasDerivAt_characterArchimedeanLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasDerivAt_completedWindowLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasDerivAt_completedEulerLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterArchimedeanLog_critical_difference}
+
+# 带辐角项的零点计数公式
+%%%
+tag := "character-zero-count-with-argument"
+file := "character-zero-count-with-argument"
+%%%
+
+对模 $`q\ge2` 的原始特征，记 $`N_\chi(T)` 为 $`0<\Re\rho<1,\ |\Im\rho|\le T` 内按重数计的零点数。若 $`T>0` 且两个端点高度均避开零点，则右半围道的三段积分恰给出 $`N_\chi(T)=\Phi_\chi(T)+S(T,\chi)`。沿右边的对数分别与两条水平边的对数相合，因而只留下临界线两端的辐角。
+当 $`T\ge2` 时，这一等式给出
+$$`N_\chi(T)=\frac{T}{\pi}\log\frac{qT}{2\pi e}+\frac{2\kappa-1}{4}+S(T,\chi)+O(T^{-1}).`
+这里 $`\kappa=0` 对应偶特征，$`\kappa=1` 对应奇特征。常数项由 $`\log\Gamma` 的虚部确定，余项常数对所有原始特征一致。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zeroCountL_eq_gammaPhase_add_argumentS}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zeroCountL_riemannVonMangoldt_with_argument}
+
+# 高度区间内的零点数下界
+%%%
+tag := "character-zeros-in-height-intervals"
+file := "character-zeros-in-height-intervals"
+%%%
+
+设 $`f` 为特征的导子。存在绝对常数 $`T_0,H_0`，使得对每个狄利克雷特征及所有 $`T\ge T_0,\ H\ge H_0`，
+$$`N_\chi(T+H)-N_\chi(T)\ge \frac{H}{4\pi}\log(fT).`
+将两个端点的零点计数相减，主项展开时出现 $`(T+H)\log(1+H/T)/\pi`。保留这一正项便能吸收上端误差中额外的 $`\log(1+H/T)`，所以区间长度没有上限。取 $`H=H_0` 即知每个这样的区间都含有一个非平凡零点的绝对纵坐标。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zeroCountL_interval_lower}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_zero_in_uniform_height_interval}
 
 # 按导子计数零点
 %%%

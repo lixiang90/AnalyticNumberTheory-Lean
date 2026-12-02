@@ -97,6 +97,27 @@ private theorem vert_reflect {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q
       congr 1
       ring
 
+/-- Reflection of the counting rectangle expresses the exact count using only its
+right-hand half, for the character and its conjugate. The conductor contributes 2T log q. -/
+theorem zeroCountL_right_half_contours {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
+    (hp : χ.IsPrimitive) (hq : 2≤q) {T : ℝ} (hT : 0<T)
+    (hn : ∀ ρ ∈ CriticalStripZerosL χ, ρ.im≠T ∧ ρ.im≠-T) :
+    let H (ψ : DirichletCharacter ℂ q) (t : ℝ) := ∫ x in (1/2:ℝ)..2,
+      (logDeriv ψ.completedLFunction ((x:ℂ)+(t:ℂ)*I)).im
+    let V (ψ : DirichletCharacter ℂ q) := ∫ t in (-T)..T,
+      (logDeriv ψ.completedLFunction (2+(t:ℂ)*I)).re
+    2*Real.pi*(zeroCountL χ T:ℝ) = H χ (-T)-H (star χ) T-H χ T+H (star χ) (-T)+
+      V χ+V (star χ)+2*T*Real.log (q:ℝ) := by
+  let F := χ.completedLFunction
+  have h := zeroCountL_rectangle hp hq hT hn
+  change 2*Real.pi*(zeroCountL χ T:ℝ)=horiz F (-T) (-1) 2-horiz F T (-1) 2+vert F T 2-vert F T (-1) at h
+  dsimp only [F] at h
+  rw [horiz_reflect hp hq (-T) (fun ρ hρ => (hn ρ hρ).2),
+    horiz_reflect hp hq T (fun ρ hρ => (hn ρ hρ).1),vert_reflect hp hq T,neg_neg] at h
+  dsimp only [horiz,vert] at h
+  dsimp only
+  linear_combination h
+
 /-- Unconditional evaluation of the primitive zero-counting rectangle.
 The two horizontal edges contribute `O(log(qT))` together. -/
 theorem exists_uniform_primitiveRiemannVonMangoldtContour :

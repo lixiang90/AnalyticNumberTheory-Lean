@@ -340,7 +340,9 @@ theorem stirlingLogGamma_ofReal_im {x : ℝ} (hx : 0 < x) :
 noncomputable def thetaMain (T : ℝ) : ℝ :=
   (T / (2 * Real.pi)) * Real.log (T / (2 * Real.pi * Real.exp 1))
 
-private lemma stirlingLogGamma_vertical_strip_im_asymptotic (a : ℝ) (ha_pos : 0 < a) :
+/-- The imaginary part of the Stirling logarithm on any fixed positive vertical line,
+with its constant phase and an O(1/T) error. -/
+lemma stirlingLogGamma_vertical_strip_im_asymptotic (a : ℝ) (ha_pos : 0 < a) :
     ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 2 ≤ T →
       |(1 / Real.pi) * (stirlingLogGamma ((a : ℂ) + ((T / 2 : ℝ) : ℂ) * I)).im -
         (T / (2 * Real.pi)) * Real.log Real.pi -

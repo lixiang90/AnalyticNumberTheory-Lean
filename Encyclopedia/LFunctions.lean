@@ -3,6 +3,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PeriodicLogFreeApproximation
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveApproximateFunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicApproximateFunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.CyclotomicLogValues
+import AnalyticNumberTheory.DirichletLFunctions.ParityLogValues
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
@@ -50,6 +51,32 @@ $$`\tau(\bar\chi)\sum_{n\ge1}\frac{\chi(n)}n z^n=-\sum_{a\bmod q}\bar\chi(a)\log
 {docstring tendsto_char_harmonic_abel}
 
 {docstring gaussSum_mul_LFunction_one_eq_cyclotomicLog}
+
+# 奇偶特征在一处的有限公式
+%%%
+tag := "parity-log-values"
+file := "parity-log-values"
+%%%
+
+在{ref "cyclotomic-log-values"}[分圆对数公式]中，令 $`\theta_a=\pi a/q`，其中 $`1\le a<q`。恒等式 $`1-e^{2i\theta}=2\sin\theta\,e^{i(\theta-\pi/2)}` 给出弦的长度和辐角。由于 $`0<\theta<\pi`，长度为正，辐角位于 $`(-\pi/2,\pi/2)`，所以主值对数为
+
+$$`\log(1-e^{2i\theta})=\log(2\sin\theta)+i(\theta-\pi/2).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.log_one_sub_exp_two_mul_I}
+
+{docstring AnalyticNumberTheory.AnalyticTools.log_one_sub_stdAddChar}
+
+将 $`a` 与 $`q-a` 配对，两项的弦长相等，辐角互为相反数。设 $`\chi` 原始非主，$`\tau=\tau(\bar\chi)`。若 $`\chi(-1)=1`，辐角相消，得到
+
+$$`L(1,\chi)=-\frac1\tau\sum_{a=1}^{q-1}\bar\chi(a)\log\bigl(2\sin(\pi a/q)\bigr).`
+
+{docstring LFunction_one_even_eq_log_sine}
+
+若 $`\chi(-1)=-1`，对数长度相消。又因 $`\sum_a\bar\chi(a)=0`，辐角中的常数 $`-\pi/2` 也消失，留下剩余类代表元的一次矩：
+
+$$`L(1,\chi)=-\frac{\pi i}{q\tau}\sum_{a=1}^{q-1}a\,\bar\chi(a).`
+
+{docstring LFunction_one_odd_eq_first_moment}
 
 # 按导子计数零点
 %%%

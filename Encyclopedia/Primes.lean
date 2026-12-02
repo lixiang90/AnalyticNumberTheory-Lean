@@ -19,6 +19,7 @@ import AnalyticNumberTheory.PrimeDistribution.FullPerronContour
 import AnalyticNumberTheory.PrimeDistribution.TrivialZeroTerm
 import AnalyticNumberTheory.PrimeDistribution.SymmetricExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.IntegratedExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.LinearExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingZeroSum
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingMellin
 import AnalyticNumberTheory.PrimeDistribution.RiemannPrimeCounting
@@ -212,6 +213,40 @@ $$`\Psi_1(x)=x-1-\log(2\pi)\log x
 {docstring exists_laplaceTransform_integratedZetaZeroSum}
 
 {docstring exists_logWeightedSum_vonMangoldt_eq_integratedZetaZeroSum}
+
+# Chebyshev 函数在线性坐标下的积分
+%%%
+tag := "linear-explicit-formula"
+file := "linear-explicit-formula"
+%%%
+
+{index}[Chebyshev 函数的线性平均]记 $`P(x)=\int_1^x\psi(t)\,dt`。一个素数幂 $`n=p^k\le x` 从 $`t=n` 起给被积函数贡献 $`\log p`，所以
+
+$$`P(x)=\sum_{1\le n\le x}\Lambda(n)(x-n).`
+
+例如 $`P(4)=2\log 2+\log 3`。端点 $`4` 自身的权重为零。对任意复系数，Abel 分部求和都给出相同的积分恒等式。
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearWeightedSum_eq_integral}
+
+{docstring linearWeightedSum_vonMangoldt_eq_integral_psi}
+
+取全部负偶整数和临界带内的非平凡零点，后者按解析重数计数。写
+$`W_\omega(x)=(x^{\omega+1}-1)/(\omega(\omega+1))`。对每个 $`x\ge1`，有
+
+$$`P(x)=\frac{x^2-1}{2}-(x-1)\log(2\pi)
+-\sum_{\rho} W_\rho(x)-\sum_{m=1}^{\infty} W_{-2m}(x).`
+
+两个级数都绝对收敛。分子中的常数使每一项在 $`x=1` 都为零，因此两个截点相减时常数自动消去。
+
+{docstring integral_psi_linear_explicit_formula}
+
+{docstring summable_norm_linearPoleWeight_zeta}
+
+从{ref "integrated-explicit-formula"}[对数坐标下的积分公式]出发，在 $`u=\log x` 上作指数平移。平移参数取 $`-1` 后，单个对数权重变成 $`n-x`，单个零点核变成 $`-W_\rho(x)`。在有限积分区间上，平方倒数的可和性允许逐项作这一变换。
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasSum_linearPoleWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.exponentialShiftOfPrimitive_neg_one_logWeightedSum}
 
 # 半权 Chebyshev 函数的对称差分公式
 %%%

@@ -22,6 +22,16 @@ def exponentialShiftOfPrimitive (y u : ℝ) (F : ℝ → ℂ) : ℂ :=
   (y:ℂ)*Complex.exp (-(y:ℂ)*u)*F u +
     (y:ℂ)^2 * ∫ t in (0:ℝ)..u, Complex.exp (-(y:ℂ)*t)*F t
 
+/-- The shift depends only on the values between zero and the endpoint. -/
+theorem exponentialShiftOfPrimitive_congr {F G : ℝ → ℂ} {u : ℝ} (y : ℝ)
+    (h : Set.EqOn F G (uIcc 0 u)) :
+    exponentialShiftOfPrimitive y u F = exponentialShiftOfPrimitive y u G := by
+  unfold exponentialShiftOfPrimitive
+  rw [h right_mem_uIcc, intervalIntegral.integral_congr
+    (f := fun t : ℝ => Complex.exp (-(y:ℂ)*t)*F t)
+    (g := fun t : ℝ => Complex.exp (-(y:ℂ)*t)*G t)
+    (fun t ht => congrArg (Complex.exp (-(y:ℂ)*t) * ·) (h ht))]
+
 /-- Subtraction of two continuous primitives commutes with the shift. -/
 theorem exponentialShiftOfPrimitive_sub (y u : ℝ) {F G : ℝ → ℂ} (hF : Continuous F) (hG : Continuous G) :
     exponentialShiftOfPrimitive y u (fun t => F t-G t) =
@@ -43,10 +53,10 @@ theorem exponentialShiftOfPrimitive_eq_zero {u : ℝ} (hu : 0 ≤ u) (y : ℝ) {
   rw [exponentialShiftOfPrimitive, hF u ⟨hu,le_rfl⟩, hi, mul_zero, mul_zero, zero_add]
 
 /-- The shift applied to the linear primitive of a constant. -/
-theorem exponentialShiftOfPrimitive_linear {y : ℝ} (hy : 0 < y) (u : ℝ) (c : ℂ) :
+theorem exponentialShiftOfPrimitive_linear_of_ne_zero {y : ℝ} (hy : y ≠ 0) (u : ℝ) (c : ℂ) :
     exponentialShiftOfPrimitive y u (fun t => c*(t:ℂ)) =
       c*(1-Complex.exp (-(y:ℂ)*u)) := by
-  have hy₀ := Complex.ofReal_ne_zero.mpr hy.ne'
+  have hy₀ := Complex.ofReal_ne_zero.mpr hy
   let E (t : ℝ) := Complex.exp (-(y:ℂ)*t)
   let A (z : ℂ) := Complex.exp (-(y:ℂ)*z)*(z/(-(y:ℂ)) - 1/(y:ℂ)^2)
   have hA (t : ℝ) : HasDerivAt (fun v : ℝ => A v) (E t*(t:ℂ)) t := by
@@ -65,13 +75,19 @@ theorem exponentialShiftOfPrimitive_linear {y : ℝ} (hy : 0 < y) (u : ℝ) (c :
   field_simp [hy₀]
   ring
 
+/-- The shift of the linear primitive for a positive shift. -/
+theorem exponentialShiftOfPrimitive_linear {y : ℝ} (hy : 0 < y) (u : ℝ) (c : ℂ) :
+    exponentialShiftOfPrimitive y u (fun t => c*(t:ℂ)) =
+      c*(1-Complex.exp (-(y:ℂ)*u)) :=
+  exponentialShiftOfPrimitive_linear_of_ne_zero hy.ne' u c
+
 /-- For one pole the shift of the integrated kernel is an exponential increment with
 denominator ω(ω−y). The additional denominator makes the zero series absolutely summable. -/
-theorem exponentialShiftOfPrimitive_integratedPole {ω : ℂ} {u y : ℝ} (hω : ω ≠ 0)
-    (hωy : ω ≠ y) (hu : 0 ≤ u) (hy : 0 < y) :
+theorem exponentialShiftOfPrimitive_integratedPole_of_ne_zero {ω : ℂ} {u y : ℝ} (hω : ω ≠ 0)
+    (hωy : ω ≠ y) (hu : 0 ≤ u) (hy : y ≠ 0) :
     exponentialShiftOfPrimitive y u (integratedPole ω) =
       (y:ℂ)*(Complex.exp ((ω-y)*u)-1)/(ω*(ω-y)) := by
-  have hy₀ := Complex.ofReal_ne_zero.mpr hy.ne'
+  have hy₀ := Complex.ofReal_ne_zero.mpr hy
   have hd := sub_ne_zero.mpr hωy
   let E (c : ℂ) (t : ℝ) := Complex.exp (c*t)
   have hc (c : ℂ) : Continuous (E c) := by dsimp [E]; fun_prop
@@ -99,33 +115,37 @@ theorem exponentialShiftOfPrimitive_integratedPole {ω : ℂ} {u y : ℝ} (hω :
   field_simp [hy₀,hω,hd]
   ring
 
+/-- The single-pole evaluation at a positive shift. -/
+theorem exponentialShiftOfPrimitive_integratedPole {ω : ℂ} {u y : ℝ} (hω : ω ≠ 0)
+    (hωy : ω ≠ y) (hu : 0 ≤ u) (hy : 0 < y) :
+    exponentialShiftOfPrimitive y u (integratedPole ω) =
+      (y:ℂ)*(Complex.exp ((ω-y)*u)-1)/(ω*(ω-y)) :=
+  exponentialShiftOfPrimitive_integratedPole_of_ne_zero hω hωy hu hy.ne'
 
 /-- The shift commutes with a series of integrated poles bounded to the right and
 with summable squared inverse radii. This holds on each finite segment beginning at zero. -/
-theorem hasSum_exponentialShiftOfPrimitive_integratedPole {a : ℕ → ℂ} {b u y : ℝ}
+theorem hasSum_exponentialShiftOfPrimitive_integratedPole_realShift {a : ℕ → ℂ} {b u : ℝ}
     (hb₀ : 0 ≤ b) (hb : ∀ n, (a n).re ≤ b) (hS : Summable fun n => (‖a n‖^2)⁻¹)
-    (hu : 0 ≤ u) (hy : 0 ≤ y) :
+    (hu : 0 ≤ u) (y : ℝ) :
     HasSum (fun n => exponentialShiftOfPrimitive y u (integratedPole (a n)))
       (exponentialShiftOfPrimitive y u (fun t => ∑' n, integratedPole (a n) t)) := by
   let f (n : ℕ) (t : ℝ) := Complex.exp (-(y:ℂ)*t)*integratedPole (a n) t
-  let B (n : ℕ) := (Real.exp (b*u)+1)*(‖a n‖^2)⁻¹
+  let B (n : ℕ) := Real.exp (|y| * u)*(Real.exp (b*u)+1)*(‖a n‖^2)⁻¹
   have hbound (n : ℕ) (t : ℝ) (ht : t ∈ Ioc 0 u) : ‖f n t‖ ≤ B n := by
-    have hE : ‖Complex.exp (-(y:ℂ)*t)‖ ≤ 1 := by
-      rw [Complex.norm_exp, Real.exp_le_one_iff]
-      simp [Complex.mul_re, mul_nonneg hy ht.1.le]
+    have hE : ‖Complex.exp (-(y:ℂ)*t)‖ ≤ Real.exp (|y| * u) := by
+      rw [Complex.norm_exp, Real.exp_le_exp]
+      simpa using mul_le_mul (neg_le_abs y) ht.2 ht.1.le (abs_nonneg y)
     change ‖_ * _‖ ≤ _
     rw [norm_mul]
-    apply (mul_le_mul_of_nonneg_right hE (norm_nonneg _)).trans
-    rw [one_mul]
-    apply (norm_integratedPole_le (hb n) t).trans
+    apply (mul_le_mul hE (norm_integratedPole_le (hb n) t) (norm_nonneg _) (Real.exp_pos _).le).trans
     unfold B
-    rw [max_eq_left ht.1.le]
+    rw [max_eq_left ht.1.le, mul_assoc]
     gcongr
     exact ht.2
   have hi (n : ℕ) : IntegrableOn (f n) (Ioc 0 u) :=
     ((show Continuous (f n) by unfold f integratedPole; fun_prop).intervalIntegrable 0 u).1
   have hsum : Summable fun n => ∫ t in Ioc 0 u, ‖f n t‖ := by
-    apply (hS.mul_left ((Real.exp (b*u)+1)*u)).of_nonneg_of_le
+    apply (hS.mul_left (Real.exp (|y| * u)*(Real.exp (b*u)+1)*u)).of_nonneg_of_le
       (fun n => integral_nonneg fun _ => norm_nonneg _) (fun n => ?_)
     have H := intervalIntegral.norm_integral_le_of_norm_le_const (f := fun t => ‖f n t‖) (a := 0) (b := u)
       (C := B n) (fun t ht => by simpa using hbound n t (uIoc_of_le hu ▸ ht))
@@ -141,6 +161,13 @@ theorem hasSum_exponentialShiftOfPrimitive_integratedPole {a : ℕ → ℂ} {b u
     (fun t : ℝ => ∑' n, f n t) from funext fun _ => tsum_mul_left.symm]
   exact h
 
+/-- In particular shifts by a nonnegative real number commute with the pole series. -/
+theorem hasSum_exponentialShiftOfPrimitive_integratedPole {a : ℕ → ℂ} {b u y : ℝ}
+    (hb₀ : 0 ≤ b) (hb : ∀ n, (a n).re ≤ b) (hS : Summable fun n => (‖a n‖^2)⁻¹)
+    (hu : 0 ≤ u) (_hy : 0 ≤ y) :
+    HasSum (fun n => exponentialShiftOfPrimitive y u (integratedPole (a n)))
+      (exponentialShiftOfPrimitive y u (fun t => ∑' n, integratedPole (a n) t)) :=
+  hasSum_exponentialShiftOfPrimitive_integratedPole_realShift hb₀ hb hS hu y
 
 /-- The Perron residue of a pole after shifting its position from ω to ω−y. -/
 def shiftedPoleResidue (ω : ℂ) (y u : ℝ) : ℂ :=

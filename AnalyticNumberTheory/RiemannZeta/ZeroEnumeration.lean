@@ -10,6 +10,25 @@ open AnalyticNumberTheory.AnalyticTools.EntireFunctions
 
 namespace AnalyticNumberTheory.RiemannZeta
 
+/-- The range of every multiplicity-respecting enumeration is exactly the set
+of nontrivial zeros of ζ. -/
+theorem ZetaZeroEnumeration.range_zero (Z : ZetaZeroEnumeration) : Set.range Z.zero = CriticalStripZeros := by
+  apply Set.Subset.antisymm
+  · rintro _ ⟨n, rfl⟩
+    exact Z.mem_strip n
+  intro ρ hρ
+  obtain ⟨hζ, h₀, h₁⟩ := mem_criticalStripZeros.mp hρ
+  have hfin := analyticOrderAt_ne_top_of_differentiable_ne_zero differentiable_xi
+    (fun h => xi_ne_zero_of_re_nonpos (s := 0) (by simp) (by simpa using congrFun h 0)) ρ
+  have hord := (analyticOnNhd_xi ρ (Set.mem_univ _)).analyticOrderAt_ne_zero.mpr
+    (xi_eq_zero_iff.mpr ⟨hζ, h₀, h₁⟩)
+  apply Set.nonempty_of_ncard_ne_zero (s := {n | Z.zero n = ρ})
+  rw [Z.count_fiber ρ hρ, analyticOrderNatAt_riemannZeta_eq_xi h₀ h₁]
+  intro he
+  have hh := Nat.cast_analyticOrderNatAt hfin
+  rw [he, ENat.natCast_zero] at hh
+  exact hord hh.symm
+
 /-- Any convergent series in a multiplicity-respecting zero enumeration can be regrouped
 over distinct critical-strip zeros, with each summand weighted by the analytic order. -/
 theorem ZetaZeroEnumeration.hasSum_distinct (Z : ZetaZeroEnumeration) {f : ℂ → ℂ} {s : ℂ}

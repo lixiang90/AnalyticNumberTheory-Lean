@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.PrimeDistribution.SelbergLocalLogarithm
+import AnalyticNumberTheory.PrimeDistribution.SelectedZetaOrdinates
 import AnalyticNumberTheory.PrimeDistribution.LittlewoodArgument
 import AnalyticNumberTheory.PrimeDistribution.SelbergLocalExpansion
 import AnalyticNumberTheory.PrimeDistribution.SelbergZeroWindows
@@ -254,6 +255,30 @@ $$`\log\zeta(s)=\sum_{|\gamma-t|<1/L}\log(s-\rho)
 窗口内至多有 $`O(\log|t|/L)` 个零点。参考点与其中每个零点的距离介于 $`1/L` 和 $`3` 之间，因而 $`|\log(b+it-\rho)|=O(\log L)`。将这些参考值逐项加回，就得到绝对误差中的 $`\log L=\log\log\log|t|`。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.selberg_horizontalLogZeta_and_window_le}
+
+# 在单位区间内选取一个共同高度
+%%%
+tag := "zeta-selected-ordinate"
+file := "selected-ordinate"
+%%%
+
+{index}[ζ 函数的共同高度]假设黎曼猜想成立。对每个充分大的 $`|T|`，在 $`[T,T+1]` 中都能选到一个 $`t`，使同一条水平线上的每一个 $`\tfrac12\le\sigma\le2` 同时满足
+$$`|\log\zeta(\sigma+it)|\le B,\qquad e^{-B}\le|\zeta(\sigma+it)|\le e^B,\qquad
+B=C\,\frac{\log|t|}{\log\log|t|}.`
+对数从 Euler 乘积所在半平面沿水平线延拓。高度的选择使下界一直延伸到临界线。区间可以在正半轴或负半轴上。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_ordinate_horizontalLogZeta_and_modulus_of_rh}
+
+取 $`d=1/(4u)`。在 $`[T,T+d]` 中选择 $`t` 时，所有可能落入 $`|t-\gamma|<d` 的零点都属于固定窗口 $`|\gamma-T|<2d`。设这个大窗口按重数含有 $`N` 个纵坐标。对数奇点可积，在一个实区间上取平均，能找到 $`t` 避开所有这些纵坐标，且
+$$`\sum_{|\gamma-T|<2d}-\log\!\left(\frac{|t-\gamma|}{4d}\right)\le 8N+1.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_point_logarithmic_separation}
+
+在{ref "selberg-local-logarithm"}[局部零点展开]中，从 $`s=\sigma+it` 向右移至参考点，移动距离至多 $`8d`。每项对数增量的范数至多为 $`\log 3+2\pi-\log(|t-\gamma|/(4d))`。将其求和，再用{ref "inverse-loglog-zero-window"}[短窗口零点计数]给出的 $`N\ll\log|T|/u`，就得到整条水平线上的估计。最后取 $`u=\tfrac14\log\log(|T|-1)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_horizontalLogZeta_le_logarithmic_distances}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_ordinate_horizontalLogZeta_le_of_cutoff}
 
 # ζ 对数导数在左半平面的增长
 %%%

@@ -5,6 +5,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PeriodicApproximateFunctionalEqu
 import AnalyticNumberTheory.DirichletLFunctions.CyclotomicLogValues
 import AnalyticNumberTheory.DirichletLFunctions.ParityLogValues
 import AnalyticNumberTheory.DirichletLFunctions.LegendreSpecialValues
+import AnalyticNumberTheory.DirichletLFunctions.LegendreSineProducts
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
@@ -108,6 +109,34 @@ $$`L(1,\chi_5)=\frac2{\sqrt5}\log\frac{1+\sqrt5}{2}.`
 {docstring legendre_LFunction_three_one}
 
 {docstring legendre_LFunction_five_one}
+
+# 二次剩余与非剩余的正弦乘积
+%%%
+tag := "legendre-sine-products"
+file := "legendre-sine-products"
+%%%
+
+取奇素数 $`p`。将 $`1,\ldots,p-1` 分成二次剩余集合 $`R` 与二次非剩余集合 $`N`。两个集合各有 $`(p-1)/2` 个元素。任给实权 $`W`，Legendre 加权和就是 $`W` 在 $`R` 上的和减去它在 $`N` 上的和。
+
+{docstring sum_legendre_eq_residues_sub_nonresidues}
+
+{docstring card_quadraticResidueReps_eq_nonresidues}
+
+记 $`P_R=\prod_{a\in R}\sin(\pi a/p)`，$`P_N=\prod_{a\in N}\sin(\pi a/p)`。由{ref "cyclotomic-chord-products"}[全部弦长的乘积]，$`2^{p-1}P_RP_N=p`。取 $`W(a)=\log(2\sin(\pi a/p))`，两类项数相等，$`\log2` 抵消，余下的和给出 $`\log(P_N/P_R)`。
+
+{docstring prod_quadratic_chords}
+
+{docstring log_legendreSineRatio}
+
+当 $`p\equiv1\pmod4` 时，{ref "legendre-special-values"}[特殊值公式]成为
+
+$$`L(1,\chi_p)=\frac{1}{\sqrt p}\log\frac{P_N}{P_R}.`
+
+实非主特征在一处取正值，故 $`P_N>P_R`。例如 $`p=5` 时，乘积之比为 $`\bigl((1+\sqrt5)/2\bigr)^2`。
+
+{docstring legendre_LFunction_one_eq_log_sineRatio}
+
+{docstring one_lt_legendreSineRatio}
 
 # 按导子计数零点
 %%%

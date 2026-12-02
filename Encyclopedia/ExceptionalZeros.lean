@@ -1,5 +1,9 @@
 import AnalyticNumberTheory.DirichletLFunctions.EffectiveRealZero
 import AnalyticNumberTheory.DirichletLFunctions.RealZeroRepulsion
+import AnalyticNumberTheory.DirichletLFunctions.StechkinLogDerivative
+import AnalyticNumberTheory.DirichletLFunctions.ArchimedeanRealPart
+import AnalyticNumberTheory.DirichletLFunctions.StechkinZeroSum
+import AnalyticNumberTheory.DirichletLFunctions.ExceptionalConductorSpacing
 import AnalyticNumberTheory.DirichletLFunctions.FamilyZeroRepulsion
 import VersoManual
 
@@ -24,6 +28,66 @@ $$`1-\beta\ \ge\ \frac{1}{KL}\log\frac{1}{C(1-\alpha)L^5}.`
 证明对含有四个 L 因子的 Dirichlet 级数利用系数的非负性，并把 $`L(1,\chi)` 的大小与 $`1-\alpha` 联系起来。
 
 {docstring norm_LFunction_one_le_real_zero_gap}
+
+# 例外导子的幂次间隔
+%%%
+tag := "exceptional-conductor-power-gaps"
+file := "exceptional-conductor-power-gaps"
+%%%
+
+若两个不同的实原特征分别有实零点 $`\beta_1,\beta_2`，则 $`\min(\beta_1,\beta_2)<1-b/\log(q_1q_2)`，其中 $`b>0` 为绝对常数。这个双特征不等式还限制了例外导子出现的频率。设 $`q_1<q_2`，且
+$$`1-\beta_j\le \frac b{(k+1)\log q_j}\qquad(j=1,2).`
+若 $`q_2\le q_1^k`，便有 $`\log(q_1q_2)\le(k+1)\log q_1`，与前面的严格不等式矛盾。因此 $`q_2>q_1^k`。取 $`k=2`，即可得到连续例外导子的平方间隔。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.landau_two_characters_log_product}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_conductors_power_gap}
+
+# Stechkin 差分与选定零点
+%%%
+tag := "stechkin-selected-zeros"
+file := "stechkin-selected-zeros"
+%%%
+
+给定原始特征，设 $`D_\chi=\xi'_\chi/\xi_\chi`，其中 $`\xi_\chi` 含导子幂和伽马因子。固定 $`s=\sigma+it`，在同一高度取 Stechkin 移位点 $`s_1`。从非平凡零点中选取有限多项，每个零点 $`\rho` 可选 $`w_\rho` 次，至多取其重数。则
+$$`\sum_\rho w_\rho\!\left(\Re\frac1{s-\rho}-4\right)\le\Re D_\chi(s)-\frac1{\sqrt5}\Re D_\chi(s_1).`
+证明把所有未选的零点与其关于临界线的反射配对。成对的差分非负，移位点与临界带相距至少二分之一，因而每个选中的零点只需扣除一个绝对常数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkinPoint}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_selected_zeros_le}
+
+# 完成函数对数导数的首项
+%%%
+tag := "archimedean-conductor-logarithm"
+file := "archimedean-conductor-logarithm"
+%%%
+
+在固定竖带 $`1\le\sigma\le B` 内，完成函数和普通函数的对数导数之差满足
+$$`\Re\left(\frac{\xi_\chi'}{\xi_\chi}(s)-\frac{L'}L(s,\chi)\right)=\frac12\log(q(|t|+2))+O_B(1).`
+将 $`\psi(z)=\Gamma'(z)/\Gamma(z)` 的大高度估计与低高度紧集上的连续性合并，余项便能覆盖 $`t=0`。另一方面，每个闭半平面 $`\sigma\ge a>1` 上的普通对数导数均有与特征无关的常数界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.abs_re_digamma_sub_log_one_add_height}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_LFunction_closed_halfPlane}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.abs_re_completion_sub_half_log_height}
+
+# 保留指定零点的显式导子系数
+%%%
+tag := "stechkin-primitive-logarithmic-derivative"
+file := "stechkin-primitive-logarithmic-derivative"
+%%%
+
+记 $`\alpha=(1-1/\sqrt5)/2=(5-\sqrt5)/10`。对任意原始非主特征、任意 $`\sigma>1` 和有限组选定的非平凡零点，设 $`m=\sum_\rho w_\rho` 为所选总重数。则
+$$`-\Re\frac{L'}L(s,\chi)\le\alpha\log(q(|t|+2))-\sum_\rho w_\rho\Re\frac1{s-\rho}+4m+C,`
+其中 $`C` 是绝对常数。移位后的实部超过 $`3/2`，普通对数导数在那里一致有界。两个完成函数的导子首项相减，留下系数 $`\alpha`。取空集即得到不挑选零点时的界。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkinLogCoefficient}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_neg_re_logDeriv_primitive}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_neg_re_logDeriv_primitive_no_zeros}
 
 # 对其他原特征的复零点
 %%%

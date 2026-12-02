@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogDerivativeResidues
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.FiniteZeroLogarithm
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.StechkinKernel
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.PoleSumSelection
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.BinomialRemainder
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.WeightedArgumentPrinciple
@@ -96,6 +97,26 @@ $`|f(a+iv)|\le D[Q(|v|+2)]^\alpha`，在右边界假设 $`|f(b+iv)|\le D`，其�
 $`|f(s)|\le 2e^{(b-a)^2}D[Q(|\Im s|+2)]^{\alpha(b-\Re s)/(b-a)}`，其常数对 $`Q` 和 $`\alpha` 都统一。
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_conductor_height_interpolation}
+
+# Stechkin 的反射极点不等式
+%%%
+tag := "stechkin-reflected-poles"
+file := "stechkin-reflected-poles"
+%%%
+
+将临界带中的点 $`\rho=\beta+i\gamma` 与 $`1-\bar\rho` 配对，在相同高度上对两项简单极点取实部之和，记为 $`K(\sigma,\beta,t-\gamma)`。令 $`v=(1+\sqrt{1+4\sigma^2})/2`。当 $`\sigma>1` 时有
+$$`K(\sigma,\beta,u)\ge \frac1{\sqrt5}K(v,\beta,u)\qquad(0\le\beta\le1).`
+原来的核至少为 $`(2\sigma-1)/(\sigma^2+u^2)`。对移位后的核，写 $`a=v-\beta,\ b=v-1+\beta`，则 $`ab=\sigma^2+\beta(1-\beta)\ge\sigma^2`。利用恒等式 $`(a^2+u^2)(b^2+u^2)-(ab+u^2)^2=(a-b)^2u^2` 即可直接比较两个核。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.stechkinShift}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.stechkinShift_spec}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedPoleKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedPoleKernel_eq_re_inv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.stechkin_reflected_kernel_le}
 
 # 分离有限个零点后的全纯对数
 %%%

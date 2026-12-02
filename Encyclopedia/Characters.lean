@@ -28,6 +28,9 @@ import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterConvolution
+import AnalyticNumberTheory.DirichletLFunctions.CoprimeDivisorCharacter
+import AnalyticNumberTheory.DirichletLFunctions.PrincipalSummatoryDensity
+import AnalyticNumberTheory.DirichletLFunctions.CoprimeDivisorMean
 import AnalyticNumberTheory.DirichletLFunctions.CharacterHalfIntervals
 import AnalyticNumberTheory.DirichletLFunctions.LegendreFirstMoment
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueExcess
@@ -910,6 +913,62 @@ $$`|L(s,\chi)-P_M(s,\chi)|
 对有限和求导会给每个系数添上 $`-\log n`。为估计导数余项，在以 $`s` 为中心、半径 $`(4+\log(M+1))^{-1}` 的圆上使用上面的截断界。圆上 $`(M+1)^{-\Re z}` 至多为中心值的 $`e` 倍，因此 Cauchy 估计只多付出一个对数因子。{ref "critical-pointwise-character-means"}[固定高度的特征均方]将这个误差与有限多项式的均方合并。
 
 {docstring norm_deriv_LFunction_sub_polynomial_critical}
+
+# 既约剩余类上的特征除数和
+%%%
+tag := "coprime-character-divisor-sum"
+file := "coprime-character-divisor-sum"
+%%%
+
+设 $`\chi` 为模 $`q` 的 Dirichlet 特征。在所有与 $`q` 互素的正整数上，考察
+
+$$`D_\chi(x)=\sum_{\substack{n\le x\\(n,q)=1}}\ \sum_{d\mid n}\chi(d).`
+
+若 $`\chi_0` 是模 $`q` 的主特征，则每个系数等于 Dirichlet 卷积 $`(\chi*\chi_0)(n)`。当某个素数同时整除 $`n` 和 $`q` 时，每个分解 $`n=dm` 中至少有一个特征因子为零。
+
+{docstring coprimeCharacterDivisorSum}
+
+{docstring character_convolution_principal}
+
+{docstring coprimeCharacterDivisorSum_eq_convolution}
+
+按 $`d\le\sqrt x` 或 $`m\le\sqrt x` 拆开乘积条件 $`dm\le x`，第二项可只保留 $`d>\sqrt x` 的特征尾和。这样既避免重复计数，也保留了非主特征的抵消。
+
+{docstring coprimeCharacterDivisorSum_hyperbola}
+
+# 主特征在实截点的密度误差
+%%%
+tag := "principal-summatory-density"
+file := "principal-summatory-density"
+%%%
+
+主特征 $`\chi_0(n)` 是与模数 $`q` 互素的整数的指示函数，其密度为 $`\delta_q=\varphi(q)/q\le1`。对实数 $`t\ge0`，计数实际截至 $`\lfloor t\rfloor`。把主项中的整数截点替换成 $`t` 至多增加一的误差，从而
+
+$$`\left|\sum_{n\le t}\chi_0(n)-\delta_q t\right|\le2\sqrt q+1.`
+
+{docstring norm_principal_density_le_one}
+
+{docstring norm_partialSum_principal_sub_density_le}
+
+# 互素条件下特征除数和的平均值
+%%%
+tag := "coprime-character-divisor-mean"
+file := "coprime-character-divisor-mean"
+%%%
+
+设 $`\chi\ne\chi_0`。对{ref "coprime-character-divisor-sum"}[既约剩余类上的特征除数和]，每单位长度的平均为
+
+$$`\lim_{x\to\infty}\frac{D_\chi(x)}x=\frac{\varphi(q)}q L(1,\chi).`
+
+这里分母是所有正整数的截点 $`x`。主项中的密度来自{ref "principal-summatory-density"}[主特征的部分和]，一次 L 值来自条件收敛的调和特征级数。
+
+{docstring tendsto_coprimeCharacterDivisorSum_div}
+
+{ref "convolution-linear-mean-remainder"}[双曲线法的余项估计]还给出有效常数。对每个 $`x\ge1`，
+
+$$`\left|D_\chi(x)-\frac{\varphi(q)}q L(1,\chi)x\right|\le(1+2\sqrt q+12\sqrt q\log q)\sqrt x.`
+
+{docstring norm_coprimeCharacterDivisorSum_sub_main_le}
 
 # 平方根权的特征卷积
 %%%

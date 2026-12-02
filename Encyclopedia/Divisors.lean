@@ -2,6 +2,7 @@ import AnalyticNumberTheory.DivisorProblems.DivisorExponent
 import AnalyticNumberTheory.DivisorProblems.TruncatedVoronoi
 import AnalyticNumberTheory.DivisorProblems.GaussCircleCubeRoot
 import AnalyticNumberTheory.DivisorProblems.DirichletHyperbola
+import AnalyticNumberTheory.DivisorProblems.ConvolutionMeanRemainder
 import AnalyticNumberTheory.DivisorProblems.DivisorPowerMeans
 import AnalyticNumberTheory.DivisorProblems.DivisorCubeRoot
 import VersoManual
@@ -39,6 +40,20 @@ $$`\sum_{n\le N}d(n)+u^2=2\sum_{a=1}^u\lfloor N/a\rfloor.`
 $$`\Delta(x)=O\bigl(x^{1/3}\log x\bigr).`
 
 {docstring abs_divisorError_le_cubeRoot_mul_log}
+
+# 有界部分和因子的卷积平均
+%%%
+tag := "convolution-linear-mean-remainder"
+file := "convolution-linear-mean-remainder"
+%%%
+
+设 $`|f(n)|,|g(n)|\le1`。假定对 $`t\ge0` 有 $`|\sum_{n\le t}f(n)|\le B` 和 $`|\sum_{n\le t}g(n)-Dt|\le E`，并且对 $`t\ge1` 有 $`|\sum_{n\le t}f(n)/n-L|\le K/t`。则对每个 $`x\ge1`，
+
+$$`\left|\sum_{n\le x}(f*g)(n)-DLx\right|\le (E+2B+|D|K)\sqrt x.`
+
+在双曲线 $`dm=x` 的一侧，把 $`g` 的部分和换成 $`Dx/d`，共付出至多 $`E\sqrt x` 的误差。另一侧只出现两个 $`f` 部分和的差，贡献至多 $`2B\sqrt x`。最后把 $`\sum_{d\le\sqrt x}f(d)/d` 补到 $`L`，得到第三项。
+
+{docstring norm_partialSum_convolution_sub_linear_le}
 
 # 除数函数的任意整数阶矩
 %%%

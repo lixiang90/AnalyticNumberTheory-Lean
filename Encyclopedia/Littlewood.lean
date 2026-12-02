@@ -1,6 +1,8 @@
 import AnalyticNumberTheory.PrimeDistribution.VinogradovKorobovPNT
 import AnalyticNumberTheory.PrimeDistribution.ImprovedPrimeNumberTheorem
 import AnalyticNumberTheory.RiemannZeta.Littlewood
+import AnalyticNumberTheory.RiemannZeta.LogDerivativeDiskScale
+import AnalyticNumberTheory.RiemannZeta.HighLogDerivative
 import VersoManual
 
 open Verso.Genre Manual
@@ -93,3 +95,31 @@ $$`\zeta(\sigma+it)\ne0\qquad\left(\sigma\ge 1-\frac{b}{(\log |t|)^{2/3}(\log\lo
 {docstring AnalyticNumberTheory.PrimeDistribution.theta_error_vinogradovKorobov}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.primePi_error_vinogradovKorobov}
+
+# 对数导数估计所需的圆盘尺度
+%%%
+tag := "logarithmic-derivative-disk-scale"
+file := "logarithmic-derivative-disk-scale"
+%%%
+
+令 $`L=\log T`、$`\ell=\log L`、$`h=\ell^2/L`。给定任意 $`b>0`，当 $`T` 充分大时，在整个 $`T/2\le v\le2T` 中都有
+$$`h(\log v)^{2/3}(\log\log v)^{1/3}\le b,\qquad h^{3/2}\log T\le1.`
+第一式使圆盘伸入临界带的部分仍处于无零区内。第二式控制 Vinogradov–Korobov 增长估计中的指数，因此圆盘上的最大模可以用 $`\log T` 的固定次幂控制。
+
+{docstring AnalyticNumberTheory.RiemannZeta.logDerivativeDiskScale}
+
+{docstring AnalyticNumberTheory.RiemannZeta.eventually_logDerivativeDiskScale}
+
+# 一线右侧的 ζ 对数导数
+%%%
+tag := "sublogarithmic-zeta-logarithmic-derivative"
+file := "sublogarithmic-zeta-logarithmic-derivative"
+%%%
+
+在 $`\sigma\ge1` 的整个闭半平面，有一致的大高度估计
+$$`\left|\frac{\zeta'}{\zeta}(\sigma+it)\right|\ll\frac{\log |t|}{\log\log |t|}.`
+取 $`T=|t|` 及上一节的 $`h`，以 $`1+h+it` 为中心作半径为 $`2h` 的无零圆盘。圆盘内 $`|\zeta(w)/\zeta(1+h+it)|\le(\log T)^4`。由 Landau 的圆盘估计，内圆盘上的导数界为 $`24(\log\log T)/h`。再往右用绝对收敛的欧拉级数，两个范围合起来包括直线 $`\sigma=1`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.eventually_zeta_logDerivative_disk}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_logDeriv_riemannZeta_high_le_log_div_loglog}

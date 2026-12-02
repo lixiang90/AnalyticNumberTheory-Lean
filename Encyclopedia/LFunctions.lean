@@ -71,6 +71,8 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimitiveStripGrowth
 import AnalyticNumberTheory.DirichletLFunctions.LeftVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.ReflectionStripAsymptotic
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
+import AnalyticNumberTheory.DirichletLFunctions.PrincipalLogDerivative
+import AnalyticNumberTheory.DirichletLFunctions.PrincipalConductorError
 import VersoManual
 
 open Verso.Genre Manual
@@ -1240,6 +1242,32 @@ $$`\left|\frac{L'}L(s,\chi)-\frac{L'}L(s,\chi^*)\right|\le\sum_{p\mid q}\frac{\l
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_sub_primitive_le_localEuler}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_sub_primitive_le_loglog}
+
+# 主特征对数导数的极点和高度误差
+%%%
+tag := "principal-pole-subtracted-logarithmic-derivative"
+file := "principal-pole-subtracted-logarithmic-derivative"
+%%%
+
+设 $`\chi_0` 是模 $`q` 的主特征。对所有 $`\Re s\ge1` 且 $`s\ne1`，其中 $`t=\Im s`，有
+$$`\left|\frac{L'}L(s,\chi_0)+\frac1{s-1}\right|\le 2\log\log(q+2)+C\frac{\log(|t|+3)}{\log\log(|t|+3)}.`
+第一项来自模数的素因子所删去的欧拉因子。把 $`s=1` 的极点主部移去后，固定高度区间的余项在靠近一时仍然有界。高度趋于无穷时则由{ref "sublogarithmic-zeta-logarithmic-derivative"}[ζ 对数导数的估计]控制。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_principal_sub_zeta}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_logDeriv_remainder_bounded_height}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_logDeriv_remainder_le}
+
+# 主特征极点余项的一致小量
+%%%
+tag := "principal-pole-error-at-large-conductor"
+file := "principal-pole-error-at-large-conductor"
+%%%
+
+令 $`Y=q(|t|+2)`。对任意 $`\varepsilon>0`，当 $`Y` 足够大时，主特征的极点余项至多为 $`\varepsilon\log Y`。这个阈值对 $`\Re s\ge1` 且 $`s\ne1` 一致。在有界高度处只有双对数的模数损失，大高度处 $`\log\log(|t|+3)` 使高度主项相对于 $`\log Y` 趋于零。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_logDeriv_pole_error_small}
 
 # 按导子计数零点
 %%%

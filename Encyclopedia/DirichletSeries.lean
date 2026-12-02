@@ -2,6 +2,7 @@ import AnalyticNumberTheory.RiemannZeta.MoebiusBoundary
 import AnalyticNumberTheory.DirichletSeries.RamachandraPolarDecay
 import AnalyticNumberTheory.DirichletSeries.Ramachandra
 import AnalyticNumberTheory.DirichletSeries.EulerProduct
+import AnalyticNumberTheory.DirichletLFunctions.PrimeEulerRemainders
 import AnalyticNumberTheory.DirichletSeries.FrequencyUniqueness
 import AnalyticNumberTheory.DirichletSeries.SpectrumUniqueness
 import AnalyticNumberTheory.DirichletSeries.SpectrumEquivalence
@@ -36,6 +37,30 @@ $$`\zeta(s)=\prod_p(1-p^{-s})^{-1}.`
 对 Euler 乘积作对数求导，素数 $`p` 的局部因子给出 $`(\log p)p^{-s}/(1-p^{-s})`。再展开分母，可以读出每个素数幂的权重 $`\log p`。这正是{ref "prime-counting"}[素数计数]中使用的 von Mangoldt 权重。
 
 {docstring riemannZeta_neg_logDeriv_eq_tsum_primes}
+
+# 素数 Euler 因子的对数余项
+%%%
+tag := "prime-euler-log-remainders"
+file := "prime-euler-log-remainders"
+%%%
+
+设 $`\chi` 是 Dirichlet 特征，$`\Re s\ge1`。对每个素数 $`p` 记 $`z_p=\chi(p)p^{-s}`。由于 $`|z_p|\le 1/p\le 1/2`，点 $`1-z_p` 始终位于右半平面，主值对数在这里连续。取
+
+$$`R_p(s)=-\log(1-z_p)-z_p.`
+
+对数的 Taylor 余项给出 $`|R_p(s)|\le |z_p|^2\le p^{-2}`。因此 $`\sum_p R_p(s)` 在整个闭半平面绝对且一致收敛，是连续函数。这个估计与特征是否为主特征无关。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_primeEulerTerm_le_inv}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_primeEulerLogRemainder_le}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.tendstoUniformlyOn_primeEulerLogRemainder}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.continuousOn_tsum_primeEulerLogRemainder}
+
+对有限个素数，线性项与余项相加后取指数，就精确恢复各 Euler 因子的乘积。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exp_primeSum_add_logRemainder}
 
 # 广义 Dirichlet 级数的收敛半平面
 %%%

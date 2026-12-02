@@ -10,6 +10,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
 import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
+import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -263,6 +264,30 @@ file := "jacobi-character"
 {index}[Jacobi 符号的最小周期]因为 $`d\mid\operatorname{rad}(q)`，{ref "least-character-period"}[最小正周期公式]给出 $`T_{\min}(\chi_q)=\operatorname{rad}(q)`。例如 $`45=3^2\cdot5`，故 $`\left(\frac{\cdot}{45}\right)` 的导子为 $`5`、最小正周期为 $`15`。在 $`a=3` 处，原符号为 $`0`，诱导它的本原特征取 $`\left(\frac{3}{5}\right)=-1`。
 
 {docstring jacobiCharacter_least_period}
+
+# 奇模数上的全部实特征
+%%%
+tag := "odd-real-characters"
+file := "odd-real-characters"
+%%%
+
+{index}[奇模数的实特征]给定正奇数 $`q`，每个模 $`q` 的实特征都由 $`q` 的一个平方自由因子 $`d` 唯一确定。对这样的 $`d`，把 Jacobi 特征从模 $`d` 诱导到模 $`q`。在 $`(a,q)=1` 时它取 $`\left(\frac{a}{d}\right)`，其余取零。所得特征的导子正是 $`d`。
+
+{docstring inducedJacobiCharacter_int}
+
+{docstring oddRealCharacterEquiv}
+
+{docstring isReal_odd_iff_existsUnique_jacobi}
+
+特征取实值等价于它的平方为主特征。升模保持乘法，又是单射，所以一个特征与诱导它的本原特征同时取实值。在奇模数下，本原的实特征必是其导子对应的 Jacobi 特征。由此，取导子便给出上述构造的逆映射。
+
+{docstring isReal_primitiveCharacter_iff}
+
+{docstring real_odd_primitiveCharacter}
+
+若 $`\omega(q)` 表示不同素因子的个数，可任选其中一部分相乘得到平方自由因子，故实特征共有 $`2^{\omega(q)}` 个。例如模 $`45` 有四个实特征，导子分别为 $`1,3,5,15`。
+
+{docstring card_real_characters_of_odd}
 
 # Gauss 和的互素分解与本原性判据
 %%%

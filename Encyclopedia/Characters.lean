@@ -11,6 +11,7 @@ import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
 import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
+import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -288,6 +289,30 @@ file := "odd-real-characters"
 若 $`\omega(q)` 表示不同素因子的个数，可任选其中一部分相乘得到平方自由因子，故实特征共有 $`2^{\omega(q)}` 个。例如模 $`45` 有四个实特征，导子分别为 $`1,3,5,15`。
 
 {docstring card_real_characters_of_odd}
+
+# 一般模数上的实特征及其个数
+%%%
+tag := "real-character-counts"
+file := "real-character-counts"
+%%%
+
+{index}[实特征的个数]写 $`q=2^e m`，其中 $`m` 为奇数。$`2^e` 部分始终有主特征，若 $`e\ge2`，又有模 $`4` 的本原实特征 $`\chi_4` 的提升，若 $`e\ge3`，再加上模 $`8` 的两个本原实特征 $`\chi_8,\chi'_8` 的提升。因此这部分的选择数 $`c(e)` 在 $`e=0,1` 时为 $`1`，在 $`e=2` 时为 $`2`，在 $`e\ge3` 时为 $`4`。
+
+{docstring isReal_two_pow_iff}
+
+{docstring realCharacterCount_two_pow}
+
+奇数部分的实特征由{ref "odd-real-characters"}[平方自由因子]参数化。任取 $`d\mid m` 平方自由，并在 $`2^e` 部分选一个实特征 $`\theta`。在与 $`m` 互素的整数 $`a` 处，乘积特征为 $`\theta(a)\left(\frac{a}{d}\right)`，其余取零。每个模 $`q` 的实特征都由唯一的这样一对给出。
+
+{docstring realCharacterEquiv_twoPow_odd}
+
+{docstring realCharacterEquiv_twoPow_odd_int}
+
+全部实特征的个数为 $`c(e)2^{\omega(m)}`。例如模 $`40=8\cdot5` 有 $`4\cdot2=8` 个实特征，其中有两个本原。也可以把 $`q` 的各个因子上的实本原特征数相加，得到相同的总数。
+
+{docstring realCharacterCount_eq_oddPart}
+
+{docstring realCharacterCount_eq_sum_divisors}
 
 # Gauss 和的互素分解与本原性判据
 %%%

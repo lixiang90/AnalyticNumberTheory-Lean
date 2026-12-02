@@ -16,6 +16,8 @@ import AnalyticNumberTheory.DirichletLFunctions.LowRealCharacterZeros
 import AnalyticNumberTheory.DirichletLFunctions.ShiftedPrincipalPole
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterZeroHeight
 import AnalyticNumberTheory.DirichletLFunctions.ExplicitLogarithmicZeroFree
+import AnalyticNumberTheory.DirichletLFunctions.ExceptionalConductorLowerBound
+import AnalyticNumberTheory.DirichletLFunctions.RealZeroValueBound
 import VersoManual
 
 open Verso.Genre Manual
@@ -258,6 +260,36 @@ $$`\sigma\ge1-\frac{67}{1000\log Y}`
 {docstring AnalyticNumberTheory.DirichletLFunctions.dirichlet_explicit_zero_free_region}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.fixed_level_explicit_strip_unique}
+
+# 例外导子的有效下界
+%%%
+tag := "effective-lower-bound-for-exceptional-conductors"
+file := "effective-lower-bound-for-exceptional-conductors"
+%%%
+
+设 $`f` 为非主实特征的原始导子。如果 $`\beta>0` 是实零点，把特征升模所增加的 Euler 因子在 $`\beta` 处均非零。因此零点与一的距离至少为 $`1/(12960\sqrt f\log^3(f+2))`。
+
+现在固定 $`A>0`，只保留满足 $`1-\beta\le A/\log X` 的零点。只要 $`\log X\ge3`，它们的导子就满足
+$$`f\ \ge\ \frac{(\log X)^2}{\max(1,349920A)^2(\log\log X)^6}.`
+当 $`f<(\log X)^2` 时，估计 $`\log(f+2)\le3\log\log X` 给出分母中的六次幂。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.effective_real_zero_conductor_gap}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_conductor_effective_lower_bound}
+
+# 由一点处的函数值估计实零点
+%%%
+tag := "explicit-real-zero-value-comparison"
+file := "explicit-real-zero-value-comparison"
+%%%
+
+对于任一非主特征，若 $`L(\beta,\chi)=0` 且 $`\beta` 为实数，则
+$$`|L(1,\chi)|\le 72\log^2(q+2)(1-\beta).`
+当 $`1-\beta\le1/(4\log(q+2))` 时，在 $`[\beta,1]` 上积分导数界即可。距离更远时，直接使用 $`|L(1,\chi)|\le2\log(q+2)`。代入任意已知的函数值下界，即可得到同一个模数下的零点间隔。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_one_le_real_zero_gap_explicit}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_gap_of_value_lower_bound}
 
 # 对其他原特征的复零点
 %%%

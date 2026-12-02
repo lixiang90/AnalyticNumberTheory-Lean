@@ -74,6 +74,8 @@ import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalConductorError
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalZeroFreeWidths
+import AnalyticNumberTheory.DirichletLFunctions.IntegralCharacterMoments
+import AnalyticNumberTheory.DirichletLFunctions.OddPrimitiveValueBound
 import VersoManual
 
 open Verso.Genre Manual
@@ -317,6 +319,40 @@ $$`L(1,\chi)=-\frac1\tau\sum_{a=1}^{q-1}\bar\chi(a)\log\bigl(2\sin(\pi a/q)\bigr
 $$`L(1,\chi)=-\frac{\pi i}{q\tau}\sum_{a=1}^{q-1}a\,\bar\chi(a).`
 
 {docstring LFunction_one_odd_eq_first_moment}
+
+# 整数值特征的一阶矩整除关系
+%%%
+tag := "divisibility-of-integral-character-moments"
+file := "divisibility-of-integral-character-moments"
+%%%
+
+实特征只取 $`0,1,-1` 三个值，因而可以在同一个模数上取整数为值域。写 $`S=\sum_{a\bmod q}\chi(a)a_{\rm rep}`，其中 $`a_{\rm rep}` 是最小非负代表元。对每个单位 $`u`，乘以 $`u^2` 置换剩余类且保持特征权重，故 $`(u^2-1)S\equiv0\pmod q`。
+
+将模数分成奇数部分与二的幂。在奇数部分选取单位 $`2`，得到 $`3S` 被奇数部分整除。在二的幂处选取 $`3`，得到 $`8S` 被二的幂整除。中国剩余定理给出 $`q\mid24S`，对非原始特征也成立。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.integralCharacter}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.integralCharacter_cast}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.level_dvd_twentyFour_mul_characterResidueMoment}
+
+# 奇实原始特征的函数值与实零点
+%%%
+tag := "odd-quadratic-primitive-values-and-zeros"
+file := "odd-quadratic-primitive-values-and-zeros"
+%%%
+
+奇实原始特征的一阶矩公式把 $`q\sqrt q\,L(1,\chi)` 写成 $`\pi|S|`。由于 $`q\mid24S` 且 $`L(1,\chi)>0`，存在正整数 $`n` 使
+$$`24\sqrt q\,L(1,\chi)=\pi n.`
+因此 $`L(1,\chi)\ge\pi/(24\sqrt q)`，对任一实零点进一步得到
+$$`1-\beta\ge\frac{\pi}{1728\sqrt q\,\log^2(q+2)}.`
+两个常数适用于合数和偶数模数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_value_quantized}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_value_lower_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_zero_gap}
 
 # 素数模二次特征的具体 L 值
 %%%

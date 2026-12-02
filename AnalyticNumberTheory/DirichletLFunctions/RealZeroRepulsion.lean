@@ -1,4 +1,4 @@
-import AnalyticNumberTheory.DirichletLFunctions.ZeroFreeRegion
+import AnalyticNumberTheory.DirichletLFunctions.RealZeroValueBound
 
 /-!
 # Quantitative repulsion between real Dirichlet zeros
@@ -76,33 +76,7 @@ theorem norm_LFunction_one_le_real_zero_gap :
     ∃ C : ℝ, 0<C ∧ ∀ {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q},
       2 ≤ q → χ ≠ 1 → ∀ {β : ℝ}, DirichletCharacter.LFunction χ (β:ℂ) = 0 →
         ‖DirichletCharacter.LFunction χ 1‖ ≤ C*(Real.log ((q:ℝ)+2))^2*(1-β) := by
-  obtain ⟨D,hD,hd⟩ := norm_deriv_LFunction_near_one_le
-  refine ⟨max D 8,lt_of_lt_of_le hD (le_max_left _ _),fun {q} _ {χ} hq hχ {β} hz => ?_⟩
-  let L := Real.log ((q:ℝ)+2)
-  have hq2 : (2:ℝ) ≤ q := by exact_mod_cast hq
-  have hL : 0<L := Real.log_pos (by linarith)
-  have hβ : β<1 := by
-    by_contra! h
-    exact LFunction_ne_zero_on_re_one χ (by simpa using h) (Or.inl hχ) hz
-  by_cases hnear : 1-1/(4*L) ≤ β
-  · let g := fun t : ℝ => DirichletCharacter.LFunction χ (t:ℂ)
-    have hg (t : ℝ) : HasDerivAt g (deriv (DirichletCharacter.LFunction χ) (t:ℂ)) t :=
-      (DirichletCharacter.differentiable_LFunction hχ _).hasDerivAt.comp_ofReal
-    have hm := (convex_Icc _ _).norm_image_sub_le_of_norm_deriv_le
-      (fun t _ => (hg t).differentiableAt)
-      (fun t ht => by rw [(hg t).deriv]; exact hd hq hχ t ht.1 ht.2)
-      ⟨hnear,hβ.le⟩ ⟨by linarith [show 0<1/(4*L) by positivity],le_rfl⟩
-    simp only [g,hz,sub_zero,Complex.ofReal_one,Real.norm_eq_abs,abs_of_pos (sub_pos.mpr hβ)] at hm
-    exact hm.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)) (by linarith))
-  · have hh : 1/(4*L) ≤ 1-β := by linarith
-    have h0 := norm_LFunction_one_le hχ
-    change ‖DirichletCharacter.LFunction χ 1‖ ≤ 2*L at h0
-    change _ ≤ max D 8*L^2*(1-β)
-    calc
-      _ ≤ 2*L := h0
-      _ = 8*L^2*(1/(4*L)) := by field_simp; ring
-      _ ≤ _ := mul_le_mul (mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg L)) hh
-        (by positivity) (by have := le_max_right D (8:ℝ); positivity)
+  exact ⟨72, by norm_num, fun _ hχ _ hz => norm_LFunction_one_le_real_zero_gap_explicit hχ hz⟩
 
 private theorem real_zero_repulsion_same_level :
     ∃ C K : ℝ, 0<C ∧ 0<K ∧ ∀ {q : ℕ} [NeZero q] {χ ψ : DirichletCharacter ℂ q},

@@ -25,6 +25,9 @@ import AnalyticNumberTheory.DirichletLFunctions.TriangularCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.TriangularModFour
 import AnalyticNumberTheory.DirichletLFunctions.EvenTriangularBound
 import AnalyticNumberTheory.DirichletLFunctions.TriangularInterpolation
+import AnalyticNumberTheory.DirichletLFunctions.InducedMobius
+import AnalyticNumberTheory.DirichletLFunctions.TriangularInduction
+import AnalyticNumberTheory.DirichletLFunctions.EvenTriangularInduction
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -761,6 +764,54 @@ file := "triangular-character-interpolation"
 {docstring triangularCharacterSumReal_eq_interpolation}
 
 {docstring norm_triangularCharacterSumReal_le_of_nat}
+
+# 由导子恢复特征的 Möbius 公式
+%%%
+tag := "character-conductor-mobius"
+file := "character-conductor-mobius"
+%%%
+
+设 $`\chi` 的模数为 $`q`，导子为 $`d`，诱导它的本原特征为 $`\chi^*`。令 $`r=q/d`。共同整除 $`n` 与 $`r` 的除数的 Möbius 权之和，是 $`(n,r)=1` 的指示函数，故
+
+$$`\chi(n)=\chi^*(n)\sum_{\substack{k\mid r\\k\mid n}}\mu(k).`
+
+这同一个逐点公式用于化简非本原 Gauss 和、普通区间特征和与三角权特征和。
+
+{docstring moebius_common_divisor_sum}
+
+{docstring character_eq_primitive_mul_moebius}
+
+# 三角权和的导子降阶
+%%%
+tag := "triangular-character-induction"
+file := "triangular-character-induction"
+%%%
+
+设 $`d` 为 $`\chi` 的导子，$`r=q/d`，$`\chi^*` 为相应的本原特征。用{ref "character-conductor-mobius"}[Möbius 公式]把互素条件展开，再在每一项中令 $`n=km`，便有
+
+$$`W_\chi(x)=\sum_{k\mid r}\mu(k)\chi^*(k)\,k\,W_{\chi^*}(x/k).`
+
+因子 $`k` 来自权重 $`x-km=k(x/k-m)`，内层截止点是实数 $`x/k`。这个有限恒等式对每个实数 $`x` 成立。
+
+{docstring triangularCharacterSumReal_eq_primitive_divisors}
+
+# 一般偶特征在实截点的三角权界
+%%%
+tag := "even-triangular-induction"
+file := "even-triangular-induction"
+%%%
+
+设 $`\chi` 为模 $`q` 的偶非主特征。若它本原，{ref "triangular-character-interpolation"}[实截点的插值公式]把整数处的估计延拓为
+
+$$`|W_\chi(x)|\le\tfrac12\sqrt q\min(q,x)\qquad(x\ge0).`
+
+{docstring norm_triangularCharacterSumReal_primitive_even_le}
+
+对非本原特征，把{ref "triangular-character-induction"}[导子降阶公式]中的每一项用本原界控制。若导子为 $`d`，则 $`\sum_{k\mid q/d}|\mu(k)|\le2\sqrt{q/d}`。与 $`\sqrt d` 合并，再利用偶特征三角权和的周期性，可得对所有偶非主特征成立的界
+
+$$`|W_\chi(x)|\le\sqrt q\min(q,x)\qquad(x\ge0).`
+
+{docstring norm_triangularCharacterSumReal_even_le}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

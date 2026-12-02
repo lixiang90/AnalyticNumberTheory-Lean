@@ -4,6 +4,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.MidpointHarmonic
 import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
 import AnalyticNumberTheory.AnalyticTools.Summation.LinearPrefixWeights
 import AnalyticNumberTheory.AnalyticTools.Summation.TriangularDifferences
+import AnalyticNumberTheory.AnalyticTools.Summation.Multiples
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
@@ -131,6 +132,20 @@ $$`\sum_{0\le i,j<N} f(i-j)=2\sum_{n=1}^N(N-n)f(n).`
 这里取差之后才归约到模 $`q` 的剩余类，因此等式也适用于 $`N>q`。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_interval_differences_even}
+
+# 倍数上的区间和
+%%%
+tag := "interval-multiples"
+file := "interval-multiples"
+%%%
+
+若 $`k>0`，开闭整数区间 $`M<n\le N` 中的 $`k` 的倍数，与 $`\lfloor M/k\rfloor<m\le\lfloor N/k\rfloor` 中的整数一一对应，映射为 $`m\mapsto km`。因此任意加法权都可这样换元，且两个端点的取整方式保留下来。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Ioc_on_multiples}
+
+取 $`M=0`，便得到从一开始的正整数和。这个形式适合把{ref "character-conductor-mobius"}[导子降阶公式]用于有截止条件的和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Icc_on_multiples}
 
 # 倒数权部分和的极限与余项
 %%%

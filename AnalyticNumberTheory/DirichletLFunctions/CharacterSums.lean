@@ -1,3 +1,5 @@
+import AnalyticNumberTheory.AnalyticTools.Summation.Multiples
+import AnalyticNumberTheory.DirichletLFunctions.InducedMobius
 import AnalyticNumberTheory.AnalyticTools.Summation.Abel
 import AnalyticNumberTheory.DirichletSeries.Convergence
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -567,66 +569,6 @@ theorem sum_abs_moebius_divisors_le_two_sqrt {r : ℕ} (hr : 0 < r) :
   rw [hprod_eq]
   exact mul_le_mul hratio hprod_le_r (Finset.prod_nonneg fun _ _ ↦ Real.sqrt_nonneg _) zero_le_two
 
-private theorem char_eq_primitive_mul_moebius' {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
-    (x : ℕ) :
-    χ x = χ.primitiveCharacter x *
-      ∑ k ∈ (q / χ.conductor).divisors, if k ∣ x then (μ k : ℂ) else 0 := by
-  let d := χ.conductor
-  let r := q / d
-  have hd_dvd : d ∣ q := χ.conductor_dvd_level
-  have hq_eq : q = d * r := (Nat.mul_div_cancel' hd_dvd).symm
-  have hr_pos : 0 < r := Nat.div_pos (Nat.le_of_dvd (NeZero.pos q) hd_dvd)
-    (Nat.pos_of_ne_zero χ.conductor_ne_zero)
-  have hsum_gcd : ∑ k ∈ r.divisors, (if k ∣ x then (μ k : ℂ) else 0) =
-      if Nat.Coprime x r then 1 else 0 := by
-    have hsub : ∑ k ∈ r.divisors, (if k ∣ x then (μ k : ℂ) else 0) =
-        ∑ k ∈ (Nat.gcd x r).divisors, (μ k : ℂ) := by
-      rw [← Finset.sum_filter]
-      refine Finset.sum_congr ?_ (fun _ _ ↦ rfl)
-      ext k
-      simp only [Finset.mem_filter, Nat.mem_divisors, ne_eq, Nat.dvd_gcd_iff]
-      constructor
-      · rintro ⟨⟨hkr, _⟩, hkx⟩
-        exact ⟨⟨hkx, hkr⟩, fun h0 ↦ hr_pos.ne' (Nat.gcd_eq_zero_iff.mp h0).2⟩
-      · rintro ⟨⟨hkx, hkr⟩, _⟩
-        exact ⟨⟨hkr, hr_pos.ne'⟩, hkx⟩
-    rw [hsub]
-    have hmu : (∑ k ∈ (Nat.gcd x r).divisors, μ k) =
-        if Nat.gcd x r = 1 then 1 else 0 := by
-      rw [← ArithmeticFunction.coe_mul_zeta_apply,
-        ArithmeticFunction.moebius_mul_coe_zeta, ArithmeticFunction.one_apply]
-    have hmuC : (∑ k ∈ (Nat.gcd x r).divisors, (μ k : ℂ)) =
-        if Nat.Coprime x r then 1 else 0 := by
-      have := congrArg (Int.cast (R := ℂ)) hmu
-      push_cast at this
-      simpa [Nat.Coprime] using this
-    exact hmuC
-  rw [hsum_gcd]
-  split_ifs with hxr
-  · rw [mul_one]
-    by_cases hxd : Nat.Coprime x d
-    · have hxq : Nat.Coprime x q := by
-        rw [hq_eq]
-        exact Nat.Coprime.mul_right hxd hxr
-      have hx_int : χ ((x : ℤ) : ZMod q) = χ.primitiveCharacter ((x : ℤ) : ZMod d) :=
-        (χ.primitiveCharacter_apply_of_isCoprime (Nat.isCoprime_iff_coprime.mpr hxq)).symm
-      simpa using hx_int
-    · have hxq : ¬ Nat.Coprime x q := fun h ↦ hxd (h.coprime_dvd_right hd_dvd)
-      have h1 : χ x = 0 := by
-        rw [← Int.cast_natCast x, χ.apply_eq_zero_iff]
-        exact mt Nat.isCoprime_iff_coprime.mp hxq
-      have h2 : χ.primitiveCharacter x = 0 := by
-        rw [← Int.cast_natCast x, χ.primitiveCharacter.apply_eq_zero_iff]
-        exact mt Nat.isCoprime_iff_coprime.mp hxd
-      rw [h1, h2]
-  · have hxq : ¬ Nat.Coprime x q := by
-      intro h
-      exact hxr (h.coprime_dvd_right (Nat.div_dvd_of_dvd hd_dvd))
-    have h1 : χ x = 0 := by
-      rw [← Int.cast_natCast x, χ.apply_eq_zero_iff]
-      exact mt Nat.isCoprime_iff_coprime.mp hxq
-    simp [h1]
-
 /-- **Pólya–Vinogradov inequality** for general non-principal Dirichlet characters:
 for any non-principal character `χ ≠ 1` modulo `q ≥ 2`, and any `M N : ℕ`,
 `‖∑ n ∈ Finset.Ioc M (M + N), χ n‖ ≤ 4 * √q * log q`. -/
@@ -649,7 +591,7 @@ theorem polya_vinogradov {q : ℕ} (hq : 2 ≤ q) {χ : DirichletCharacter ℂ q
       ∑ n ∈ Finset.Ioc M (M + N), χ n =
         ∑ k ∈ r.divisors, (μ k : ℂ) * χs k *
           ∑ m ∈ Finset.Ioc (M / k) ((M + N) / k), χs m := by
-    simp_rw [char_eq_primitive_mul_moebius' χ]
+    simp_rw [character_eq_primitive_mul_moebius χ]
     calc
       ∑ n ∈ Finset.Ioc M (M + N),
           χs n * ∑ k ∈ r.divisors, (if k ∣ n then (μ k : ℂ) else 0)
@@ -661,39 +603,13 @@ theorem polya_vinogradov {q : ℕ} (hq : 2 ≤ q) {χ : DirichletCharacter ℂ q
             split_ifs <;> ring
       _ = ∑ k ∈ r.divisors, ∑ n ∈ Finset.Ioc M (M + N),
               (μ k : ℂ) * (if k ∣ n then χs n else 0) := Finset.sum_comm
-      _ = ∑ k ∈ r.divisors, (μ k : ℂ) *
-            ∑ n ∈ (Finset.Ioc M (M + N)).filter (fun n ↦ k ∣ n), χs n := by
-            refine Finset.sum_congr rfl fun k _ ↦ ?_
-            rw [← Finset.mul_sum, Finset.sum_filter]
       _ = ∑ k ∈ r.divisors, (μ k : ℂ) * χs k *
             ∑ m ∈ Finset.Ioc (M / k) ((M + N) / k), χs m := by
             refine Finset.sum_congr rfl fun k hk ↦ ?_
-            have hk_pos : 0 < k := Nat.pos_of_mem_divisors hk
-            rw [mul_assoc]
+            rw [← Finset.mul_sum, sum_Ioc_on_multiples _ _ _ (Nat.pos_of_mem_divisors hk), mul_assoc]
             congr 1
             rw [Finset.mul_sum]
-            symm
-            refine Finset.sum_bij (fun m _ ↦ k * m) ?_ ?_ ?_ ?_
-            · intro m hm
-              simp only [Finset.mem_Ioc] at hm
-              simp only [Finset.mem_filter, Finset.mem_Ioc]
-              refine ⟨⟨?_, ?_⟩, dvd_mul_right k m⟩
-              · rw [mul_comm]
-                exact (Nat.div_lt_iff_lt_mul hk_pos).mp hm.1
-              · rw [mul_comm]
-                exact (Nat.le_div_iff_mul_le hk_pos).mp hm.2
-            · intro m₁ _ m₂ _ h
-              exact Nat.mul_left_cancel hk_pos h
-            · intro n hn
-              simp only [Finset.mem_filter, Finset.mem_Ioc] at hn
-              obtain ⟨m, rfl⟩ := hn.2
-              refine ⟨m, ?_, rfl⟩
-              simp only [Finset.mem_Ioc]
-              refine ⟨(Nat.div_lt_iff_lt_mul hk_pos).mpr (by rw [mul_comm]; exact hn.1.1),
-                (Nat.le_div_iff_mul_le hk_pos).mpr (by rw [mul_comm]; exact hn.1.2)⟩
-            · intro m _
-              push_cast
-              rw [map_mul]
+            exact Finset.sum_congr rfl fun m _ ↦ by rw [Nat.cast_mul, map_mul]
   rw [hsum_split]
   have hinner (k : ℕ) :
       ‖∑ m ∈ Finset.Ioc (M / k) ((M + N) / k), χs m‖ ≤ 2 * Real.sqrt d * Real.log d := by

@@ -1,6 +1,7 @@
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
+import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -105,6 +106,36 @@ $$`(1+d)^k\equiv1+kd\pmod N.`
 {docstring one_add_pow_mod_of_dvd_sq}
 
 {docstring factorsThrough_iff_one_add_eq_one}
+
+# 素数幂模数上的实本原特征
+%%%
+tag := "real-prime-power-characters"
+file := "real-prime-power-characters"
+%%%
+
+{index}[实本原特征]设 $`p` 是素数，$`a\ge1`。模 $`p^a` 的实本原特征存在，当且仅当模数是奇素数、$`4` 或 $`8`。在奇素数 $`p` 处，唯一的实本原特征是 Legendre 符号 $`\bigl(\frac{\cdot}{p}\bigr)`。事实上，单位群是循环群，实特征在生成元上的值只能是 $`1` 或 $`-1`，而取值 $`1` 就是主特征。
+
+{docstring exists_real_primitive_prime_power_iff}
+
+{docstring real_primitive_prime_iff_legendre}
+
+模 $`4` 有一个本原特征 $`\chi_4`，模 $`8` 有两个本原特征 $`\chi_8,\chi'_8`。它们在偶数上均为零，在奇数上的值如下，第一行按模 $`4` 约化。
+$$`\begin{array}{c|rrrr}
+n\bmod 8&1&3&5&7\\ \hline
+\chi_4(n)&1&-1&1&-1\\
+\chi_8(n)&1&-1&-1&1\\
+\chi'_8(n)&1&1&-1&-1
+\end{array}`
+
+{docstring isPrimitive_four_iff_eq}
+
+{docstring isPrimitive_eight_iff_eq}
+
+其余素数幂可用{ref "prime-power-primitivity"}[本原性的单值判据]排除。若 $`p` 是奇素数且 $`a\ge 2`，则 $`1+p^{a-1}` 的 $`p` 次幂等于 $`1\pmod{p^a}`。实特征在这个单位上的值是 $`\pm1`，取 $`p` 次幂后等于 $`1`，故只能取 $`1`。若 $`a\ge4`，则 $`1+2^{a-1}\equiv(1+2^{a-2})^2\pmod{2^a}`，实特征也在该单位上取 $`1`。
+
+{docstring not_isPrimitive_odd_prime_pow_of_isReal}
+
+{docstring not_isPrimitive_two_pow_of_isReal}
 
 # 从特征和到 L 函数的截断误差
 %%%

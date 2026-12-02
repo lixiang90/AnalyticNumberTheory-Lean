@@ -4,6 +4,7 @@ import AnalyticNumberTheory.PrimeDistribution.PrincipalCharacterMainTerm
 import AnalyticNumberTheory.PrimeDistribution.SiegelWalfisz
 import AnalyticNumberTheory.PrimeDistribution.ProgressionDiscrepancies
 import AnalyticNumberTheory.PrimeDistribution.MertensProgressions
+import AnalyticNumberTheory.PrimeDistribution.CharacterMertens
 import VersoManual
 
 open Verso.Genre Manual
@@ -77,6 +78,32 @@ $$`\sum_{\substack{p\le x\\p\equiv a\pmod q}}\frac1p=\frac{\log\log x}{\varphi(q
 {docstring progressionMertensConstant}
 
 {docstring tendsto_primeClassSum_sub_log_log}
+
+# 素数上的非主特征与 Mertens 常数
+%%%
+tag := "character-prime-mertens"
+file := "character-prime-mertens"
+%%%
+
+设 $`\chi` 为模 $`q` 的非主 Dirichlet 特征。把带权素数和按剩余类拆开后，各简化剩余类中相同的主项乘上 $`\sum_{a\bmod q}\chi(a)=0`。不与 $`q` 互素的类上，特征本身等于零。
+
+{docstring weightedPrimeCharacterSum_eq_sum_classes}
+
+{docstring weightedPrimeCharacterSum_sub_isBigO}
+
+应用{ref "mertens-progressions"}[各剩余类的 Mertens 公式]，得到 $`\sum_{p\le x}\chi(p)\log p/p=O_{q,\chi}(1)`。倒数权重还能给出极限。记 $`A(q,a)` 为类 $`a` 的 Mertens 常数，则有
+
+$$`\sum_{p\le x}\frac{\chi(p)}p=\sum_{a\bmod q}\chi(a)A(q,a)+O_{q,\chi}\!\left(\frac1{\log x}\right).`
+
+左侧按素数从小到大取部分和。对模 $`4` 的非主特征，它给出两类素数倒数和之差的极限 $`A(4,1)-A(4,3)`。
+
+{docstring weightedPrimeCharacterSum_log_div_isBigO_one}
+
+{docstring characterPrimeMertensConstant}
+
+{docstring weightedPrimeCharacterSum_inv_sub_isBigO}
+
+{docstring tendsto_weightedPrimeCharacterSum_inv}
 
 # Page 定理与例外导子
 %%%

@@ -32,7 +32,7 @@ theorem log_one_sub_exp_two_mul_I {θ : ℝ} (h0 : 0 < θ) (hπ : θ < Real.pi) 
   all_goals simp only [mul_I_im, ofReal_re]; linarith [Real.pi_pos]
 
 /-- Half the standard angle of a residue, represented in [0,π). -/
-def cyclotomicHalfAngle {q : ℕ} [NeZero q] (a : ZMod q) : ℝ := Real.pi * a.val / q
+@[expose] def cyclotomicHalfAngle {q : ℕ} [NeZero q] (a : ZMod q) : ℝ := Real.pi * a.val / q
 
 /-- Reflection inverts the root of unity and replaces its nonzero half-angle by π−θ. -/
 theorem cyclotomicHalfAngle_neg {q : ℕ} [NeZero q] {a : ZMod q} (ha : a ≠ 0) :

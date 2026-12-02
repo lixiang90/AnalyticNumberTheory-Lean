@@ -2,6 +2,7 @@ import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
+import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -151,6 +152,30 @@ $$`e(-qk^2/4)\int_{-kq/2}^{q-kq/2} e(t^2/q)\,dt.`
 {docstring legendreGaussSum_one_eq}
 
 {docstring completeQuadraticSum_prime_eq}
+
+# 单位根的弦长乘积
+%%%
+tag := "cyclotomic-chord-products"
+file := "cyclotomic-chord-products"
+%%%
+
+设 $`q\ge1`，$`\zeta_q=e^{2\pi i/q}`。取所有从 $`1` 指向其余 $`q` 次单位根的弦，将相应的复数因子相乘，有
+
+$$`\prod_{n=1}^{q-1}(1-\zeta_q^n)=q.`
+
+将 $`(X^q-1)/(X-1)=1+X+\cdots+X^{q-1}` 按非平凡单位根分解，再代入 $`X=1` 就得到这个公式。$`q=1` 时，两端都是一。
+
+{docstring AnalyticNumberTheory.AnalyticTools.isPrimitiveRoot_stdAddChar_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.prod_one_sub_stdAddChar}
+
+由于 $`0<\pi n/q<\pi`，弦长等于正数 $`2\sin(\pi n/q)`。对上式取绝对值，便有
+
+$$`\prod_{n=1}^{q-1}2\sin(\pi n/q)=q.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_one_sub_stdAddChar_nat}
+
+{docstring AnalyticNumberTheory.AnalyticTools.prod_two_sin_pi_mul_div}
 
 # 线性素数指数和的权重
 %%%

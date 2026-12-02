@@ -13,6 +13,9 @@ import AnalyticNumberTheory.DirichletLFunctions.FamilyZeroRepulsion
 import AnalyticNumberTheory.DirichletLFunctions.RealAxisZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.ExplicitExceptionalRealZero
 import AnalyticNumberTheory.DirichletLFunctions.LowRealCharacterZeros
+import AnalyticNumberTheory.DirichletLFunctions.ShiftedPrincipalPole
+import AnalyticNumberTheory.DirichletLFunctions.RealCharacterZeroHeight
+import AnalyticNumberTheory.DirichletLFunctions.ExplicitLogarithmicZeroFree
 import VersoManual
 
 open Verso.Genre Manual
@@ -217,6 +220,44 @@ $$`1-\frac{23}{250\log q}\le\Re s<1,\qquad |\Im s|\le\frac{3}{5\log q}.`
 {docstring AnalyticNumberTheory.DirichletLFunctions.real_character_low_rectangle_zero_is_real}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.fixed_level_low_rectangle_unique}
+
+# 实特征的二倍高度极点
+%%%
+tag := "twice-shifted-principal-pole"
+file := "twice-shifted-principal-pole"
+%%%
+
+实特征满足 $`\chi^2=\chi_0`。因此在零点 $`\beta+i\gamma` 的高度应用三角多项式时，二倍频率会碰到主特征。令 $`L=\log(q(|\gamma|+2))`、$`a=2\sqrt2`。对任意 $`\varepsilon>0`，在 $`L` 足够大时有
+$$`\frac a{\sigma-\beta}\le\frac2{\sigma-1}+a\alpha L+\frac{\sigma-1}{(\sigma-1)^2+4\gamma^2}+\varepsilon L\qquad(1<\sigma\le2).`
+保留极点的实部，可以同时处理接近实轴的零点和远离实轴的零点。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_character_shifted_pole_inequality}
+
+# 靠近一线的零点高度
+%%%
+tag := "scaled-height-of-near-one-real-character-zeros"
+file := "scaled-height-of-near-one-real-character-zeros"
+%%%
+
+在 $`\sigma=1+7/(20L)` 处测试。若 $`|\gamma|L\ge3/5`，二倍高度的主特征极点至多贡献 $`L/4`。代回极点不等式，便排除了 $`\beta\ge1-67/(1000L)` 的零点。因此，实非主特征在这条带内的零点必须满足 $`|\gamma|L<3/5`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_character_near_one_zero_height}
+
+# 全体狄利克雷特征的显式无零区域
+%%%
+tag := "uniform-explicit-dirichlet-zero-free-region"
+file := "uniform-explicit-dirichlet-zero-free-region"
+%%%
+
+设 $`Y=q(|t|+2)`。存在绝对阈值，使 $`Y` 超过该阈值后，任何特征在
+$$`\sigma\ge1-\frac{67}{1000\log Y}`
+中的零点都只能是非主实特征的实单零点，主特征在一处的极点除外。常数满足 $`67/1000>1/15`，边界也在定理范围内。
+
+固定一个充分大的模数，合并模该数的全部特征时，整条带内合计至多有一个零点。证明先用二倍高度估计把实特征的候选零点压入低高度矩形，再应用该矩形内的唯一性。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.dirichlet_explicit_zero_free_region}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fixed_level_explicit_strip_unique}
 
 # 对其他原特征的复零点
 %%%

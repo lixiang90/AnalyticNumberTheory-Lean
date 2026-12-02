@@ -73,6 +73,7 @@ import AnalyticNumberTheory.DirichletLFunctions.ReflectionStripAsymptotic
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalConductorError
+import AnalyticNumberTheory.DirichletLFunctions.PrincipalZeroFreeWidths
 import VersoManual
 
 open Verso.Genre Manual
@@ -1268,6 +1269,18 @@ file := "principal-pole-error-at-large-conductor"
 令 $`Y=q(|t|+2)`。对任意 $`\varepsilon>0`，当 $`Y` 足够大时，主特征的极点余项至多为 $`\varepsilon\log Y`。这个阈值对 $`\Re s\ge1` 且 $`s\ne1` 一致。在有界高度处只有双对数的模数损失，大高度处 $`\log\log(|t|+3)` 使高度主项相对于 $`\log Y` 趋于零。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.principal_logDeriv_pole_error_small}
+
+# 主特征的任意固定对数宽度
+%%%
+tag := "principal-arbitrary-logarithmic-zero-free-width"
+file := "principal-arbitrary-logarithmic-zero-free-width"
+%%%
+
+给定 $`A>0`，对所有主特征，同时有
+$$`L(s,\chi_0)\ne0,\qquad s\ne1,\qquad \Re s\ge1-\frac A{\log(q(|t|+2))},`
+只须 $`q(|t|+2)` 足够大。高处沿用{ref "littlewood-zero-free"}[Littlewood 无零区]。在固定高度内，各模数的主特征共享一条有固定宽度的无零带，而所需宽度随模数增加趋于零。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_character_arbitrary_logarithmic_width}
 
 # 按导子计数零点
 %%%

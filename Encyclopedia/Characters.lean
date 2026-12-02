@@ -9,6 +9,7 @@ import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
+import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -89,6 +90,30 @@ $$`f(\chi)=\prod_{p\mid q} f(\chi_p).`
 {docstring localCharacterEquiv}
 
 {docstring conductor_finset_prod_of_pairwise}
+
+# 由单位上的同余判别导子
+%%%
+tag := "conductor-congruences"
+file := "conductor-congruences"
+%%%
+
+{index}[特征导子的同余判据]设 $`\chi` 是模 $`q` 的特征，导子为 $`f`。在与 $`q` 互素的整数上，$`\chi(a)` 仅由 $`a\bmod d` 决定，当且仅当 $`f\mid d`。只检验与 $`1` 同余的整数就够了。这里 $`d` 可以是任意正整数。
+
+{docstring character_eq_of_unit_modEq}
+
+{docstring conductor_dvd_iff_one_on_congruent_units}
+
+{docstring conductor_dvd_iff_congruent_units}
+
+设 $`g=(q,d)`。若单位 $`u\bmod q` 满足 $`u\equiv1\pmod g`，广义中国剩余定理给出一个整数 $`a`，同时满足 $`a\equiv u\pmod q` 和 $`a\equiv1\pmod d`。检验条件给出 $`\chi(u)=1`。因此特征能降到模 $`g`，这证明了 $`f\mid g\mid d`。例如模 $`12` 中由模 $`3` 的非主特征诱导的特征，在模 $`5` 的剩余类 $`1` 中取两个不同的值。整数 $`1` 和 $`11` 都与 $`12` 互素，而两者的特征值分别为 $`1` 和 $`-1`。
+
+{docstring factorsThrough_iff_one_on_congruent_units}
+
+{docstring not_isPrimitive_iff_smaller_unit_modulus}
+
+若只想判定本原性，每个素因子 $`p\mid q` 只需检验模 $`q/p` 的剩余类 $`1`。当且仅当对每个这样的 $`p` 都存在 $`a\equiv1\pmod{q/p}`、$`(a,q)=1` 且 $`\chi(a)\ne1`，特征 $`\chi` 本原。若导子是 $`q` 的真因子，从 $`q/f` 取一个素因子就会在检验中发现它。
+
+{docstring isPrimitive_iff_exists_nontrivial_on_prime_quotients}
 
 # 用一个特征值判定素数幂模数的本原性
 %%%

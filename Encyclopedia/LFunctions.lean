@@ -32,6 +32,11 @@ import AnalyticNumberTheory.DirichletLFunctions.ZeroOrdinateTails
 import AnalyticNumberTheory.DirichletLFunctions.LocalCharacterZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.OrdinaryLocalZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.SymmetricGoodOrdinates
+import AnalyticNumberTheory.DirichletLFunctions.CharacterLogExpansion
+import AnalyticNumberTheory.DirichletLFunctions.HorizontalLogVariation
+import AnalyticNumberTheory.DirichletLFunctions.HorizontalCharacterLog
+import AnalyticNumberTheory.DirichletLFunctions.CharacterLogWindow
+import AnalyticNumberTheory.DirichletLFunctions.CharacterEulerLogarithm
 import AnalyticNumberTheory.DirichletLFunctions.FirstTrivialPole
 import AnalyticNumberTheory.DirichletLFunctions.GoodOrdinateLines
 import AnalyticNumberTheory.DirichletLFunctions.SeparatedCharacterOrdinates
@@ -1029,6 +1034,90 @@ file := "symmetric-good-character-ordinates"
 两条水平线各有宽度为对数倒数量级的无零邻域。在两线上，对任意实部，都有 $`|L'/L|\ll\log^2(q(|s|+2))`。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exists_symmetric_good_ordinate_sequence}
+
+# 欧拉乘积确定的对数分支
+%%%
+tag := "character-euler-logarithm"
+file := "character-euler-logarithm"
+%%%
+
+在 $`\operatorname{Re}s>1`，以系数 $`\chi(n)\Lambda(n)/\log n` 的狄利克雷级数定义 $`\log L(s,\chi)`。它等于各素数欧拉因子的对数之和，其导数为 $`L'/L`。
+
+若 $`\operatorname{Re}s\ge a>1`，则 $`|\log L(s,\chi)|\le\log\zeta(a)`。特别地，在 $`\operatorname{Re}s\ge2` 时其模长至多为 $`\log 2`，所以欧拉分支与函数值的主值对数相等。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterEulerLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterEulerLog_eq_prime_sum}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exp_characterEulerLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.hasDerivAt_characterEulerLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_characterEulerLog_le_log_zeta}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterEulerLog_eq_principal_of_two_le}
+
+# 水平方向上的无零点因子
+%%%
+tag := "character-logarithmic-window"
+file := "character-logarithmic-window"
+%%%
+
+固定高度 $`t`，在 $`\operatorname{Re}s>-7/4`、$`|\operatorname{Im}s-t|<1` 的区域中，分离第一个平凡因子 $`s+\kappa` 和单位高度窗口中所有非平凡零点的因子。这些因子包含该区域内的每个零点。
+
+所得无零点因子有全纯对数。在 $`3+it` 用欧拉对数扣去各因子的主值对数来归一化它。这样，即使积分路径穿过原函数的零点，剩余部分依然全纯。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterLogDomain}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterLogWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterLogWindow_zeros}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.sum_characterLogWindow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterPrincipalZeroLogs}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_characterLogRemainder}
+
+# 原始特征 L 函数的水平对数分支
+%%%
+tag := "euler-normalized-horizontal-character-logarithm"
+file := "euler-normalized-horizontal-character-logarithm"
+%%%
+
+将窗口内每个因子的主值对数按重数加回解析余项，就得到固定高度邻域内的水平对数。在 $`\operatorname{Re}s>1`，它与欧拉对数相合。在其余非零点，取指数仍可恢复 $`L(s,\chi)`。若点落在某个因子的向左割线上，使用该因子的主辐角 $`\pi` 取值。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterLogRemainder}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterWindowLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exp_characterWindowLog}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterWindowLog_eq_EulerLog}
+
+# 水平线段上解析余项的变化
+%%%
+tag := "horizontal-character-log-variation"
+file := "horizontal-character-log-variation"
+%%%
+
+设 $`-3/2\le a\le b\le3`。零点因子移去后，余项对数从 $`a+it` 到 $`b+it` 的变化量至多为 $`C(b-a)\log(q(|t|+2))`。证明沿实坐标积分。原函数在这条线段上只有有限个零点，因此可在几乎处处直接使用去掉极点后的对数导数估计。两端也允许恰为零点。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_characterLogRemainder_horizontal_sub}
+
+# 对数按邻近零点的展开
+%%%
+tag := "character-logarithm-local-zero-expansion"
+file := "character-logarithm-local-zero-expansion"
+%%%
+
+设 $`\chi` 为原始特征，$`-3/2\le\sigma\le5/2`，且 $`L(s,\chi)\ne0`。取欧拉归一化的水平分支，则
+$$`\log L(s,\chi)=\log(s+\kappa)+\sum_{|\gamma-t|\le1}m_\rho\log(s-\rho)+O\!\left(\log(q(|t|+2))\right).`
+右侧的各个对数均取主值，隐常数与特征、实部及高度无关。在 $`3+it` 处，每个非平凡因子与零相距至少二，至多四。这给出起点的估计，再用解析余项沿水平线段的变化推广到全带。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_characterLogRemainder_three}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterWindowLog_local_zero_expansion}
 
 # 按导子计数零点
 %%%

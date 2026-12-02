@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogDerivativeResidues
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.FiniteZeroLogarithm
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.PoleSumSelection
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.BinomialRemainder
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.WeightedArgumentPrinciple
@@ -95,6 +96,20 @@ $`|f(a+iv)|\le D[Q(|v|+2)]^\alpha`，在右边界假设 $`|f(b+iv)|\le D`，其�
 $`|f(s)|\le 2e^{(b-a)^2}D[Q(|\Im s|+2)]^{\alpha(b-\Re s)/(b-a)}`，其常数对 $`Q` 和 $`\alpha` 都统一。
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_conductor_height_interpolation}
+
+# 分离有限个零点后的全纯对数
+%%%
+tag := "finite-zero-logarithm"
+file := "finite-zero-logarithm"
+%%%
+
+设 $`f` 为整函数，在一个单连通开集内的所有零点都属于给定的有限集。各自除去与零点重数相同的线性因子幂，并在相应点填上可去值，就得到一个处处非零的全纯因子。可以在选定的基点指定对数值，构造这个因子的全纯对数 $`g`。
+
+在原函数的非零点，$`g'` 等于 $`f'/f` 减去所分离的简单极点和。$`g` 本身也在被分离的零点处全纯。把有限个主值对数加回去，再取指数，就恢复原函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exp_sum_log_linear_factors}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_normalized_logarithmic_remainder}
 
 # 穿过零点的水平对数积分
 %%%

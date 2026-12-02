@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeCharacterFactors
+import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -51,6 +52,34 @@ $$`\sum_{\chi\bmod q}\chi(a)\overline{\chi(b)}
 {docstring conductor_characterProduct}
 
 {docstring isPrimitive_characterProduct_iff}
+
+# 特征的素数幂分解
+%%%
+tag := "prime-power-character-factors"
+file := "prime-power-character-factors"
+%%%
+
+{index}[Dirichlet 特征的素数幂分解]设 $`q=\prod_{p\mid q}p^{v_p(q)}`。每个模 $`q` 的复 Dirichlet 特征 $`\chi` 唯一对应一族特征 $`\chi_p`，其中 $`\chi_p` 的模数是 $`p^{v_p(q)}`。这个对应是群同构，在任意整数 $`a` 上都有
+$$`\chi(a)=\prod_{p\mid q}\chi_p(a).`
+若 $`p` 同时整除 $`q` 和 $`a`，相应的局部因子为零。模 $`1` 的特征对应空族，因而在每个整数上都取值 $`1`。
+
+{docstring primePowerCharacterEquiv}
+
+{docstring eq_prod_primePower_character_values}
+
+每个局部特征的导子是相应素数的幂。由{ref "coprime-character-factors"}[互素导子的乘法公式]，
+$$`f(\chi)=\prod_{p\mid q} f(\chi_p).`
+因此 $`\chi` 本原当且仅当每个 $`\chi_p` 都本原。例如，模 $`12` 的特征由模 $`4` 和模 $`3` 的各一个特征决定。在这两个模数上，分别都有一个主特征和一个非主本原特征，故四种组合的导子为 $`1,3,4,12`。
+
+{docstring conductor_eq_prod_primePower_conductors}
+
+{docstring isPrimitive_iff_primePower_components}
+
+同一证明适用于任意有限族两两互素的正模数。若把局部特征都提升到任一公共倍数，再相乘，所得乘积的导子仍为局部导子的乘积。
+
+{docstring localCharacterEquiv}
+
+{docstring conductor_finset_prod_of_pairwise}
 
 # 从特征和到 L 函数的截断误差
 %%%

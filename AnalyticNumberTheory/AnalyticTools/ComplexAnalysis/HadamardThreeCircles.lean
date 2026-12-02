@@ -391,4 +391,32 @@ theorem hadamard_three_circles_of_ball {f : ℂ → E} {c : ℂ} {r₁ r r₂ : 
 
 end ThreeCircles
 
+/-- Real-part and absolute-height bounds inside an open disk. -/
+theorem re_abs_im_bounds_of_mem_ball {z w : ℂ} {R : ℝ} (hw : w ∈ Metric.ball z R) :
+    z.re - R < w.re ∧ |z.im| - R < |w.im| ∧ |w.im| < |z.im| + R := by
+  rw [Metric.mem_ball, dist_eq_norm] at hw
+  have hx := (Complex.abs_re_le_norm (w-z)).trans_lt hw
+  have hy := (Complex.abs_im_le_norm (w-z)).trans_lt hw
+  simp only [Complex.sub_re, Complex.sub_im] at hx hy
+  have hrev := abs_sub_abs_le_abs_sub z.im w.im
+  rw [abs_sub_comm z.im w.im] at hrev
+  exact ⟨by linarith [(abs_lt.mp hx).1], by linarith, by linarith [abs_sub_abs_le_abs_sub w.im z.im]⟩
+
+/-- Upper estimate for the three-circles interpolation exponent with outer radius r+1/2. -/
+theorem three_circles_exponent_le {r a : ℝ} (hr : 0 < r) (ha : 0 ≤ a) :
+    Real.log ((r+a)/r) / Real.log ((r+1/2)/r) ≤ 2*a + a/r := by
+  have hr' : 0 < r + 1/2 := by linarith
+  have hden : 0 < Real.log ((r+1/2)/r) := Real.log_pos ((one_lt_div hr).mpr (by linarith))
+  have hnum : Real.log ((r+a)/r) ≤ a/r := calc
+    _ ≤ (r+a)/r-1 := Real.log_le_sub_one_of_pos (div_pos (by linarith) hr)
+    _ = _ := by field_simp; ring
+  have hlow : (1/2)/(r+1/2) ≤ Real.log ((r+1/2)/r) := calc
+    _ = 1-((r+1/2)/r)⁻¹ := by field_simp; ring
+    _ ≤ _ := Real.one_sub_inv_le_log_of_pos (div_pos hr' hr)
+  rw [div_le_iff₀ hden]
+  calc
+    _ ≤ a/r := hnum
+    _ = (2*a+a/r)*((1/2)/(r+1/2)) := by field_simp
+    _ ≤ _ := mul_le_mul_of_nonneg_left hlow (by positivity)
+
 end AnalyticNumberTheory.AnalyticTools.ComplexAnalysis

@@ -1,6 +1,7 @@
 import AnalyticNumberTheory.RiemannZeta.MoebiusDirichletSeries
 import AnalyticNumberTheory.PrimeDistribution.WeakMertensZeros
 import AnalyticNumberTheory.RiemannZeta.OneLineUnderRH
+import AnalyticNumberTheory.RiemannZeta.MovingLogarithmStrip
 import VersoManual
 
 open Verso.Genre Manual
@@ -86,6 +87,32 @@ $$`\frac{\log(1+a/r)}{\log(1+1/(2r))}\le 2a+\frac{a}{r}.`
 {docstring norm_slitLogZeta_le_mul_log_of_large_height}
 
 {docstring norm_riemannZeta_and_inv_le_rpow_of_large_height}
+
+# 左边界逼近临界线的对数增长估计
+%%%
+tag := "rh-moving-log-strip"
+file := "moving-log-strip"
+%%%
+
+{index}[Littlewood 可变条带估计]记 $`L=\log|t|`、$`r=\log L`。在黎曼猜想下，对充分大的 $`|t|` 和整个区间 $`\tfrac12+1/r\le\sigma\le1`，Euler 乘积确定的分支满足
+$$`|\log\zeta(\sigma+it)|\le C\,r\,L^{2-2\sigma}.`
+常数 $`C` 与 $`\sigma,t` 无关。与{ref "rh-logarithmic-growth"}[固定闭带上的估计]相比，这里的左端随高度趋向临界线；对数幂的指数恰为 $`2-2\sigma`。在 $`\sigma=1` 处还可用{ref "rh-littlewood-one-line"}[实部一上的估计]。
+
+{docstring norm_slitLogZeta_le_log_rpow_moving_strip}
+
+令 $`0<\delta\le\tfrac12`。在以 $`2+it` 为心、半径为 $`\tfrac32-\delta` 的圆盘上，Borel–Carathéodory 定理给出 $`O(\delta^{-1}\log|t|)`。在 $`\Re s\ge1+\delta` 一侧，Euler 级数则给出 $`|\log\zeta(s)|\le\log(1+\delta^{-1})`。
+
+{docstring norm_slitLogZeta_disk_le_log_div_width}
+
+{docstring norm_logZeta_le_log_one_add_inv}
+
+接下来取圆心 $`1+\delta+r+it`，内外半径分别为 $`r` 与 $`r+\tfrac12`。对 $`a=1+\delta-\sigma`，三圆定理的插值指数满足
+$$`\frac{\log(1+a/r)}{\log(1+1/(2r))}\le2a+\frac{a}{r}.`
+取 $`\delta=1/r` 和 $`r=\log\log|t|` 后，多出的指数至多是 $`3/r`，而 $`L^{3/r}=e^3` 可以并入常数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.three_circles_exponent_le}
+
+{docstring norm_slitLogZeta_le_interpolated_width}
 
 # 直线 Re s = 1 上的 Littlewood 估计
 %%%

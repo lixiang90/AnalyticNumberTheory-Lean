@@ -31,4 +31,15 @@ theorem norm_logZeta_le_log_norm_riemannZeta {a : ℝ} (ha : 1 < a) {s : ℂ} (h
     logZeta_eq_LSeries ha']
   exact AnalyticNumberTheory.DirichletSeries.norm_LSeries_le_re_of_nonnegative logZetaCoeff_nonneg hsum hs
 
+/-- An elementary explicit bound for the Euler logarithm at distance δ
+to the right of the line of absolute convergence. -/
+theorem norm_logZeta_le_log_one_add_inv {δ : ℝ} (hδ : 0 < δ) {s : ℂ} (hs : 1+δ ≤ s.re) :
+    ‖logZeta s‖ ≤ Real.log (1+δ⁻¹) := by
+  have ha : 1 < 1+δ := by linarith
+  have h := norm_riemannZeta_le_of_one_lt_re ha 0
+  have hz : ‖riemannZeta ((1+δ : ℝ) : ℂ)‖ ≤ (1+δ)/δ := by simpa using h
+  have hne := riemannZeta_ne_zero_of_one_lt_re (s := ((1+δ : ℝ) : ℂ)) ha
+  apply (norm_logZeta_le_log_norm_riemannZeta ha hs).trans (Real.log_le_log (norm_pos_iff.mpr hne) ?_)
+  exact hz.trans_eq (by field_simp; ring)
+
 end AnalyticNumberTheory.RiemannZeta

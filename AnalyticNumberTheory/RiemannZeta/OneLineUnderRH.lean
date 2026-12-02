@@ -185,17 +185,15 @@ theorem norm_slitLogZeta_one_le_log_log_log (hRH : RiemannHypothesisProp) :
     field_simp
     ring
   have ha : 1 < 1+δ := by linarith
-  have hz := norm_riemannZeta_le_of_one_lt_re ha 0
-  have hz' : ‖riemannZeta ((1+δ : ℝ) : ℂ)‖ ≤ 2/δ := by
-    apply (show ‖riemannZeta ((1+δ : ℝ) : ℂ)‖ ≤ (1+δ)/δ by simpa using hz).trans
-    exact div_le_div_of_nonneg_right (by linarith) hδ.le
   have hE : ‖f (1+δ)‖ ≤ Real.log m + Real.log 2 := by
     dsimp only [f]
     rw [slitLogZeta_eq_logZeta hRH (by simpa using ha)]
-    apply (norm_logZeta_le_log_norm_riemannZeta ha (by simp)).trans
-    have hne := riemannZeta_ne_zero_of_one_lt_re (s := ((1+δ:ℝ) : ℂ)) ha
+    apply (norm_logZeta_le_log_one_add_inv hδ (by simp)).trans
+    have hsum : 1+δ⁻¹ ≤ 2/δ := by
+      rw [le_div_iff₀ hδ, add_mul, inv_mul_cancel₀ hδ.ne']
+      linarith
     calc
-      _ ≤ Real.log (2/δ) := Real.log_le_log (norm_pos_iff.mpr hne) hz'
+      _ ≤ Real.log (2/δ) := Real.log_le_log (by positivity) hsum
       _ = Real.log m + Real.log 2 := by simp only [Real.log_div (by norm_num : (2:ℝ) ≠ 0) hδ.ne', δ,Real.log_inv]; ring
   change ‖f 1‖ ≤ Real.log m + (Real.log 2+C)
   calc

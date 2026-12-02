@@ -28,6 +28,8 @@ import AnalyticNumberTheory.DirichletLFunctions.TriangularInterpolation
 import AnalyticNumberTheory.DirichletLFunctions.InducedMobius
 import AnalyticNumberTheory.DirichletLFunctions.TriangularInduction
 import AnalyticNumberTheory.DirichletLFunctions.EvenTriangularInduction
+import AnalyticNumberTheory.DirichletLFunctions.CharacterConvolutionEnergy
+import AnalyticNumberTheory.DirichletLFunctions.CenteredCharacterEnergy
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -812,6 +814,44 @@ $$`|W_\chi(x)|\le\tfrac12\sqrt q\min(q,x)\qquad(x\ge0).`
 $$`|W_\chi(x)|\le\sqrt q\min(q,x)\qquad(x\ge0).`
 
 {docstring norm_triangularCharacterSumReal_even_le}
+
+# 本原特征卷积的平方和
+%%%
+tag := "primitive-character-convolution-energy"
+file := "primitive-character-convolution-energy"
+%%%
+
+设 $`\chi` 是模 $`q` 的本原特征，$`G` 为任意复值剩余类数组。本原 Gauss 和在单位频率上的模为 $`\sqrt q`，在非单位频率上为零。由{ref "cyclic-convolution"}[加法卷积定理]和 Parseval 恒等式，
+
+$$`\sum_{a\bmod q}|(\chi*G)(a)|^2=\sum_{(k,q)=1}|\widehat G(k)|^2\le q\sum_{a\bmod q}|G(a)|^2.`
+
+{docstring sq_norm_dft_character_le_level}
+
+{docstring sum_sq_norm_characterConvolution_eq_units}
+
+{docstring sum_sq_norm_characterConvolution_le}
+
+若 $`q` 为素数，非单位频率只有零。当 $`G` 的和为零时，其零频率系数也为零，此时上述上界恰好取等号。
+
+{docstring sum_sq_norm_characterConvolution_of_prime}
+
+# 中心化不完全特征和的平方和
+%%%
+tag := "centered-character-energy"
+file := "centered-character-energy"
+%%%
+
+把 $`S_\chi(a)=\sum_{n=1}^{a_0}\chi(n)` 看作剩余类数组，记 $`A(\chi)` 为所有网格高度的平均。对非主特征，$`S_\chi(a)-A(\chi)=-(\chi*B_q)(a)`，其中 $`B_q` 是{ref "residue-sawtooth"}[离散锯齿函数]。
+
+{docstring centeredCharacterPrefix_eq_neg_convolution}
+
+若 $`\chi` 本原，{ref "primitive-character-convolution-energy"}[卷积的平方和界]与 $`|B_q(a)|\le1/2` 给出
+
+$$`\sum_{a\bmod q}|S_\chi(a)-A(\chi)|^2\le q^2/4.`
+
+例如，任选正数 $`V`，偏离均值至少 $`V` 的剩余类数由这个平方和除以 $`V^2` 控制。
+
+{docstring sum_sq_norm_centeredCharacterPrefix_le}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

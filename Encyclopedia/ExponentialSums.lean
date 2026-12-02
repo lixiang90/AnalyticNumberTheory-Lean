@@ -15,6 +15,8 @@ import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSawtooth
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSineSeries
 import AnalyticNumberTheory.ExponentialSums.RationalMeshDistances
 import AnalyticNumberTheory.ExponentialSums.FiniteDifferenceSpectrum
+import AnalyticNumberTheory.AnalyticTools.CyclicConvolution
+import AnalyticNumberTheory.AnalyticTools.ResidueSawtooth
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixMeshError
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
@@ -393,6 +395,40 @@ $$`q\sum_{i,j}F(u_i-u_j)=\sum_{k\bmod q}\widehat F(k)|T(k)|^2.`
 {docstring sum_sq_norm_sample_phase}
 
 {docstring norm_sum_differences_le_of_dft}
+
+# 剩余类数组的加法卷积
+%%%
+tag := "cyclic-convolution"
+file := "cyclic-convolution"
+%%%
+
+对模 $`q` 的两个复值数组，取计数测度定义加法卷积 $`(F*G)(x)=\sum_{a\bmod q}F(a)G(x-a)`。换元 $`a\mapsto x-a` 给出交换律。
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclicConvolution}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclicConvolution_comm}
+
+在 $`\widehat F(k)=\sum_a F(a)e(-ak/q)` 的归一化下，卷积的 Fourier 系数是两个因子的系数的乘积，满足 $`\widehat{F*G}(k)=\widehat F(k)\widehat G(k)`。证明把 $`x=a+b` 代入，各自依赖 $`a,b` 的两项便可分别求和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.dft_cyclicConvolution}
+
+# 剩余类上的离散锯齿函数
+%%%
+tag := "residue-sawtooth"
+file := "residue-sawtooth"
+%%%
+
+将周期一的锯齿函数 $`\psi(t)=\{t\}-1/2` 限制到网格 $`k/q` 上，得到剩余类数组 $`B_q(a)=a_0/q-1/2`。它取值于 $`[-1/2,1/2)`，其中 $`a_0` 是最小非负代表元。
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueSawtooth}
+
+{docstring AnalyticNumberTheory.AnalyticTools.sawtooth_int_div_eq_residueSawtooth}
+
+特别地，$`\psi(a_0/q-b_0/q)=B_q(a-b)`。这一等式把各个平移锯齿值的加权和写成有限循环群上的卷积。
+
+{docstring AnalyticNumberTheory.AnalyticTools.sawtooth_sub_grid_eq_residueSawtooth}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_residueSawtooth_le_half}
 
 # 二次剩余类的分圆因子
 %%%

@@ -16,7 +16,9 @@ variable {q : ℕ} [NeZero q]
 def chordQuotientPolynomial (v a : (ZMod q)ˣ) : ℤ[X] :=
   ∑ j ∈ range (v : ZMod q).val, ((X : ℤ[X])^(a : ZMod q).val)^j
 
-private theorem stdAddChar_val_pow (u a : (ZMod q)ˣ) :
+/-- Raising the standard additive character to a unit representative multiplies
+its exponent by that unit. -/
+theorem stdAddChar_val_pow (u a : (ZMod q)ˣ) :
     ZMod.stdAddChar (u : ZMod q)^(a : ZMod q).val = ZMod.stdAddChar ((u*a : (ZMod q)ˣ) : ZMod q) := by
   simpa only [nsmul_eq_mul, ZMod.natCast_zmod_val, Units.val_mul, mul_comm] using
     (ZMod.stdAddChar.map_nsmul_eq_pow (a : ZMod q).val (u : ZMod q)).symm
@@ -33,7 +35,8 @@ theorem eval_chordQuotientPolynomial (hq : 1 < q) (v a u : (ZMod q)ˣ) :
   congr 2
   ac_rfl
 
-private theorem chord_neg (a : (ZMod q)ˣ) :
+/-- Opposite unit exponents have conjugate cyclotomic chords. -/
+theorem unit_cyclotomic_chord_neg (a : (ZMod q)ˣ) :
     1-ZMod.stdAddChar ((-a : (ZMod q)ˣ) : ZMod q) = conj (1-ZMod.stdAddChar (a : ZMod q)) := by
   rw [map_sub, map_one, Units.val_neg, ZMod.stdAddChar_apply, ZMod.stdAddChar_apply,
     AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj]
@@ -44,7 +47,7 @@ private theorem eval_paired_chords (hq : 1 < q) (v u a : (ZMod q)ˣ) :
       (((‖1-ZMod.stdAddChar ((u*v*a : (ZMod q)ˣ) : ZMod q)‖ /
         ‖1-ZMod.stdAddChar ((u*a : (ZMod q)ˣ) : ZMod q)‖)^2 : ℝ) : ℂ) := by
   rw [Polynomial.map_mul, eval_mul, eval_chordQuotientPolynomial hq, eval_chordQuotientPolynomial hq,
-    mul_neg, mul_neg, chord_neg, chord_neg, ← map_div₀, Complex.mul_conj, Complex.normSq_eq_norm_sq, norm_div]
+    mul_neg, mul_neg, unit_cyclotomic_chord_neg, unit_cyclotomic_chord_neg, ← map_div₀, Complex.mul_conj, Complex.normSq_eq_norm_sq, norm_div]
 
 /-- The squared ratio of the two sign-class chord products, together with its
 inverse at the other primitive roots, is represented by one integral polynomial.

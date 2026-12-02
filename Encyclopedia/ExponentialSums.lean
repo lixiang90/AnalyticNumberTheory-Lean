@@ -37,6 +37,7 @@ import AnalyticNumberTheory.AdditiveNumberTheory.GaussCoefficientBounds
 import AnalyticNumberTheory.ExponentialSums.SmallDenominatorWeights
 import AnalyticNumberTheory.PrimeDistribution.FixedModulusPolynomialMoments
 import AnalyticNumberTheory.AnalyticTools.CyclotomicResultants
+import AnalyticNumberTheory.AnalyticTools.ConstantCyclotomicValues
 import VersoManual
 
 open Verso.Genre Manual
@@ -251,6 +252,16 @@ file := "integral-polynomials-on-primitive-roots"
 {docstring AnalyticNumberTheory.AnalyticTools.cyclotomic_resultant_eq_prod}
 
 {docstring AnalyticNumberTheory.AnalyticTools.exists_unit_one_le_norm_cyclotomic_eval}
+
+# 在全部原始单位根上取同一实值
+%%%
+tag := "constant-values-on-primitive-roots"
+file := "constant-values-on-primitive-roots"
+%%%
+
+若整系数多项式 $`P` 在所有原始 $`q` 次单位根上都取同一实值 $`x`，则 $`x` 为整数。取 $`n=\lfloor x\rfloor`。若 $`x>n`，多项式 $`P-n` 在每个原始单位根上的绝对值都介于零与一之间，与其非零整数结式矛盾。
+
+{docstring AnalyticNumberTheory.AnalyticTools.integer_of_constant_cyclotomic_values}
 
 # 周期部分和的离散 Fourier 系数
 %%%

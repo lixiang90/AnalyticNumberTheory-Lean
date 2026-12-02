@@ -79,6 +79,10 @@ import AnalyticNumberTheory.DirichletLFunctions.OddPrimitiveValueBound
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterChordProducts
 import AnalyticNumberTheory.DirichletLFunctions.CyclotomicChordQuotients
 import AnalyticNumberTheory.DirichletLFunctions.EvenPrimitiveValueBound
+import AnalyticNumberTheory.DirichletLFunctions.SignedCharacterMoments
+import AnalyticNumberTheory.DirichletLFunctions.TwelfthCharacterValues
+import AnalyticNumberTheory.DirichletLFunctions.EvenCyclotomicUnits
+import AnalyticNumberTheory.DirichletLFunctions.QuadraticUnitTrace
 import VersoManual
 
 open Verso.Genre Manual
@@ -411,6 +415,73 @@ file := "even-quadratic-primitive-value-bound"
 {docstring AnalyticNumberTheory.DirichletLFunctions.character_chord_ratio_log_gap}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.even_real_primitive_value_lower_bound}
+
+# 保留特征符号的一阶矩同余
+%%%
+tag := "signed-congruences-for-first-moments"
+file := "signed-congruences-for-first-moments"
+%%%
+
+设 $`S=\sum_{a\bmod q}\chi(a)a_{\rm rep}`，其中 $`\chi` 取整数值。用单位 $`u` 置换剩余类，直接得到 $`(u\chi(u)-1)S\equiv0\pmod q`。
+
+在模数的奇数部分取 $`u\equiv2`，无论 $`\chi(u)` 的符号如何，该部分都整除 $`3S`。在二的幂处取 $`u\equiv3`，相应的因子为 $`2` 或 $`-4`，从而二的幂整除 $`4S`。合并两式得到 $`q\mid12S`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterResidueMoment_unit_congruence}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.level_dvd_twelve_mul_characterResidueMoment}
+
+# 奇实特征归一化函数值的分母
+%%%
+tag := "twelfth-integrality-of-odd-quadratic-values"
+file := "twelfth-integrality-of-odd-quadratic-values"
+%%%
+
+对于任一奇实原始特征，归一化函数值 $`12\sqrt q\,L(1,\chi)/\pi` 是正整数。一阶矩的同余给出整性，Gauss 和的模长与 $`L(1,\chi)>0` 给出正性。因此
+$$`L(1,\chi)\ge\frac{\pi}{12\sqrt q},\qquad
+  1-\beta\ge\frac{\pi}{864\sqrt q\,\log^2(q+2)}`
+对每个实零点 $`\beta` 成立。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_twelfth_quantization}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_twelfth_lower_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_twelfth_zero_gap}
+
+# 偶实特征的正分圆单位
+%%%
+tag := "positive-cyclotomic-units-of-even-characters"
+file := "positive-cyclotomic-units-of-even-characters"
+%%%
+
+当 $`q>2` 时，模 $`q` 的每个单位与其相反数不同。若两个相反指数对应共轭因子，把单位两两配对，即知全乘积是一个绝对值的平方。
+
+偶实特征在 $`a` 和 $`-a` 处符号相同。于是弦的等比多项式在所选符号类上的乘积本身已经非负，可以直接表示 $`R=C_+/C_-` 及其倒数，保留了开平方以前的算术信息。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.unit_product_eq_norm_of_conjugation}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_polynomial_even_chord_ratio}
+
+# 整数迹与偶实特征的精确下界
+%%%
+tag := "integer-trace-and-quadratic-value-bound"
+file := "integer-trace-and-quadratic-value-bound"
+%%%
+
+取符号为负的单位 $`v`。把表示弦长比的多项式 $`P(X)` 与 $`P(X^{v_{\rm rep}})` 相加，在全部原始单位根上都得到 $`R+R^{-1}`，因此该数是整数。原始性与 $`L(1,\chi)>0` 排除了 $`R=1`，故这个整数至少为三。
+
+解不等式 $`R+R^{-1}\ge3` 得到 $`\max(R,R^{-1})\ge(3+\sqrt5)/2`。由此，每个非主偶实原始特征满足
+$$`L(1,\chi)\ge\frac{\log((3+\sqrt5)/2)}{\sqrt q}.`
+模五的二次特征取到等号。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.even_chord_ratio_integral_trace}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.even_primitive_chord_trace_ge_three}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.log_golden_ratio_sq_le_abs_log}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.even_real_primitive_golden_value_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.legendre_five_attains_even_value_bound}
 
 # 素数模二次特征的具体 L 值
 %%%

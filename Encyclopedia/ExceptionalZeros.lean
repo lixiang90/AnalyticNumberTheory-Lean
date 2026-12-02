@@ -20,6 +20,7 @@ import AnalyticNumberTheory.DirichletLFunctions.ExceptionalConductorLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.RealZeroValueBound
 import AnalyticNumberTheory.AnalyticTools.LogarithmicConductorInversion
 import AnalyticNumberTheory.DirichletLFunctions.ArithmeticConductorGap
+import AnalyticNumberTheory.DirichletLFunctions.QuadraticValueConstants
 import VersoManual
 
 open Verso.Genre Manual
@@ -324,6 +325,23 @@ $$`1-\beta\ge\frac1{576\sqrt f\,\log^2(f+2)}.`
 {docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_arithmetic_conductor_gap}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_conductor_arithmetic_lower_bound}
+
+# 二次特征零点间隔中的 π 常数
+%%%
+tag := "pi-bound-for-quadratic-zero-gaps"
+file := "pi-bound-for-quadratic-zero-gaps"
+%%%
+
+奇偶两种取值公式共同给出 $`L(1,\chi)\ge\pi/(12\sqrt f)`，其中 $`\chi` 为导子 $`f` 的非主原始实特征。若它诱导出的任一实特征有正实零点 $`\beta`，则
+$$`1-\beta\ge \frac{\pi}{864\sqrt f\,\log^2(f+2)}.`
+因而当 $`1-\beta\le A/\log X` 且 $`\log X\ge3` 时，有
+$$`f\ge\frac{(\log X)^2}{\max(1,7776A/\pi)^2(\log\log X)^4}.`
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_primitive_value_pi_lower_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_conductor_pi_gap}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_conductor_pi_lower_bound}
 
 # 对其他原特征的复零点
 %%%

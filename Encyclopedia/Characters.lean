@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
+import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -80,6 +81,30 @@ $$`f(\chi)=\prod_{p\mid q} f(\chi_p).`
 {docstring localCharacterEquiv}
 
 {docstring conductor_finset_prod_of_pairwise}
+
+# 用一个特征值判定素数幂模数的本原性
+%%%
+tag := "prime-power-primitivity"
+file := "prime-power-primitivity"
+%%%
+
+{index}[本原特征的判别]设 $`p` 是素数。模 $`p` 的特征本原当且仅当它是非主特征。对于模 $`p^\alpha` 的特征 $`\chi`，当 $`\alpha\ge2` 时只需求一个值
+$$`\chi\ \text{本原}\quad\Longleftrightarrow\quad\chi(1+p^{\alpha-1})\ne1.`
+判据也适用于 $`p=2`。例如模 $`8` 时检查 $`\chi(5)`。配合{ref "prime-power-character-factors"}[素数幂分解]，可以逐个检查任意正模数的局部特征。
+
+{docstring isPrimitive_prime_iff_ne_one}
+
+{docstring isPrimitive_prime_pow_iff_one_add_ne_one}
+
+每个真因子都整除 $`p^{\alpha-1}`，故要判定本原性，只需判断特征能否从上一级模数 $`p^{\alpha-1}` 诱导。对此还有一个更一般的群论解释。设 $`1<d\mid N` 且 $`N\mid d^2`。从模 $`N` 单位群约化到模 $`d` 单位群时，核中每个元素形如 $`1+kd`，而
+$$`(1+d)^k\equiv1+kd\pmod N.`
+因此这个核由 $`1+d` 生成。特征能从模 $`d` 诱导，当且仅当它在这个生成元上取值 $`1`。
+
+{docstring isPrimitive_prime_pow_succ_iff_not_factorsThrough}
+
+{docstring one_add_pow_mod_of_dvd_sq}
+
+{docstring factorsThrough_iff_one_add_eq_one}
 
 # 从特征和到 L 函数的截断误差
 %%%

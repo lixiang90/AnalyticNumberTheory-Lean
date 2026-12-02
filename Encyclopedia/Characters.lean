@@ -10,6 +10,8 @@ import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumCorrelations
+import AnalyticNumberTheory.DirichletLFunctions.CharacterPrefixSpectrum
+import AnalyticNumberTheory.DirichletLFunctions.CharacterSumLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -435,6 +437,40 @@ $$`\sum_{\chi\bmod q}G(\chi,r)\overline{G(\chi,h)}
 {docstring sum_gaussSum_mul_conj_eq_divisors}
 
 {docstring sum_norm_gaussSum_sq}
+
+# 不完全特征和的 Fourier 系数
+%%%
+tag := "character-prefix-spectrum"
+file := "character-prefix-spectrum"
+%%%
+
+设 $`\chi` 是模 $`q\ge2` 的本原特征，$`P(a)=\sum_{0\le n<a}\chi(n)`。特征的离散 Fourier 变换是负频率处的 Gauss 和。将它代入{ref "cyclic-prefix-fourier"}[周期部分和的差分公式]，对于可逆频率 $`k` 得到
+
+$$`|\widehat P(k)|\,|1-e^{2\pi i k/q}|=\sqrt q.`
+
+{docstring dft_character_eq_gaussSum}
+
+{docstring norm_dft_characterPrefix_mul_chord}
+
+在 $`k=1,-1` 处，两条弦的长度都等于 $`2\sin(\pi/q)<2\pi/q`。所以这两个系数的模都严格大于 $`q\sqrt q/(2\pi)`。
+
+{docstring first_frequency_lt_norm_dft_characterPrefix}
+
+# 不完全特征和的最大值下界
+%%%
+tag := "character-sum-lower-bound"
+file := "character-sum-lower-bound"
+%%%
+
+对模 $`q\ge3` 的每个本原特征 $`\chi`，在第一周期内一定有整数 $`1\le N<q` 使
+
+$$`\left|\sum_{n=1}^{N}\chi(n)\right|>\frac{\sqrt q}{\pi\sqrt2}.`
+
+对{ref "character-prefix-spectrum"}[部分和的 Fourier 系数]用有限 Parseval 恒等式 $`\sum_k|\widehat P(k)|^2=q\sum_a|P(a)|^2`。只保留 $`1,-1` 这两个不同频率，就得到左侧严格大于 $`2(q\sqrt q/(2\pi))^2`。如果每个 $`|P(a)|` 都不超过 $`\sqrt q/(\pi\sqrt2)`，右侧就至多为这个数，故至少一个部分和必须越过下界。
+
+{docstring exists_large_characterPrefix}
+
+{docstring exists_large_initial_character_sum}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

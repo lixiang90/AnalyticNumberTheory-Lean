@@ -8,6 +8,7 @@ import AnalyticNumberTheory.ExponentialSums.QuadraticClassPolynomials
 import AnalyticNumberTheory.ExponentialSums.QuadraticCyclotomicDescent
 import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
 import AnalyticNumberTheory.AnalyticTools.FiniteFourierSpecialization
+import AnalyticNumberTheory.AnalyticTools.CyclicPrefixFourier
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -224,6 +225,31 @@ $$`\sum_{k\bmod q,\ (k,q)=1}\zeta^k
 {docstring sum_unit_powers_of_primitiveRoot}
 
 {docstring sum_unit_powers_of_order_dvd}
+
+# 周期部分和的离散 Fourier 系数
+%%%
+tag := "cyclic-prefix-fourier"
+file := "cyclic-prefix-fourier"
+%%%
+
+设 $`f` 定义在 $`\mathbb Z/q\mathbb Z` 上，一个周期的和为零。对剩余类 $`a` 取最小非负代表 $`a_0`，记 $`P(a)=\sum_{0\le n<a_0}f(n)`。从 $`a` 走到下一项有 $`P(a+1)-P(a)=f(a)`。在周期末端，这个等式正好使用整周期和为零的条件。
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclicPrefix}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclicPrefix_add_one}
+
+写 $`e_q(k)=e^{2\pi ik/q}`，采用 $`\widehat f(k)=\sum_a f(a)e_q(-ak)` 的约定。平移一个位置会使 Fourier 系数乘上 $`e_q(k)`。因此
+
+$$`(e_q(k)-1)\widehat P(k)=\widehat f(k),\qquad
+\widehat P(k)=\frac{\widehat f(k)}{e_q(k)-1}\quad(k\ne0).`
+
+频率零的等式只给出 $`\widehat f(0)=0`。要确定 $`P` 的平均值，还需使用它的起始值。
+
+{docstring AnalyticNumberTheory.AnalyticTools.dft_translate_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.dft_cyclicPrefix_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.dft_cyclicPrefix_of_ne_zero}
 
 # 二次剩余类的分圆因子
 %%%

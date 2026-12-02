@@ -4,6 +4,7 @@ import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
 import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
 import AnalyticNumberTheory.ExponentialSums.QuadraticClassPolynomials
+import AnalyticNumberTheory.ExponentialSums.QuadraticCyclotomicDescent
 import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
 import AnalyticNumberTheory.AnalyticTools.FiniteFourierSpecialization
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
@@ -229,6 +230,26 @@ $$`F_\varepsilon=\prod_{(\frac ap)=\varepsilon}\bigl(X[0]-[a]\bigr).`
 用{ref "finite-fourier-specialization"}[加法特征求值]把 $`[a]` 送到 $`\zeta^{ua}`，即可从同一组整系数恢复两个分圆因子。两组单位根之和正是{ref "quadratic-gaussian-periods"}[二次高斯周期]。
 
 {docstring quadraticClassPolynomial_eq_sum_coeff}
+
+# 二次分圆因子的整系数表示
+%%%
+tag := "quadratic-cyclotomic-descent"
+file := "quadratic-cyclotomic-descent"
+%%%
+
+设素数 $`p\equiv1\pmod4`，$`P_R` 和 $`P_N` 是指数分别取遍二次剩余和非剩余的{ref "quadratic-class-polynomials"}[分圆因子]。存在整系数多项式 $`Y,Z\in\mathbb Z[X]`，使
+
+$$`2P_R=Y-\sqrt p\,Z,\qquad 2P_N=Y+\sqrt p\,Z.`
+
+这里的整系数可以从群代数中直接读出。把剩余类因子提升后，指数零、剩余、非剩余的系数分别记为 $`a,b,d`。取单位根值便给出 $`P_R=a+b\eta_R+d\eta_N`，乘以一个非平方数交换两周期，故 $`P_N=a+b\eta_N+d\eta_R`。代入{ref "quadratic-gaussian-periods"}[高斯周期的值]，就可取 $`Y=2a-b-d` 和 $`Z=d-b`。
+
+{docstring sum_mul_legendreClass}
+
+{docstring quadraticClassPolynomial_eq_periods}
+
+{docstring exists_int_quadraticClassPolynomials}
+
+例如，$`p=5` 时，$`Y=2X^2+X+2`，$`Z=X`。两个分圆因子的和为 $`Y`，而它们的差只在一次项上出现 $`\sqrt5`。
 
 # 单位根的弦长乘积
 %%%

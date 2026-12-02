@@ -31,6 +31,7 @@ import AnalyticNumberTheory.PrimeDistribution.LeastPrime
 import AnalyticNumberTheory.PrimeDistribution.LeastPrimeSubexponential
 import AnalyticNumberTheory.PrimeDistribution.ReciprocalTotient
 import AnalyticNumberTheory.PrimeDistribution.PrimeHarmonicIntervals
+import AnalyticNumberTheory.PrimeDistribution.PrimeDivisorLogWeights
 import VersoManual
 
 open Verso.Genre Manual
@@ -83,6 +84,20 @@ $$`H(y,x)\le \log a+
 取 $`a=\sqrt e`，首项恰好是一半。只要 $`\log y-(\log x)/\sqrt e` 超过误差常数，区间内素数倒数之和就严格小于一半。
 
 {docstring prime_harmonic_interval_le_log_tangent}
+
+# 模数的素因子对数权
+%%%
+tag := "logarithmic-weights-of-prime-divisors"
+file := "logarithmic-weights-of-prime-divisors"
+%%%
+
+只对整除 $`q` 的素数求和时，倒数权使总量降到双对数。将素数按 $`p\le X=\log(q+2)` 和 $`p>X` 分开。小素数的 $`\sum(\log p)/p` 由 Mertens 第一定理控制，大素数的和至多为 $`(\log q)/X`，因为 $`\prod_{p\mid q}p\le q`。于是 $`\sum_{p\mid q}\log p/(p-1)\le2\log\log(q+2)+O(1)`，其中余项给出了具体常数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_log_primeFactors_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_log_div_primeFactors_le_loglog}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_log_div_prime_sub_one_le_loglog}
 
 # 欧拉函数的倒数与 Mertens 乘积
 %%%

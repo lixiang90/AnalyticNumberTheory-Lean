@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.DirichletLFunctions.EffectiveRealZero
 import AnalyticNumberTheory.DirichletLFunctions.RealZeroRepulsion
+import AnalyticNumberTheory.DirichletLFunctions.StechkinConductorTransfer
 import AnalyticNumberTheory.DirichletLFunctions.StechkinLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.ArchimedeanRealPart
 import AnalyticNumberTheory.DirichletLFunctions.StechkinZeroSum
@@ -88,6 +89,20 @@ $$`-\Re\frac{L'}L(s,\chi)\le\alpha\log(q(|t|+2))-\sum_\rho w_\rho\Re\frac1{s-\rh
 {docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_neg_re_logDeriv_primitive}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_neg_re_logDeriv_primitive_no_zeros}
+
+# 一般特征的 Stechkin 导子界
+%%%
+tag := "stechkin-logarithmic-derivative-at-any-level"
+file := "stechkin-logarithmic-derivative-at-any-level"
+%%%
+
+设非主特征 $`\chi` 的模数为 $`q`，导子为 $`f`。开临界带中的零点位置和重数都与诱导它的原特征相同，故 Stechkin 估计中的指定零点可以逐个传递。对于 $`\sigma>1`，
+$$`-\Re\frac{L'}L(s,\chi)\le\alpha\log(f(|t|+2))-\sum_\rho w_\rho\Re\frac1{s-\rho}+4\sum_\rho w_\rho+2\log\log(q+2)+O(1).`
+模数只在双对数误差中出现，主项保留实际导子。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.criticalStripZerosL_eq_primitiveCharacter}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_neg_re_logDeriv_conductor}
 
 # 对其他原特征的复零点
 %%%

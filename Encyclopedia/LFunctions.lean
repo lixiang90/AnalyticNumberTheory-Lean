@@ -33,6 +33,7 @@ import AnalyticNumberTheory.DirichletLFunctions.LocalCharacterZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.OrdinaryLocalZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.SymmetricGoodOrdinates
 import AnalyticNumberTheory.DirichletLFunctions.CharacterLogExpansion
+import AnalyticNumberTheory.DirichletLFunctions.ConductorEulerDerivative
 import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroIntervals
 import AnalyticNumberTheory.DirichletLFunctions.CharacterArgumentCount
 import AnalyticNumberTheory.DirichletLFunctions.CharacterCompletedLogarithm
@@ -1223,6 +1224,22 @@ $$`N_\chi(T+H)-N_\chi(T)\ge \frac{H}{4\pi}\log(fT).`
 {docstring AnalyticNumberTheory.DirichletLFunctions.zeroCountL_interval_lower}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exists_zero_in_uniform_height_interval}
+
+# 升模对数导数的双对数误差
+%%%
+tag := "imprimitive-logarithmic-derivative-cost"
+file := "imprimitive-logarithmic-derivative-cost"
+%%%
+
+若模 $`q` 的特征 $`\chi` 由 $`\chi^*` 诱导，则在 $`\Re s\ge1`，每个删去的欧拉因子对对数导数的贡献至多为 $`\log p/(p-1)`。在两个对数导数均有定义的点，
+$$`\left|\frac{L'}L(s,\chi)-\frac{L'}L(s,\chi^*)\right|\le\sum_{p\mid q}\frac{\log p}{p-1}\le2\log\log(q+2)+O(1).`
+这里的余项由 Mertens 第一定理的显式界给出，且与高度无关。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_levelEuler_log_term_le}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_sub_primitive_le_localEuler}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_sub_primitive_le_loglog}
 
 # 按导子计数零点
 %%%

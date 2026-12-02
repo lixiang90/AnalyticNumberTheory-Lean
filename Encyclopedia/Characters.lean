@@ -13,6 +13,7 @@ import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterConvolution
+import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
@@ -445,6 +446,36 @@ $$`A_\chi(x)=\sum_{d\le U}\frac{\chi(d)}{\sqrt d}W(x/d)+\sum_{m\le U}\frac{T(x/m
 {docstring log_sqrt_le_rootWeightedZetaMul}
 
 {docstring tendsto_rootWeightedZetaMul_re}
+
+# 特征卷积的主项与正性
+%%%
+tag := "square-root-character-mean"
+file := "square-root-character-mean"
+%%%
+
+沿用{ref "square-root-character-convolution"}[平方根权卷积]的记号。若 $`\chi` 是模 $`q\ge2` 的非主特征，则对每个 $`x\ge1` 有
+
+$$`\left|A_\chi(x)-2\sqrt x\,L(1,\chi)\right|\le 1+4\sqrt q\log q\,(|C|+4),\qquad C=\lim_{y\to\infty}\bigl(W(y)-2\sqrt y\bigr).`
+
+{docstring norm_rootWeightedZetaMul_sub_main_le}
+
+为什么误差能有界？写 $`U=\sqrt x`。在双曲线分拆的第一项中取 $`W(x/d)=2\sqrt{x/d}+C+E(x/d)`，其中 $`|E(y)|\le1/\sqrt y`。误差乘以 $`1/\sqrt d` 后，每项至多 $`1/\sqrt x`，一共至多有 $`U` 项。常数项是 $`C\,T(U)`，由特征和的抵消控制。
+
+{docstring norm_partialSum_reciprocalRoot_sub_le}
+
+{docstring norm_partialSum_char_root_le}
+
+主项含有 $`\sum_{d\le U}\chi(d)/d`。将它补到 $`L(1,\chi)` 时的余项为 $`O_q(1/U)`。同时，第二个双曲线和中的 $`T(x/m)-T(U)` 一致地为 $`O_q(1/\sqrt U)`，与 $`W(U)\le2\sqrt U` 配合，也只产生有界误差。
+
+{docstring norm_LFunction_one_sub_harmonic_le}
+
+{docstring norm_partialSum_char_root_sub_le}
+
+{docstring rootWeightedZetaMul_sub_main_isBigO}
+
+对实非主特征，平方项给出的下界 $`\log\sqrt x` 趋于无穷。如果主项的实部系数非正，整个和的实部就会有上界。于是 $`\Re L(1,\chi)>0`。
+
+{docstring re_LFunction_one_pos_of_rootWeighted}
 
 # 非主特征的临界线 Perron 反演
 %%%

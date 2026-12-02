@@ -3,6 +3,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveRootRepresentatives
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveRootCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
@@ -481,6 +482,27 @@ file := "primitive-root-representatives"
 {docstring leastPrimitiveRoot_spec}
 
 {docstring not_isPrimitiveRoot_of_lt_leastPrimitiveRoot}
+
+# 特征在全部原根上的和
+%%%
+tag := "primitive-root-character-sums"
+file := "primitive-root-character-sums"
+%%%
+
+取模素数 $`p` 的一个原根 $`g`。由于每个单位都是 $`g` 的幂，$`\chi(g)` 唯一确定整个特征。在群同态 $`\chi\mapsto\chi(g)` 下，特征的阶保持不变，因而 $`d=\operatorname{ord}(\chi)` 整除 $`p-1`。
+
+{docstring orderOf_character_at_primitiveRoot}
+
+{docstring orderOf_character_dvd_prime_sub_one}
+
+所有原根可写为 $`g^k`，其中 $`k` 遍历模 $`p-1` 的单位。于是 $`\sum\chi(g^k)` 是本原 $`d` 次单位根 $`\chi(g)` 的{ref "primitive-root-power-sums"}[单位指数幂和]，得到
+
+$$`\sum_{a\bmod p,\ a\ {\rm primitive}}\chi(a)
+     =\varphi(p-1)\frac{\mu(d)}{\varphi(d)}.`
+
+主特征对应 $`d=1`，此时右边就是{ref "primitive-root-representatives"}[原根总数]。若 $`d` 含有平方素因子，该特征在全部原根上的和为零。
+
+{docstring sum_character_primitiveRootReps}
 
 # 最小二次非剩余
 %%%

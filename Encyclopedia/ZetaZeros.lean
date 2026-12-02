@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.PrimeDistribution.SelbergLocalLogarithm
 import AnalyticNumberTheory.PrimeDistribution.SelectedZetaOrdinates
+import AnalyticNumberTheory.PrimeDistribution.SelbergSelectedLogDerivative
 import AnalyticNumberTheory.PrimeDistribution.LittlewoodArgument
 import AnalyticNumberTheory.PrimeDistribution.SelbergLocalExpansion
 import AnalyticNumberTheory.PrimeDistribution.SelbergZeroWindows
@@ -279,6 +280,19 @@ $$`\sum_{|\gamma-T|<2d}-\log\!\left(\frac{|t-\gamma|}{4d}\right)\le 8N+1.`
 {docstring AnalyticNumberTheory.PrimeDistribution.norm_horizontalLogZeta_le_logarithmic_distances}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.exists_ordinate_horizontalLogZeta_le_of_cutoff}
+
+
+还可以要求同一个 $`t` 对整段 $`\tfrac12\le\sigma\le2` 同时满足
+$$`\left|\frac{\zeta'}{\zeta}(\sigma+it)\right|\le C\log|t|.`
+为此，把大窗口中的零点纵坐标作为{ref "common-ray-pole-sum"}[有限极点和]的参数。该引理选出的 $`t` 使近邻极点和一致为 $`O((N+1)/d)`。按重数有 $`N\ll\log|t|/u` 且 $`d=1/(4u)`，所以这项为 $`O(\log|t|)`。{ref "selberg-local-log-derivative"}[Selberg 对数导数展开]的余项也是这个量级。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_ordinate_logDeriv_logZeta_and_modulus_of_rh}
+
+在此高度，从 $`\sigma` 向右积分到 $`\max(\sigma,\tfrac12+2/u)`，长度至多 $`2/u`，因此对数变化量为 $`O(\log|t|/u)`。参考点处的 Euler 对数已有同阶上界。这样选出的高度同时给出对数估计和模长下界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_ordinate_logDeriv_and_horizontalLogZeta_le_of_cutoff}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.selberg_window_bounds_on_short_interval}
 
 # ζ 对数导数在左半平面的增长
 %%%

@@ -3,6 +3,7 @@ import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
 import AnalyticNumberTheory.ExponentialSums.QuadraticPeriods
+import AnalyticNumberTheory.ExponentialSums.QuadraticClassPolynomials
 import AnalyticNumberTheory.AnalyticTools.CyclotomicChordProducts
 import AnalyticNumberTheory.AnalyticTools.FiniteFourierSpecialization
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
@@ -202,6 +203,32 @@ $$`\widehat F(\psi)=\sum_{g\in G}\varphi(f_g)\psi(g).`
 例如，取 $`R=\mathbb Z[X]`，把 $`\prod_{a\in A}(X[0]-[a])` 按此法求值，就得到 $`\prod_{a\in A}(\varphi(X)-\psi(a))`。这样可以先在整系数环内展开，最后再选取具体的单位根。
 
 {docstring AnalyticNumberTheory.AnalyticTools.finiteFourierEval_prod_sub}
+
+# 二次剩余类的分圆因子
+%%%
+tag := "quadratic-class-polynomials"
+file := "quadratic-class-polynomials"
+%%%
+
+设 $`\zeta=e^{2\pi i/p}`。对二次特征的符号 $`\varepsilon=\pm1`，写 $`P_\varepsilon(X)=\prod_{(\frac ap)=\varepsilon}(X-\zeta^a)`。在代入 $`\zeta` 之前，可在群代数 $`\mathbb Z[X][\mathbb Z/p\mathbb Z]` 中取乘积
+
+$$`F_\varepsilon=\prod_{(\frac ap)=\varepsilon}\bigl(X[0]-[a]\bigr).`
+
+把它写成 $`F_\varepsilon=\sum_a B_a(X)[a]`，每个 $`B_a(X)` 都是整系数多项式。
+
+{docstring quadraticClassPolynomial}
+
+{docstring quadraticClassLift}
+
+乘以单位 $`u` 把指数 $`a` 送到 $`ua`，把符号 $`\varepsilon` 送到 $`(\frac up)\varepsilon`。特别是 $`a,b\ne0` 且符号相同时，$`b/a` 是平方，故 $`B_a=B_b`。所有系数仅按零、剩余、非剩余三类取值。
+
+{docstring coeff_quadraticClassLift_mul}
+
+{docstring coeff_quadraticClassLift_eq_of_sign}
+
+用{ref "finite-fourier-specialization"}[加法特征求值]把 $`[a]` 送到 $`\zeta^{ua}`，即可从同一组整系数恢复两个分圆因子。两组单位根之和正是{ref "quadratic-gaussian-periods"}[二次高斯周期]。
+
+{docstring quadraticClassPolynomial_eq_sum_coeff}
 
 # 单位根的弦长乘积
 %%%

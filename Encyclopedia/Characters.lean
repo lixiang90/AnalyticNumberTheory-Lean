@@ -4,6 +4,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveRootRepresentatives
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveRootCharacterSums
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveRootIndicator
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
@@ -503,6 +504,32 @@ $$`\sum_{a\bmod p,\ a\ {\rm primitive}}\chi(a)
 主特征对应 $`d=1`，此时右边就是{ref "primitive-root-representatives"}[原根总数]。若 $`d` 含有平方素因子，该特征在全部原根上的和为零。
 
 {docstring sum_character_primitiveRootReps}
+
+# 原根的特征指示公式
+%%%
+tag := "primitive-root-character-indicator"
+file := "primitive-root-character-indicator"
+%%%
+
+设 $`m=p-1`。对模 $`p` 的特征按其在单位群上的阶分组，定义
+
+$$`T_p(a)=\sum_{d\mid m}\frac{\mu(d)}{\varphi(d)}
+       \sum_{\operatorname{ord}(\chi)=d}\chi(a).`
+
+在原根上，$`T_p(a)=m/\varphi(m)`。其余剩余类都满足 $`T_p(a)=0`。证明用{ref "primitive-root-character-sums"}[各个特征在原根上的和]计算系数，再用特征正交性还原指示函数。内层的阶是特征在乘法群中的阶。
+
+{docstring primitiveRoot_character_indicator}
+
+{docstring sum_characters_group_by_order}
+
+{docstring primitiveRoot_indicator_by_character_order}
+
+设 $`g(p)` 是最小正原根。将上式从 $`1` 加到 $`g(p)-1`，各点的指示函数都是零，于是得到区间特征和的恒等式
+
+$$`\sum_{d\mid p-1}\frac{\mu(d)}{\varphi(d)}
+       \sum_{\operatorname{ord}(\chi)=d}\sum_{1\le n<g(p)}\chi(n)=0.`
+
+{docstring sum_character_orders_below_leastPrimitiveRoot}
 
 # 最小二次非剩余
 %%%

@@ -22,6 +22,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.OddCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.LeastQuadraticNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueCounts
+import AnalyticNumberTheory.DirichletLFunctions.NonresiduePrimeDivisors
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import VersoManual
@@ -480,6 +481,27 @@ R_p(X)-S_p(X)=\sum_{n\le X}\left(\frac np\right).`
 {docstring legendreCount_discrepancy}
 
 {docstring legendreCount_discrepancy_of_lt}
+
+# 二次非剩余的素因子
+%%%
+tag := "nonresidue-prime-divisors"
+file := "nonresidue-prime-divisors"
+%%%
+
+若一个整数的每个素因子都是模 $`p` 的平方，它们的乘积也是平方。因此每个二次非剩余 $`n` 都至少有一个素因子 $`r` 同样是非剩余。这个结论保留了素因子本身的二次特征。
+
+{docstring exists_nonsquare_prime_dvd}
+
+设 $`Y<N_p`，其中 $`N_p` 是{ref "least-quadratic-nonresidue"}[最小二次非剩余]。当 $`n\le X` 时，上述素因子一定满足 $`Y<r\le X`。在 $`1,\ldots,X` 中，素数 $`r` 共有 $`\lfloor X/r\rfloor` 个倍数。如果一个整数被多个素数计入，把各组的大小直接相加给出上界。记 $`S_p(X)` 为{ref "quadratic-residue-counts"}[非剩余计数]，就有
+
+$$`S_p(X)\le \sum_{Y<r\le X\atop r\ {\rm prime}}\lfloor X/r\rfloor
+             \le X\sum_{Y<r\le X\atop r\ {\rm prime}}\frac1r.`
+
+{docstring nonresidues_subset_roughNumbersUpTo}
+
+{docstring legendreCount_nonresidues_le_sum_div}
+
+{docstring legendreCount_nonresidues_le_prime_harmonic}
 
 # 从特征和到 L 函数的截断误差
 %%%

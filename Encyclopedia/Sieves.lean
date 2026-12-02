@@ -17,6 +17,7 @@ import AnalyticNumberTheory.SieveMethods.LargeSieve
 import AnalyticNumberTheory.SieveMethods.LegendrePrimeCounting
 import AnalyticNumberTheory.SieveMethods.SelbergSieve
 import AnalyticNumberTheory.SieveMethods.ConductorDivisorLargeSieve
+import AnalyticNumberTheory.SieveMethods.InducingIntervalSieve
 import AnalyticNumberTheory.SieveMethods.ReciprocalConductorLargeSieve
 import AnalyticNumberTheory.SieveMethods.SiftedCharacterLargeSieve
 import AnalyticNumberTheory.SieveMethods.PrimeHybridSieve
@@ -111,6 +112,21 @@ $$`\sum_{D<q\le Q}\frac1{\varphi(q)}
 在整数截点 $`D,Q` 上，右侧的 $`2N/D` 可以换为 $`N/D`。对 von Mangoldt 系数使用这一估计，可在 Barban 方差的导子和中保留上截点所带的因子。
 
 {docstring reciprocal_conductor_large_sieve_real}
+
+# 固定模数本原诱导特征的区间大筛
+%%%
+tag := "inducing-interval-large-sieve"
+file := "inducing-interval-large-sieve"
+%%%
+
+令 $`\chi^*` 为诱导模 $`q` 特征 $`\chi` 的本原特征。对任意复系数和任意起点 $`M`，长度 $`N\ge1` 的区间满足
+
+$$`\sum_{\chi\bmod q}\left|\sum_{M<n\le M+N}a_n\chi^*(n)\right|^2
+\le q\left(1+\left\lfloor\frac{N-1}{q}\right\rfloor\right)\sum_{M<n\le M+N}|a_n|^2.`
+
+有限维对偶性把左侧的估计化为一个非负周期权的区间估计。用{ref "periodic-interval-mass"}[完整周期补齐区间]，再用{ref "inducing-character-parseval"}[本原诱导特征的均方恒等式]计算每个周期的总量。尤其当 $`1\le N\le q` 时，系数就是 $`q`。
+
+{docstring inducing_characters_interval_large_sieve}
 
 # 素数支撑的混合大筛
 %%%

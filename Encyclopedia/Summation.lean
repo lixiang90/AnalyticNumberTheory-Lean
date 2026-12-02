@@ -5,6 +5,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
 import AnalyticNumberTheory.AnalyticTools.Summation.LinearPrefixWeights
 import AnalyticNumberTheory.AnalyticTools.Summation.TriangularDifferences
 import AnalyticNumberTheory.AnalyticTools.Summation.Multiples
+import AnalyticNumberTheory.AnalyticTools.Summation.PeriodicIntervals
 import AnalyticNumberTheory.AnalyticTools.ResiduePrefixEnergy
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
@@ -161,6 +162,20 @@ $$`\left|\sum_{n=0}^{r-1}F(n)\right|\le \sqrt r\left(\sum_{a\bmod q}|F(a)|^2\rig
 证明只需在首个区间上使用 Cauchy–Schwarz，再将非负平方和补充至整个周期。
 
 {docstring AnalyticNumberTheory.AnalyticTools.norm_sum_residue_prefix_le_sqrt_energy}
+
+# 非负周期权的区间和
+%%%
+tag := "periodic-interval-mass"
+file := "periodic-interval-mass"
+%%%
+
+设 $`F` 是模 $`q` 的周期权。在任意起点之后取 $`kq` 个连续整数，每个剩余类恰好出现 $`k` 次。这给出任意加法交换幺半群值权的完整周期求和公式。
+
+{docstring sum_Ioc_full_periods}
+
+若 $`F(a)\ge0` 且 $`N\ge1`，可把长度 $`N` 的区间向右补足到 $`kq`，其中 $`k=1+\lfloor(N-1)/q\rfloor=\lceil N/q\rceil`。补入的项均非负，因此区间和至多为一个周期总量的 $`k` 倍。$`N=0` 时左端是空和。
+
+{docstring sum_Ioc_le_full_periods}
 
 # 倒数权部分和的极限与余项
 %%%

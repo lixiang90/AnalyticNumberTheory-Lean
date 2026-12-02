@@ -2,6 +2,7 @@ import AnalyticNumberTheory.DivisorProblems.DivisorExponent
 import AnalyticNumberTheory.DivisorProblems.TruncatedVoronoi
 import AnalyticNumberTheory.DivisorProblems.GaussCircleCubeRoot
 import AnalyticNumberTheory.DivisorProblems.DirichletHyperbola
+import AnalyticNumberTheory.AnalyticTools.CoprimeDivisorPart
 import AnalyticNumberTheory.DivisorProblems.ConvolutionMeanRemainder
 import AnalyticNumberTheory.DivisorProblems.DivisorPowerMeans
 import AnalyticNumberTheory.DivisorProblems.DivisorCubeRoot
@@ -54,6 +55,26 @@ $$`\left|\sum_{n\le x}(f*g)(n)-DLx\right|\le (E+2B+|D|K)\sqrt x.`
 在双曲线 $`dm=x` 的一侧，把 $`g` 的部分和换成 $`Dx/d`，共付出至多 $`E\sqrt x` 的误差。另一侧只出现两个 $`f` 部分和的差，贡献至多 $`2B\sqrt x`。最后把 $`\sum_{d\le\sqrt x}f(d)/d` 补到 $`L`，得到第三项。
 
 {docstring norm_partialSum_convolution_sub_linear_le}
+
+# 与给定整数互素的最大因子
+%%%
+tag := "largest-coprime-divisor"
+file := "largest-coprime-divisor"
+%%%
+
+若 $`q>0`，把 $`q` 的所有与 $`m` 互素的因子取最小公倍数，便得到与 $`m` 互素的最大因子 $`Q`。例如 $`q=72`、$`m=10` 时 $`Q=9`，因子 $`3^2` 被完整保留。
+
+{docstring AnalyticNumberTheory.AnalyticTools.coprimeDivisorPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.coprimeDivisorPart_dvd}
+
+{docstring AnalyticNumberTheory.AnalyticTools.coprimeDivisorPart_coprime}
+
+对每个自然数 $`d`，整除关系 $`d\mid Q` 等价于同时满足 $`d\mid q` 和 $`(d,m)=1`。因此从 $`q` 的因子中筛出与 $`m` 互素的项，恰好得到 $`Q` 的全体因子。
+
+{docstring AnalyticNumberTheory.AnalyticTools.dvd_coprimeDivisorPart_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.divisors_coprimeDivisorPart}
 
 # 除数函数的任意整数阶矩
 %%%

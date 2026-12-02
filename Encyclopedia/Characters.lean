@@ -47,6 +47,9 @@ import AnalyticNumberTheory.DirichletLFunctions.LegendreFirstMoment
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueExcess
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
+import AnalyticNumberTheory.DirichletLFunctions.InducingOrthogonality
+import AnalyticNumberTheory.DirichletLFunctions.InducingParseval
+import AnalyticNumberTheory.DirichletLFunctions.InducingCorrelation
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.OddCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.LeastQuadraticNonresidue
@@ -185,6 +188,66 @@ $$` C_q(a,b)=\sum_{d\mid g}\mu(q/d)\varphi(d).`
 若再指定 $`\chi(-1)=s`，其中 $`s=\pm1`，可用 $`(1+s\chi(-1))/2` 筛选相应的奇偶性，所得相关和为 $`(C_q(a,b)+sC_q(-a,b))/2`。
 
 {docstring primitiveCharacterCorrelation_parity}
+
+# 原模数上本原诱导特征的正交性
+%%%
+tag := "inducing-character-orthogonality"
+file := "inducing-character-orthogonality"
+%%%
+
+给定模 $`q` 的特征 $`\chi`，记其导子为 $`d`，诱导它的本原特征为 $`\chi^*`。对每个 $`a\in\mathbb Z/q\mathbb Z`，先把 $`a` 映到模 $`d`，再取 $`I_\chi(a)=\chi^*(a\bmod d)`。例如模 $`6` 的主特征导子为一，它的本原诱导特征在 $`2` 处取值一。
+
+{docstring inducingValue}
+
+{docstring inducingValue_natCast}
+
+对每个模 $`q` 的单位 $`u`，有 $`I_\chi(ua)=\chi(u)I_\chi(a)`。若 $`\chi\ne\psi`，可取单位使 $`\chi(u)\ne\psi(u)`。乘以 $`u` 只重排一整套剩余类，所以 $`\sum_a I_\chi(a)\overline{I_\psi(a)}=0`。
+
+{docstring inducingValue_unit_mul}
+
+{docstring sum_inducingValue_mul_conj_of_ne}
+
+当两特征相同时，每个模 $`d` 的单位在模 $`q` 的完整周期内出现 $`q/d` 次。于是 $`\sum_a|I_\chi(a)|^2=(q/d)\varphi(d)`。
+
+{docstring sum_inducingValue_mul_conj_self}
+
+# 本原诱导特征线性组合的均方
+%%%
+tag := "inducing-character-parseval"
+file := "inducing-character-parseval"
+%%%
+
+把模 $`q` 的各个特征配上复系数 $`b_\chi`。展开平方后，由{ref "inducing-character-orthogonality"}[完整周期上的正交关系]，两个不同特征之间的交叉项为零。写 $`d_\chi` 为导子，则有
+
+$$`\sum_{x\bmod q}\left|\sum_{\chi\bmod q} b_\chi I_\chi(x)\right|^2
+=\sum_{\chi\bmod q}|b_\chi|^2\,\frac{q}{d_\chi}\varphi(d_\chi).`
+
+{docstring sum_sq_norm_inducingValue_combination}
+
+由于 $`\varphi(d)\le d`，右侧至多为 $`q\sum_\chi |b_\chi|^2`。只在主特征处取非零系数时达到等号，因为它的导子为一。
+
+{docstring sum_sq_norm_inducingValue_combination_le}
+
+# 任意整数处本原诱导特征的相关和
+%%%
+tag := "inducing-character-correlation"
+file := "inducing-character-correlation"
+%%%
+
+固定模数 $`q`，在两个整数处取本原诱导特征的乘积，并对模 $`q` 的全部特征求和。将特征按导子 $`d\mid q` 分组，每组恰是{ref "primitive-character-orthogonality"}[本原特征的相关和]。
+
+{docstring primitiveCharacter_int_of_isPrimitive}
+
+{docstring inducing_correlation_eq_sum_divisors}
+
+对于自然数 $`m,n`，一组有贡献要求导子与 $`mn` 互素。取 $`Q` 为{ref "largest-coprime-divisor"}[与 $`mn` 互素的最大因子]，保留下来的导子就是 $`Q` 的所有因子。重新用模 $`Q` 的完整正交关系，得到
+
+$$`\sum_{\chi\bmod q}\chi^*(m)\overline{\chi^*(n)}
+=\begin{cases}\varphi(Q),& m\equiv n\pmod Q,\\0,&m\not\equiv n\pmod Q.\end{cases}`
+
+例如 $`q=12`、$`m=2,n=8` 时 $`Q=3`，而 $`2\equiv8\pmod3`，故相关和为二。这个公式也包含零自变量，此时 $`Q=1`，只有导子为一的特征有贡献。
+
+{docstring inducing_correlation_eq}
 
 # 用一个特征值判定素数幂模数的本原性
 %%%

@@ -12,6 +12,8 @@ import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumCorrelations
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPrefixSpectrum
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSumLowerBound
+import AnalyticNumberTheory.DirichletLFunctions.CharacterStepMean
+import AnalyticNumberTheory.DirichletLFunctions.CharacterStepParity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
@@ -471,6 +473,50 @@ $$`\left|\sum_{n=1}^{N}\chi(n)\right|>\frac{\sqrt q}{\pi\sqrt2}.`
 {docstring exists_large_characterPrefix}
 
 {docstring exists_large_initial_character_sum}
+
+# 特征部分和的周期阶梯函数
+%%%
+tag := "character-step-mean"
+file := "character-step-mean"
+%%%
+
+在 $`0\le y<1` 令 $`F_\chi(y)=\sum_{1\le n\le qy}\chi(n)`，再按周期一延拓。在第 $`a` 个网格点 $`a/q`，函数取已经计入 $`\chi(a)` 的值，并将这个值保持到下一个网格点之前。
+
+{docstring characterSummatoryStep}
+
+{docstring characterSummatoryStep_periodic}
+
+{docstring characterSummatoryStep_on_cell}
+
+记 $`A(\chi)=\int_0^1 F_\chi(y)\,dy`。按{ref "periodic-step-mean"}[阶梯函数的网格积分]，它等于 $`q` 个网格值的算术平均。对非主特征，整周期和为零。应用{ref "cumulative-first-moment"}[部分和与一次矩的恒等式]得到
+
+$$`A(\chi)=-\frac1q\sum_{a=0}^{q-1}a\chi(a).`
+
+{docstring characterPrefixMean}
+
+{docstring characterPrefixMean_eq_grid}
+
+{docstring characterPrefixMean_eq_neg_first_moment}
+
+# 特征奇偶性与部分和的平均值
+%%%
+tag := "character-step-parity"
+file := "character-step-parity"
+%%%
+
+设 $`\chi` 是模 $`q` 的非主偶特征。在一次矩 $`\sum a\chi(a)` 中同时用 $`q-a` 替换 $`a`，所得的和等于原来的一次矩取负，因为 $`\sum\chi(a)=0`。所以一次矩为零，{ref "character-step-mean"}[阶梯函数的平均值] $`A(\chi)` 也为零。
+
+{docstring characterResidueMoment_eq_zero_of_even}
+
+{docstring characterPrefixMean_eq_zero_of_even}
+
+若 $`\chi` 是奇的本原特征，则 $`\chi^{-1}=\overline{\chi}`。把奇特征在一处的 $`L` 值公式用于 $`\chi^{-1}`，得到
+
+$$`A(\chi)=\frac{\tau(\chi)}{\pi i}\,L(1,\chi^{-1}).`
+
+例如模 $`4` 的非主特征在一个周期中的阶梯高度依次为 $`0,1,1,0`，因而 $`A(\chi)=1/2`。
+
+{docstring characterPrefixMean_eq_gauss_mul_LFunction_of_odd}
 
 # 奇模本原特征的 Pólya–Vinogradov 界
 %%%

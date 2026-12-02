@@ -1,6 +1,8 @@
 import AnalyticNumberTheory.AnalyticTools.Summation.Abel
 import AnalyticNumberTheory.AnalyticTools.Summation.ReciprocalMean
 import AnalyticNumberTheory.AnalyticTools.Summation.MidpointHarmonic
+import AnalyticNumberTheory.AnalyticTools.Summation.CumulativeMoments
+import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import VersoManual
 
 open Verso.Genre Manual
@@ -20,6 +22,42 @@ file := "abel-summation"
 从 $`1` 积到无穷远，余项产生 Euler 常数 $`\gamma`。截断在 $`x` 处时，调和数与 $`\log x+\gamma` 的距离至多为 $`1/x`。这个误差界对非整数端点同样成立。
 
 {docstring abs_sum_inv_sub_log_sub_gamma_le}
+
+# 所有部分和的和与一次矩
+%%%
+tag := "cumulative-first-moment"
+file := "cumulative-first-moment"
+%%%
+
+给定 $`f(0),\ldots,f(N-1)`，记 $`P(a)=\sum_{n<a}f(n)`。当 $`a` 从零走到 $`N-1`，项 $`f(n)` 被计入 $`N-1-n` 次。因此
+
+$$`\sum_{a<N}P(a)+\sum_{n<N}nf(n)=(N-1)\sum_{n<N}f(n).`
+
+{docstring sum_prefix_add_first_moment}
+
+若整个周期的总和为零，右侧消失。于是{ref "cyclic-prefix-fourier"}[周期部分和]在所有剩余类上的和等于负的一次矩。一次矩的权取各剩余类的最小非负代表。
+
+{docstring sum_cyclicPrefix_eq_neg_first_moment}
+
+# 周期阶梯函数的积分平均
+%%%
+tag := "periodic-step-mean"
+file := "periodic-step-mean"
+%%%
+
+给定模 $`q` 的复值数组 $`F`，令 $`S(y)=F(\lfloor qy\rfloor\bmod q)`。这个函数以一为周期，在每个区间 $`[n/q,(n+1)/q)` 上取值 $`F(n)`，包括负整数 $`n` 对应的区间。
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStep}
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStep_periodic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.residueStep_eq_on_cell}
+
+对连续权函数 $`g`，积分 $`\int_0^1 S(y)g(y)\,dy` 等于各个小区间上 $`g` 的积分乘以对应的数组值，再将结果相加。取 $`g=1`，各段长度都是 $`1/q`，因此 $`\int_0^1 S=q^{-1}\sum_{a\bmod q}F(a)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_residueStep_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_residueStep}
 
 # 倒数权部分和的极限与余项
 %%%

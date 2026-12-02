@@ -26,6 +26,9 @@ import AnalyticNumberTheory.DirichletLFunctions.DiskZeroCriterion
 import AnalyticNumberTheory.DirichletLFunctions.VinogradovKorobovZeroFree
 import AnalyticNumberTheory.DirichletLFunctions.HybridZeroFreeRegion
 import AnalyticNumberTheory.DirichletLFunctions.ConductorVinogradovRegion
+import AnalyticNumberTheory.DirichletLFunctions.GrowthProfileDisks
+import AnalyticNumberTheory.DirichletLFunctions.GrowthZeroFreeAtHeight
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthZeroFreeRegion
 import VersoManual
 
 open Verso.Genre Manual
@@ -413,6 +416,42 @@ $$`\sigma\ge 1-\frac{c}{\log f+(\log (|t|+10))^{2/3}(\log\log (|t|+10))^{1/3}}.`
 把宽度限制在 $`1/2` 以内后，增删欧拉因子保留零点及解析重数。区域内唯一可能的例外仍是一个简单实零点。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.conductor_vinogradovKorobov_zero_free_region}
+
+# 由原始特征的增长控制两个圆周
+%%%
+tag := "landau-disks-from-primitive-growth"
+file := "landau-disks-from-primitive-growth"
+%%%
+
+记 $`F=\varphi(q,2T+1)`、$`w=\theta(q,2T+1)`、$`D=F/w+\log(2q)`。当 $`T\ge4` 且 $`F` 足够大时，取半径 $`w/4` 和圆心实部 $`1+1/(6400D)`。在 $`T\le|y|\le2T` 的每个圆上，用圆心值归一化后的函数满足
+$$`\log\left|L(z,\chi)/L(1+1/(6400D)+iy,\chi)\right|\le8(F+w\log(2q)).`
+即便 $`\chi^2` 的导子小于 $`\chi` 的导子，同一个界仍可用于二倍高度。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_disks_of_primitive_strip_growth}
+
+# 一般增长条件下的高处无零宽度
+%%%
+tag := "high-zero-free-region-from-primitive-growth"
+file := "high-zero-free-region-from-primitive-growth"
+%%%
+
+对每组满足增长条件的 $`\varphi,\theta`，存在对全部模数一致的起始高度 $`T_0`。当 $`|t|\ge T_0` 时，令 $`D=\varphi(q,2|t|+1)/\theta(q,2|t|+1)+\log(2q)`，则 $`\sigma\ge1-1/(64000D)` 蕴含 $`L(\sigma+it,\chi)\ne0`。这里给出一个可用的绝对分子，增长估计中的隐含常数进入 $`T_0`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.high_zero_free_of_primitive_strip_growth}
+
+# 从一般增长估计推出全高度无零区
+%%%
+tag := "zero-free-region-from-primitive-strip-growth"
+file := "zero-free-region-from-primitive-strip-growth"
+%%%
+
+若原始特征满足变宽竖带中的增长条件，则对所有模 $`q` 的特征都存在同一个 $`c>0`，使
+$$`\sigma\ge1-c\left(\frac{\varphi(q,2|t|+1)}{\theta(q,2|t|+1)}+\log(2q)\right)^{-1}`
+内的零点只能是非主实特征的简单实零点，对每个特征至多有一个。低高度的证明只用到分母至少为 $`\log(2q)`，因而同一拼接定理也适用于其他高处无零区。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zero_free_region_of_high_ordinate_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.zero_free_region_of_primitive_strip_growth}
 
 # 对其他原特征的复零点
 %%%

@@ -85,6 +85,8 @@ import AnalyticNumberTheory.DirichletLFunctions.EvenCyclotomicUnits
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticUnitTrace
 import AnalyticNumberTheory.DirichletLFunctions.VinogradovDiskGrowth
 import AnalyticNumberTheory.DirichletLFunctions.HybridVinogradovDisks
+import AnalyticNumberTheory.DirichletLFunctions.NearOneEulerFactors
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthHypotheses
 import VersoManual
 
 open Verso.Genre Manual
@@ -1474,6 +1476,34 @@ $$`D_q(T)=\log q+(\log T)^{2/3}(\log\log T)^{1/3},\qquad r=(\log\log T/\log T)^{
 {docstring AnalyticNumberTheory.DirichletLFunctions.dirichletVinogradovDenom}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_vinogradov_hybrid_disks}
+
+# 近一竖带中提升模数的代价
+%%%
+tag := "missing-euler-factors-near-one"
+file := "missing-euler-factors-near-one"
+%%%
+
+设 $`d\mid q`，把模 $`d` 的特征 $`\chi` 提升到模 $`q`。只要 $`r\ge0`、$`\Re s\ge1-r`，增删的欧拉因子对模长的贡献至多为 $`q^r(1+\log q)`。证明把 $`\prod_{p\mid q}(1+1/p)` 展成平方自由因子的倒数和，再以到 $`q` 为止的调和和控制。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.prod_one_add_inv_primeFactors_le}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_changeLevel_near_one}
+
+# 原始特征在变宽竖带中的增长条件
+%%%
+tag := "primitive-growth-in-variable-strips"
+file := "primitive-growth-in-variable-strips"
+%%%
+
+设 $`\varphi(q,t)>0` 随模数和高度非减，$`0<\theta(q,t)\le1` 随二者非增。假定 $`\varphi(1,t)\to\infty`、$`1/\theta\ll e^\varphi`，且原始特征在 $`1-\theta(q,|t|)\le\sigma\le2`、$`|t|\ge2` 时满足 $`|L(\sigma+it,\chi)|\ll e^{\varphi(q,|t|)}`。用缺失欧拉因子的界即可控制诱导特征。这些条件也适用于在低处有极点的模一主特征。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveStripGrowth}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stripGrowthDenom}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.log_two_level_le_stripGrowthDenom}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_bound_of_primitive_strip_growth}
 
 # 按导子计数零点
 %%%

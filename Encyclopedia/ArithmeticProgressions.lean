@@ -5,6 +5,7 @@ import AnalyticNumberTheory.PrimeDistribution.SiegelWalfisz
 import AnalyticNumberTheory.PrimeDistribution.ProgressionDiscrepancies
 import AnalyticNumberTheory.PrimeDistribution.MertensProgressions
 import AnalyticNumberTheory.PrimeDistribution.CharacterMertens
+import AnalyticNumberTheory.PrimeDistribution.PrimeCharacterSeries
 import VersoManual
 
 open Verso.Genre Manual
@@ -104,6 +105,34 @@ $$`\sum_{p\le x}\frac{\chi(p)}p=\sum_{a\bmod q}\chi(a)A(q,a)+O_{q,\chi}\!\left(\
 {docstring weightedPrimeCharacterSum_inv_sub_isBigO}
 
 {docstring tendsto_weightedPrimeCharacterSum_inv}
+
+# 特征的素数级数在边界上的收敛
+%%%
+tag := "prime-character-series"
+file := "prime-character-series"
+%%%
+
+固定非主特征 $`\chi\bmod q`，并按素数从小到大取部分和。在直线 $`\Re s=1` 的每一点，以下两个级数都收敛：
+
+$$`\sum_p\frac{\chi(p)}{p^s},\qquad \sum_p\frac{\chi(p)\log p}{p^s}.`
+
+在每个简化剩余类中，素数计数和素数对数加权和减去全体素数的相应平均后，都有 $`O_q(x/\log^2x)` 的误差。非主特征消去各类共有的部分，使{ref "ordinary-abel-boundary"}[边界收敛准则]可以同时用于两组系数。
+
+{docstring dirichletPartialSum_primeCharacterCoeff}
+
+{docstring dirichletConvergesAt_primeCharacterCoeff_of_centered}
+
+{docstring dirichletConvergesAt_primeCharacterCoeff}
+
+{docstring dirichletConvergesAt_primeCharacterCoeff_log}
+
+在 $`s=1`，第一个级数等于{ref "character-prime-mertens"}[特征的素数 Mertens 常数]。在整条实射线 $`\sigma\ge1` 上，它还一致收敛。带 $`\log p` 的部分和有一个与截点、$`\sigma` 均无关的界。这来自{ref "dirichlet-closed-sector"}[闭扇形尾和估计]在实射线上取到的因子一。
+
+{docstring dirichletSum_primeCharacterCoeff_one}
+
+{docstring tendstoUniformlyOn_primeCharacterSum_realRay}
+
+{docstring exists_bound_primeCharacterSum_log_realRay}
 
 # Page 定理与例外导子
 %%%

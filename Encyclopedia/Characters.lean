@@ -7,6 +7,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
 import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
+import AnalyticNumberTheory.DirichletLFunctions.JacobiCharacters
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -188,6 +189,32 @@ $$`T_{\min}(\chi)=\operatorname{lcm}\bigl(f,\operatorname{rad}(q)\bigr).`
 {docstring isLeast_character_period_of_squarefree}
 
 {docstring characterPeriod_eq_prod_primePower}
+
+# Jacobi 符号、导子与本原特征
+%%%
+tag := "jacobi-character"
+file := "jacobi-character"
+%%%
+
+{index}[Jacobi 符号的导子]固定正奇数 $`q`。Jacobi 符号 $`\chi_q(a)=\left(\frac{a}{q}\right)` 在模 $`q` 的单位上取 $`\pm1`，在其余剩余类上取 $`0`，因而给出一个实 Dirichlet 特征。若 $`q` 平方自由，它是互不相同的奇素数处 Legendre 特征的乘积。每个因子本原，故乘积也本原。
+
+{docstring jacobiCharacter_int}
+
+{docstring jacobiCharacter_isReal}
+
+{docstring jacobiCharacter_isPrimitive_of_odd_squarefree}
+
+把 $`q` 写成 $`r^2d`，其中 $`d` 平方自由。若 $`(a,q)=1`，则 $`\left(\frac{a}{r}\right)^2=1`，故 $`\chi_q(a)=\chi_d(a)`。将模 $`d` 的特征诱导到模 $`q` 时，其余剩余类上的值都变为零。因此 $`\chi_q` 的导子恰为 $`d`，其本原特征在每个整数 $`a` 处的值都是 $`\left(\frac{a}{d}\right)`。结合{ref "real-primitive-conductors"}[实本原特征的个数]，奇模数上所有实本原特征由平方自由分母的 Jacobi 符号给出。
+
+{docstring conductor_jacobiCharacter_of_sq_mul}
+
+{docstring primitiveCharacter_jacobiCharacter_int}
+
+{docstring real_primitive_odd_iff_jacobiCharacter}
+
+{index}[Jacobi 符号的最小周期]因为 $`d\mid\operatorname{rad}(q)`，{ref "least-character-period"}[最小正周期公式]给出 $`T_{\min}(\chi_q)=\operatorname{rad}(q)`。例如 $`45=3^2\cdot5`，故 $`\left(\frac{\cdot}{45}\right)` 的导子为 $`5`、最小正周期为 $`15`。在 $`a=3` 处，原符号为 $`0`，诱导它的本原特征取 $`\left(\frac{3}{5}\right)=-1`。
+
+{docstring jacobiCharacter_least_period}
 
 # Gauss 和的互素分解与本原性判据
 %%%

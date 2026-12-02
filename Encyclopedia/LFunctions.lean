@@ -22,6 +22,9 @@ import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.LevelEulerZeroOrders
 import AnalyticNumberTheory.DirichletLFunctions.CriticalStripVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.CharacterVerticalOrder
+import AnalyticNumberTheory.DirichletLFunctions.AbsoluteDerivativeEstimates
+import AnalyticNumberTheory.DirichletLFunctions.PolyaHigherDerivatives
+import AnalyticNumberTheory.DirichletLFunctions.PrincipalZeroAtOrigin
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveStripGrowth
 import AnalyticNumberTheory.DirichletLFunctions.LeftVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.ReflectionStripAsymptotic
@@ -478,6 +481,44 @@ Lindelöf 猜想要求临界线上每个正指数都容许。下列等价命题�
 {docstring antitone_primitiveLFunction_verticalOrder}
 
 {docstring primitiveLFunction_lindelof_iff}
+
+# 主特征 L 函数在原点的首项
+%%%
+tag := "principal-character-origin"
+file := "principal-character-origin"
+%%%
+
+设 $`\omega(q)` 表示 $`q` 的不同素因子个数。模 $`q` 主特征的 L 函数在原点的解析阶恰为 $`\omega(q)`，且
+$$`\lim_{s\to0}\frac{L(s,\chi_0)}{s^{\omega(q)}}=-\frac12\prod_{p\mid q}\log p.`
+例如 $`q=6` 时原点是二重零点，二次项系数为 $`-\tfrac12\log2\log3`。当 $`q=1` 时乘积为空，公式给出 $`\zeta(0)=-1/2`。
+
+{docstring analyticOrderAt_principalLFunction_zero}
+
+{docstring tendsto_principalLFunction_div_origin}
+
+# 各阶 L 函数导数的截断误差
+%%%
+tag := "polya-higher-derivative-truncation"
+file := "polya-higher-derivative-truncation"
+%%%
+
+对非主特征和 $`\sigma=\operatorname{Re}s\ge1/2`，用截点 $`M` 处的对数加权多项式近似 $`L^{(k)}(s,\chi)`。令 $`X=M+1`，截断误差至多为
+$$`16e\,k!\sqrt q\log q\,(1+|s|)\,X^{-\sigma}(4+\log X)^k.`
+在半径 $`1/(4+\log X)` 的 Cauchy 圆周上，Pólya–Vinogradov 截断界中的幂最多增大 $`e` 倍。Cauchy 估计给出 $`k!` 和每次求导所需的对数因子。
+
+{docstring norm_iteratedDeriv_LFunction_sub_polynomial_polya}
+
+# 绝对收敛半平面中的导数界
+%%%
+tag := "absolute-character-derivative-estimates"
+file := "absolute-character-derivative-estimates"
+%%%
+
+对任意特征、任意非负整数 $`k` 和 $`\sigma>1`，在 $`s` 处取半径 $`(\sigma-1)/2` 的圆，整条圆周仍在绝对收敛半平面。将 Dirichlet 级数的绝对值界代入 Cauchy 估计，可得
+$$`|L^{(k)}(s,\chi)|\le 2^{k+1}k!\,\frac{\sigma}{(\sigma-1)^{k+1}}.`
+这一估计对模数与虚部一致。
+
+{docstring norm_iteratedDeriv_LFunction_absolute}
 
 # 按导子计数零点
 %%%

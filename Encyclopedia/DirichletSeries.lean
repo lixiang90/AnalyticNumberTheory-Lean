@@ -18,6 +18,7 @@ import AnalyticNumberTheory.DirichletSeries.FrequencyMeanValues
 import AnalyticNumberTheory.DirichletSeries.FrequencyVerticalOrder
 import AnalyticNumberTheory.DirichletSeries.VerticalPowerComparison
 import AnalyticNumberTheory.DirichletSeries.StripOrderConvexity
+import AnalyticNumberTheory.DirichletSeries.PolynomialDerivatives
 import AnalyticNumberTheory.DirichletSeries.EventualLandau
 import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
 import AnalyticNumberTheory.DirichletSeries.BoundarySectors
@@ -492,6 +493,20 @@ $$`F^{(k)}(s)=\sum_{n\ge0}(-\lambda_n)^k a_n e^{-\lambda_n s}.`
 先对有限部分和求导，再用全纯函数序列的局部一致收敛把导数传到极限。每一阶加权部分和都在原来的开半平面内局部一致收敛。
 
 {docstring DirichletFrequency.tendstoLocallyUniformlyOn_weighted_partialSum}
+
+# 有限 Dirichlet 多项式的各阶导数
+%%%
+tag := "finite-polynomial-derivatives"
+file := "finite-polynomial-derivatives"
+%%%
+
+对 $`P(s)=\sum_{n\le M}a_n n^{-s}` 求 $`k` 次导数，第 $`n` 项的系数变为 $`(-\log n)^k a_n`。若 $`|a_n|\le1`，其模可由 $`\log^k(M+1)\sum_{n\le M}n^{-\sigma}` 控制，其中 $`\sigma=\operatorname{Re}s`。
+
+{docstring hasDerivAt_dirichletPoly}
+
+{docstring iteratedDeriv_dirichletPoly}
+
+{docstring norm_iteratedDeriv_dirichletPoly_le}
 
 # 正系数级数的 Landau 奇点定理
 %%%

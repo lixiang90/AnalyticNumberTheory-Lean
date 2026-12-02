@@ -27,6 +27,10 @@ import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeBounds
 import AnalyticNumberTheory.DirichletLFunctions.SubcriticalCharacterGrowth
 import AnalyticNumberTheory.DirichletLFunctions.ReflectedCharacterGrowth
 import AnalyticNumberTheory.DirichletLFunctions.ZeroReciprocalDivergence
+import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroSymmetry
+import AnalyticNumberTheory.DirichletLFunctions.ConductorCompletion
+import AnalyticNumberTheory.DirichletLFunctions.ZeroConvergenceExponent
+import AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration
 import AnalyticNumberTheory.DirichletLFunctions.VerticalOrderLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.OpenStripDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.LogarithmicConvexity
@@ -690,6 +694,84 @@ $`|L(\sigma+it,\chi)|\ll_\sigma q^{(1-\sigma)/2}(|t|+2)^{\min(1/2,1-\sigma)}(\lo
 {docstring AnalyticNumberTheory.DirichletLFunctions.primitiveLFunction_reflection_open_line}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_primitiveLFunction_open_strip_polya}
+
+# 原始特征的规范化 Hadamard 乘积
+%%%
+tag := "normalized-character-hadamard-product"
+file := "normalized-character-hadamard-product"
+%%%
+
+对模 $`q\ge2` 的原始特征，记 $`F(s)=\Gamma_{\mathbb R}(s+\kappa)L(s,\chi)`，其中 $`\kappa` 为奇偶指数。按解析重数列出它的全部非平凡零点 $`\rho_n`。每个有界圆盘只含有限项，且对任意 $`p>1`，$`\sum_n|\rho_n|^{-p}` 收敛。
+
+零点有无穷多个，Hadamard 分解给出
+$`F(s)=F(0)e^{Bs}\prod_n(1-s/\rho_n)e^{s/\rho_n}`，其中 $`B=F'(0)/F(0)`。
+在每个正则非零值处，对数导数等于 $`B+\sum_n s/[\rho_n(s-\rho_n)]`。在 $`s=0` 处，各个求和项恰好为零，这也解释了常数的选取。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.zero_ne_zero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.summable_inv_rpow}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_normalized_primitiveLFunction_hadamard}
+
+# 补全 L 函数的精确整函数阶
+%%%
+tag := "character-zero-convergence-exponent"
+file := "character-zero-convergence-exponent"
+%%%
+
+对任意按重数列出的原始特征零点序列，$`\sum_n|\rho_n|^{-1}` 发散，$`\sum_n|\rho_n|^{-1-\varepsilon}` 在每个 $`\varepsilon>0` 时收敛。因此零点的收敛指数恰为一。
+
+证明发散时，可假设倒数和有限，再按零点的值把相同项合并。这样会给每个高度截断的零点倒数和一个固定上界，与零点计数公式矛盾。整函数的阶至少等于零点的收敛指数，再结合已有的一阶增长上界，得到补全 L 函数的阶恰为一。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.not_summable_inv_norm}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.convergenceExponent_eq_one}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exactOrder_completedLFunction_eq_one}
+
+# 导子归一化的完成函数
+%%%
+tag := "conductor-normalized-completion"
+file := "conductor-normalized-completion"
+%%%
+
+设 $`\kappa\in\{0,1\}` 为奇偶指数，定义
+$`\xi(s,\chi)=q^{(s+\kappa)/2}\Gamma_{\mathbb R}(s+\kappa)L(s,\chi)`。
+对原始特征，函数方程成为
+$`\xi(1-s,\chi)=\varepsilon_\chi\xi(s,\bar\chi)`。在原点取值可得
+$`\xi(0,\chi)=\varepsilon_\chi q^{(1+\kappa)/2}\Gamma_{\mathbb R}(1+\kappa)L(1,\bar\chi)`。
+
+导子因子使对数导数增加 $`(\log q)/2`。相应的 Hadamard 乘积仍由其原点值归一化，指数中的一次项系数现在是 $`\xi'(0,\chi)/\xi(0,\chi)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterXi}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterXi_one_sub}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterXi_star_conj}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterXi_zero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_characterXi}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_characterXi_hadamard}
+
+# 按重数合并与反射零点和
+%%%
+tag := "regrouping-and-reflecting-character-zeros"
+file := "regrouping-and-reflecting-character-zeros"
+%%%
+
+一个零点在枚举中可能出现多次。对于绝对收敛的实或复数级数，可以按零点的值合并各项，给每个互异零点乘上解析重数。这个操作也适用于完备赋范加法群中的求和项。
+
+在竖直临界线两侧，映射 $`\rho\mapsto1-\bar\rho` 保持同一原始特征的零点及其重数，而且是自身的逆。按互异零点求和再作这个代换，即可比较原枚举与其反射枚举的级数值。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.hasSum_distinct}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitiveZeroReflection}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.PrimitiveZeroEnumeration.tsum_reflect}
 
 # 按导子计数零点
 %%%

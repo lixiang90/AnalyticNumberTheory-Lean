@@ -35,7 +35,8 @@ private theorem gamma_ratio_open_line {σ : ℝ} (hσ : σ ∈ Ioo (0:ℝ) 1) (j
   generalize (1+|s.im|)^((1-σ+j)/2-1/2) = V
   have hz := (Real.exp_ne_zero (-(π/4)*|s.im|))
   have hp : (1+|s.im|)^((σ+j)/2-1/2)≠0 := (Real.rpow_pos_of_pos hU _).ne'
-  field_simp [hz,hp,hc.ne'] <;> rfl
+  field_simp [hz,hp,hc.ne']
+  rfl
 
 /-- The modulus of the primitive reflection factor on a fixed interior line is bounded by
 a constant times (q(1+|t|))^(1/2−σ), including t=0 and both parities. -/

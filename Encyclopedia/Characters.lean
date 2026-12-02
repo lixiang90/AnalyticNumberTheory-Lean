@@ -1,3 +1,4 @@
+import AnalyticNumberTheory.DirichletLFunctions.CoprimeCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -20,6 +21,36 @@ $$`\left|\sum_{a<n\le b}\chi(n)\right|\le 4\sqrt q\log q.`
 {docstring polya_vinogradov_Ioc}
 
 这里允许 $`\chi` 由较小模数的特征诱导。排除主特征是必要的：对主特征，每个完整周期的贡献等于 $`\varphi(q)`。
+
+# 互素模数上的 Dirichlet 特征
+%%%
+tag := "coprime-character-factors"
+file := "coprime-character-factors"
+%%%
+
+{index}[Dirichlet 特征的局部分解]模 $`q` 的 Dirichlet 特征是在单位群 $`(\mathbb Z/q\mathbb Z)^\times` 上取值于复数单位圆的群同态，并在非单位剩余类上取零。对所有特征求和能检出同余关系
+$$`\sum_{\chi\bmod q}\chi(a)\overline{\chi(b)}
+=\begin{cases}\varphi(q),&a=b\in(\mathbb Z/q\mathbb Z)^\times,\\0,&\text{其余情形}.\end{cases}`
+
+{docstring sum_chars_mul_conj_eq_general}
+
+取互素的正整数 $`m,n`。模 $`m` 的特征 $`\chi` 和模 $`n` 的特征 $`\psi` 决定模 $`mn` 的特征，其在每个整数 $`a` 上的值为 $`\chi(a)\psi(a)`。每个模 $`mn` 的特征都由唯一的一对局部特征得到。两侧的群乘法相容。
+
+{docstring characterProduct_int}
+
+{docstring coprimeCharacterEquiv}
+
+{docstring existsUnique_coprime_character_factors}
+
+{index}[特征乘积的导子]特征的导子是它能从中诱导出来的最小正模数。设两个特征已提升到同一模数，导子分别为 $`f,g`，乘积的导子为 $`c`。一般有 $`c\mid\operatorname{lcm}(f,g)`。把乘积再乘第二个特征的逆，得 $`f\mid cg`，同理 $`g\mid cf`。所以 $`(f,g)=1` 时有 $`c=fg`。
+
+{docstring conductor_mul_of_coprime}
+
+特别地，模 $`mn` 的乘积特征的导子是两个局部导子的乘积。一个特征称为本原特征，当且仅当导子等于模数。因而在互素分解下，整体本原等价于每个局部因子本原。模 $`1` 的唯一特征也满足这一陈述。
+
+{docstring conductor_characterProduct}
+
+{docstring isPrimitive_characterProduct_iff}
 
 # 从特征和到 L 函数的截断误差
 %%%

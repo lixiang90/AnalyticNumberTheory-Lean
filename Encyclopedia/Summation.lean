@@ -7,6 +7,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.TriangularDifferences
 import AnalyticNumberTheory.AnalyticTools.Summation.Multiples
 import AnalyticNumberTheory.AnalyticTools.Summation.PeriodicIntervals
 import AnalyticNumberTheory.AnalyticTools.Summation.IntegerResidueSeries
+import AnalyticNumberTheory.AnalyticTools.Summation.PowerSumMajorants
 import AnalyticNumberTheory.AnalyticTools.ResiduePrefixEnergy
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
@@ -187,6 +188,22 @@ file := "bilateral-residue-series"
 给定正整数 $`q`，每个整数都唯一写成 $`a+qn`，其中 $`0\le a<q`，$`n\in\mathbb Z`。若各条等差数列上的子级数无条件收敛，就能把它们的和相加，得到原双向级数的和。这个重组定理也适用于取值在拓扑交换加法幺半群中的函数。
 
 {docstring hasSum_int_of_residue_classes}
+
+# 指数接近一的有限幂和
+%%%
+tag := "finite-power-sum-majorants"
+file := "finite-power-sum-majorants"
+%%%
+
+对 $`x\ge1`、$`\sigma\ge0`、$`\sigma\ne1`，递减幂函数的积分给出
+$`\sum_{n\le x}n^{-\sigma}\le 1+(x^{1-\sigma}-1)/(1-\sigma)`。
+当 $`\sigma` 趋于一时，分子分母同时趋于零，商趋于 $`\log x`。
+若估计需要跨过一，可把每一项写成 $`n^{1-\sigma}/n`，得到在所有实指数上都成立的上界
+$`x^{\max(1-\sigma,0)}(1+\log x)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_rpow_neg_le_one_add_power_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_rpow_neg_le_max_power_log}
 
 # 倒数权部分和的极限与余项
 %%%

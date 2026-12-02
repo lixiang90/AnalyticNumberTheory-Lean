@@ -23,6 +23,9 @@ import AnalyticNumberTheory.DirichletLFunctions.LevelEulerZeroOrders
 import AnalyticNumberTheory.DirichletLFunctions.CriticalStripVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.CharacterVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.AbsoluteDerivativeEstimates
+import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeBounds
+import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeNeighborhood
+import AnalyticNumberTheory.DirichletLFunctions.BalancedHigherDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.PolyaHigherDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalZeroAtOrigin
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveStripGrowth
@@ -519,6 +522,56 @@ $$`|L^{(k)}(s,\chi)|\le 2^{k+1}k!\,\frac{\sigma}{(\sigma-1)^{k+1}}.`
 这一估计对模数与虚部一致。
 
 {docstring norm_iteratedDeriv_LFunction_absolute}
+
+# 用特征和选取导数的截断长度
+%%%
+tag := "balanced-derivative-cutoff"
+file := "balanced-derivative-cutoff"
+%%%
+
+取 $`X=M+1\ge\sqrt q\log q\,(1+|s|)`，设 $`\chi` 为非主特征，$`\sigma=\Re s\ge1/2`。Pólya–Vinogradov 估计使尾项至多为常数乘
+$`k!X^{1-\sigma}(4+\log X)^k`。前 $`M` 项的绝对值则由有限幂和控制。
+在 $`\sigma<1` 时保留 $`(X^{1-\sigma}-1)/(1-\sigma)`，便可追踪趋近于一时的增长。跨过 $`\sigma=1` 时，合并后的上界为
+$`(1+16e\,k!)X^{\max(1-\sigma,0)}(4+\log X)^{k+1}`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_balanced}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_balanced_subunit}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_balanced_log}
+
+# 实部接近一时各阶导数的显式常数
+%%%
+tag := "central-logarithmic-derivative-estimate"
+file := "central-logarithmic-derivative-estimate"
+%%%
+
+写 $`Y=q(|t|+2)`，并假设 $`\sigma\ge1-A/\log Y`。
+在 $`1/2\le\sigma\le2` 内选 $`M=\lfloor Y^2\rfloor`。这个长度足以使用特征和界，且
+$`(M+1)^{\max(1-\sigma,0)}\le e^{3A}`。于是 $`|L^{(k)}(s,\chi)|` 的上界为
+$`(1+16e\,k!)e^{3A}[4(1+\log Y)]^{k+1}`。
+在 $`\sigma\ge2`，绝对收敛直接给出与高度和模数都无关的上界 $`2^{k+2}k!`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_log_neighborhood_central}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_re_ge_two}
+
+# 非主特征各阶导数的完整对数区域
+%%%
+tag := "full-logarithmic-derivative-region"
+file := "full-logarithmic-derivative-region"
+%%%
+
+设 $`\chi` 是模 $`q\ge2` 的非主特征，$`s=\sigma+it`，记 $`Y=q(|t|+2)`。给定 $`A\ge0` 和非负整数 $`k`，在整个区域
+$`\sigma\ge1-A/\log Y` 上都有
+$`|L^{(k)}(s,\chi)|\ll_{A,k}(\log Y)^{k+1}`。
+特别地，$`A=0` 包含闭半平面 $`\sigma\ge1`。
+
+如果区域越过 $`\sigma=1/2`，则 $`Y\le e^{2A}`。这使模数只有有限多种，也把 $`s` 限制在一个依赖于 $`A` 的闭圆盘中。非主特征的 L 函数是整函数，每个固定阶数的导数在此圆盘上有共同上界。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.bounded_level_derivative_on_disk}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_log_region}
 
 # 按导子计数零点
 %%%

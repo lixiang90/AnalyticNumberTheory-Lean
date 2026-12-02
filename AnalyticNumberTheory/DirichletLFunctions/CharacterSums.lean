@@ -168,14 +168,12 @@ private theorem sum_Icc_inv_le_one_add_log :
     rw [Finset.sum_Icc_succ_top (by omega : 1 ≤ m + 2)]
     linarith
 
-/-- Cotangent / sine kernel sum bound:
-for `q ≥ 2`, `∑ a ∈ Finset.Ico 1 q, (sin (π * a / q))⁻¹ ≤ 2 * q * log q`. -/
-theorem sum_inv_sin_pi_div_le {q : ℕ} (hq : 2 ≤ q) :
+/-- Reflection around half the modulus bounds the cosecant sum by q times a finite harmonic sum. -/
+theorem sum_inv_sin_pi_div_le_harmonic {q : ℕ} (hq : 2 ≤ q) :
     ∑ a ∈ Finset.Ico 1 q, (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ ≤
-      2 * (q : ℝ) * Real.log (q : ℝ) := by
+      (q : ℝ) * ∑ a ∈ Finset.Icc 1 (q / 2), (a : ℝ)⁻¹ := by
   have hq0 : (0 : ℝ) < q := by positivity
   let m := q / 2
-  have hm_pos : 1 ≤ m := by omega
   have hsplit : Finset.Ico 1 q = Finset.Icc 1 m ∪ Finset.Ioc m (q - 1) := by
     ext a
     simp only [Finset.mem_Ico, Finset.mem_union, Finset.mem_Icc, Finset.mem_Ioc]
@@ -269,6 +267,16 @@ theorem sum_inv_sin_pi_div_le {q : ℕ} (hq : 2 ≤ q) :
             refine Finset.sum_congr rfl fun a _ ↦ ?_
             ring
       _ = (q : ℝ) * ∑ a ∈ Finset.Icc 1 m, (a : ℝ)⁻¹ := (Finset.mul_sum _ _ _).symm
+  exact hsum_combine
+
+/-- Cotangent / sine kernel sum bound:
+for `q ≥ 2`, `∑ a ∈ Finset.Ico 1 q, (sin (π * a / q))⁻¹ ≤ 2 * q * log q`. -/
+theorem sum_inv_sin_pi_div_le {q : ℕ} (hq : 2 ≤ q) :
+    ∑ a ∈ Finset.Ico 1 q, (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ ≤
+      2 * (q : ℝ) * Real.log (q : ℝ) := by
+  have hq0 : (0 : ℝ) < q := by positivity
+  let m := q / 2
+  have hm_pos : 1 ≤ m := by omega
   have hlog_half : 1 + Real.log (m : ℝ) ≤ 2 * Real.log (q : ℝ) := by
     have hm_le : (m : ℝ) ≤ (q : ℝ) / 2 := by
       have : 2 * m ≤ q := by omega
@@ -292,7 +300,7 @@ theorem sum_inv_sin_pi_div_le {q : ℕ} (hq : 2 ≤ q) :
   have hharm := (sum_Icc_inv_le_one_add_log m hm_pos).trans hlog_half
   calc
     ∑ a ∈ Finset.Ico 1 q, (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹
-        ≤ (q : ℝ) * ∑ a ∈ Finset.Icc 1 m, (a : ℝ)⁻¹ := hsum_combine
+        ≤ (q : ℝ) * ∑ a ∈ Finset.Icc 1 m, (a : ℝ)⁻¹ := sum_inv_sin_pi_div_le_harmonic hq
     _ ≤ (q : ℝ) * (2 * Real.log (q : ℝ)) := mul_le_mul_of_nonneg_left hharm hq0.le
     _ = 2 * (q : ℝ) * Real.log (q : ℝ) := by ring
 
@@ -300,15 +308,12 @@ end KernelAndHarmonicBounds
 
 section PolyaVinogradov
 
-/-- **Pólya–Vinogradov inequality for primitive characters**:
-for a primitive Dirichlet character `χ` modulo `q ≥ 2`, and any `M N : ℕ`,
-`‖∑ n ∈ Finset.Ioc M (M + N), χ n‖ ≤ 2 * √q * log q`. -/
-theorem polya_vinogradov_primitive {q : ℕ} (hq : 2 ≤ q) {χ : DirichletCharacter ℂ q}
+/-- Fourier completion bounds a primitive character sum by the sum of geometric kernel majorants. -/
+theorem norm_char_sum_mul_sqrt_le_cosecants {q : ℕ} (hq : 2 ≤ q) {χ : DirichletCharacter ℂ q}
     (hχ : χ.IsPrimitive) (M N : ℕ) :
-    ‖∑ n ∈ Finset.Ioc M (M + N), χ n‖ ≤ 2 * Real.sqrt q * Real.log q := by
+    ‖∑ n ∈ Finset.Ioc M (M+N), χ n‖ * Real.sqrt q ≤
+      ∑ a ∈ Finset.Ico 1 q, (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ := by
   have : NeZero q := ⟨by omega⟩
-  have hq_pos : (0 : ℝ) < q := by positivity
-  have hsqrt_pos : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq_pos
   let G : ℂ := _root_.gaussSum χ⁻¹ ZMod.stdAddChar
   have hG_norm : ‖G‖ = Real.sqrt q := DirichletCharacter.norm_gaussSum_stdAddChar hχ.inv
   have hpoint (n : ℕ) :
@@ -346,31 +351,38 @@ theorem polya_vinogradov_primitive {q : ℕ} (hq : 2 ≤ q) {χ : DirichletChara
     rw [Finset.sum_mul]
     simp_rw [hpoint, Finset.mul_sum]
     exact Finset.sum_comm
-  have hnorm_mul :
-      ‖∑ n ∈ Finset.Ioc M (M + N), χ n‖ * Real.sqrt q ≤
-        2 * (q : ℝ) * Real.log (q : ℝ) := by
-    rw [← hG_norm, ← norm_mul, hsum_eq]
-    calc
-      ‖∑ a ∈ Finset.Ico 1 q, χ⁻¹ (a : ZMod q) *
-          ∑ n ∈ Finset.Ioc M (M + N),
-            Complex.exp (2 * Real.pi * Complex.I * (a : ℂ) * (n : ℂ) / (q : ℂ))‖
-          ≤ ∑ a ∈ Finset.Ico 1 q, ‖χ⁻¹ (a : ZMod q) *
-              ∑ n ∈ Finset.Ioc M (M + N),
-                Complex.exp (2 * Real.pi * Complex.I * (a : ℂ) * (n : ℂ) / (q : ℂ))‖ :=
-            norm_sum_le _ _
-      _ ≤ ∑ a ∈ Finset.Ico 1 q, (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ := by
-            refine Finset.sum_le_sum fun a ha ↦ ?_
-            simp only [Finset.mem_Ico] at ha
-            rw [norm_mul]
-            calc
-              ‖χ⁻¹ (a : ZMod q)‖ *
-                  ‖∑ n ∈ Finset.Ioc M (M + N),
-                    Complex.exp (2 * Real.pi * Complex.I * (a : ℂ) * (n : ℂ) / (q : ℂ))‖
-                  ≤ 1 * (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ :=
-                    mul_le_mul (χ⁻¹.norm_le_one _) (norm_sum_Ioc_cexp_le ha.1 ha.2 M N)
-                      (norm_nonneg _) zero_le_one
-              _ = (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ := one_mul _
-      _ ≤ 2 * (q : ℝ) * Real.log (q : ℝ) := sum_inv_sin_pi_div_le hq
+  rw [← hG_norm, ← norm_mul, hsum_eq]
+  calc
+    ‖∑ a ∈ Finset.Ico 1 q, χ⁻¹ (a : ZMod q) *
+        ∑ n ∈ Finset.Ioc M (M + N),
+          Complex.exp (2 * Real.pi * Complex.I * (a : ℂ) * (n : ℂ) / (q : ℂ))‖
+        ≤ ∑ a ∈ Finset.Ico 1 q, ‖χ⁻¹ (a : ZMod q) *
+            ∑ n ∈ Finset.Ioc M (M + N),
+              Complex.exp (2 * Real.pi * Complex.I * (a : ℂ) * (n : ℂ) / (q : ℂ))‖ :=
+          norm_sum_le _ _
+    _ ≤ ∑ a ∈ Finset.Ico 1 q, (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ := by
+          refine Finset.sum_le_sum fun a ha ↦ ?_
+          simp only [Finset.mem_Ico] at ha
+          rw [norm_mul]
+          calc
+            ‖χ⁻¹ (a : ZMod q)‖ *
+                ‖∑ n ∈ Finset.Ioc M (M + N),
+                  Complex.exp (2 * Real.pi * Complex.I * (a : ℂ) * (n : ℂ) / (q : ℂ))‖
+                ≤ 1 * (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ :=
+                  mul_le_mul (χ⁻¹.norm_le_one _) (norm_sum_Ioc_cexp_le ha.1 ha.2 M N)
+                    (norm_nonneg _) zero_le_one
+            _ = (Real.sin (Real.pi * (a : ℝ) / (q : ℝ)))⁻¹ := one_mul _
+
+/-- **Pólya–Vinogradov inequality for primitive characters**:
+for a primitive Dirichlet character `χ` modulo `q ≥ 2`, and any `M N : ℕ`,
+`‖∑ n ∈ Finset.Ioc M (M + N), χ n‖ ≤ 2 * √q * log q`. -/
+theorem polya_vinogradov_primitive {q : ℕ} (hq : 2 ≤ q) {χ : DirichletCharacter ℂ q}
+    (hχ : χ.IsPrimitive) (M N : ℕ) :
+    ‖∑ n ∈ Finset.Ioc M (M + N), χ n‖ ≤ 2 * Real.sqrt q * Real.log q := by
+  have : NeZero q := ⟨by omega⟩
+  have hq_pos : (0 : ℝ) < q := by positivity
+  have hsqrt_pos : 0 < Real.sqrt q := Real.sqrt_pos.mpr hq_pos
+  have hnorm_mul := (norm_char_sum_mul_sqrt_le_cosecants hq hχ M N).trans (sum_inv_sin_pi_div_le hq)
   rw [← le_div_iff₀ hsqrt_pos] at hnorm_mul
   refine hnorm_mul.trans_eq ?_
   have hq_sq : (q : ℝ) / Real.sqrt q = Real.sqrt q := by

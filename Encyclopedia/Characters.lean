@@ -19,6 +19,7 @@ import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueExcess
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
+import AnalyticNumberTheory.DirichletLFunctions.OddCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import VersoManual
@@ -402,6 +403,28 @@ $$`|G_q(\chi,a)|=\frac{\varphi(q)}{\varphi(d)}\sqrt f.`
 {docstring norm_gaussSum_frequency}
 
 {docstring gaussSum_frequency_ne_zero_iff}
+
+# 奇模本原特征的 Pólya–Vinogradov 界
+%%%
+tag := "odd-primitive-character-sums"
+file := "odd-primitive-character-sums"
+%%%
+
+设 $`q=2m+1\ge 3`，$`\chi` 是模 $`q` 的本原特征。对任意自然数 $`M,N`，都有
+
+$$`\left|\sum_{M<n\le M+N}\chi(n)\right|<\sqrt q\,\log q.`
+
+Fourier 展开中，非零频率 $`a` 的贡献由 $`1/\sin(\pi a/q)` 控制。本原 Gauss 和的模等于 $`\sqrt q`，因而问题归结为估计这些倒数之和。
+
+{docstring norm_char_sum_mul_sqrt_le_cosecants}
+
+把 $`a` 与 $`q-a` 配对，在半区间用 $`\sin(\pi a/q)\ge 2a/q`，得到上界 $`qH_m`。再用{ref "harmonic-midpoint-bound"}[调和和的严格对数界] $`H_m<\log(2m+1)`，就得到系数为一的严格不等式。这个证明对任意区间起点都成立。
+
+{docstring sum_inv_sin_pi_div_le_harmonic}
+
+{docstring sum_inv_sin_pi_div_lt_of_odd}
+
+{docstring polya_vinogradov_primitive_odd}
 
 # 从特征和到 L 函数的截断误差
 %%%

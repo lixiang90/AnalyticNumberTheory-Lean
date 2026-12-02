@@ -1,5 +1,9 @@
 import AnalyticNumberTheory.DirichletLFunctions.EffectiveRealZero
 import AnalyticNumberTheory.DirichletLFunctions.RealZeroRepulsion
+import AnalyticNumberTheory.DirichletLFunctions.TrigonometricLogDerivatives
+import AnalyticNumberTheory.DirichletLFunctions.StechkinIndividualZeros
+import AnalyticNumberTheory.DirichletLFunctions.ComplexZeroInequality
+import AnalyticNumberTheory.DirichletLFunctions.ExplicitComplexZeroFree
 import AnalyticNumberTheory.DirichletLFunctions.StechkinConductorTransfer
 import AnalyticNumberTheory.DirichletLFunctions.StechkinLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.ArchimedeanRealPart
@@ -103,6 +107,63 @@ $$`-\Re\frac{L'}L(s,\chi)\le\alpha\log(f(|t|+2))-\sum_\rho w_\rho\Re\frac1{s-\rh
 {docstring AnalyticNumberTheory.DirichletLFunctions.criticalStripZerosL_eq_primitiveCharacter}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_neg_re_logDeriv_conductor}
+
+# 非负三角多项式与对数导数
+%%%
+tag := "trigonometric-logarithmic-derivatives"
+file := "trigonometric-logarithmic-derivatives"
+%%%
+
+如果 $`P(\theta)=\sum_k a_k\cos(k\theta)` 在单位圆上非负，给欧拉乘积的每一个素数幂项乘以这个权，就得到
+$$`\sum_k a_k\left(-\Re\frac{L'}L(\sigma+ikt,\chi^k)\right)\ge0\qquad(\sigma>1).`
+常数项对应同一模数下的主特征。取 $`P(\theta)=(1+\sqrt2\cos\theta)^2`，由二倍角公式得到权 $`2,\,2\sqrt2,\,1`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.trigonometric_neg_logDeriv_nonneg}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.two_sqrt_eight_one_neg_logDeriv_nonneg}
+
+# 在零点的高度保留一项
+%%%
+tag := "individual-zero-poles"
+file := "individual-zero-poles"
+%%%
+
+设非主特征在 $`\rho=\beta+i\gamma` 处有一个非平凡零点。在 $`s=\sigma+i\gamma`，两点之差是实数，因此从对数导数的上界中恰可扣去 $`1/(\sigma-\beta)`。每个零点的解析重数至少为一，所以这个步骤对重零点同样有效。省略所选零点后，同一个绝对常数给出整个位于 $`\sigma>1` 的半平面的上界。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.one_le_order_LFunction_zero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkin_logDeriv_zero_or_single}
+
+# 非实特征零点的极点不等式
+%%%
+tag := "complex-character-pole-inequality"
+file := "complex-character-pole-inequality"
+%%%
+
+设 $`\chi^2\ne1`，$`L(\beta+i\gamma,\chi)=0` 且 $`0<\beta<1`。令 $`a=2\sqrt2`、$`\alpha=(1-1/\sqrt5)/2`、$`Y=q(|\gamma|+2)`。在 $`1<\sigma\le2` 上有
+$$`\frac a{\sigma-\beta}\le\frac2{\sigma-1}+(a+1)\alpha\log Y+O(1+\log\log(q+2)).`
+三角多项式中的两个非平凡频率分别给出 $`\chi` 和 $`\chi^2`。后者也是非主特征，故两者的导子对数都可乘以 $`\alpha`。隐常数与模数和高度无关。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.complex_character_zero_pole_inequality}
+
+# 非实特征的显式无零区域
+%%%
+tag := "explicit-nonreal-character-zero-free-region"
+file := "explicit-nonreal-character-zero-free-region"
+%%%
+
+令 $`Y=q(|t|+2)`。存在绝对阈值 $`Y_0`，使任一非实特征 $`\chi\bmod q` 在 $`Y\ge Y_0` 时满足
+$$`L(\sigma+it,\chi)\ne0\qquad\left(\sigma\ge1-\frac{67}{1000\log Y}\right).`
+这里 $`67/1000>1/15`，边界也包含在内。阈值同时适用于原特征和诱导特征，既可由增大模数达到，也可由增大高度达到。
+
+在一个假定的零点高度，取测试横坐标 $`1+(7/20)/\log Y`。对充分大的 $`Y`，极点不等式中的双对数误差至多为 $`(\log Y)/1000`。除以 $`\log Y` 后，矛盾来自具体的不等式
+$$`\frac{2\sqrt2}{7/20+67/1000}>\frac2{7/20}+(2\sqrt2+1)\alpha+\frac1{1000}.`
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.loglog_level_le_analytic_conductor}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.stechkinLogCoefficient_le}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.complex_character_explicit_zero_free}
 
 # 对其他原特征的复零点
 %%%

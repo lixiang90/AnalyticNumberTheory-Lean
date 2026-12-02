@@ -14,6 +14,9 @@ import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaExpansion
 import AnalyticNumberTheory.DirichletLFunctions.CharacterAbscissae
 import AnalyticNumberTheory.DirichletLFunctions.CharacterValueAtZero
 import AnalyticNumberTheory.DirichletLFunctions.GeneralizedBernoulliValues
+import AnalyticNumberTheory.DirichletLFunctions.PeriodicUniqueness
+import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaPrimitivity
+import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquationPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -137,6 +140,63 @@ $$`L(-k,\chi)=-\frac{B_{k+1,\chi}}{k+1}\qquad(k=0,1,2,\ldots).`
 {docstring periodicLFunction_neg_nat}
 
 {docstring LFunction_neg_nat_eq_generalizedBernoulli}
+
+# 由 L 函数的取值恢复周期系数
+%%%
+tag := "periodic-lfunction-uniqueness"
+file := "periodic-lfunction-uniqueness"
+%%%
+
+对周期数组 $`f:\mathbb Z/q\mathbb Z\to\mathbb C`，Hurwitz 有限展开给出 $`L(s,cf)=cL(s,f)`。这个等式在解析延拓后同样成立。
+
+{docstring periodicLFunction_const_mul}
+
+若 $`\operatorname{Re}s_j\to+\infty`，而 $`L(s_j,f)=L(s_j,g)` 从某项开始恒成立，则普通 Dirichlet 级数的唯一性给出每个正整数处的系数相等。每个模 $`q` 的剩余类都有正代表元，零类也可取代表元 $`q`，因此 $`f=g`。
+
+{docstring periodic_coefficients_eq_of_LFunction_eq}
+
+# 用周期 ζ 组合判别本原性
+%%%
+tag := "additive-zeta-primitivity"
+file := "additive-zeta-primitivity"
+%%%
+
+设 $`F(s,\alpha)` 是周期 ζ 函数。令 $`L^*(s,\chi)=\sum_{a\bmod q}\chi(a)F(s,a/q)`。在绝对收敛半平面，其第 $`n` 个 Dirichlet 系数是完整的 Gauss 和 $`G(\chi,n)`。有限 Fourier 变换将这一关系延拓至其他点。
+
+{docstring characterAdditiveZeta}
+
+{docstring characterAdditiveZeta_eq_gaussLFunction}
+
+若 $`\chi` 本原，则 $`G(\chi,n)=\tau(\chi)\bar\chi(n)`，从而 $`L^*(s,\chi)=\tau(\chi)L(s,\bar\chi)`。反过来，只要后一等式沿某列 $`\operatorname{Re}s_j\to+\infty` 最终成立，{ref "periodic-lfunction-uniqueness"}[周期系数唯一性]便给出各频率的 Gauss 和恒等式，由此判定 $`\chi` 本原。
+
+{docstring characterAdditiveZeta_of_isPrimitive}
+
+{docstring characterAdditiveZeta_eventually_eq_iff_isPrimitive}
+
+# 经典函数方程如何刻画本原特征
+%%%
+tag := "functional-equation-primitivity"
+file := "functional-equation-primitivity"
+%%%
+
+令 $`C_\chi(s)` 表示反射公式中的 Gamma 因子与奇偶因子之积，
+$$`C_\chi(s)=q^{s-1}(2\pi)^{-s}\Gamma(s)
+\left(e^{-\pi i s/2}+\chi(-1)e^{\pi i s/2}\right).`
+对任意模数的特征，Hurwitz 函数方程先给出 $`L(1-s,\chi)=C_\chi(s)L^*(s,\chi)`。在 $`s` 为非正整数等需要取极限的位置，Lean 陈述把这些点列入显式条件。
+
+{docstring characterReflectionFactor}
+
+{docstring LFunction_one_sub_eq_additiveZeta}
+
+若 $`\operatorname{Re}s>0` 且 $`\operatorname{Im}s\ne0`，上述两指数项的模不同，故奇偶因子非零，Gamma 因子也非零。
+
+{docstring characterReflectionFactor_ne_zero}
+
+于是 $`\chi` 本原当且仅当对全体 $`\operatorname{Re}s>1` 有
+$$`L(1-s,\chi)=C_\chi(s)\tau(\chi)L(s,\bar\chi).`
+必要性来自 Gauss 和分解。证明充分性时取 $`s_n=n+2+i`，约去非零因子，再用{ref "additive-zeta-primitivity"}[周期 ζ 组合的本原性判据]。
+
+{docstring isPrimitive_iff_LFunction_reflection}
 
 # 用分圆对数计算原始特征的 L 值
 %%%

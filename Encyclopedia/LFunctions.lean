@@ -12,6 +12,8 @@ import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.HurwitzCharacterInversion
 import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaExpansion
 import AnalyticNumberTheory.DirichletLFunctions.CharacterAbscissae
+import AnalyticNumberTheory.DirichletLFunctions.CharacterValueAtZero
+import AnalyticNumberTheory.DirichletLFunctions.GeneralizedBernoulliValues
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -91,6 +93,50 @@ file := "character-convergence-abscissae"
 每个特征的绝对收敛横坐标都是一。主特征的系数为零或一，取模保持系数，所以其普通收敛横坐标也是一。非主特征的普通收敛横坐标为零。
 
 {docstring abscissaOfConvergence_character}
+
+# 不完全特征和的周期平均与零处的 L 值
+%%%
+tag := "character-value-at-zero"
+file := "character-value-at-zero"
+%%%
+
+对模 $`q` 的周期权 $`f`，用最小非负代表元 $`0\le r<q` 记一阶矩。把{ref "hurwitz-bernoulli-values"}[Hurwitz ζ 函数在零处的值]代入有限展开，可得
+
+$$`L(0,f)=\tfrac12\sum_{r=0}^{q-1}f(r)-\frac1q\sum_{r=0}^{q-1}r f(r)-f(0).`
+
+最后一项来自零剩余类。它在 Hurwitz ζ 函数中对应正代表元 $`q`，也就是平移一。
+
+{docstring periodicLFunction_at_zero}
+
+对非主特征，$`\sum_r\chi(r)=\chi(0)=0`，只剩下一阶矩项。与不完全特征和的周期平均公式相合，得到 $`L(0,\chi)=A(\chi)`。例如模四的非主特征满足 $`L(0,\chi)=1/2`。
+
+{docstring LFunction_at_zero_eq_neg_first_moment}
+
+{docstring characterPrefixMean_eq_LFunction_zero}
+
+当 $`q>1` 且 $`\chi` 是偶特征时，$`L(0,\chi)=0`。这个结论也包括主特征。
+
+{docstring LFunction_at_zero_of_even}
+
+# 广义 Bernoulli 数与 Dirichlet L 函数的非正整数值
+%%%
+tag := "generalized-bernoulli-values"
+file := "generalized-bernoulli-values"
+%%%
+
+用正代表元定义广义 Bernoulli 数
+$$`B_{m,\chi}=q^{m-1}\sum_{a=1}^{q}\chi(a)B_m(a/q).`
+指数 $`m-1` 允许取 $`-1`。当 $`m=0` 时，此式就是特征在一个周期上的平均值。
+
+{docstring generalizedBernoulliNumber}
+
+把正代表元的{ref "hurwitz-bernoulli-values"}[Bernoulli 多项式公式]代入 Hurwitz ζ 展开，可对每个周期系数数组计算 $`L(-k,f)`。取 $`f=\chi`，便有
+$$`L(-k,\chi)=-\frac{B_{k+1,\chi}}{k+1}\qquad(k=0,1,2,\ldots).`
+这也包括模一的主特征。例如 $`k=1` 时 $`B_2(1)=1/6`，故 $`\zeta(-1)=-1/12`。
+
+{docstring periodicLFunction_neg_nat}
+
+{docstring LFunction_neg_nat_eq_generalizedBernoulli}
 
 # 用分圆对数计算原始特征的 L 值
 %%%

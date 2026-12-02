@@ -8,6 +8,7 @@ import AnalyticNumberTheory.RiemannZeta.RiemannSiegelCosine
 import AnalyticNumberTheory.RiemannZeta.RiemannUnbalancedApproximation
 import AnalyticNumberTheory.RiemannZeta.RiemannSharpApproximation
 import AnalyticNumberTheory.RiemannZeta.FunctionalEquation
+import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliValues
 import AnalyticNumberTheory.RiemannZeta.SmoothedDirichletSums
 import VersoManual
 
@@ -38,6 +39,20 @@ file := "riemann-xi"
 {docstring riemannZeta_smoothed_functional_equation}
 
 {docstring riemannZeta_sq_smoothed_functional_equation}
+
+# Hurwitz ζ 函数在非正整数处的值
+%%%
+tag := "hurwitz-bernoulli-values"
+file := "hurwitz-bernoulli-values"
+%%%
+
+取平移的代表元 $`0<a\le1`。在二阶 Euler–Maclaurin 公式中令截断点和自变量都等于零，积分余项的系数消失，留下 $`\zeta(0,a)=\tfrac12-a`。特别地，平移一给出黎曼 ζ 函数的值 $`\zeta(0)=-\tfrac12`。
+
+{docstring hurwitzZeta_at_zero}
+
+记 $`B_m(X)` 为 Bernoulli 多项式。对每个整数 $`k\ge0`，有 $`\zeta(-k,a)=-B_{k+1}(a)/(k+1)`。当 $`k=0` 时，$`B_1(X)=X-1/2` 在零和一的取值相差一，所以给同一周期类选择哪一个端点会影响这个多项式公式。
+
+{docstring hurwitzZeta_neg_nat_of_pos}
 
 # 两个截断和与 Hurwitz ζ 函数
 %%%

@@ -4,6 +4,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimitiveApproximateFunctionalEq
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicApproximateFunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.CyclotomicLogValues
 import AnalyticNumberTheory.DirichletLFunctions.ParityLogValues
+import AnalyticNumberTheory.DirichletLFunctions.LegendreSpecialValues
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
@@ -77,6 +78,36 @@ $$`L(1,\chi)=-\frac1\tau\sum_{a=1}^{q-1}\bar\chi(a)\log\bigl(2\sin(\pi a/q)\bigr
 $$`L(1,\chi)=-\frac{\pi i}{q\tau}\sum_{a=1}^{q-1}a\,\bar\chi(a).`
 
 {docstring LFunction_one_odd_eq_first_moment}
+
+# 素数模二次特征的具体 L 值
+%%%
+tag := "legendre-special-values"
+file := "legendre-special-values"
+%%%
+
+令 $`\chi_p(n)=\bigl(\frac np\bigr)` 为奇素数 $`p` 的 Legendre 特征。它等于自己的逆特征，且 $`\chi_p(-1)` 由 $`p\bmod4` 决定。在{ref "parity-log-values"}[奇偶特征公式]中代入{ref "quadratic-gauss-evaluation"}[标准 Gauss 和的精确相位]，就得到实数公式。
+
+{docstring legendreCharacter_neg_one}
+
+当 $`p\equiv1\pmod4` 时，$`\tau(\chi_p)=\sqrt p`，于是
+
+$$`L(1,\chi_p)=-\frac1{\sqrt p}\sum_{n=1}^{p-1}\left(\frac np\right)\log\bigl(2\sin(\pi n/p)\bigr).`
+
+{docstring legendre_LFunction_one_of_one_mod_four}
+
+当 $`p\equiv3\pmod4` 时，$`\tau(\chi_p)=i\sqrt p`，故
+
+$$`L(1,\chi_p)=-\frac{\pi}{p\sqrt p}\sum_{n=1}^{p-1}n\left(\frac np\right).`
+
+{docstring legendre_LFunction_one_of_three_mod_four}
+
+例如，模 $`3` 时一次矩为 $`1-2=-1`，从而 $`L(1,\chi_3)=\pi/(3\sqrt3)`。模 $`5` 时，二次剩余为 $`1,4`，非剩余为 $`2,3`。把相同弦长的项合并，再用 $`\sin(2\pi/5)/\sin(\pi/5)=2\cos(\pi/5)=(1+\sqrt5)/2`，得到
+
+$$`L(1,\chi_5)=\frac2{\sqrt5}\log\frac{1+\sqrt5}{2}.`
+
+{docstring legendre_LFunction_three_one}
+
+{docstring legendre_LFunction_five_one}
 
 # 按导子计数零点
 %%%

@@ -58,6 +58,24 @@ theorem exists_radius_prod_distance {ι : Type*} (S : Finset ι) (a : ι → ℝ
   simp only [intervalIntegral.integral_const,smul_eq_mul] at hub
   linarith
 
+/-- The product separation also holds for arbitrary real points: projecting them
+to [0,1] only decreases their distances from a radius in [1/2,3/4]. -/
+theorem exists_radius_prod_distance_real {ι : Type*} (S : Finset ι) (γ : ι → ℝ) :
+    ∃ t ∈ Set.Icc (1/2 : ℝ) (3/4), Real.exp (-(8*(S.card : ℝ)+1)) ≤ ∏ n ∈ S, |t-γ n| := by
+  let a (n : ι) := min 1 (max 0 (γ n))
+  have ha (n : ι) : a n ∈ Set.Icc (0 : ℝ) 1 := ⟨le_min zero_le_one (le_max_left _ _), min_le_left _ _⟩
+  obtain ⟨t, ht, hp⟩ := exists_radius_prod_distance S a (fun n _ => ha n)
+  refine ⟨t, ht, hp.trans (Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun n _ => ?_))⟩
+  by_cases h₀ : γ n ≤ 0
+  · simp only [a, max_eq_left h₀, min_eq_right zero_le_one, sub_zero]
+    rw [abs_of_nonneg (by linarith [ht.1] : 0 ≤ t), abs_of_nonneg (by linarith [ht.1])]
+    linarith
+  by_cases h₁ : γ n ≤ 1
+  · simp [a, max_eq_right (le_of_not_ge h₀), min_eq_right h₁]
+  · simp only [a, max_eq_right (le_of_not_ge h₀), min_eq_left (le_of_not_ge h₁)]
+    rw [abs_of_nonpos (by linarith [ht.2] : t-1 ≤ 0), abs_of_nonpos (by linarith [ht.2])]
+    linarith
+
 /-- Given points within 2d of T, some ordinate in [T,T+d] avoids all of them
 and has total logarithmic loss at most 8N+1. Points may occur with multiplicity. -/
 theorem exists_point_logarithmic_separation {ι : Type*} (S : Finset ι) (γ : ι → ℝ)

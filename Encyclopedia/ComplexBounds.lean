@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogDerivativeResidues
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.PoleSumSelection
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.WeightedArgumentPrinciple
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalLogMean
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.Jensen
@@ -31,6 +32,33 @@ file := "complex-bounds"
 若已知内外两个同心圆上的最大模，Hadamard 三圆定理还给出中间圆上的界。正最大模的对数关于半径的对数具有凸性。
 
 {docstring hadamard_three_circles_log_convex}
+
+# 一条射线上的有限极点和
+%%%
+tag := "common-ray-pole-sum"
+file := "common-ray-pole-sum"
+%%%
+
+{index}[有限极点和的共同高度]设 $`d>0`，实数 $`\gamma_1,\ldots,\gamma_N` 都在 $`[T-2d,T+2d]` 内，允许有重数。可以在 $`[T,T+d]` 中选出一个 $`t`，避开这些点，并使
+$$`\left|\sum_{n\in W}\frac{1}{x+i(t-\gamma_n)}\right|
+   \le \frac{3100(N+1)}{d}\qquad(x\ge0).`
+这里 $`W` 可以保留全部极点，也可以删去与 $`t` 距离至少为 $`d` 的任意一些极点。高度 $`t` 对所有 $`x` 和这些 $`W` 同时有效。
+
+{docstring exists_point_window_poleSum_le}
+
+证明先作仿射变换，再考虑有理函数
+$$`F(z)=\frac{\prod_n(z-i\gamma_n)}{(z+1)^m}.`
+取 $`m=N+128(N+1)`。实区间上的对数平均给出一个点，在该点分子的模至少为 $`e^{-(8N+1)}`。分母的额外次数使轴上远处的函数值更小，因而可以在指定区间内取到 $`|F|` 在整条虚轴上的最大值 $`M=|F(it)|>0`。
+
+{docstring regularizedPoleProduct}
+
+{docstring exists_boundary_max_regularizedPoleProduct}
+
+右半平面上的最大模原理给出 $`|F|\le M`。从 $`it` 向右走 $`x` 时，分子的每个因子都增大或保持原值，而分母至多增长 $`e^{mx}` 倍。故在这条射线上有 $`Me^{-mx}\le |F(x+it)|\le M`。以 $`x+it` 为圆心，取半径 $`x` 应用 Landau 对数导数引理，得到 $`|F'/F|\le2m`。加回 $`m/(z+1)` 就得到极点和的估计，令 $`x\downarrow0` 得到边界值。
+
+{docstring norm_logDeriv_le_of_inward_modulus}
+
+{docstring norm_poleSum_le_at_boundary_max}
 
 # 穿过零点的水平对数积分
 %%%

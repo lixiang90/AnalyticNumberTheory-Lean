@@ -21,6 +21,11 @@ import AnalyticNumberTheory.DirichletLFunctions.RealZeroValueBound
 import AnalyticNumberTheory.AnalyticTools.LogarithmicConductorInversion
 import AnalyticNumberTheory.DirichletLFunctions.ArithmeticConductorGap
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticValueConstants
+import AnalyticNumberTheory.DirichletLFunctions.CharacterLandauDisks
+import AnalyticNumberTheory.DirichletLFunctions.DiskZeroCriterion
+import AnalyticNumberTheory.DirichletLFunctions.VinogradovKorobovZeroFree
+import AnalyticNumberTheory.DirichletLFunctions.HybridZeroFreeRegion
+import AnalyticNumberTheory.DirichletLFunctions.ConductorVinogradovRegion
 import VersoManual
 
 open Verso.Genre Manual
@@ -342,6 +347,72 @@ $$`f\ge\frac{(\log X)^2}{\max(1,7776A/\pi)^2(\log\log X)^4}.`
 {docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_conductor_pi_gap}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_conductor_pi_lower_bound}
+
+# 由圆盘上的增长控制一个零点
+%%%
+tag := "landau-disks-for-dirichlet-characters"
+file := "landau-disks-for-dirichlet-characters"
+%%%
+
+设 $`\beta+it` 是 $`L(s,\chi)` 的零点。在 $`1+h+it` 和 $`1+h+2it` 附近分别估计 $`L(s,\chi)` 和 $`L(s,\chi^2)`。用圆心处的函数值归一化，设两个半径 $`R` 的圆周上函数的模均不超过 $`M`。Landau 引理与三角多项式 $`3+4\cos v+\cos(2v)` 的非负性给出
+$$`\frac{4}{1+h-\beta}\le \frac3h+3C+\frac{20}{R}\log M.`
+这里 $`C` 控制实轴上 $`-\zeta'/\zeta` 的正则部分，所计零点须满足 $`1+h-\beta\le R/2`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunctionDiskBound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_disk_bound_of_harmonic_strip}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_disk_bound_of_strip_norm}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_local_zero_inequality}
+
+# 用两个圆盘判定无零宽度
+%%%
+tag := "zero-free-width-from-two-disks"
+file := "zero-free-width-from-two-disks"
+%%%
+
+若 $`t\ne0`、$`0<h\le R/4`，且 $`3Ch` 与 $`20h\log M/R` 各不超过 $`1/10`，则直线 $`\Re s=1-h/10` 到 $`\Re s=1` 之间在高度 $`t` 没有零点，左端点也包括在内。若有零点，圆盘不等式的左边乘以 $`h` 至少为 $`40/11`，而右边至多为 $`3+1/5`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_zero_free_of_disk_bounds}
+
+# 高处一致的 Vinogradov–Korobov 无零区
+%%%
+tag := "high-dirichlet-vinogradov-korobov-region"
+file := "high-dirichlet-vinogradov-korobov-region"
+%%%
+
+存在绝对常数 $`d>0` 与 $`T_0\ge10`，使每个模 $`q` 的狄利克雷特征在 $`|t|\ge T_0` 时都满足
+$$`L(\sigma+it,\chi)\ne0\quad\text{若}\quad \sigma\ge1-\frac{d}{\log q+(\log |t|)^{2/3}(\log\log |t|)^{1/3}}.`
+原始特征和诱导特征共用起始高度。固定模数后，高度项比经典无零区的 $`\log |t|` 增长得慢。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.dirichlet_vinogradovKorobov_high_zero_free}
+
+# 适用于所有高度的混合无零区
+%%%
+tag := "dirichlet-vinogradov-korobov-zero-free-region"
+file := "dirichlet-vinogradov-korobov-zero-free-region"
+%%%
+
+把高度参数记为 $`T=|t|+10`，则 $`D_q(T)=\log q+(\log T)^{2/3}(\log\log T)^{1/3}` 处处为正。存在绝对常数 $`c>0`，使得 $`\sigma\ge1-c/D_q(T)` 中的零点只能来自非主实特征，并且落在实轴上。对每个这样的特征，实区间内至多一个零点，其解析重数为一。主特征在 $`s=1` 处的极点单独排除。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.dirichletVinogradovDenom_pos}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.vinogradovKorobovDenom_mono_on_ten}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.dirichlet_vinogradovKorobov_zero_free_region}
+
+# 按原始导子表述的混合无零区
+%%%
+tag := "conductor-vinogradov-korobov-zero-free-region"
+file := "conductor-vinogradov-korobov-zero-free-region"
+%%%
+
+设模 $`q` 的特征由导子 $`f` 的原始特征诱导。可在混合分母中使用 $`\log f`，因此同一个原始特征无论提升到多大的模数，都有同样的边界
+$$`\sigma\ge 1-\frac{c}{\log f+(\log (|t|+10))^{2/3}(\log\log (|t|+10))^{1/3}}.`
+把宽度限制在 $`1/2` 以内后，增删欧拉因子保留零点及解析重数。区域内唯一可能的例外仍是一个简单实零点。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.conductor_vinogradovKorobov_zero_free_region}
 
 # 对其他原特征的复零点
 %%%

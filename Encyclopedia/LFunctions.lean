@@ -83,6 +83,8 @@ import AnalyticNumberTheory.DirichletLFunctions.SignedCharacterMoments
 import AnalyticNumberTheory.DirichletLFunctions.TwelfthCharacterValues
 import AnalyticNumberTheory.DirichletLFunctions.EvenCyclotomicUnits
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticUnitTrace
+import AnalyticNumberTheory.DirichletLFunctions.VinogradovDiskGrowth
+import AnalyticNumberTheory.DirichletLFunctions.HybridVinogradovDisks
 import VersoManual
 
 open Verso.Genre Manual
@@ -1446,6 +1448,32 @@ $$`L(s,\chi_0)\ne0,\qquad s\ne1,\qquad \Re s\ge1-\frac A{\log(q(|t|+2))},`
 只须 $`q(|t|+2)` 足够大。高处沿用{ref "littlewood-zero-free"}[Littlewood 无零区]。在固定高度内，各模数的主特征共享一条有固定宽度的无零带，而所需宽度随模数增加趋于零。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.principal_character_arbitrary_logarithmic_width}
+
+# 变宽竖带中的狄利克雷函数增长
+%%%
+tag := "dirichlet-growth-at-vinogradov-disk-width"
+file := "dirichlet-growth-at-vinogradov-disk-width"
+%%%
+
+将狄利克雷级数的第一个周期直接与积分比较。对 $`0<r\le1/4`，在 $`\Re s\ge1-r`、$`|\Im s|\ge2` 时，模数对所得上界的贡献是 $`q^r`。令 $`r=(\log\log T/\log T)^{2/3}`；当 $`3T/4\le|\Im s|\le9T/4` 时，余下因子的对数至多为 $`A\log\log T`。常数对模数和特征一致。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_growth_at_strip_width}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_vinogradov_disk_growth}
+
+# 在模数与高度的混合尺度上归一化
+%%%
+tag := "normalized-hybrid-dirichlet-disks"
+file := "normalized-hybrid-dirichlet-disks"
+%%%
+
+令
+$$`D_q(T)=\log q+(\log T)^{2/3}(\log\log T)^{1/3},\qquad r=(\log\log T/\log T)^{2/3}.`
+把圆心取在 $`1+b/D_q(T)+iy`，其中 $`T\le|y|\le2T`。固定 $`b>0` 后，足够大的 $`T` 上，归一化函数在圆周的模至多为 $`\exp(A r D_q(T))`。恒等式 $`rD_1(T)=\log\log T` 同时控制级数的增长和圆心处的倒数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.dirichletVinogradovDenom}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_vinogradov_hybrid_disks}
 
 # 按导子计数零点
 %%%

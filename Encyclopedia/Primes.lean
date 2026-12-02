@@ -22,6 +22,7 @@ import AnalyticNumberTheory.PrimeDistribution.IntegratedExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.LinearExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.LinearMangoldtSlope
 import AnalyticNumberTheory.PrimeDistribution.EffectiveGoldstonTruncation
+import AnalyticNumberTheory.PrimeDistribution.EffectivePrimeIntervals
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingZeroSum
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingMellin
 import AnalyticNumberTheory.PrimeDistribution.RiemannPrimeCounting
@@ -805,6 +806,34 @@ $$`0\le W\le h\big(\psi(xe^{2h})-\psi(x)\big).`
 $$`\theta(x+K\sqrt{x}\log x)-\theta(x)\ge\sqrt{x}\log x.`
 
 {docstring exists_theta_shortInterval_lower_sqrt_log_of_rh}
+
+# 短区间显式公式与素数间距的常数
+%%%
+tag := "explicit-prime-gaps"
+file := "explicit-prime-gaps"
+%%%
+
+{index}[素数间距的显式常数]假设{ref "riemann-hypothesis"}[黎曼猜想]。对于充分大的实数 $`x` 和所有 $`0\le h\le x/5`，取同一高度 $`T=\sqrt{x}/\log x`，在 $`x+h` 和 $`x` 两处应用{ref "linear-zero-truncation"}[带数值常数的截断公式]。按重数计零点，有
+$$`\left|\psi(x+h)-\psi(x)-h+\sum_{|\Im\rho|\le T}\frac{(x+h)^\rho-x^\rho}{\rho}\right|<\frac52\sqrt{x}\log x.`
+在两个端点使用同一组零点时，恰在高度 $`T` 上的零点可以逐个计入或舍去。
+
+{docstring eventually_psi_interval_sub_zero_increment_of_rh}
+
+每个零点满足 $`\Re\rho=1/2`，故零点项的增量至多为 $`h/\sqrt{x}`。黎曼–冯·曼戈尔特计数公式的负线性次项给出 $`2N(T)<T\log T/\pi`。结合 $`\log T\le(\log x)/2`，得到
+$$`\big|\psi(x+h)-\psi(x)-h\big|<\frac{h}{2\pi}+\frac52\sqrt{x}\log x.`
+
+{docstring eventually_symmetric_zero_count_lt_main}
+
+{docstring norm_sharpZeroSumOn_increment_of_rh}
+
+{docstring eventually_psi_short_interval_explicit_of_rh}
+
+取 $`h=3\sqrt{x}\log x`。由于 $`3(1-1/(2\pi))>5/2`，上述下界比高次素数幂的 $`O(\sqrt{x})` 贡献大。因此 $`\theta(x+h)>\theta(x)`，即 $`(x,x+3\sqrt{x}\log x]` 中含有素数。令 $`x=p_n` 即得{ref "cramer-prime-gaps"}[Cramér 素数间距界]的一个数值常数
+$$`p_{n+1}-p_n\le 3\sqrt{p_n}\log p_n\qquad(n\ \text{充分大}).`
+
+{docstring eventually_exists_prime_three_sqrt_log_of_rh}
+
+{docstring eventually_consecutivePrimeGap_three_sqrt_log_of_rh}
 
 # 平滑零点和与 Goldston 截断
 %%%

@@ -30,6 +30,10 @@ import AnalyticNumberTheory.DirichletLFunctions.ZeroReciprocalDivergence
 import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroSymmetry
 import AnalyticNumberTheory.DirichletLFunctions.ZeroOrdinateTails
 import AnalyticNumberTheory.DirichletLFunctions.LocalCharacterZeroPoles
+import AnalyticNumberTheory.DirichletLFunctions.OrdinaryLocalZeroPoles
+import AnalyticNumberTheory.DirichletLFunctions.GlobalCharacterZeroPoles
+import AnalyticNumberTheory.DirichletLFunctions.ExteriorLogDerivative
+import AnalyticNumberTheory.DirichletLFunctions.CompletionLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroPartialFractions
 import AnalyticNumberTheory.DirichletLFunctions.TwoPointZeroExpansion
 import AnalyticNumberTheory.DirichletLFunctions.OrdinaryHadamardProduct
@@ -901,6 +905,69 @@ $$`\left|\frac{\xi'}{\xi}(s)-\sum_{|\gamma-t|\le1}\frac{m_\rho}{s-\rho}\right|
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_characterXi_sub_window}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exists_characterXi_local_zero_bound}
+
+# 导子与伽马因子的对数导数
+%%%
+tag := "conductor-gamma-logarithmic-derivative"
+file := "conductor-gamma-logarithmic-derivative"
+%%%
+
+对非主特征，$`L(s,\chi)\ne0` 时有
+$$`\frac{\xi'}{\xi}(s,\chi)-\frac{L'}{L}(s,\chi)=\frac12\left(\log(q/\pi)+\psi\!\left(\frac{s+\kappa}{2}\right)\right).`
+在 $`\operatorname{Re}s\ge2`，普通对数导数由绝对收敛级数 $`\sum_n\Lambda(n)n^{-2}` 控制，常数与特征无关。对原始特征，对称归一化还给出 $`(\xi'/\xi)(1-s,\chi)=-(\xi'/\xi)(s,\bar\chi)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_LFunction_re_ge_two}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_characterXi_sub_LFunction}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_characterXi_sub_LFunction}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_characterXi_reflect}
+
+# 外侧半平面上的补全对数导数
+%%%
+tag := "exterior-character-logarithmic-derivative"
+file := "exterior-character-logarithmic-derivative"
+%%%
+
+在 $`\sigma\ge2`，欧拉乘积给出普通对数导数的常数界，$`\psi((s+\kappa)/2)` 只贡献 $`O(\log(|s|+2))`。再加上导子因子，得到 $`|\xi'/\xi|\ll\log(q(|s|+2))`。对原始特征，函数方程把同一估计带到整个 $`\sigma\le-1` 的半平面。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.conductor_log_bounds}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_characterXi_re_ge_two}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_characterXi_exterior}
+
+# 补全函数的全平面单位窗口公式
+%%%
+tag := "global-character-zero-poles"
+file := "global-character-zero-poles"
+%%%
+
+任意半径 $`r\ge0` 的闭高度窗口内，零点总重数至多为 $`O((1+r^2)\log(q(|t|+2)))`。取 $`r=1` 时，外侧半平面中每个简单极点因子的模长至多为一，所以窗口之和也只需要一个对数。
+
+将外侧估计和中间竖带的展开合并，在整个复平面每个 $`\xi(s,\chi)\ne0` 的点得到
+$$`\frac{\xi'}{\xi}(s,\chi)=\sum_{|\gamma-t|\le1}\frac{m_\rho}{s-\rho}+O\!\left(\log(q(|s|+2))\right).`
+这里的隐常数也与 $`\sigma` 无关。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitive_zero_window_multiplicity}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_characterXi_global_zero_bound}
+
+# 普通 L 函数的全平面单位窗口公式
+%%%
+tag := "global-ordinary-logarithmic-derivative"
+file := "global-ordinary-logarithmic-derivative"
+%%%
+
+记 $`z=(s+\kappa)/2`，$`\lambda(z)` 为它到 $`0,-1,-2,\ldots` 的距离。对原始特征，在任一 $`L(s,\chi)\ne0` 的点都有
+$$`\left|\frac{L'}{L}(s,\chi)-\sum_{|\gamma-t|\le1}\frac{m_\rho}{s-\rho}\right|
+ \le \frac{1}{2\lambda(z)}+C\log(q(|s|+2)).`
+有限和只含非平凡零点。靠近平凡零点时出现的增长由第一项给出，系数 $`1/2` 来自伽马函数的自变量。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.gamma_argument_mem_nonPoleSet_of_LFunction_ne_zero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_LFunction_global_zero_bound}
 
 # 按导子计数零点
 %%%

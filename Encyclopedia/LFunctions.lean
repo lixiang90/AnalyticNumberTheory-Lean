@@ -88,6 +88,8 @@ import AnalyticNumberTheory.DirichletLFunctions.HybridVinogradovDisks
 import AnalyticNumberTheory.DirichletLFunctions.NearOneEulerFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthHypotheses
 import AnalyticNumberTheory.DirichletLFunctions.NearOneZeroWindow
+import AnalyticNumberTheory.DirichletLFunctions.FourCharacterCoefficients
+import AnalyticNumberTheory.DirichletLFunctions.FourCharacterProduct
 import VersoManual
 
 open Verso.Genre Manual
@@ -1519,6 +1521,40 @@ file := "hadamard-constant-and-nearest-poles"
 {docstring AnalyticNumberTheory.DirichletLFunctions.characterXi_near_one_pole_bound}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.hadamard_constant_near_one_pole_bound}
+
+# 四函数乘积的非负系数
+%%%
+tag := "positive-four-character-coefficients"
+file := "positive-four-character-coefficients"
+%%%
+
+取三个可有不同模数的实特征 $`\chi,\psi,\eta`。$`\zeta L(\chi)L(\psi)L(\eta)` 的系数是四个算术函数的狄利克雷卷积，首项为一。若对每个整数 $`n` 有 $`\eta(n)=\chi(n)\psi(n)`，则全部系数都非负。证明在每个素数幂上分别处理特征值 $`0,1,-1`，再用乘法性合成。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterCoeff}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterCoeff_nonneg_real}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterCoeff_one}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterCoeff_summable}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterCoeff_abscissa}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterCoeff_LSeries_eq}
+
+# 保留两个原模数的四函数乘积
+%%%
+tag := "four-character-product-original-moduli"
+file := "four-character-product-original-moduli"
+%%%
+
+令 $`\chi,\psi` 的模数分别为 $`m,n`。函数 $`F(s)=\zeta(s)L(s,\chi)L(s,\psi)L(s,\chi\psi)` 的最后一个特征取模 $`mn`，前两个因子保留各自的欧拉因子。即使 $`m,n` 有公因子，$`F` 在 $`\Re s>1` 仍有绝对收敛且系数非负的狄利克雷级数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.isReal_characterProduct}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterLProduct}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterLProduct_series}
 
 # 按导子计数零点
 %%%

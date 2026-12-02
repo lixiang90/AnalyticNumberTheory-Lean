@@ -5,6 +5,8 @@ import AnalyticNumberTheory.DirichletSeries.Perron
 import AnalyticNumberTheory.DirichletSeries.LogPerronTruncation
 import AnalyticNumberTheory.DirichletSeries.LogPerronOrdinary
 import AnalyticNumberTheory.DirichletSeries.LogPerronPolynomials
+import AnalyticNumberTheory.DirichletSeries.TranslatedRiesz
+import AnalyticNumberTheory.DirichletSeries.PositiveRieszMeans
 import VersoManual
 
 open Verso.Genre Manual
@@ -96,6 +98,30 @@ w_{\mathrm R}(v)=\frac{(1-e^{-v})^k}{k!}.`
 对于普通 Dirichlet 级数，取 $`u=\log x` 和 $`\lambda_n=\log n`，两种权分别变成 $`(\log(x/n))^k/k!` 与 $`(1-n/x)^k/k!`。例如在 $`x=4`、$`k=2` 时，$`n=1` 的两种权分别是 $`(\log 4)^2/2` 和 $`9/32`。
 
 {docstring powerLogWeightedSum_eq_perron}
+
+# 平移狄利克雷级数的 Riesz 反演
+%%%
+tag := "translated-riesz-inversion"
+file := "translated-riesz-inversion"
+%%%
+
+设 $`G(s)=\sum a_n n^{-s}` 在 $`\Re s>1` 绝对收敛，$`\Re\rho\ge0`。在直线 $`\Re w=2` 上对 $`G(\rho+w)x^w/[w(w+1)\cdots(w+k)]` 积分，乘以 $`k!/(2\pi i)`，得到 $`n\le x` 上带权 $`a_n n^{-\rho}(1-n/x)^k` 的有限和。对任意正整数 $`k` 公式都成立，整数截点的末项权为零。
+
+{docstring AnalyticNumberTheory.DirichletSeries.rieszCutoffWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.translated_riesz_formula}
+
+# 正系数 Riesz 均值的下界
+%%%
+tag := "lower-bound-for-positive-riesz-means"
+file := "lower-bound-for-positive-riesz-means"
+%%%
+
+若 $`a_1=1`，各系数的实部非负，且平移量 $`\beta` 为实数，则在 $`x\ge1` 时，仅保留 $`n=1` 的项就给出 $`(1-1/x)^k` 的下界。配合平移反演，便得到相同的归一化积分实部下界。
+
+{docstring AnalyticNumberTheory.DirichletSeries.first_term_le_positive_riesz_sum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.positive_translated_riesz_integral}
 
 # 带线性增长的分子与积分移线
 %%%

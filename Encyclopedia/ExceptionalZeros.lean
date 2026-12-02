@@ -32,6 +32,8 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthZeroFreeRegion
 import AnalyticNumberTheory.DirichletLFunctions.ExceptionalZeroWindow
 import AnalyticNumberTheory.DirichletLFunctions.ExceptionalHadamardConstant
 import AnalyticNumberTheory.DirichletLFunctions.FamilyHadamardConstants
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldSignPoint
+import AnalyticNumberTheory.DirichletLFunctions.FourCharacterRiesz
 import VersoManual
 
 open Verso.Genre Manual
@@ -493,6 +495,32 @@ file := "hadamard-constants-in-primitive-families"
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_hadamard_constant_nonreal}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.hadamard_constant_page_family}
+
+# Goldfeld 乘积的公共取值点
+%%%
+tag := "common-sign-point-for-goldfeld-products"
+file := "common-sign-point-for-goldfeld-products"
+%%%
+
+给定 $`\varepsilon>0`，存在一个原始非主实特征 $`\chi` 和 $`1-\varepsilon<\beta<1`、$`\beta>0`，使与每个其他原始非主实特征 $`\psi` 组成的乘积都满足 $`F(\beta)\le0`。若有足够靠近一的实零点，就取它作为 $`\beta`。另一个情形下，非主实特征的函数值在所选区间保持正号，负号由 $`\zeta(\beta)` 提供。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_pos_of_nonvanishing_to_one}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterLProduct_nonpos_of_nonvanishing}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_common_sign_point}
+
+# Goldfeld 乘积的四次 Riesz 均值
+%%%
+tag := "goldfeld-quartic-riesz-mean"
+file := "goldfeld-quartic-riesz-mean"
+%%%
+
+设 $`F(s)=\sum a_n n^{-s}` 为四函数乘积，$`\beta\ge0`、$`x\ge1`。它在右侧积分线上的精确公式为
+$$`\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}\frac{F(\beta+w)x^w}{w(w+1)(w+2)(w+3)(w+4)}\,dw=\frac{1}{24}\sum_{n\le x}\frac{a_n}{n^\beta}(1-n/x)^4.`
+右端至少为 $`(1-1/x)^4/24`。在这个下界中，$`\chi,\psi` 的原模数可以不互素。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_quartic_riesz_mean}
 
 # 对其他原特征的复零点
 %%%

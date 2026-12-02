@@ -13,6 +13,7 @@ import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterConvolution
+import AnalyticNumberTheory.DirichletLFunctions.CharacterHalfIntervals
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
@@ -476,6 +477,28 @@ $$`\left|A_\chi(x)-2\sqrt x\,L(1,\chi)\right|\le 1+4\sqrt q\log q\,(|C|+4),\qqua
 对实非主特征，平方项给出的下界 $`\log\sqrt x` 趋于无穷。如果主项的实部系数非正，整个和的实部就会有上界。于是 $`\Re L(1,\chi)>0`。
 
 {docstring re_LFunction_one_pos_of_rootWeighted}
+
+# 倍增法与半周期特征和
+%%%
+tag := "character-half-period"
+file := "character-half-period"
+%%%
+
+{index}[半周期特征和]把模 $`q` 的剩余类写成 $`0\le a<q`，记 $`T=\sum_a a\chi(a)`，$`H=\sum_{0\le 2a<q}\chi(a)`。$`T` 中使用最小非负代表元，因此将 $`a` 换成 $`2a\bmod q` 时必须保留越过模数的一项。
+
+{docstring characterResidueMoment}
+
+{docstring characterLowerHalfSum_eq_range}
+
+当 $`2` 在模 $`q` 下可逆且 $`\sum_a\chi(a)=0` 时，倍增置换全部剩余类。在上半区间 $`2a\ge q` 内，新的代表元等于 $`2a-q`。这个区间上的特征和是 $`-H`，所以
+
+$$`T=\chi(2)(2T+qH).`
+
+{docstring characterResidueMoment_double}
+
+若 $`\chi(2)^2=1`，两边乘以 $`\chi(2)` 后可解出 $`qH=(\chi(2)-2)T`。这个恒等式在任意交换环中成立，因而可以直接用于整数值的二次特征。
+
+{docstring characterLowerHalfSum_mul_modulus}
 
 # 非主特征的临界线 Perron 反演
 %%%

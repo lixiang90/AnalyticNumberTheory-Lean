@@ -6,6 +6,7 @@ import AnalyticNumberTheory.PrimeDistribution.SelbergLocalExpansion
 import AnalyticNumberTheory.PrimeDistribution.SelbergZeroWindows
 import AnalyticNumberTheory.PrimeDistribution.ShiftedMangoldtMean
 import AnalyticNumberTheory.PrimeDistribution.ZeroTailAsymptotic
+import AnalyticNumberTheory.PrimeDistribution.SymmetricZeroCounts
 import AnalyticNumberTheory.RiemannZeta.PoissonZeroAsymptotic
 import AnalyticNumberTheory.RiemannZeta.LogDerivativeLeft
 import AnalyticNumberTheory.RiemannZeta.CenteredPartialFractions
@@ -319,7 +320,7 @@ $$`|D(s)|\le d^{-1}+5\log(|s|+3)+C.`
 
 {docstring norm_logDeriv_zeta_left_edges}
 
-# 正纵坐标的平方倒数尾和
+# 零点纵坐标的平方倒数尾和
 %%%
 tag := "positive-zero-reciprocal-tail"
 file := "reciprocal-square-tail"
@@ -347,3 +348,21 @@ $$`\sum_{\gamma>T}\frac{1}{\gamma^2}
 {docstring AnalyticNumberTheory.PrimeDistribution.tsum_positiveZero_div_im_sq_two_term}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.tsum_positiveZero_div_im_sq_main_term}
+
+共轭把每个正纵坐标配给一个负纵坐标，两个零点的解析重数相同。临界带内没有实零点，所以 $`\lvert\gamma\rvert\le T` 内的总重数恰为 $`2N(T)`。这个恒等式也覆盖 $`T` 恰为零点纵坐标的情形。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_nontrivialZerosUpTo_multiplicity_eq_twice}
+
+若同时计入两侧的端点，平方倒数尾和为
+
+$$`\sum_{\lvert\gamma\rvert\ge T}\frac1{\gamma^2}
+=\frac{\log(T/(2\pi))+1}{\pi T}
++O\!\left(\frac{\log T}{T^2}\right).`
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tsum_zeroMultiplicity_div_im_sq_two_term}
+
+因此给定任意 $`c>1/\pi`，对充分大的 $`T`，上下两侧合计的零点数至多为 $`cT\log T`，尾和至多为 $`c\log T/T`。这两个上界都只用到了 Riemann–von Mangoldt 公式和共轭对称性。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.eventually_symmetric_zero_count_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.eventually_symmetric_zero_tail_le}

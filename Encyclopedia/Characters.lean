@@ -5,6 +5,7 @@ import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
+import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -191,6 +192,31 @@ $$`\sum_{a\bmod q}|G_q(\chi,a)|^2=q\varphi(q).`
 {docstring gaussSum_twist_iff_isPrimitive}
 
 {docstring isPrimitive_iff_gaussSum_vanishes_on_nonunits}
+
+# 任意频率处的 Gauss 和
+%%%
+tag := "gauss-frequency-reduction"
+file := "gauss-frequency-reduction"
+%%%
+
+{index}[Gauss 和的非零频率]设 $`f` 是模 $`q` 的特征 $`\chi` 的导子。在频率 $`a` 处，写 $`g=(a,q)`、$`d=q/g`、$`b=a/g`。加性因子 $`e(at/q)=e(bt/d)` 只取决于 $`t\bmod d`。每个模 $`d` 的单位有 $`\varphi(q)/\varphi(d)` 个模 $`q` 的单位原像。若 $`f\nmid d`，这些原像上的特征值相消。若 $`f\mid d`，设 $`\psi` 为降到模 $`d` 的特征，则
+$$`G_q(\chi,a)=\frac{\varphi(q)}{\varphi(d)}\,G_d(\psi,b).`
+
+{docstring sum_units_comp_reduction}
+
+{docstring sum_character_units_comp_reduction}
+
+{docstring gaussSum_scaled_frequency}
+
+由于 $`(b,d)=1`，右侧可再写成 $`\varphi(q)\overline{\psi(b)}G_d(\psi,1)/\varphi(d)`。把频率一的和化到本原特征，就能读出精确的模长。若 $`f\mid d`、$`d/f` 平方自由且 $`(d/f,f)=1`，则
+$$`|G_q(\chi,a)|=\frac{\varphi(q)}{\varphi(d)}\sqrt f.`
+其余情形等于零。例如，取模 $`12` 的主特征，此时 $`f=1`。在频率 $`1` 处有 $`d=12`，故和为零。在频率 $`6` 处有 $`d=2`，四个单位上的指数因子都是 $`-1`，故和为 $`-4`。在频率 $`0` 处有 $`d=1`，四项都等于 $`1`，故和为 $`4`。
+
+{docstring gaussSum_scaled_frequency_of_coprime}
+
+{docstring norm_gaussSum_frequency}
+
+{docstring gaussSum_frequency_ne_zero_iff}
 
 # 从特征和到 L 函数的截断误差
 %%%

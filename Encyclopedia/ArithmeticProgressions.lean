@@ -6,6 +6,9 @@ import AnalyticNumberTheory.PrimeDistribution.ProgressionDiscrepancies
 import AnalyticNumberTheory.PrimeDistribution.MertensProgressions
 import AnalyticNumberTheory.PrimeDistribution.CharacterMertens
 import AnalyticNumberTheory.PrimeDistribution.PrimeCharacterSeries
+import AnalyticNumberTheory.PrimeDistribution.TwistedMidpointPerron
+import AnalyticNumberTheory.PrimeDistribution.CharacterTrivialZeroSeries
+import AnalyticNumberTheory.PrimeDistribution.CharacterPerronResidues
 import VersoManual
 
 open Verso.Genre Manual
@@ -149,6 +152,68 @@ file := "page-exceptional-conductor"
 {docstring page_psiChar_partial}
 
 {docstring page_psiAP}
+
+# 扭曲 Chebyshev 和在跳点处的 Perron 反演
+%%%
+tag := "symmetric-perron-inversion-for-character-sums"
+file := "symmetric-perron-inversion-for-character-sums"
+%%%
+
+对任意特征 $`\chi`、$`x>0` 及 $`c>1`，沿 $`\Re s=c` 对称截断 $`-(L'/L)(s,\chi)x^s/s` 的积分，极限是 $`\psi_0(x,\chi)`。在整数 $`N` 处，这个极限等于 $`\psi(N,\chi)-\chi(N)\Lambda(N)/2`，因此整数为素数幂时也适用。固定 $`x,c,\chi` 后，截断积分与极限的距离为 $`O_{x,c,\chi}(1/T)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiChar}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiChar_eq_psiChar_of_not_primePower}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiChar_nat}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerronIntegrand}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerron_right_line_eq}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_characterPerron_sub_midpointPsiChar_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_characterPerron_midpoint}
+
+# 特征平凡零点对显式公式的贡献
+%%%
+tag := "elementary-series-of-trivial-character-zeros"
+file := "elementary-series-of-trivial-character-zeros"
+%%%
+
+对于 $`x>1`，负整数零点 $`-m` 对 $`-(L'/L)(s,\chi)x^s/s` 的留数为 $`x^{-m}/m`。偶特征的负零点在 $`-2,-4,\ldots`，留数和为 $`-\tfrac12\log(1-x^{-2})`。奇特征的负零点在 $`-1,-3,\ldots`，留数和为 $`\tfrac12\log((x+1)/(x-1))`。两个和都严格为正。例如奇特征在 $`x=2` 时给出 $`\tfrac12\log 3`。原点的贡献在{ref "character-perron-residue-at-the-origin"}[原点留数]中单独计算。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterTrivialZeroIndex}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.analyticOrderAt_neg_characterTrivialZeroIndex}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterTrivialZeroTerm}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterTrivialZeroTerm_of_even}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterTrivialZeroTerm_of_odd}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterTrivialZeroTerm_pos}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hasSum_characterTrivialZeroTerm}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hasSum_neg_cpow_characterTrivialZero_div}
+
+# 扭曲 Perron 积分在原点及其他零点的留数
+%%%
+tag := "character-perron-residue-at-the-origin"
+file := "character-perron-residue-at-the-origin"
+%%%
+
+在原点扣除二阶项 $`-(1-\kappa)/s^2` 后，Perron 被积函数的留数为 $`-b_\chi-(1-\kappa)\log x`。二阶项沿包围零点的矩形积分为零。在每个非零零点 $`\rho`，留数为 $`-m_\rho x^\rho/\rho`，其中 $`m_\rho` 是原 $`L` 函数的解析重数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.regularizedCharacterPerron}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.rectangleBoundary_characterPerron_doublePole}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerron_principalPart_origin}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerron_principalPart_nonzero}
 
 # 特征和的截断显式不等式
 %%%

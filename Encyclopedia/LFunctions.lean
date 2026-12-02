@@ -94,6 +94,8 @@ import AnalyticNumberTheory.DirichletLFunctions.HalfPlaneConvexityEnvelope
 import AnalyticNumberTheory.DirichletLFunctions.FourCharacterGrowth
 import AnalyticNumberTheory.DirichletLFunctions.EulerFactorLowerBounds
 import AnalyticNumberTheory.DirichletLFunctions.InducedQuadraticValues
+import AnalyticNumberTheory.DirichletLFunctions.LogDerivativeAtOrigin
+import AnalyticNumberTheory.DirichletLFunctions.OriginConstantZeroWindow
 import VersoManual
 
 open Verso.Genre Manual
@@ -1607,6 +1609,36 @@ $$`L(1,\chi)\ge\frac{\pi}{12\sqrt{2q}}.`
 先在原特征的导子上使用数值下界，再应用{ref "lower-bound-for-removed-euler-factors"}[升模时的有限 Euler 乘积估计]。这也适用于以非最小模数表示的二次特征。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.real_character_value_pi_lower_bound}
+
+# 原特征对数导数在零点处的 Laurent 常数
+%%%
+tag := "constant-term-of-a-primitive-logarithmic-derivative"
+file := "constant-term-of-a-primitive-logarithmic-derivative"
+%%%
+
+令 $`\kappa` 为特征的奇偶指数，令 $`B_\chi=\xi_\chi'(0)/\xi_\chi(0)`。在原点附近有 $`L'/L=(1-\kappa)/s+g(s)`，其中 $`g` 解析，且
+$$`g(0)=b_\chi=B_\chi+\frac{\gamma+\log\pi-\log q}{2}+\kappa\log2.`
+偶特征在原点有一个简单零点，奇特征的 $`b_\chi` 就是 $`L'(0,\chi)/L(0,\chi)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterOriginConstant}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.analyticAt_logDeriv_characterXi_zero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_analytic_logDeriv_LFunction_origin}
+
+# 用低高度零点表示原点常数
+%%%
+tag := "low-zeros-in-the-origin-constant"
+file := "low-zeros-in-the-origin-constant"
+%%%
+
+对模 $`q\ge2` 的原特征，有
+$$`b_\chi=-\sum_{|\Im\rho|<1}\frac{m_\rho}{\rho}+O(\log q).`
+这里的常数与特征和导子无关。闭窗口 $`|\Im\rho|\le1` 也有同阶余项。在边界上 $`|1/\rho|\le1`，而边界零点的总重数至多为 $`O(\log q)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterOriginConstant_closed_window_bound}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterOriginConstant_open_window_bound}
 
 # 按导子计数零点
 %%%

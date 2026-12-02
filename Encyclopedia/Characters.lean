@@ -12,6 +12,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PeriodicMultiplicativeFunctions
 import AnalyticNumberTheory.DirichletLFunctions.ConductorCongruences
 import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
+import AnalyticNumberTheory.DirichletLFunctions.RootCharacterConvolution
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
@@ -420,6 +421,30 @@ $$`|L(s,\chi)-P_M(s,\chi)|
 对有限和求导会给每个系数添上 $`-\log n`。为估计导数余项，在以 $`s` 为中心、半径 $`(4+\log(M+1))^{-1}` 的圆上使用上面的截断界。圆上 $`(M+1)^{-\Re z}` 至多为中心值的 $`e` 倍，因此 Cauchy 估计只多付出一个对数因子。{ref "critical-pointwise-character-means"}[固定高度的特征均方]将这个误差与有限多项式的均方合并。
 
 {docstring norm_deriv_LFunction_sub_polynomial_critical}
+
+# 平方根权的特征卷积
+%%%
+tag := "square-root-character-convolution"
+file := "square-root-character-convolution"
+%%%
+
+{index}[特征卷积]设 $`a_\chi(n)=\sum_{d\mid n}\chi(d)`，考察带有实截点的和 $`A_\chi(x)=\sum_{1\le n\le x}a_\chi(n)/\sqrt n`。把 $`n` 写成 $`dm`，权重相应分解为 $`\chi(d)/\sqrt d` 和 $`1/\sqrt m`。
+
+{docstring rootWeightedZetaMul}
+
+{docstring zetaMul_mul_reciprocalRoot}
+
+记 $`U=\sqrt x`，$`W(y)=\sum_{1\le n\le y}1/\sqrt n`，$`T(y)=\sum_{1\le n\le y}\chi(n)/\sqrt n`。先取 $`d\le U` 的点，再取 $`m\le U` 且 $`d>U` 的点，双曲线下的每个正整点恰好出现一次。因此
+
+$$`A_\chi(x)=\sum_{d\le U}\frac{\chi(d)}{\sqrt d}W(x/d)+\sum_{m\le U}\frac{T(x/m)-T(U)}{\sqrt m}.`
+
+{docstring rootWeightedZetaMul_hyperbola}
+
+若 $`\chi^2=1`，系数 $`a_\chi(n)` 都是非负实数，且每个平方处都有 $`a_\chi(k^2)\ge1`。仅保留平方项就得到 $`\Re A_\chi(x)\ge\sum_{k\le\sqrt x}1/k\ge\log\sqrt x`，所以 $`A_\chi(x)` 的实部趋于正无穷。
+
+{docstring log_sqrt_le_rootWeightedZetaMul}
+
+{docstring tendsto_rootWeightedZetaMul_re}
 
 # 非主特征的临界线 Perron 反演
 %%%

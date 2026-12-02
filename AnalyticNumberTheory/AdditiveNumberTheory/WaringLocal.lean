@@ -54,17 +54,7 @@ theorem waringLocalCount_pos_of_waringCount_pos {k s n : ℕ} (hk : 0 < k)
 /-- Complete Weyl sums as character sums over the residue ring. -/
 theorem completeExpSum_eq_sum_stdAddChar (a : ZMod q) (k : ℕ) :
     completeExpSum q a.val k = ∑ x : ZMod q, ZMod.stdAddChar (a * x ^ k) := by
-  symm
-  unfold completeExpSum
-  refine sum_bij (fun x _ => x.val) (fun x _ => mem_range.mpr x.val_lt)
-    (fun _ _ _ _ h => ZMod.val_injective q h) ?_ ?_
-  · exact fun b hb => ⟨(b : ZMod q), mem_univ _, ZMod.val_natCast_of_lt (mem_range.mp hb)⟩
-  · intro x _
-    rw [show a * x ^ k = (((a.val : ℤ) * (x.val : ℤ) ^ k : ℤ) : ZMod q) by simp,
-      ZMod.stdAddChar_coe]
-    push_cast
-    congr 1
-    ring
+  simpa only [ZMod.natCast_zmod_val] using completeExpSum_as_residue_sum (q := q) a.val k
 
 /-- Fourier inversion modulo `q`. The frequency zero is included, and the unnormalized
 complete sums give a factor of `q` on the counting side. -/

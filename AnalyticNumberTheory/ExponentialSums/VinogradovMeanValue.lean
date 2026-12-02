@@ -1,3 +1,4 @@
+import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -2043,10 +2044,6 @@ theorem hua_lemma (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
 
 /-! ## Complete polynomial exponential sums -/
 
-/-- Complete exponential sum `S(q, a, k) = ∑_{x mod q} exp (2πi a x^k / q)`. -/
-def completeExpSum (q a k : ℕ) : ℂ :=
-  ∑ x ∈ Finset.range q, Complex.exp (2 * Real.pi * ((a : ℝ) * (x : ℝ) ^ k / (q : ℝ)) * Complex.I)
-
 private lemma completeExpSum_eq_sum_vmvE (q a k : ℕ) :
     completeExpSum q a k = ∑ x ∈ Finset.range q, vmvE ((a : ℝ) * (x : ℝ) ^ k / (q : ℝ)) := by
   unfold completeExpSum
@@ -2238,126 +2235,6 @@ theorem completeExpSum_mul_coprime {q₁ q₂ : ℕ} (hcop : Nat.Coprime q₁ q�
   field_simp [hq₁0, hq₂0]
   rw [hpow_split1, hpow_split2] at hmR
   linarith only [hmR]
-
-/-- Quadratic complete exponential sum bound: for `q ≥ 1` and `Coprime a q`,
-`‖S(q, a, 2)‖ ≤ √(2 q)`. -/
-theorem completeExpSum_quadratic_bound {q : ℕ} (hq : 1 ≤ q) {a : ℕ} (hcop : Nat.Coprime a q) :
-    ‖completeExpSum q a 2‖ ≤ Real.sqrt (2 * (q : ℝ)) := by
-  have hq0 : q ≠ 0 := by omega
-  have hq_pos : 0 < q := hq
-  have hsq : ‖completeExpSum q a 2‖ ^ 2 ≤ 2 * (q : ℝ) := by
-    have hnorm : ((‖completeExpSum q a 2‖ ^ 2 : ℝ) : ℂ) =
-        completeExpSum q a 2 * star (completeExpSum q a 2) :=
-      vmv_norm_sq_eq_mul_star _
-    have hmul : completeExpSum q a 2 * star (completeExpSum q a 2) =
-        ∑ h ∈ Finset.range q, vmvE ((a : ℝ) * (h : ℝ) ^ 2 / (q : ℝ)) *
-          ∑ y ∈ Finset.range q, vmvE (((a * (2 * h) : ℤ) : ℝ) * (y : ℝ) / q) := by
-      rw [completeExpSum_eq_sum_vmvE, star_sum, Finset.sum_mul_sum]
-      have hswap : ∀ y ∈ Finset.range q,
-          ∑ x ∈ Finset.range q,
-            vmvE ((a : ℝ) * (x : ℝ) ^ 2 / q) * star (vmvE ((a : ℝ) * (y : ℝ) ^ 2 / q)) =
-          ∑ h ∈ Finset.range q,
-            vmvE ((a : ℝ) * (((y + h) % q : ℕ) : ℝ) ^ 2 / q) *
-              star (vmvE ((a : ℝ) * (y : ℝ) ^ 2 / q)) := by
-        intro y _
-        let ψ : ℕ → ℕ := fun h => (y + h) % q
-        have hψ_inj : Set.InjOn ψ (Finset.range q : Set ℕ) := by
-          intro h₁ hh₁ h₂ hh₂ heq
-          rw [Finset.mem_coe, Finset.mem_range] at hh₁ hh₂
-          have hmod : y + h₁ ≡ y + h₂ [MOD q] := heq
-          have hmod' : h₁ ≡ h₂ [MOD q] := Nat.ModEq.add_left_cancel' y hmod
-          exact Nat.ModEq.eq_of_lt_of_lt hmod' hh₁ hh₂
-        have hψ_img : (Finset.range q).image ψ = Finset.range q := by
-          refine Finset.eq_of_subset_of_card_le ?_ ?_
-          · intro x hx
-            rcases Finset.mem_image.mp hx with ⟨h, _, rfl⟩
-            exact Finset.mem_range.mpr (Nat.mod_lt _ hq_pos)
-          · rw [Finset.card_image_of_injOn hψ_inj]
-        conv_lhs => rw [← hψ_img, Finset.sum_image (fun h₁ hh₁ h₂ hh₂ h => hψ_inj hh₁ hh₂ h)]
-      calc ∑ x ∈ Finset.range q, ∑ y ∈ Finset.range q,
-              vmvE ((a : ℝ) * (x : ℝ) ^ 2 / q) * star (vmvE ((a : ℝ) * (y : ℝ) ^ 2 / q))
-          = ∑ y ∈ Finset.range q, ∑ x ∈ Finset.range q,
-              vmvE ((a : ℝ) * (x : ℝ) ^ 2 / q) * star (vmvE ((a : ℝ) * (y : ℝ) ^ 2 / q)) :=
-              Finset.sum_comm
-        _ = ∑ y ∈ Finset.range q, ∑ h ∈ Finset.range q,
-              vmvE ((a : ℝ) * (((y + h) % q : ℕ) : ℝ) ^ 2 / q) *
-                star (vmvE ((a : ℝ) * (y : ℝ) ^ 2 / q)) := Finset.sum_congr rfl hswap
-        _ = ∑ h ∈ Finset.range q, ∑ y ∈ Finset.range q,
-              vmvE ((a : ℝ) * (((y + h) % q : ℕ) : ℝ) ^ 2 / q) *
-                star (vmvE ((a : ℝ) * (y : ℝ) ^ 2 / q)) := Finset.sum_comm
-        _ = ∑ h ∈ Finset.range q, vmvE ((a : ℝ) * (h : ℝ) ^ 2 / q) *
-              ∑ y ∈ Finset.range q, vmvE (((a * (2 * h) : ℤ) : ℝ) * (y : ℝ) / q) := by
-            refine Finset.sum_congr rfl fun h _ => ?_
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun y _ => ?_
-            rw [star_vmvE, ← vmvE_add, ← vmvE_add]
-            have hmod : (((y + h) % q : ℕ) : ℤ) ^ 2 ≡ (y + h : ℤ) ^ 2 [ZMOD (q : ℤ)] :=
-              Int.ModEq.pow 2 (Int.natCast_modEq_iff.mpr (Nat.mod_modEq _ _))
-            have hdvd : (q : ℤ) ∣
-                (a : ℤ) * ((((y + h) % q : ℕ) : ℤ) ^ 2 - (y : ℤ) ^ 2) -
-                  ((a : ℤ) * (h : ℤ) ^ 2 + (a * (2 * h) : ℤ) * (y : ℤ)) := by
-              have hd : (q : ℤ) ∣ (((y + h) % q : ℕ) : ℤ) ^ 2 - (y + h : ℤ) ^ 2 :=
-                dvd_sub_comm.mp (Int.modEq_iff_dvd.mp hmod)
-              have hmul_d : (q : ℤ) ∣ (a : ℤ) * ((((y + h) % q : ℕ) : ℤ) ^ 2 - (y + h : ℤ) ^ 2) :=
-                dvd_mul_of_dvd_right hd _
-              convert hmul_d using 1
-              ring
-            rcases hdvd with ⟨m, hm⟩
-            refine vmvE_eq_of_int_sub (m := m) ?_
-            have hqR0 : (q : ℝ) ≠ 0 := by exact_mod_cast hq0
-            have hmR : (a : ℝ) * ((((y + h) % q : ℕ) : ℝ) ^ 2 - (y : ℝ) ^ 2) -
-                ((a : ℝ) * (h : ℝ) ^ 2 + ((a * (2 * h) : ℤ) : ℝ) * (y : ℝ)) =
-                (q : ℝ) * (m : ℝ) := by exact_mod_cast hm
-            field_simp [hqR0]
-            linarith only [hmR]
-    have hre : ‖completeExpSum q a 2‖ ^ 2 =
-        (∑ h ∈ Finset.range q, vmvE ((a : ℝ) * (h : ℝ) ^ 2 / q) *
-          (if (q : ℤ) ∣ (a * (2 * h) : ℤ) then (q : ℂ) else 0)).re := by
-      have hc := congrArg Complex.re (hnorm.trans hmul)
-      simp only [Complex.ofReal_re] at hc
-      rw [hc]
-      congr 1
-      refine Finset.sum_congr rfl fun h _ => ?_
-      rw [completeExpSum_linear_int_eq q hq (a * (2 * h))]
-    rw [hre, Complex.re_sum]
-    have hfilt_sub : (Finset.range q).filter (fun h : ℕ => (q : ℤ) ∣ (a * (2 * h) : ℤ)) ⊆
-        ({0, q / 2} : Finset ℕ) := by
-      intro h hh
-      simp only [Finset.mem_filter, Finset.mem_range] at hh
-      have hdvd_N : q ∣ a * (2 * h) := by exact_mod_cast hh.2
-      have hdvd_2h : q ∣ 2 * h := (hcop.symm.dvd_of_dvd_mul_left hdvd_N)
-      rcases hdvd_2h with ⟨m, hm⟩
-      have hm_lt : m < 2 := by
-        by_contra hm2
-        have h1 : 2 ≤ m := not_lt.mp hm2
-        have h2 : 2 * q ≤ q * m := by nlinarith only [hq_pos, h1]
-        linarith only [hm, h2, hh.1]
-      rcases (by omega : m = 0 ∨ m = 1) with rfl | rfl
-      · have h0 : h = 0 := by omega
-        simp [h0]
-      · have hq2 : h = q / 2 := by omega
-        simp [hq2]
-    calc ∑ h ∈ Finset.range q,
-            (vmvE ((a : ℝ) * (h : ℝ) ^ 2 / q) *
-              (if (q : ℤ) ∣ (a * (2 * h) : ℤ) then (q : ℂ) else 0)).re
-        ≤ ∑ h ∈ Finset.range q,
-            if (q : ℤ) ∣ (a * (2 * h) : ℤ) then (q : ℝ) else 0 := by
-          refine Finset.sum_le_sum fun h _ => ?_
-          split_ifs with hd
-          · refine (Complex.re_le_norm _).trans ?_
-            rw [norm_mul, norm_vmvE, one_mul, Complex.norm_natCast]
-          · simp
-      _ = ∑ _h ∈ (Finset.range q).filter (fun h : ℕ => (q : ℤ) ∣ (a * (2 * h) : ℤ)), (q : ℝ) := by
-          rw [Finset.sum_filter]
-      _ = (((Finset.range q).filter (fun h : ℕ => (q : ℤ) ∣ (a * (2 * h) : ℤ))).card : ℝ) * (q : ℝ) := by
-          simp
-      _ ≤ (({0, q / 2} : Finset ℕ).card : ℝ) * (q : ℝ) := by
-          gcongr
-      _ ≤ 2 * (q : ℝ) := by
-          have hcard2 : ({0, q / 2} : Finset ℕ).card ≤ 2 :=
-            (Finset.card_insert_le _ _).trans (by simp)
-          exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard2) (Nat.cast_nonneg q)
-  exact Real.le_sqrt_of_sq_le hsq
 
 /-- Complete exponential sum bound modulo a prime `p`: for prime `p`, `p ∤ a`, and `k ≥ 1`,
 `‖S(p, a, k)‖ ≤ k * √p`. -/

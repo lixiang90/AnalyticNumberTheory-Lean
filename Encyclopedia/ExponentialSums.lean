@@ -1,3 +1,4 @@
+import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -31,6 +32,36 @@ file := "exponential-sums"
 对于 $`S_k(\alpha)=\sum_{1\le n\le N}e(\alpha n^k)`，Hua 引理估计整个周期上的高次矩。以 $`k=2` 为例，对任意 $`\varepsilon>0`，四次矩为 $`O_{\varepsilon}(N^{2+\varepsilon})`。均值界允许某些 $`\alpha` 处的和很大，例如整数频率处所有项都等于一。
 
 {docstring hua_lemma}
+
+# 完全二次指数和
+%%%
+tag := "complete-quadratic-sums"
+file := "complete-quadratic-sums"
+%%%
+
+{index}[完全二次指数和]取正整数 $`q` 和模 $`q` 的剩余类 $`a`、$`b`。记 $`e_q(t)=\exp(2\pi i t/q)`，并定义
+
+$$`Q_q(a,b)=\sum_{x\bmod q}e_q(ax^2+bx).`
+
+{docstring completeQuadraticSum}
+
+展开 $`|Q_q(a,b)|^2` 后令 $`x=y+h`。对 $`y` 求和时，加法特征正交性使得只有 $`2ah\equiv0\pmod q` 的平移留下。于是
+
+$$`|Q_q(a,b)|^2=q\sum_{\substack{h\bmod q\\2ah\equiv0\pmod q}}e_q(ah^2+bh).`
+
+{docstring completeQuadraticSum_norm_sq_fourier}
+
+设 $`(a,q)=1`。若 $`q` 为奇数，只有 $`h=0` 有贡献，所以每个 $`b` 都给出 $`|Q_q(a,b)|=\sqrt q`。若 $`q=2m`，还要加上 $`h=m` 的贡献 $`(-1)^{am+b}`。因此 $`am+b` 为偶数时模长等于 $`\sqrt{2q}`，为奇数时整个和等于零。例如 $`Q_6(1,0)=0`，而 $`|Q_6(1,1)|=\sqrt{12}`。
+
+{docstring norm_completeQuadraticSum_of_odd}
+
+{docstring norm_completeQuadraticSum_of_even}
+
+专取 $`b=0` 就得到完全幂和 $`S(q,a,k)` 的二次情形。此时 $`q` 为奇数、$`q\equiv2\pmod4` 或 $`4\mid q` 三种情形的模长依次为 $`\sqrt q`、$`0`、$`\sqrt{2q}`。把整数代表元换成剩余类的公式对任意次数 $`k` 都适用。
+
+{docstring completeExpSum_as_residue_sum}
+
+{docstring norm_completeExpSum_quadratic}
 
 # 线性素数指数和的权重
 %%%

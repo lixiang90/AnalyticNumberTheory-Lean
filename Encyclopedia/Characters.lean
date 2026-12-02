@@ -24,6 +24,7 @@ import AnalyticNumberTheory.DirichletLFunctions.LeastQuadraticNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueCounts
 import AnalyticNumberTheory.DirichletLFunctions.NonresiduePrimeDivisors
 import AnalyticNumberTheory.DirichletLFunctions.NonresidueCutoffs
+import AnalyticNumberTheory.DirichletLFunctions.VinogradovNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import VersoManual
@@ -526,6 +527,29 @@ $$`\log y-\frac{\log x}{\sqrt e}\ge 4B+1,\qquad
 则 $`H(y,x)\le 1/2-1/L`，从而 $`N_p\le\lfloor y\rfloor`。这里 $`B` 是同一 Mertens 余项界中的常数。
 
 {docstring leastQuadraticNonresidue_le_of_log_cutoffs}
+
+# Vinogradov 的最小二次非剩余界
+%%%
+tag := "vinogradov-nonresidue"
+file := "vinogradov-nonresidue"
+%%%
+
+{index}[Vinogradov 最小二次非剩余界]对充分大的奇素数 $`p`，最小正二次非剩余满足
+
+$$`N_p<p^{1/(2\sqrt e)}(\log p)^2.`
+
+令 $`L=\log p`、$`x=\sqrt p\,L^2`、$`y=e^{-1}p^{1/(2\sqrt e)}L^2`。这组选取使 $`\log x/\log y` 趋于 $`\sqrt e`。更精确地，
+
+$$`\log y-\frac{\log x}{\sqrt e}
+    = 2(1-1/\sqrt e)\log L-1.`
+
+右边趋于正无穷，因而最终超过{ref "nonresidue-cutoffs"}[有限截点判据]中的常数 $`4B+1`。另一方面，$`x<p` 最终成立，且 $`\sqrt p\,\log p\,L=x\le2\lfloor x\rfloor`。判据给出 $`N_p\le\lfloor y\rfloor`，这就得到所述的严格上界。
+
+{docstring eventually_leastQuadraticNonresidue_lt_vinogradov}
+
+对任意固定 $`\varepsilon>0`，充分大时有 $`(\log p)^2\le p^\varepsilon`，于是也可将上界写成 $`p^{1/(2\sqrt e)+\varepsilon}`。
+
+{docstring eventually_leastQuadraticNonresidue_lt_rpow}
 
 # 从特征和到 L 函数的截断误差
 %%%

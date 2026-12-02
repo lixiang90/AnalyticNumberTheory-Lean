@@ -6,6 +6,7 @@ import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
 import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
 import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.GaussFrequencyReduction
+import AnalyticNumberTheory.DirichletLFunctions.CharacterPeriods
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -162,6 +163,31 @@ $$`\begin{cases}2,&a=3,\\1,&a=0\ \text{或}\ 2.\end{cases}`
 {docstring realPrimitiveCharCount_eq_prod_primePowers}
 
 {docstring realPrimitiveCharCount_prime_power}
+
+# Dirichlet 特征的最小正周期
+%%%
+tag := "least-character-period"
+file := "least-character-period"
+%%%
+
+{index}[特征的最小正周期]把模 $`q` 的特征 $`\chi` 看作整数上的函数，记导子为 $`f`，记 $`\operatorname{rad}(q)=\prod_{p\mid q}p`。平移 $`T` 若保持全部函数值，就也保持零点。若某个 $`p\mid q` 不整除 $`T`，由 Bézout 等式可写 $`up+vT=1`。周期性迫使 $`\chi(up)=\chi(1)`，而两边分别为 $`0` 和 $`1`。所以每个周期都被 $`\operatorname{rad}(q)` 整除。
+
+{docstring radical_dvd_character_period}
+
+$`(T,q)` 也是周期，模 $`q` 的单位若在模 $`(T,q)` 下同余，其特征值就相同。因此特征可降到模 $`(T,q)`，从而 $`f\mid T`。反过来，$`f\mid T` 保持诱导它的本原特征值，$`\operatorname{rad}(q)\mid T` 保持与 $`q` 互素的条件。这给出全部自然数周期，以及最小正周期
+$$`T_{\min}(\chi)=\operatorname{lcm}\bigl(f,\operatorname{rad}(q)\bigr).`
+
+{docstring factorsThrough_of_character_period}
+
+{docstring character_period_iff}
+
+{docstring isLeast_character_period}
+
+例如模 $`18` 的主特征在与 $`6` 互素的整数上取 $`1`，其余取 $`0`。它的导子为 $`1`，最小正周期为 $`6`。若 $`q` 平方自由，则 $`\operatorname{rad}(q)=q`，每个模 $`q` 的特征都有最小正周期 $`q`。一般情形下，可把最小正周期按素数幂分解为各局部特征最小正周期的乘积。
+
+{docstring isLeast_character_period_of_squarefree}
+
+{docstring characterPeriod_eq_prod_primePower}
 
 # Gauss 和的互素分解与本原性判据
 %%%

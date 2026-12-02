@@ -16,6 +16,7 @@ import AnalyticNumberTheory.DirichletSeries.CahenPrefixes
 import AnalyticNumberTheory.DirichletSeries.CahenTails
 import AnalyticNumberTheory.DirichletSeries.FrequencyMeanValues
 import AnalyticNumberTheory.DirichletSeries.FrequencyVerticalOrder
+import AnalyticNumberTheory.DirichletSeries.VerticalPowerComparison
 import AnalyticNumberTheory.DirichletSeries.EventualLandau
 import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
 import AnalyticNumberTheory.DirichletSeries.BoundarySectors
@@ -452,6 +453,18 @@ $$`|A(s)|\ge \tfrac12 |a_k|e^{-\lambda_k\Re s}>0.`
 {docstring DirichletFrequency.AbsConvergesAt.exists_halfPlane_lower_bound}
 
 {docstring DirichletFrequency.AbsConvergesAt.exists_zeroFree_halfPlane}
+
+# 双边幂估计与精确增长阶
+%%%
+tag := "vertical-two-sided-power-comparison"
+file := "vertical-two-sided-power-comparison"
+%%%
+
+若一条竖直线上有 $`c|t|^\mu\le |F(\sigma+it)|\le C|t|^\mu`，其中 $`c>0`，则 $`|F(\sigma+it)|=O(|t|^\nu)` 的充分必要条件是 $`\nu\ge\mu`。这个判别允许负指数。当 $`\mu\ge0` 时，它给出按非负容许指数的下确界定义的竖直增长阶。
+
+{docstring hasVerticalOrder_iff_of_power_bounds}
+
+{docstring verticalOrder_eq_of_power_bounds}
 
 # 广义 Dirichlet 级数的逐项微分
 %%%

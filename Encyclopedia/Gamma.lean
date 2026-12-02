@@ -2,6 +2,7 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.Stirling
 import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSectorBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.DigammaBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalSpecialDerivatives
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReflectedStripAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -83,6 +84,19 @@ $$`I_{j,q}(s)=\int_0^\infty\frac{b_j(u)}{(s+u)^q}\,du
 {docstring stirlingBernoulliIntegral_step}
 
 {docstring norm_stirlingBernoulliIntegral_le}
+
+# 反射 Gamma 因子的统一渐近式
+%%%
+tag := "reflected-gamma-strip-asymptotic"
+file := "reflected-gamma-strip-asymptotic"
+%%%
+
+在固定竖直带内令 $`s=\sigma+it`，$`|t|\ge2`，$`\delta=0,1`。Stirling 展开中的指数衰减在商中抵消，留下
+$$`\frac{|\Gamma_{\mathbb R}(1-s+\delta)|}{|\Gamma_{\mathbb R}(s+\delta)|}
+=\left(\frac{|t|}{2\pi}\right)^{1/2-\sigma}e^r,\qquad |r|\le C/|t|.`
+同一个常数适用于两种奇偶性和正负两个高度方向。
+
+{docstring reflectedGammaReal_log_error}
 
 # digamma 函数与最近的极点
 %%%

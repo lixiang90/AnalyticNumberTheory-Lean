@@ -20,6 +20,9 @@ import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquationPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterThetaReflection
 import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.LevelEulerZeroOrders
+import AnalyticNumberTheory.DirichletLFunctions.CriticalStripVerticalOrder
+import AnalyticNumberTheory.DirichletLFunctions.LeftVerticalOrder
+import AnalyticNumberTheory.DirichletLFunctions.ReflectionStripAsymptotic
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -396,6 +399,53 @@ file := "level-euler-zero-orders"
 {docstring analyticOrderAt_LFunction_changeLevel}
 
 {docstring LFunction_changeLevel_off_imaginary_axis}
+
+# 函数方程反射因子的大小
+%%%
+tag := "character-reflection-strip-asymptotic"
+file := "character-reflection-strip-asymptotic"
+%%%
+
+原始特征的根数绝对值为一。将 Gamma 商的渐近式代入函数方程，可得
+$$`|L(s,\chi)|=\left(\frac{q|t|}{2\pi}\right)^{1/2-\sigma}
+e^r\,|L(1-s,\overline{\chi})|,\qquad |r|\le C/|t|.`
+这个等式在固定带内对 $`|t|\ge2` 成立，常数与模数和特征无关。等式两边都保留 L 值的因子，因此也适用于零点。
+
+{docstring primitiveLFunction_reflection_log_error}
+
+{docstring primitiveLFunction_reflection_norm_bounds}
+
+# 左半平面中原始特征的精确增长阶
+%%%
+tag := "left-character-vertical-order"
+file := "left-character-vertical-order"
+%%%
+
+固定 $`\sigma<0`，反射点 $`1-s` 位于绝对收敛半平面。Euler 乘积给出该直线上 L 函数和其倒数的上界，所以存在正数 $`c,C`，使
+$$`c|t|^{1/2-\sigma}\le |L(\sigma+it,\chi)|\le C|t|^{1/2-\sigma}\qquad(|t|\ge2).`
+这同时证明了增长阶上界与其最优性。这里固定了模数、原始特征和实部。
+
+{docstring primitiveLFunction_left_power_bounds}
+
+{docstring primitiveLFunction_hasVerticalOrder_left_iff}
+
+{docstring primitiveLFunction_verticalOrder_left}
+
+# 临界带和右半平面中的增长阶
+%%%
+tag := "critical-character-vertical-order"
+file := "critical-character-vertical-order"
+%%%
+
+对任意 Dirichlet 特征，闭临界带上都有 $`\mu_\chi(\sigma)\le(1-\sigma)/2`。这是对容许幂指数取下确界后的结论。在 $`\sigma>1` 时，Euler 乘积同时控制 L 函数和其倒数，故容许指数恰好是全部非负实数。边界 $`\sigma=1` 的增长阶也等于零。
+
+{docstring hasVerticalOrder_LFunction_critical}
+
+{docstring verticalOrder_LFunction_critical_le}
+
+{docstring hasVerticalOrder_LFunction_right_iff}
+
+{docstring verticalOrder_LFunction_right}
 
 # 按导子计数零点
 %%%

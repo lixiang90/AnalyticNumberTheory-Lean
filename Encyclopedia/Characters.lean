@@ -15,6 +15,7 @@ import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterConvolution
 import AnalyticNumberTheory.DirichletLFunctions.CharacterHalfIntervals
 import AnalyticNumberTheory.DirichletLFunctions.LegendreFirstMoment
+import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueExcess
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
@@ -520,6 +521,32 @@ file := "legendre-first-moment"
 每个非零剩余类的 Legendre 符号为 $`1` 或 $`-1`，在模二下都等于 $`1`。所以 $`T_p\equiv1+2+\cdots+(p-1)=p(p-1)/2\pmod2`。当 $`p\equiv3\pmod4` 时，右端是奇数。例如 $`p=7` 时，正号出现在 $`1,2,4`，故 $`T_7=1+2-3+4-5-6=-7`。
 
 {docstring legendreFirstMoment_odd}
+
+# 半区间中二次剩余较多
+%%%
+tag := "quadratic-residue-excess"
+file := "quadratic-residue-excess"
+%%%
+
+{index}[二次剩余的偏差]取奇素数 $`p`，记 $`H_p=\sum_{1\le a\le(p-1)/2}\bigl(\frac ap\bigr)`。它等于区间 $`1\le a<p/2` 内的二次剩余数减去非剩余数。整个约化剩余系中两者各占一半，半区间中则可能不同。
+
+{docstring quadraticResidueExcess_eq_sum}
+
+{docstring quadraticResidueExcess_eq_card_sub}
+
+由{ref "character-half-period"}[倍增恒等式]，$`pH_p=(\chi_p(2)-2)T_p`。若 $`p\equiv3\pmod4`，{ref "legendre-first-moment"}[一次矩] $`T_p` 为负数，而 $`\chi_p(2)-2` 只能是 $`-1` 或 $`-3`，故 $`H_p>0`。对 $`p=7`，下半区间的 $`1,2` 是二次剩余，$`3` 是非剩余，因此 $`H_7=1`。
+
+{docstring quadraticResidueExcess_mul_prime}
+
+{docstring quadraticResidueExcess_pos}
+
+{docstring card_nonresidues_lt_card_residues_lower_half}
+
+用 $`H_p` 消去 $`T_p`，便得到只使用下半区间的特殊值公式
+
+$$`L(1,\chi_p)=\frac{\pi H_p}{\sqrt p\,(2-\chi_p(2))}.`
+
+{docstring legendre_LFunction_one_eq_excess}
 
 # 非主特征的临界线 Perron 反演
 %%%

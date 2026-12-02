@@ -103,6 +103,7 @@ import AnalyticNumberTheory.AnalyticTools.Transforms
 import AnalyticNumberTheory.AnalyticTools.MellinJordanInversion
 import AnalyticNumberTheory.AnalyticTools.FareyDissection
 import AnalyticNumberTheory.AnalyticTools.Summation.Abel
+import AnalyticNumberTheory.AnalyticTools.Summation.ReciprocalMean
 import AnalyticNumberTheory.AnalyticTools.Summation.EulerMaclaurin
 import AnalyticNumberTheory.AnalyticTools.Summation.EndpointFourier
 import AnalyticNumberTheory.AnalyticTools.Summation.Poisson

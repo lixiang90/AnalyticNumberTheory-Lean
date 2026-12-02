@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
+import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -87,6 +88,30 @@ $$`Q_{gd}(ga,gb)=gQ_d(a,b).`
 对任意 $`a,b`，取 $`g=(a,q)`、$`d=q/g`。若 $`g\mid b`，写 $`t=b/g`。当 $`d` 为奇数时，模长为 $`g\sqrt d`。当 $`d` 为偶数时，$`d/2+t` 为偶数给出 $`g\sqrt{2d}`，为奇数给出零。例如 $`Q_{12}(2,1)` 因 $`2\nmid1` 消失，$`Q_{12}(2,4)` 则在约化到模 $`6` 后消失，而 $`|Q_{12}(2,2)|=2\sqrt{12}`。取 $`a=0` 也恢复了线性相位的正交关系。
 
 {docstring norm_completeQuadraticSum_gcd}
+
+# Legendre 特征和与平方相位
+%%%
+tag := "legendre-gauss-sums"
+file := "legendre-gauss-sums"
+%%%
+
+设 $`p` 为奇素数，$`\chi_p` 为 Legendre 特征。把 $`x^2` 取同一值的项合并时，每个 $`y` 出现 $`1+\chi_p(y)` 次。特别地，零恰有一个平方根。这给出适用于任意复权重的换元公式。
+
+{docstring sum_over_squares_legendre}
+
+写 $`G_p(a)=\sum_y\chi_p(y)e_p(ay)`。若 $`a\ne0`，常数权重的加法特征和为零，故 $`Q_p(a,0)=G_p(a)=\chi_p(a)G_p(1)`。若 $`a=0`，平方相位和等于 $`p`，而特征和等于零。
+
+{docstring completeQuadraticSum_eq_legendreGaussSum}
+
+配方也能确定加入线性项后相位如何变化。在任意正模数下，若 $`b=2ah` 可解，则 $`Q_q(a,b)=e_q(-ah^2)Q_q(a,0)`。在奇素数模数下，只要 $`a\ne0`，就可取 $`h=b/(2a)`。
+
+{docstring completeQuadraticSum_complete_square}
+
+{docstring completeQuadraticSum_prime_twist}
+
+基本 Gauss 和的平方为 $`G_p(1)^2=(-1)^{(p-1)/2}p`。因此 $`p\equiv1\pmod4` 时它在实轴上，$`p\equiv3\pmod4` 时它在虚轴上。
+
+{docstring legendreGaussSum_one_sq}
 
 # 线性素数指数和的权重
 %%%

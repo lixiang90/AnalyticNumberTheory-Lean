@@ -25,6 +25,10 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.AbsoluteDerivativeEstimates
 import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeBounds
 import AnalyticNumberTheory.DirichletLFunctions.SubcriticalCharacterGrowth
+import AnalyticNumberTheory.DirichletLFunctions.ReflectedCharacterGrowth
+import AnalyticNumberTheory.DirichletLFunctions.ZeroReciprocalDivergence
+import AnalyticNumberTheory.DirichletLFunctions.VerticalOrderLowerBound
+import AnalyticNumberTheory.DirichletLFunctions.OpenStripDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.LogarithmicConvexity
 import AnalyticNumberTheory.DirichletLFunctions.NearOneDerivativeEstimates
 import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeNeighborhood
@@ -621,6 +625,71 @@ $`|L(\sigma+it,\chi)|\le (1+(1-\sigma)^{-1}+4/\sigma)H^{1-\sigma}`。这个估�
 {docstring AnalyticNumberTheory.DirichletLFunctions.polya_length_bounds}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_open_strip_polya}
+
+# 开临界带内固定直线上的高阶导数
+%%%
+tag := "fixed-line-higher-derivatives"
+file := "fixed-line-higher-derivatives"
+%%%
+
+固定 $`0<\sigma<1`，写 $`H=\sqrt q\log q\,(|t|+2)` 和 $`Y=q(|t|+2)`。对每个非主特征和每个 $`k\ge0`，
+$`|L^{(k)}(\sigma+it,\chi)|\ll_{\sigma,k} H^{1-\sigma}(\log Y)^k`。
+围绕 $`s=\sigma+it` 作半径
+$`r=\min(\sigma,1-\sigma)/(2(1+\log Y))` 的圆。圆周仍在开临界带内，且 $`H^r\le e^2`。Cauchy 估计中每求一次导数所付出的 $`r^{-1}`，于是只增加一个对数因子。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_open_strip_polya}
+
+# 增长阶的下界与高度指数的限制
+%%%
+tag := "lower-bound-for-height-exponents"
+file := "lower-bound-for-height-exponents"
+%%%
+
+对非平凡原始特征，增长阶函数 $`\mu` 的图像在 $`\sigma\le0` 上是直线 $`1/2-\sigma`。
+利用 $`-1,0,\sigma` 三点的割线斜率单调性，可得
+$`\mu(\sigma)\ge\max(0,1/2-\sigma)`。例如 $`\sigma=1/8` 时，任何一致的高度幂次都至少为 $`3/8`。
+
+这个例子也可用来检查文献中的估计。《解析数论基础》第 271 页习题 6(b) 的印刷式把整个 $`(|t|+2)\log q` 的指数取作 $`\min(\sigma,1-\sigma)`。固定 $`q` 且取 $`\sigma=1/8`，它会给出高度指数 $`1/8`，与上述下界矛盾。下面的否定定理允许常数依赖于特征本身。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitiveLFunction_verticalOrder_lower}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitiveLFunction_not_height_pow_of_lt_quarter}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitiveLFunction_no_uniform_height_pow_of_lt_quarter}
+
+# 非平凡零点的无穷性与倒数和发散
+%%%
+tag := "character-zero-reciprocal-divergence"
+file := "character-zero-reciprocal-divergence"
+%%%
+
+记 $`N_\chi(T)` 为开临界带内满足 $`|\Im\rho|\le T` 的零点数，按重数计。对每个固定特征，Riemann–von Mangoldt 公式给出
+$`N_\chi(T)/T\longrightarrow+\infty`。因此互异的非平凡零点也有无穷多个。
+
+当 $`T\ge1` 时，这些零点都满足 $`|\rho|\le T+1\le2T`。将每一项 $`1/|\rho|` 与 $`1/(2T)` 比较，就得到按高度截断的零点倒数绝对值之和趋于正无穷。结论同样适用于主特征和非原始特征。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.tendsto_zeroCountL_div_height}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.infinite_criticalStripZerosL}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.tendsto_sum_criticalStripZerosL_inv_norm}
+
+# 函数方程如何改变高度和模数的幂次
+%%%
+tag := "reflected-open-strip-growth"
+file := "reflected-open-strip-growth"
+%%%
+
+设 $`\chi` 是模 $`q\ge2` 的原始特征，固定 $`0<\sigma<1`。Gamma 因子的上下界给出
+$`|L(s,\chi)|\ll_\sigma [q(1+|t|)]^{1/2-\sigma}|L(1-s,\bar\chi)|`，包含高度为零的点。
+在 $`\sigma\ge1/2` 的一侧直接截断，在 $`\sigma<1/2` 的一侧先用函数方程再截断，得到
+$`|L(\sigma+it,\chi)|\ll_\sigma q^{(1-\sigma)/2}(|t|+2)^{\min(1/2,1-\sigma)}(\log q)^{\min(\sigma,1-\sigma)}`。
+
+特别地，在左半带中，反射因子贡献 $`(|t|+2)^{1/2-\sigma}`，反射后的级数估计贡献 $`(|t|+2)^\sigma`。两项相乘给出高度指数 $`1/2`。同一估计中 $`\log q` 的指数为 $`\sigma`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.primitiveLFunction_reflection_open_line}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_primitiveLFunction_open_strip_polya}
 
 # 按导子计数零点
 %%%

@@ -2,6 +2,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PeriodicRiemannSiegel
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicLogFreeApproximation
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveApproximateFunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicApproximateFunctionalEquation
+import AnalyticNumberTheory.DirichletLFunctions.CyclotomicLogValues
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
@@ -23,6 +24,32 @@ file := "dirichlet-functional-equation"
 归一化 Gauss 和给出的根数决定相位。它的模为一，所以对函数方程两边取绝对值时，根数这一项消失。
 
 {docstring norm_rootNumber_primitive}
+
+# 用分圆对数计算原始特征的 L 值
+%%%
+tag := "cyclotomic-log-values"
+file := "cyclotomic-log-values"
+%%%
+
+{index}[分圆对数]设 $`\chi` 是模 $`q` 的原始非主特征，$`\zeta_q=e^{2\pi i/q}`，并记 $`\tau(\bar\chi)=\sum_{a\bmod q}\bar\chi(a)\zeta_q^a`。在 $`s=1` 处，通常以无穷级数定义的值可用有限个复对数计算：
+
+$$`L(1,\chi)=-\frac{1}{\tau(\bar\chi)}\sum_{a=1}^{q-1}\bar\chi(a)\log(1-\zeta_q^a).`
+
+这里取主值对数。非零剩余类给出的 $`1-\zeta_q^a` 都落在开右半平面。Lean 对所有剩余类求和，$`a=0` 处的系数为零。
+
+{docstring LFunction_one_eq_cyclotomicLog}
+
+先引入 $`|z|<1`。对每个 $`a` 展开 $`-\log(1-z\zeta_q^a)`，再对 $`a` 求和。次数 $`n` 的系数含有的 Gauss 和等于 $`\chi(n)\tau(\bar\chi)`，于是
+
+$$`\tau(\bar\chi)\sum_{n\ge1}\frac{\chi(n)}n z^n=-\sum_{a\bmod q}\bar\chi(a)\log(1-z\zeta_q^a).`
+
+{docstring gaussSum_mul_harmonic_abel_eq}
+
+因 $`\chi` 非主，普通调和部分和收敛到 $`L(1,\chi)`。沿实半径令 $`z\uparrow1`，Abel 极限定理给出左端极限，右端只须逐项取极限。这一步也说明有限公式如何处理边界上的条件收敛。
+
+{docstring tendsto_char_harmonic_abel}
+
+{docstring gaussSum_mul_LFunction_one_eq_cyclotomicLog}
 
 # 按导子计数零点
 %%%

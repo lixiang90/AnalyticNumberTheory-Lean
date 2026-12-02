@@ -31,6 +31,10 @@ import AnalyticNumberTheory.DirichletLFunctions.CharacterZeroSymmetry
 import AnalyticNumberTheory.DirichletLFunctions.ZeroOrdinateTails
 import AnalyticNumberTheory.DirichletLFunctions.LocalCharacterZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.OrdinaryLocalZeroPoles
+import AnalyticNumberTheory.DirichletLFunctions.SymmetricGoodOrdinates
+import AnalyticNumberTheory.DirichletLFunctions.FirstTrivialPole
+import AnalyticNumberTheory.DirichletLFunctions.GoodOrdinateLines
+import AnalyticNumberTheory.DirichletLFunctions.SeparatedCharacterOrdinates
 import AnalyticNumberTheory.DirichletLFunctions.GlobalCharacterZeroPoles
 import AnalyticNumberTheory.DirichletLFunctions.ExteriorLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.CompletionLogDerivative
@@ -968,6 +972,63 @@ $$`\left|\frac{L'}{L}(s,\chi)-\sum_{|\gamma-t|\le1}\frac{m_\rho}{s-\rho}\right|
 {docstring AnalyticNumberTheory.DirichletLFunctions.gamma_argument_mem_nonPoleSet_of_LFunction_ne_zero}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exists_LFunction_global_zero_bound}
+
+# 避开零点虚部的整条水平线
+%%%
+tag := "separated-character-ordinates"
+file := "separated-character-ordinates"
+%%%
+
+假设一个高度 $`t` 到零以及到每个非平凡零点虚部的距离都至少为 $`\delta>0`。则开带 $`|\operatorname{Im}s-t|<\delta` 内没有原始特征的任何零点。前一个距离条件同时排除了所有平凡零点。
+
+在中心水平线上，窗口中的每一项至多为 $`m_\rho/\delta`，伽马自变量到其极点的距离至少为 $`\delta/2`。于是对任意实部都有 $`|L'/L|\ll(1+\delta^{-1})\log(q(|s|+2))`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_ne_zero_in_ordinate_gap}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_LFunction_on_separated_line}
+
+# 任意实单位区间中的良好高度
+%%%
+tag := "good-character-ordinate-lines"
+file := "good-character-ordinate-lines"
+%%%
+
+给定任意实数 $`T`，可在 $`[T,T+1]` 的中间一半选出高度 $`t`。证明只须在区间内的有限个零点虚部和高度零之间留出间隙。可避开的距离与区间长度成正比，与待避开的点数加一成反比。
+
+对原始特征存在绝对常数 $`c,C>0`，使闭带 $`|\operatorname{Im}s-t|\le c/\log(q(|T|+2))` 无零点。同时，在整条 $`\operatorname{Im}s=t` 上有 $`|L'/L|\le C\log^2(q(|s|+2))`。这一选择允许负的起始高度，也适用于跨过零的区间。
+
+{docstring AnalyticNumberTheory.AnalyticTools.exists_mem_Icc_separated_from_finset}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_LFunction_separated_ordinate}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_primitive_LFunction_good_line}
+
+# 分离第一个平凡零点
+%%%
+tag := "first-trivial-character-pole"
+file := "first-trivial-character-pole"
+%%%
+
+把 $`1/(s+\kappa)` 从普通对数导数中显式取出后，补全公式中的对数伽马导数移到 $`z+1`，其中 $`z=(s+\kappa)/2`。这使 $`s=-\kappa` 附近的误差保持可控。
+
+具体地，在 $`-3/2\le\sigma\le3` 内，只要 $`L(s,\chi)\ne0`，就一致有
+$$`\frac{L'}{L}(s,\chi)=\frac1{s+\kappa}+\sum_{|\gamma-t|\le1}\frac{m_\rho}{s-\rho}+O\!\left(\log(q(|t|+2))\right).`
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logDeriv_characterXi_sub_regularized_LFunction}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_LFunction_first_pole_window_bound}
+
+# 正负两条边共用的高度序列
+%%%
+tag := "symmetric-good-character-ordinates"
+file := "symmetric-good-character-ordinates"
+%%%
+
+可以选取严格递增且趋于无穷的 $`t_n\in[n+1/4,n+3/4]`，使 $`+t_n` 与 $`-t_n` 同时给出良好水平线。做法是直接避开零点虚部的绝对值。这一步对复特征同样成立，无需假定同一特征的零点关于实轴对称。
+
+两条水平线各有宽度为对数倒数量级的无零邻域。在两线上，对任意实部，都有 $`|L'/L|\ll\log^2(q(|s|+2))`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_symmetric_good_ordinate_sequence}
 
 # 按导子计数零点
 %%%

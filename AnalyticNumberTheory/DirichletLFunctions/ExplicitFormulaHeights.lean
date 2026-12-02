@@ -1,3 +1,4 @@
+import AnalyticNumberTheory.AnalyticTools.OrdinateSeparation
 import AnalyticNumberTheory.DirichletLFunctions.ExplicitFormulaDisks
 
 /-!
@@ -15,20 +16,6 @@ open scoped ComplexConjugate
 open AnalyticNumberTheory.AnalyticTools.EntireFunctions
 
 namespace AnalyticNumberTheory.DirichletLFunctions
-
-private theorem exists_interval_gap {ι : Type*} (S : Finset ι) (f : ι → ℝ) {a b : ℝ} (hab : a<b) :
-    ∃ t ∈ Set.Icc a b, ∀ z∈S, (b-a)/(2*((S.card:ℝ)+1))≤|t-f z| := by
-  classical
-  let e : S ≃ Fin S.card := Fintype.equivFinOfCardEq (Fintype.card_coe S)
-  let g (n : ℕ) : ℝ := if h : n<S.card then f (e.symm ⟨n,h⟩)-a+(b-a) else 0
-  obtain ⟨r,hr,H⟩ := exists_radius_mem_Icc_avoiding (range S.card) g (sub_pos.mpr hab)
-  refine ⟨r+a-(b-a),⟨by linarith [hr.1],by linarith [hr.2]⟩,?_⟩
-  intro z hz
-  let j := e ⟨z,hz⟩
-  have h := H j.val (mem_range.mpr j.isLt)
-  have hj : g j.val=f z-a+(b-a) := by simp [g,j.isLt,j]
-  rw [card_range,hj] at h
-  simpa only [show r+a-(b-a)-f z=r-(f z-a+(b-a)) by ring] using h
 
 /-- One height in the middle half of every unit interval avoids the ordinates
 of zeros on both sides of the real axis, uniformly in the character. -/
@@ -73,7 +60,7 @@ theorem exists_LFunction_good_height {q : ℕ} [NeZero q] {χ : DirichletCharact
     rw [show A+3/4-(A+1/4)=(1/2:ℝ) by ring]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     linarith
-  obtain ⟨T,hT,H⟩ := exists_interval_gap Z (fun z : ℂ => |z.im|) (a:=A+1/4) (b:=A+3/4) (by linarith)
+  obtain ⟨T,hT,H⟩ := AnalyticTools.exists_mem_Icc_separated_from_finset Z (fun z : ℂ => |z.im|) (a:=A+1/4) (b:=A+3/4) (by linarith)
   refine ⟨T,hT,?_⟩
   intro z hr hr' hf
   by_cases hz : z∈Z

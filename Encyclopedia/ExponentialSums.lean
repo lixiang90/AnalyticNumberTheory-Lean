@@ -36,6 +36,7 @@ import AnalyticNumberTheory.ExponentialSums.SmoothedPrimeTotientBound
 import AnalyticNumberTheory.AdditiveNumberTheory.GaussCoefficientBounds
 import AnalyticNumberTheory.ExponentialSums.SmallDenominatorWeights
 import AnalyticNumberTheory.PrimeDistribution.FixedModulusPolynomialMoments
+import AnalyticNumberTheory.AnalyticTools.CyclotomicResultants
 import VersoManual
 
 open Verso.Genre Manual
@@ -238,6 +239,18 @@ $$`\sum_{k\bmod q,\ (k,q)=1}\zeta^k
 {docstring sum_unit_powers_of_primitiveRoot}
 
 {docstring sum_unit_powers_of_order_dvd}
+
+# 整系数多项式在原始单位根上的取值
+%%%
+tag := "integral-polynomials-on-primitive-roots"
+file := "integral-polynomials-on-primitive-roots"
+%%%
+
+设 $`P` 为整系数多项式，$`\zeta` 遍历全部原始 $`q` 次单位根。乘积 $`\prod_\zeta P(\zeta)` 等于分圆多项式 $`\Phi_q` 与 $`P` 的结式，是一个整数。因此，只要每个因子均非零，其中至少一个的绝对值就大于等于一。这一结论允许只用单位指数 $`u\bmod q` 检查 $`P(e^{2\pi i u/q})`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.cyclotomic_resultant_eq_prod}
+
+{docstring AnalyticNumberTheory.AnalyticTools.exists_unit_one_le_norm_cyclotomic_eval}
 
 # 周期部分和的离散 Fourier 系数
 %%%

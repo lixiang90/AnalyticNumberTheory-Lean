@@ -76,6 +76,9 @@ import AnalyticNumberTheory.DirichletLFunctions.PrincipalConductorError
 import AnalyticNumberTheory.DirichletLFunctions.PrincipalZeroFreeWidths
 import AnalyticNumberTheory.DirichletLFunctions.IntegralCharacterMoments
 import AnalyticNumberTheory.DirichletLFunctions.OddPrimitiveValueBound
+import AnalyticNumberTheory.DirichletLFunctions.RealCharacterChordProducts
+import AnalyticNumberTheory.DirichletLFunctions.CyclotomicChordQuotients
+import AnalyticNumberTheory.DirichletLFunctions.EvenPrimitiveValueBound
 import VersoManual
 
 open Verso.Genre Manual
@@ -353,6 +356,61 @@ $$`1-\beta\ge\frac{\pi}{1728\sqrt q\,\log^2(q+2)}.`
 {docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_value_lower_bound}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.odd_real_primitive_zero_gap}
+
+# 实特征的两类弦长乘积
+%%%
+tag := "chord-products-of-real-characters"
+file := "chord-products-of-real-characters"
+%%%
+
+对 $`\varepsilon=\pm1`，把满足 $`\chi(a)=\varepsilon` 的单位所对应的弦长 $`|1-e^{2\pi ia/q}|` 相乘，记作 $`C_\varepsilon`。单位 $`u` 将这一类换成符号为 $`\chi(u)\varepsilon` 的一类。
+
+若 $`\chi` 为非主偶实原始特征，一处的对数正弦公式与 Gauss 和的绝对值给出
+$$`\sqrt q\,|L(1,\chi)|=\left|\log(C_+/C_-)\right|.`
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_character_unit_sign}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_negative_character_unit}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.unit_cyclotomic_chord_ne_zero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterChordProduct}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.characterChordProduct_pos}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.prod_character_class_mul}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.even_real_primitive_log_chord_ratio}
+
+# 弦长乘积比的整系数多项式
+%%%
+tag := "polynomial-representatives-of-chord-ratios"
+file := "polynomial-representatives-of-chord-ratios"
+%%%
+
+取 $`\chi(v)=-1`。等比和把弦的商 $`(1-\zeta^{va})/(1-\zeta^a)` 表为整系数多项式在 $`\zeta` 处的值。将指数 $`a` 和 $`-a` 的两个商相乘，得到正实数，再对 $`\chi(a)=1` 的单位取乘积。
+
+由此得到同一个多项式 $`P\in\mathbb Z[X]`。当单位指数 $`u` 遍历时，$`P(\zeta^u)` 为 $`(C_+/C_-)^2` 或它的倒数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.chordQuotientPolynomial}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.eval_chordQuotientPolynomial}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exists_polynomial_character_chord_ratio}
+
+# 偶实原始特征在一处的有效下界
+%%%
+tag := "even-quadratic-primitive-value-bound"
+file := "even-quadratic-primitive-value-bound"
+%%%
+
+写 $`R=C_+/C_-`。若 $`R\ne1`，多项式 $`P-1` 在每个原始单位根处都非零。它的结式表明 $`R^2-1` 和 $`R^{-2}-1` 中至少有一个的绝对值达到一。两者都大于负一，于是 $`|\log R|\ge(\log 2)/2`。
+
+对于非主偶实原始特征，$`L(1,\chi)>0` 排除了 $`R=1`。结合弦长乘积公式便得 $`L(1,\chi)\ge(\log 2)/(2\sqrt q)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.character_chord_ratio_log_gap}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.even_real_primitive_value_lower_bound}
 
 # 素数模二次特征的具体 L 值
 %%%

@@ -18,6 +18,8 @@ import AnalyticNumberTheory.DirichletLFunctions.RealCharacterZeroHeight
 import AnalyticNumberTheory.DirichletLFunctions.ExplicitLogarithmicZeroFree
 import AnalyticNumberTheory.DirichletLFunctions.ExceptionalConductorLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.RealZeroValueBound
+import AnalyticNumberTheory.AnalyticTools.LogarithmicConductorInversion
+import AnalyticNumberTheory.DirichletLFunctions.ArithmeticConductorGap
 import VersoManual
 
 open Verso.Genre Manual
@@ -290,6 +292,38 @@ $$`|L(1,\chi)|\le 72\log^2(q+2)(1-\beta).`
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_one_le_real_zero_gap_explicit}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_gap_of_value_lower_bound}
+
+# 从零点间隔反推导子大小
+%%%
+tag := "inverting-a-logarithmic-conductor-bound"
+file := "inverting-a-logarithmic-conductor-bound"
+%%%
+
+设 $`k` 为非负整数。若 $`1-\beta` 同时不小于 $`1/(C\sqrt f\log^k(f+2))` 且不大于 $`A/\log X`，在 $`\log X\ge3` 时有
+$$`f\ge\frac{(\log X)^2}{\max(1,3^k C A)^2(\log\log X)^{2k}}.`
+在 $`f<(\log X)^2` 的情形，$`\log(f+2)\le3\log\log X` 给出取平方前的估计。这个实数不等式可直接用于不同来源的零点间隔。
+
+{docstring AnalyticNumberTheory.AnalyticTools.conductor_lower_bound_of_logarithmic_gap}
+
+# 实零点与一的算术间隔
+%%%
+tag := "quadratic-zero-gap-by-primitive-conductor"
+file := "quadratic-zero-gap-by-primitive-conductor"
+%%%
+
+奇偶两类原始实特征的算术公式给出共同下界 $`L(1,\chi)\ge1/(8\sqrt f)`，其中 $`f` 为导子。在实轴上应用导数估计，任一正实零点满足
+$$`1-\beta\ge\frac1{576\sqrt f\,\log^2(f+2)}.`
+升模增加的 Euler 因子在正实轴上非零，故这个间隔也适用于由该原始特征诱导的特征。
+
+若 $`1-\beta\le A/\log X` 且 $`\log X\ge3`，便得 $`f\ge(\log X)^2/(\max(1,5184A)^2(\log\log X)^4)`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_primitive_value_lower_bound_sqrt}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_primitive_arithmetic_zero_gap}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_zero_arithmetic_conductor_gap}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.exceptional_conductor_arithmetic_lower_bound}
 
 # 对其他原特征的复零点
 %%%

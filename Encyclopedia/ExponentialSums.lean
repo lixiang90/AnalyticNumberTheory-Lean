@@ -1,6 +1,7 @@
 import AnalyticNumberTheory.ExponentialSums.CompletePowerFourier
 import AnalyticNumberTheory.ExponentialSums.QuadraticModulusReduction
 import AnalyticNumberTheory.ExponentialSums.LegendreGaussSums
+import AnalyticNumberTheory.ExponentialSums.QuadraticGaussValues
 import AnalyticNumberTheory.ExponentialSums.HigherDerivativeTests
 import AnalyticNumberTheory.ExponentialSums.ReciprocalRealBlocks
 import AnalyticNumberTheory.ExponentialSums.SharpPoissonSummation
@@ -112,6 +113,44 @@ file := "legendre-gauss-sums"
 基本 Gauss 和的平方为 $`G_p(1)^2=(-1)^{(p-1)/2}p`。因此 $`p\equiv1\pmod4` 时它在实轴上，$`p\equiv3\pmod4` 时它在虚轴上。
 
 {docstring legendreGaussSum_one_sq}
+
+# 二次 Gauss 和的符号
+%%%
+tag := "quadratic-gauss-evaluation"
+file := "quadratic-gauss-evaluation"
+%%%
+
+{index}[二次 Gauss 和]令 $`S(q)=\sum_{x=0}^{q-1}e(x^2/q)`，其中 $`e(t)=\exp(2\pi i t)`。对每个正整数 $`q`，取非负实平方根，精确值为
+
+$$`S(q)=\sqrt q\,\begin{cases}1+i & q\equiv0\pmod4,\\1 & q\equiv1\pmod4,\\0 & q\equiv2\pmod4,\\i & q\equiv3\pmod4.\end{cases}`
+
+{docstring completeExpSum_quadratic_mod_four}
+
+在区间 $`[0,q]` 上，函数 $`e(t^2/q)` 的端点值都为一。应用{ref "finite-interval-poisson"}[有限区间的 Poisson 求和]，得到一列绝对可和的 Fourier 积分。第 $`k` 项中配方得到
+
+$$`e(-qk^2/4)\int_{-kq/2}^{q-kq/2} e(t^2/q)\,dt.`
+
+{docstring hasSum_quadraticPoissonCoeff}
+
+{docstring quadraticPoissonCoeff_complete_square}
+
+写 $`k=-2j` 或 $`k=-(2j+1)`。偶数频率的积分区间是 $`[jq,(j+1)q]`。奇数频率的区间整体平移 $`q/2`，每项都多一个因子 $`e(-q/4)`。两族区间各自铺满实轴。
+
+{docstring quadraticPoissonCoeff_even}
+
+{docstring quadraticPoissonCoeff_odd}
+
+对每族先取有限多个相邻区间，再令两端趋于无穷。Fresnel 积分给出共同的极限 $`\sqrt q(1+i)/2`，因此 $`S(q)=(1+e(-q/4))\sqrt q(1+i)/2`。例如 $`S(3)=i\sqrt3`，可直接与 $`1+2e(1/3)` 对照。
+
+{docstring tendsto_sum_quadraticFresnelCell}
+
+{docstring completeExpSum_quadratic_fresnel}
+
+在奇素数模数 $`p` 下，{ref "legendre-gauss-sums"}[平方根计数]给出 $`G_p(1)=S(p)`。于是 $`p\equiv1\pmod4` 时 $`G_p(1)=+\sqrt p`，$`p\equiv3\pmod4` 时 $`G_p(1)=+i\sqrt p`。再乘上 Legendre 符号与配方所得的相位，就得到任意 $`a\ne0` 和任意 $`b` 的 $`Q_p(a,b)`。
+
+{docstring legendreGaussSum_one_eq}
+
+{docstring completeQuadraticSum_prime_eq}
 
 # 线性素数指数和的权重
 %%%

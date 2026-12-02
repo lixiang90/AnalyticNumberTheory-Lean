@@ -23,6 +23,7 @@ import AnalyticNumberTheory.DirichletLFunctions.OddCharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.LeastQuadraticNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.QuadraticResidueCounts
 import AnalyticNumberTheory.DirichletLFunctions.NonresiduePrimeDivisors
+import AnalyticNumberTheory.DirichletLFunctions.NonresidueCutoffs
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import VersoManual
@@ -502,6 +503,29 @@ $$`S_p(X)\le \sum_{Y<r\le X\atop r\ {\rm prime}}\lfloor X/r\rfloor
 {docstring legendreCount_nonresidues_le_sum_div}
 
 {docstring legendreCount_nonresidues_le_prime_harmonic}
+
+# 用素数倒数和判定非剩余出现的位置
+%%%
+tag := "nonresidue-cutoffs"
+file := "nonresidue-cutoffs"
+%%%
+
+设 $`X<p`，记 $`H(Y,X)=\sum_{Y<r\le X,\ r\ {\rm prime}}1/r`。若
+
+$$`\sqrt p\log p\le X\bigl(1-2H(Y,X)\bigr),`
+
+则 $`N_p\le Y`。事实上，{ref "quadratic-residue-counts"}[特征和给出的下界]要求非剩余个数严格大于 $`(X-\sqrt p\log p)/2`。若 $`Y<N_p`，{ref "nonresidue-prime-divisors"}[素因子计数]又说明它至多为 $`XH(Y,X)`。题设使这两个区间互不相交。
+
+{docstring leastQuadraticNonresidue_le_of_prime_harmonic}
+
+这个判据也可以直接用两个实截点检验。设 $`2\le y\le x`、$`\lfloor x\rfloor<p`，并取 $`L\ge\log y`。在{ref "prime-harmonic-intervals"}[素数倒数和的切线估计]中取 $`a=\sqrt e`。若
+
+$$`\log y-\frac{\log x}{\sqrt e}\ge 4B+1,\qquad
+\sqrt p\,\log p\,L\le 2\lfloor x\rfloor,`
+
+则 $`H(y,x)\le 1/2-1/L`，从而 $`N_p\le\lfloor y\rfloor`。这里 $`B` 是同一 Mertens 余项界中的常数。
+
+{docstring leastQuadraticNonresidue_le_of_log_cutoffs}
 
 # 从特征和到 L 函数的截断误差
 %%%

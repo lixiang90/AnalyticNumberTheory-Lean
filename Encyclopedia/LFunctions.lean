@@ -90,6 +90,10 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimitiveGrowthHypotheses
 import AnalyticNumberTheory.DirichletLFunctions.NearOneZeroWindow
 import AnalyticNumberTheory.DirichletLFunctions.FourCharacterCoefficients
 import AnalyticNumberTheory.DirichletLFunctions.FourCharacterProduct
+import AnalyticNumberTheory.DirichletLFunctions.HalfPlaneConvexityEnvelope
+import AnalyticNumberTheory.DirichletLFunctions.FourCharacterGrowth
+import AnalyticNumberTheory.DirichletLFunctions.EulerFactorLowerBounds
+import AnalyticNumberTheory.DirichletLFunctions.InducedQuadraticValues
 import VersoManual
 
 open Verso.Genre Manual
@@ -1555,6 +1559,54 @@ file := "four-character-product-original-moduli"
 {docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterLProduct}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterLProduct_series}
+
+# 从虚轴延伸到整个右半平面的幂次界
+%%%
+tag := "half-plane-convexity-power-bound"
+file := "half-plane-convexity-power-bound"
+%%%
+
+给定 $`\varepsilon>0`，在 $`\sigma\ge0`、$`|t|\ge4` 时，任意模 $`q` 的特征都满足 $`|L(\sigma+it,\chi)|\ll_\varepsilon [q(|t|+2)]^{1/2+\varepsilon}`。在虚轴上，非主特征及 $`\zeta` 还允许全部低高度。证明把临界带凸性和绝对收敛一侧的增长界接起来。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_nonnegative_halfplane_envelope}
+
+# 四函数乘积对模数和高度的一致增长界
+%%%
+tag := "four-character-product-growth"
+file := "four-character-product-growth"
+%%%
+
+若 $`\chi,\psi,\chi\psi` 均为非主特征，且前两个模数分别为 $`m,n`，则在整条虚轴上以及 $`\Re s\ge0,\ |\Im s|\ge4` 上，有
+$$`|F(s)|\ll_\varepsilon (mn)^{1+\varepsilon}(|\Im s|+2)^3.`
+这里第三个特征的模数为 $`mn`。将四个因子分别估计，模数部分来自 $`1,m,n,mn`，这给出了所示的 $`mn` 指数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterLProduct_growth}
+
+# 升模时删去的 Euler 因子
+%%%
+tag := "lower-bound-for-removed-euler-factors"
+file := "lower-bound-for-removed-euler-factors"
+%%%
+
+把模 $`d` 的特征提升到模 $`q=dk` 时，$`L` 函数乘上 $`k` 的不同素因子所对应的有限乘积。在 $`s=1` 处，$`\sqrt{k}` 乘以此乘积的绝对值至少为 $`1/\sqrt{2}`。对 $`p\ge3`，每个素因子都有 $`\sqrt p(1-1/p)\ge1`，唯一需要单独计入的是 $`p=2`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_changeLevel_eq_quotient}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.sqrt_mul_euler_factors_lower}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_changeLevel_one_lower}
+
+# 非主实特征在一处的统一数值下界
+%%%
+tag := "numerical-value-at-one-for-induced-real-characters"
+file := "numerical-value-at-one-for-induced-real-characters"
+%%%
+
+任意模 $`q` 的非主实特征都满足
+$$`L(1,\chi)\ge\frac{\pi}{12\sqrt{2q}}.`
+先在原特征的导子上使用数值下界，再应用{ref "lower-bound-for-removed-euler-factors"}[升模时的有限 Euler 乘积估计]。这也适用于以非最小模数表示的二次特征。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.real_character_value_pi_lower_bound}
 
 # 按导子计数零点
 %%%

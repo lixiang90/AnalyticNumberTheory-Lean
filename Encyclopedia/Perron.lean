@@ -7,6 +7,7 @@ import AnalyticNumberTheory.DirichletSeries.LogPerronOrdinary
 import AnalyticNumberTheory.DirichletSeries.LogPerronPolynomials
 import AnalyticNumberTheory.DirichletSeries.TranslatedRiesz
 import AnalyticNumberTheory.DirichletSeries.PositiveRieszMeans
+import AnalyticNumberTheory.DirichletSeries.QuarticRieszKernel
 import VersoManual
 
 open Verso.Genre Manual
@@ -122,6 +123,28 @@ file := "lower-bound-for-positive-riesz-means"
 {docstring AnalyticNumberTheory.DirichletSeries.first_term_le_positive_riesz_sum}
 
 {docstring AnalyticNumberTheory.DirichletSeries.positive_translated_riesz_integral}
+
+# 四次 Riesz 核在虚轴邻带中的分母估计
+%%%
+tag := "quartic-riesz-denominator-bounds"
+file := "quartic-riesz-denominator-bounds"
+%%%
+
+写 $`D_4(w)=(w+1)(w+2)(w+3)(w+4)`。在 $`\Re w>-1` 上，$`D_4(w)` 无零点，且实数 $`p\ge0` 时 $`D_4(p)\ge24`。沿 $`w=-\beta+it`，$`1/2\le\beta<1`，有
+$$`(1-\beta)(|t|+2)^3(1+t^2)\le108\,|wD_4(w)|.`
+因此当积分线靠近 $`w=-1` 时，估计只损失一个 $`(1-\beta)^{-1}` 因子。
+
+{docstring AnalyticNumberTheory.DirichletSeries.quarticRieszTail}
+
+{docstring AnalyticNumberTheory.DirichletSeries.rieszDenom_four_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.quarticRieszTail_ge_factorial}
+
+{docstring AnalyticNumberTheory.DirichletSeries.quarticRieszTail_ne_zero}
+
+{docstring AnalyticNumberTheory.DirichletSeries.quartic_riesz_high_factor_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.quartic_riesz_left_factor_bound}
 
 # 带线性增长的分子与积分移线
 %%%

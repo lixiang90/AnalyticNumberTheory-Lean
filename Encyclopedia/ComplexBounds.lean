@@ -9,6 +9,8 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.Jensen
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.BorelCaratheodory
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HadamardThreeCircles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianStripInterpolation
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalSimpleResidues
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.TwoRealPoles
 import VersoManual
 
 open Verso.Genre Manual
@@ -166,6 +168,26 @@ $$`\frac{1}{2\pi i}\int_{\partial R}g(s)\frac{f'(s)}{f(s)}\,ds
 证明先从 $`f` 中提出有限乘积 $`\prod_\rho(s-\rho)^{m_\rho}`。剩余因子在闭矩形上处处非零，其对数导数乘以 $`g` 后的边界积分为零。对其余各项 $`m_\rho g(s)/(s-\rho)` 使用柯西积分公式即可。
 
 {docstring factor_entire_finite_zeros}
+
+# 跨过有限个简单极点的无穷竖线积分
+%%%
+tag := "vertical-lines-across-simple-poles"
+file := "vertical-lines-across-simple-poles"
+%%%
+
+设两条竖线上的积分绝对收敛，带内仅有有限个简单极点。在足够大的高度上若有一致界 $`|f(\sigma+it)|\le D/(1+t^2)`，用高度 $`t` 作积分变量，则右线积分减左线积分等于 $`2\pi\sum_p\operatorname{Res}_{s=p}f(s)`。极点可以处在不同的高度。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integral_verticalLines_sub_sum_residues}
+
+# 跨过两个实极点的留数差商
+%%%
+tag := "vertical-shift-across-two-real-poles"
+file := "vertical-shift-across-two-real-poles"
+%%%
+
+设 $`a<0<p<b`，且 $`g` 在闭带内解析。将 $`g(w)/[w(w-p)]` 的积分从 $`\Re w=b` 移到 $`\Re w=a`，所经过的两个留数之和是 $`(g(p)-g(0))/p`。这个公式也允许某个留数为零，即相应的奇点可以消去。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integral_verticalLines_two_real_poles}
 
 # 矩形留数与带 Cauchy 核的辐角原理
 %%%

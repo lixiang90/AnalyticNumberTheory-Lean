@@ -34,6 +34,12 @@ import AnalyticNumberTheory.DirichletLFunctions.ExceptionalHadamardConstant
 import AnalyticNumberTheory.DirichletLFunctions.FamilyHadamardConstants
 import AnalyticNumberTheory.DirichletLFunctions.GoldfeldSignPoint
 import AnalyticNumberTheory.DirichletLFunctions.FourCharacterRiesz
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldContour
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldLineBounds
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldResidueLowerBound
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldArithmeticCutoff
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldResidueFamily
+import AnalyticNumberTheory.DirichletLFunctions.GoldfeldSiegel
 import VersoManual
 
 open Verso.Genre Manual
@@ -521,6 +527,84 @@ $$`\frac{1}{2\pi i}\int_{2-i\infty}^{2+i\infty}\frac{F(\beta+w)x^w}{w(w+1)(w+2)(
 右端至少为 $`(1-1/x)^4/24`。在这个下界中，$`\chi,\psi` 的原模数可以不互素。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_quartic_riesz_mean}
+
+# Goldfeld 积分的两个留数
+%%%
+tag := "two-residues-of-the-goldfeld-integral"
+file := "two-residues-of-the-goldfeld-integral"
+%%%
+
+令 $`F=\zeta L(\chi)L(\psi)L(\chi\psi)`，三个特征均为非主特征，令 $`\lambda=L(1,\chi)L(1,\psi)L(1,\chi\psi)`、$`p=1-\beta`。将四次 Riesz 积分从 $`\Re w=2` 移到 $`\Re w=-\beta`。原点贡献 $`F(\beta)/24`，而 $`w=p` 贡献 $`\lambda x^p/[p(p+1)(p+2)(p+3)(p+4)]`。两项都保留了精确的归一化常数。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterResidue}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeldQuarticIntegrand}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_quartic_contour_identity}
+
+# Goldfeld 移线积分的误差
+%%%
+tag := "error-on-goldfeld-shifted-contour"
+file := "error-on-goldfeld-shifted-contour"
+%%%
+
+当 $`1/2\le\beta<1`、$`x>0` 时，左侧直线 $`\Re w=-\beta` 上的四次积分绝对收敛。除以 $`2\pi i` 后，其绝对值至多为
+$$`C_\varepsilon\frac{(mn)^{1+\varepsilon}}{(1-\beta)x^\beta}.`
+分母中的 $`1-\beta` 来自最靠近积分线的 Riesz 核极点。对 $`x\ge1`，大高度的水平边界还满足整条线段上一致的二次衰减，因而可以应用留数公式。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_quartic_strip_tail}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_quartic_left_error}
+
+# 由截断幂次推出 Goldfeld 留数下界
+%%%
+tag := "goldfeld-residue-from-large-cutoff-power"
+file := "goldfeld-residue-from-large-cutoff-power"
+%%%
+
+设 $`\chi,\psi` 为实特征，$`\chi,\psi,\chi\psi` 均非主，$`F(\beta)\le0`，且 $`1/2\le\beta<1`、$`x\ge2`。归一化四次均值的首项至少为 $`1/384`。若 $`x^\beta\ge A_\varepsilon(mn)^{1+\varepsilon}/(1-\beta)`，移线误差至多为首项下界的一半，于是
+$$`\frac{\lambda x^{1-\beta}}{1-\beta}\ge\frac1{32}.`
+这里仅需三个实特征在 $`s=1` 处的函数值为正。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterResidue_real}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_residue_inequality}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_residue_lower_of_large_power}
+
+# 由算术下界选取 Goldfeld 积分的截断点
+%%%
+tag := "arithmetic-cutoff-for-goldfeld-residues"
+file := "arithmetic-cutoff-for-goldfeld-residues"
+%%%
+
+设 $`\chi,\psi` 分别模 $`m,n`，并设 $`\chi,\psi,\chi\psi` 均是非主实特征。将三者在一处的数值下界相乘，得到 $`mn\lambda\ge(\pi/(12\sqrt2))^3`。因此当 $`1/2\le\beta<1` 且 $`F(\beta)\le0` 时，只要 $`x\ge2` 且 $`x\ge A_\varepsilon(mn)^{2+\varepsilon}`，便有
+$$`\frac{\lambda x^{1-\beta}}{1-\beta}\ge\frac1{32}.`
+此处截断点的下界与 $`\beta` 无关。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.fourCharacterResidue_arithmetic_lower}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_residue_lower_at_arithmetic_cutoff}
+
+# 固定一个实特征时的乘积留数下界
+%%%
+tag := "goldfeld-residues-with-one-fixed-character"
+file := "goldfeld-residues-with-one-fixed-character"
+%%%
+
+固定 $`\chi` 与 $`1/2\le\beta<1`。对于模 $`n` 的非主实特征 $`\psi`，若 $`\chi\psi` 非主且 $`F(\beta)\le0`，则 $`\lambda n^{4(1-\beta)}\ge B_{\chi,\beta}>0`。证明在{ref "goldfeld-residue-from-large-cutoff-power"}[移线所得的留数下界]中取 $`x=(Dn^2)^2`，其中 $`D` 仅依赖于固定的数据。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.goldfeld_family_residue_lower}
+
+# Siegel 定理的 Goldfeld 证明
+%%%
+tag := "siegel-theorem-via-goldfeld"
+file := "siegel-theorem-via-goldfeld"
+%%%
+
+给定 $`\varepsilon>0`，存在 $`c_\varepsilon>0`，使每个模 $`n` 的非主原实特征都满足 $`L(1,\psi)\ge c_\varepsilon n^{-\varepsilon}`。取{ref "common-sign-point-for-goldfeld-products"}[共同符号点]使 $`4(1-\beta)\le\varepsilon/2`，再用 $`L(1,\chi\psi)\ll\log(mn)` 从留数中分离出 $`L(1,\psi)`。最后把固定特征自身的正函数值计入常数。共同符号点的选择使这个证明所得的常数没有给出有效数值。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.siegel_lower_bound_via_goldfeld}
 
 # 对其他原特征的复零点
 %%%

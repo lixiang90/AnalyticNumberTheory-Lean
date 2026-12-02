@@ -2,6 +2,7 @@ import AnalyticNumberTheory.RiemannZeta.MoebiusDirichletSeries
 import AnalyticNumberTheory.PrimeDistribution.WeakMertensZeros
 import AnalyticNumberTheory.RiemannZeta.OneLineUnderRH
 import AnalyticNumberTheory.RiemannZeta.MovingLogarithmStrip
+import AnalyticNumberTheory.PrimeDistribution.LittlewoodCriticalGrowth
 import VersoManual
 
 open Verso.Genre Manual
@@ -113,6 +114,30 @@ $$`\frac{\log(1+a/r)}{\log(1+1/(2r))}\le2a+\frac{a}{r}.`
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.three_circles_exponent_le}
 
 {docstring norm_slitLogZeta_le_interpolated_width}
+
+# 临界线上的模与辐角
+%%%
+tag := "rh-critical-strip-growth"
+file := "critical-strip-growth"
+%%%
+
+{index}[临界线上的 Littlewood 上界]假设黎曼猜想成立，记 $`m=\log\log |t|`。对充分大的 $`|t|` 和每一个 $`\tfrac12\le\sigma\le2`，有
+$$`|\zeta(\sigma+it)|\le \exp\!\left(C\frac{\log|t|}{m}\right).`
+这个估计在临界线的零点上也成立。在非零点，从 $`2+it` 沿水平线延拓 Euler 对数所得到的辐角满足 $`|\arg\zeta(\sigma+it)|\le C\log|t|/m`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_riemannZeta_and_argument_critical_strip_of_rh}
+
+令 $`s=\sigma+it`、$`w=\max(\sigma,\tfrac12+8/m)+it`。在{ref "selberg-local-logarithm"}[Selberg 局部对数展开]中，每个近邻零点 $`\rho=\tfrac12+i\gamma` 的贡献是 $`\log(s-\rho)-\log(w-\rho)`。由于 $`|s-\rho|\le|w-\rho|`，实部贡献非正。每项虚部的绝对值至多为 $`2\pi`，而窗口 $`|t-\gamma|<1/m` 内按重数至多有 $`O(\log|t|/m)` 个零点。这分别给出了模和辐角的上界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.horizontalLogZeta_components_le_inverse_loglog}
+
+若进一步有 $`\sigma\ge\tfrac12+\eta/m`，其中 $`\eta>0`，则 $`|w-\rho|/|s-\rho|\le1+8/\eta`。于是对所有这样的 $`\sigma\le2`，都有
+$$`|\log\zeta(\sigma+it)|\le B,\qquad B=C\bigl(1+\log(1+8/\eta)\bigr)\frac{\log|t|}{m}.`
+常数 $`C` 和起始高度均与 $`\eta` 无关。取实部后得到双边估计 $`e^{-B}\le|\zeta(\sigma+it)|\le e^B`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_slitLogZeta_le_near_critical_line}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_riemannZeta_two_sided_near_critical_line}
 
 # 直线 Re s = 1 上的 Littlewood 估计
 %%%

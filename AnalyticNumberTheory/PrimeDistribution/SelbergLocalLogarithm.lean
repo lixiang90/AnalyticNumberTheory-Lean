@@ -51,10 +51,8 @@ theorem horizontalLogZeta_sub_normalized_window_le_of_rh (hRH : RiemannHypothesi
   have hi (x : ℝ) : (p x).im = t := by simp [p]
   have hd : (p w).re-1/2 = δ := by rw [hr]; dsimp [w,c]; ring
   have hX : Real.exp (u+u) ≤ L := (Real.exp_le_exp.mpr (by linarith : u+u ≤ 4*u)).trans hscale
-  have hz (x : ℝ) (hx : σ ≤ x) : riemannZeta (p x) ≠ 0 := by
-    rcases hx.eq_or_lt with rfl | hy
-    · exact hζ
-    · exact riemannHypothesisProp_iff_ne_zero_of_half_lt_re.mp hRH _ (by rw [hr]; linarith)
+  have hz (x : ℝ) (hx : σ ≤ x) : riemannZeta (p x) ≠ 0 :=
+    riemannZeta_ne_zero_right_of_regular hRH hσ hζ hx
   have hc : ContinuousOn D (Icc σ b) :=
     fun x hx => (continuousAt_horizontal_zeta_logDeriv ht₀ (hz x hx.1)).continuousWithinAt
   have hcut (n : ℕ) (_ : n ∈ S) (x : ℝ) (hx : x ∈ Icc σ b) : p x-Z.zero n ∈ slitPlane := by

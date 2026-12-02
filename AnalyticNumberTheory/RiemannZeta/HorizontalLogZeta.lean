@@ -77,6 +77,15 @@ theorem exp_horizontalLogZeta {a t : ℝ} (ha : a ≤ 2) (ht : t ≠ 0)
   rw [horizontalLogZeta, sub_eq_add_neg, Complex.exp_add, exp_logZeta (by simp)]
   exact (mul_comm _ _).trans he
 
+/-- Under RH no zero intervenes to the right of a regular endpoint in the
+closed half-plane Re s ≥ 1/2. The endpoint itself may lie on the critical line. -/
+theorem riemannZeta_ne_zero_right_of_regular (hRH : RiemannHypothesisProp) {σ t x : ℝ}
+    (hs : 1/2 ≤ σ) (hζ : riemannZeta ((σ : ℂ)+(t : ℂ)*I) ≠ 0) (hx : σ ≤ x) :
+    riemannZeta ((x : ℂ)+(t : ℂ)*I) ≠ 0 := by
+  rcases hx.eq_or_lt with rfl | hx
+  · exact hζ
+  · exact riemannHypothesisProp_iff_ne_zero_of_half_lt_re.mp hRH _ (by simpa using hs.trans_lt hx)
+
 /-- Under RH the horizontal continuation agrees with the holomorphic Euler branch
 at nonreal points strictly to the right of the critical line. -/
 theorem horizontalLogZeta_eq_slitLogZeta (hRH : RiemannHypothesisProp) {a t : ℝ}

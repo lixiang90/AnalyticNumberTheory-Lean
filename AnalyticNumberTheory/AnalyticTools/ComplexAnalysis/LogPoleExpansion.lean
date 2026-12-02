@@ -59,4 +59,35 @@ theorem norm_log_le_of_inv_le_norm_le_three {z : ℂ} {L : ℝ} (hL : 0 < L)
   apply (Complex.norm_le_abs_re_add_abs_im _).trans
   linarith only [hre, him, le_mul_of_one_le_right Real.pi_pos.le hlog]
 
+/-- On a horizontal line in the closed right half-plane the modulus increases
+as the real part increases. -/
+theorem norm_le_norm_of_re_le_on_horizontal {z w : ℂ} (hz : 0 ≤ z.re)
+    (hre : z.re ≤ w.re) (him : z.im = w.im) : ‖z‖ ≤ ‖w‖ := by
+  have h : ‖z‖^2 ≤ ‖w‖^2 := by
+    rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply,
+      Complex.normSq_apply, him]
+    linarith only [mul_self_le_mul_self hz hre]
+  nlinarith only [h, norm_nonneg z, norm_nonneg w]
+
+/-- For 0 < |z| ≤ |w|, the real part of log z − log w is nonpositive and its
+imaginary part is bounded absolutely. A bound on the ratio gives a norm bound. -/
+theorem principal_log_sub_bounds {z w : ℂ} (hz : z ≠ 0) (hzw : ‖z‖ ≤ ‖w‖) :
+    (Complex.log z-Complex.log w).re ≤ 0 ∧ |(Complex.log z-Complex.log w).im| ≤ 2*Real.pi ∧
+      ∀ {k : ℝ}, ‖w‖ ≤ Real.exp k*‖z‖ → ‖Complex.log z-Complex.log w‖ ≤ k+2*Real.pi := by
+  have hz₀ := norm_pos_iff.mpr hz
+  have hr : (Complex.log z-Complex.log w).re ≤ 0 := by
+    rw [Complex.sub_re, Complex.log_re, Complex.log_re]
+    exact sub_nonpos.mpr (Real.log_le_log hz₀ hzw)
+  have hi : |(Complex.log z-Complex.log w).im| ≤ 2*Real.pi := by
+    rw [Complex.sub_im, Complex.log_im, Complex.log_im]
+    have h := norm_sub_le z.arg w.arg
+    simp only [Real.norm_eq_abs] at h
+    linarith only [h, Complex.abs_arg_le_pi z, Complex.abs_arg_le_pi w]
+  refine ⟨hr, hi, fun {k} hk => ?_⟩
+  have hh := Real.log_le_log (hz₀.trans_le hzw) hk
+  rw [Real.log_mul (Real.exp_pos k).ne' hz₀.ne', Real.log_exp] at hh
+  apply (Complex.norm_le_abs_re_add_abs_im _).trans
+  rw [abs_of_nonpos hr, Complex.sub_re, Complex.log_re, Complex.log_re]
+  linarith only [hh, hi]
+
 end AnalyticNumberTheory.AnalyticTools.ComplexAnalysis

@@ -14,6 +14,7 @@ import AnalyticNumberTheory.DirichletSeries.FrequencyMeanValues
 import AnalyticNumberTheory.DirichletSeries.FrequencyVerticalOrder
 import AnalyticNumberTheory.DirichletSeries.EventualLandau
 import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
+import AnalyticNumberTheory.DirichletSeries.BoundarySectors
 import VersoManual
 
 open Verso.Genre Manual
@@ -478,3 +479,27 @@ file := "abel-boundary"
 如何判断普通收敛能否到达边界？设 $`A(x)=\sum_{n\le x}a_n`。若 $`|A(x)|\le Cx/(\log x)^2` 对充分大的 $`x` 成立，分部求和的边界项 $`A(x)x^{-s}` 在 $`\Re s=1` 上趋于零，余下的积分由可积函数 $`C/(x(\log x)^2)` 控制。因此该直线的每一点都有普通收敛。
 
 {docstring dirichletConvergesAt_of_coeffPartialSum_log_sq}
+
+# 从边界点出发的闭扇形一致收敛
+%%%
+tag := "dirichlet-closed-sector"
+file := "closed-sector"
+%%%
+
+设 $`D_N(s)=\sum_{n\le N}a_n n^{-s}` 在 $`s_0` 收敛。取 $`K\ge1`，考虑含顶点的整个扇形 $`|s-s_0|\le K\Re(s-s_0)`。若从截点 $`M` 出发的所有顶点尾和都满足 $`|D_j(s_0)-D_M(s_0)|\le B`，则扇形上每一点都有
+
+$$`|D(s)-D_M(s)|\le KB.`
+
+分部求和先给出同一个界对每段有限尾和成立。让右端截点趋于无穷，再在顶点使用 Cauchy 判据，就得到整个无界扇形上的一致收敛。
+
+{docstring norm_dirichletPartialSum_sub_le_on_sector}
+
+{docstring DirichletConvergesAt.norm_dirichletSum_sub_partialSum_le_on_sector}
+
+{docstring DirichletConvergesAt.tendstoUniformlyOn_dirichletPartialSum_sector}
+
+当 $`K=1` 且顶点是实数 $`\sigma_0` 时，扇形恰为实射线 $`[\sigma_0,\infty)`。此时右移不会放大一个统一的部分和界。即使只知道顶点部分和有界，也可以把这个界原样带到整条射线。
+
+{docstring DirichletConvergesAt.tendstoUniformlyOn_dirichletPartialSum_realRay}
+
+{docstring norm_dirichletPartialSum_le_on_realRay}

@@ -6,6 +6,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.LinearPrefixWeights
 import AnalyticNumberTheory.AnalyticTools.Summation.TriangularDifferences
 import AnalyticNumberTheory.AnalyticTools.Summation.Multiples
 import AnalyticNumberTheory.AnalyticTools.Summation.PeriodicIntervals
+import AnalyticNumberTheory.AnalyticTools.Summation.IntegerResidueSeries
 import AnalyticNumberTheory.AnalyticTools.ResiduePrefixEnergy
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
@@ -176,6 +177,16 @@ file := "periodic-interval-mass"
 若 $`F(a)\ge0` 且 $`N\ge1`，可把长度 $`N` 的区间向右补足到 $`kq`，其中 $`k=1+\lfloor(N-1)/q\rfloor=\lceil N/q\rceil`。补入的项均非负，因此区间和至多为一个周期总量的 $`k` 倍。$`N=0` 时左端是空和。
 
 {docstring sum_Ioc_le_full_periods}
+
+# 按剩余类重组双向级数
+%%%
+tag := "bilateral-residue-series"
+file := "bilateral-residue-series"
+%%%
+
+给定正整数 $`q`，每个整数都唯一写成 $`a+qn`，其中 $`0\le a<q`，$`n\in\mathbb Z`。若各条等差数列上的子级数无条件收敛，就能把它们的和相加，得到原双向级数的和。这个重组定理也适用于取值在拓扑交换加法幺半群中的函数。
+
+{docstring hasSum_int_of_residue_classes}
 
 # 倒数权部分和的极限与余项
 %%%

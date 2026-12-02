@@ -16,6 +16,9 @@ import AnalyticNumberTheory.AnalyticTools.CyclicPrefixSineSeries
 import AnalyticNumberTheory.ExponentialSums.RationalMeshDistances
 import AnalyticNumberTheory.ExponentialSums.FiniteDifferenceSpectrum
 import AnalyticNumberTheory.AnalyticTools.CyclicConvolution
+import AnalyticNumberTheory.AnalyticTools.PeriodicThetaReflection
+import AnalyticNumberTheory.AnalyticTools.FourierThetaKernels
+import AnalyticNumberTheory.AnalyticTools.ResidueThetaSeries
 import AnalyticNumberTheory.AnalyticTools.ResidueSawtooth
 import AnalyticNumberTheory.AnalyticTools.ResidueSawtoothVariance
 import AnalyticNumberTheory.AnalyticTools.CyclicPrefixMeshError
@@ -450,6 +453,55 @@ $$`B_q^0(a)=\frac{a_0-(q-1)/2}{q}.`
 展开平方并代入 $`\sum_{n=0}^{q-1}n` 与 $`\sum_{n=0}^{q-1}n^2` 的公式，便有 $`\sum_a|B_q^0(a)|^2=(q^2-1)/(12q)`。
 
 {docstring AnalyticNumberTheory.AnalyticTools.sum_sq_norm_centeredResidueSawtooth}
+
+# 周期系数的高斯矩
+%%%
+tag := "periodic-gaussian-moments"
+file := "periodic-gaussian-moments"
+%%%
+
+给周期为 $`q` 的复数列 $`F`，记 $`\Theta_j(F,x)=\sum_{n\in\mathbb Z}F(n)n^j\exp(-\pi n^2x/q)`。在 $`x>0` 时，零阶和一阶级数都无条件收敛。按 $`n=a+qk` 拆分后，高斯核的中心移至 $`a/q`，尺度变为 $`qx`。一阶矩中 $`n=q(k+a/q)` 贡献额外的因子 $`q`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.periodicTheta}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasSum_periodicTheta_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.periodicTheta_zero_eq_evenKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasSum_periodicTheta_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.periodicTheta_one_eq_oddKernel}
+
+# 余弦核、正弦核与正频率权
+%%%
+tag := "fourier-gaussian-kernels"
+file := "fourier-gaussian-kernels"
+%%%
+
+采用负指数的离散 Fourier 变换时，$`\widehat F(-n)=\sum_aF(a)e^{2\pi ian/q}`。用这一恒等式重排有限和，余弦核给出权为 $`\widehat F(-n)` 的零阶高斯矩。正弦核含有因子 $`-in`，因此得到一阶矩的 $`-i` 倍。
+
+{docstring AnalyticNumberTheory.AnalyticTools.dft_neg_int_eq_sum_positive_phase}
+
+{docstring AnalyticNumberTheory.AnalyticTools.sum_cosKernel_eq_fourierTheta}
+
+{docstring AnalyticNumberTheory.AnalyticTools.sum_sinKernel_eq_fourierTheta}
+
+# 周期 theta 级数的倒数变换
+%%%
+tag := "periodic-theta-reflection"
+file := "periodic-theta-reflection"
+%%%
+
+设 $`F^\vee(n)=\widehat F(-n)`。对平移后的高斯核应用 Poisson 求和，可得
+$$`\Theta_0(F,1/x)=\sqrt{x/q}\,\Theta_0(F^\vee,x),\qquad
+\Theta_1(F,1/x)=-ix\sqrt{x/q}\,\Theta_1(F^\vee,x).`
+这两个等式都对任意正实参数和任意周期系数成立。
+
+{docstring AnalyticNumberTheory.AnalyticTools.periodicTheta_const_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.periodicTheta_zero_one_div}
+
+{docstring AnalyticNumberTheory.AnalyticTools.periodicTheta_one_one_div}
 
 # 二次剩余类的分圆因子
 %%%

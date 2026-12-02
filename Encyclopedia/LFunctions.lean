@@ -17,6 +17,7 @@ import AnalyticNumberTheory.DirichletLFunctions.GeneralizedBernoulliValues
 import AnalyticNumberTheory.DirichletLFunctions.PeriodicUniqueness
 import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquationPrimitivity
+import AnalyticNumberTheory.DirichletLFunctions.CharacterThetaReflection
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -197,6 +198,18 @@ $$`L(1-s,\chi)=C_\chi(s)\tau(\chi)L(s,\bar\chi).`
 必要性来自 Gauss 和分解。证明充分性时取 $`s_n=n+2+i`，约去非零因子，再用{ref "additive-zeta-primitivity"}[周期 ζ 组合的本原性判据]。
 
 {docstring isPrimitive_iff_LFunction_reflection}
+
+# 原始特征的 theta 变换
+%%%
+tag := "primitive-character-theta-reflection"
+file := "primitive-character-theta-reflection"
+%%%
+
+原始特征的正频率 Fourier 权为 $`\tau(\chi)\overline{\chi}(n)`，其中 $`\tau(\chi)=\sum_{a\bmod q}\chi(a)e^{2\pi ia/q}`。将此式代入周期高斯矩的倒数变换，偶特征的零阶矩得到因子 $`\tau(\chi)\sqrt{x/q}`，奇特征的一阶矩得到因子 $`-ix\tau(\chi)\sqrt{x/q}`。这正是对称形式的 L 函数方程里两种 Gamma 因子的来源。
+
+{docstring characterTheta_zero_one_div}
+
+{docstring characterTheta_one_one_div}
 
 # 用分圆对数计算原始特征的 L 值
 %%%

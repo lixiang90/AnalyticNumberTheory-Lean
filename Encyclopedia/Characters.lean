@@ -3,6 +3,8 @@ import AnalyticNumberTheory.DirichletLFunctions.PrimePowerCharacterFactors
 import AnalyticNumberTheory.DirichletLFunctions.PrimePowerPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimePowerCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealPrimitiveConductors
+import AnalyticNumberTheory.DirichletLFunctions.CoprimeGaussSums
+import AnalyticNumberTheory.DirichletLFunctions.GaussSumPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
@@ -159,6 +161,36 @@ $$`\begin{cases}2,&a=3,\\1,&a=0\ \text{或}\ 2.\end{cases}`
 {docstring realPrimitiveCharCount_eq_prod_primePowers}
 
 {docstring realPrimitiveCharCount_prime_power}
+
+# Gauss 和的互素分解与本原性判据
+%%%
+tag := "gauss-factorization"
+file := "gauss-factorization"
+%%%
+
+{index}[Gauss 和的乘法公式]写 $`e(t)=\exp(2\pi i t)`。模 $`q` 的特征 $`\chi` 在整数频率 $`a` 处的 Gauss 和为
+$$`G_q(\chi,a)=\sum_{t\bmod q}\chi(t)e(at/q).`
+若 $`(m,n)=1`，令 $`\chi,\psi` 分别是模 $`m,n` 的特征。把模 $`mn` 的剩余类写成 $`t=nx+my`，其中 $`x,y` 分别遍历模 $`m,n` 的剩余类。这个参数遍历每个剩余类恰好一次，指数因子分解为 $`e(ax/m)e(ay/n)`。于是
+$$`G_{mn}(\chi\psi,a)=\chi(n)\psi(m)\,G_m(\chi,a)G_n(\psi,a).`
+两个交叉特征值的模长都是 $`1`。模长因此直接相乘，频率 $`a` 可以是任意整数。
+
+{docstring fourierSum_coprime_rescaled}
+
+{docstring gaussSum_characterProduct}
+
+{docstring norm_gaussSum_characterProduct}
+
+{index}[Gauss 和判别本原特征]对任意模 $`q` 的特征，有限 Fourier 变换的 Parseval 恒等式给出
+$$`\sum_{a\bmod q}|G_q(\chi,a)|^2=q\varphi(q).`
+在可逆频率上总有 $`G_q(\chi,a)=\overline{\chi(a)}G_q(\chi,1)`。把这个等式要求到所有频率，等价于所有不可逆频率处的 Gauss 和都为零。此时恰有 $`\varphi(q)` 个单位频率，每个频率的模长相同，故 $`|G_q(\chi,1)|=\sqrt q`。上述三个条件都等价于 $`\chi` 本原。
+
+{docstring sum_sq_norm_gaussSum}
+
+{docstring norm_gaussSum_one_eq_sqrt_iff}
+
+{docstring gaussSum_twist_iff_isPrimitive}
+
+{docstring isPrimitive_iff_gaussSum_vanishes_on_nonunits}
 
 # 从特征和到 L 函数的截断误差
 %%%

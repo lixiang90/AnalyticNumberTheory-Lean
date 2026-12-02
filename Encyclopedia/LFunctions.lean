@@ -18,6 +18,7 @@ import AnalyticNumberTheory.DirichletLFunctions.PeriodicUniqueness
 import AnalyticNumberTheory.DirichletLFunctions.AdditiveZetaPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquationPrimitivity
 import AnalyticNumberTheory.DirichletLFunctions.CharacterThetaReflection
+import AnalyticNumberTheory.DirichletLFunctions.TrivialZeroDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.ZeroCounting
 import VersoManual
 
@@ -360,6 +361,22 @@ $$`y^2-pz^2=4p,\qquad Q=\frac{y+\sqrt p\,z}{y-\sqrt p\,z}.`
 {docstring exists_int_legendreSineRatio_norm}
 
 以 $`p=5` 为例，可取 $`y=5,\ z=1`，于是 $`y^2-5z^2=20`，而 $`Q=(5+\sqrt5)/(5-\sqrt5)=(3+\sqrt5)/2`。
+
+# 平凡零点的重数与导数
+%%%
+tag := "trivial-zero-derivatives"
+file := "trivial-zero-derivatives"
+%%%
+
+令 $`\delta` 为特征的奇偶指标，取 $`z=-2n-\delta`，其中 $`n\ge0`。在模数大于一时，将 $`L` 写作补全函数除以 $`\Gamma_{\mathbb R}(s+\delta)`，可得
+$$`L'(z,\chi)=\Lambda(z,\chi)\frac{(-1)^nn!}{2\pi^n}.`
+这里 $`\Lambda` 采用本条目所用的归一化。若特征原始，补全函数在闭左半平面没有零点，所以每个平凡零点的解析重数都等于一。其余零点全部属于开临界带 $`0<\operatorname{Re}s<1`。
+
+{docstring hasDerivAt_LFunction_trivial_zero}
+
+{docstring analyticOrderAt_LFunction_trivial_zero}
+
+{docstring isPrimitive_LFunction_eq_zero_iff}
 
 # 按导子计数零点
 %%%

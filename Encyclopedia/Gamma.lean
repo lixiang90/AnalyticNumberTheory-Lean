@@ -1,6 +1,7 @@
 import AnalyticNumberTheory.AnalyticTools.Gamma.Stirling
 import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSectorBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.DigammaBounds
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalSpecialDerivatives
 import VersoManual
 
 open Verso.Genre Manual
@@ -26,6 +27,18 @@ $$`|\Gamma(\sigma+it)|\sim\sqrt{2\pi}\,t^{\sigma-1/2}e^{-\pi t/2}.`
 {docstring norm_complex_gamma_vertical_isEquivalent}
 
 {docstring norm_digamma_sub_log_strip_le}
+
+# Gamma 倒数在零点处的导数
+%%%
+tag := "reciprocal-gamma-special-derivatives"
+file := "reciprocal-gamma-special-derivatives"
+%%%
+
+由 $`\Gamma` 在 $`-n` 处的留数 $`(-1)^n/n!`，取倒数后可直接得到 $`(1/\Gamma)'(-n)=(-1)^nn!`。实无穷位因子 $`\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)` 的倒数在 $`-2n` 处的导数为 $`(-1)^nn!/(2\pi^n)`。这里的二来自变量代换 $`s\mapsto s/2`。
+
+{docstring hasDerivAt_invGamma_neg_nat}
+
+{docstring hasDerivAt_invGammaReal_neg_two_mul}
 
 # 各阶 Stirling 展开与扇形余项
 %%%

@@ -20,6 +20,7 @@ import AnalyticNumberTheory.PrimeDistribution.TrivialZeroTerm
 import AnalyticNumberTheory.PrimeDistribution.SymmetricExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.IntegratedExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.LinearExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.LinearMangoldtSlope
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingZeroSum
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingMellin
 import AnalyticNumberTheory.PrimeDistribution.RiemannPrimeCounting
@@ -247,6 +248,38 @@ $$`P(x)=\frac{x^2-1}{2}-(x-1)\log(2\pi)
 {docstring AnalyticNumberTheory.AnalyticTools.hasSum_linearPoleWeight}
 
 {docstring AnalyticNumberTheory.DirichletSeries.exponentialShiftOfPrimitive_neg_one_logWeightedSum}
+
+# 正负实步长下的 Chebyshev 平均
+%%%
+tag := "linear-mangoldt-slope"
+file := "linear-mangoldt-slope"
+%%%
+
+{index}[Chebyshev 函数的单侧平均]令 $`A(x,h)=\int_0^1\psi(x+ht)\,dt`。若 $`h>0`，单调性给出 $`A(x,-h)\le\psi(x)\le A(x,h)`。例如 $`x=4`、$`h=1` 时，向左平均得到 $`\log 2+\log 3`，向右平均得到 $`2\log 2+\log 3`。这说明在素数幂处也能夹住计入端点的 $`\psi(x)`。
+
+{docstring linearMangoldtSlope_brackets}
+
+将{ref "linear-explicit-formula"}[普通积分的显式公式]在 $`x+h` 和 $`x` 相减，再除以非零实数 $`h`。记
+
+$$`D_\omega(x,h)=\frac{(x+h)^{\omega+1}-x^{\omega+1}}{h\omega(\omega+1)}.`
+
+只要 $`x,x+h\ge1`，对任意符号的步长都有
+
+$$`A(x,h)=x+\frac h2-\log(2\pi)-\sum_\rho D_\rho(x,h)-\sum_{m\ge1}D_{-2m}(x,h).`
+
+{docstring linearMangoldtSlope_explicit_formula}
+
+当两个端点都至少为 $`3/2` 时，全部平凡零点贡献之和的绝对值至多为 $`1/2`。连同常数项 $`-\log(2\pi)`，去掉主项和非平凡零点和后，余项的绝对值严格小于 $`5/2`。
+
+{docstring norm_tsum_linearPoleSlope_trivial_le}
+
+{docstring norm_linearMangoldtSlope_remainder_lt}
+
+$`D_\rho` 是 $`v^\rho/\rho` 沿实区间的平均。若 $`\Re\rho=1/2`，被平均函数对 $`v` 的导数 $`v^{\rho-1}` 的模为 $`1/\sqrt v`。因此当 $`0<\lvert h\rvert<x` 时，每个零点的平均与 $`x^\rho/\rho` 相差至多 $`\lvert h\rvert/(2\sqrt{x-\lvert h\rvert})`，与纵坐标无关。处理高处的零点时，在两个端点分别取绝对值，分母还给出 $`\lvert\Im\rho\rvert^{-2}` 的衰减。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_linearPoleSlope_sub_residue_le_critical}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_linearPoleSlope_le_height}
 
 # 半权 Chebyshev 函数的对称差分公式
 %%%

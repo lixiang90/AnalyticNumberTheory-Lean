@@ -21,6 +21,7 @@ import AnalyticNumberTheory.PrimeDistribution.SymmetricExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.IntegratedExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.LinearExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.LinearMangoldtSlope
+import AnalyticNumberTheory.PrimeDistribution.EffectiveGoldstonTruncation
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingZeroSum
 import AnalyticNumberTheory.PrimeDistribution.RiemannCountingMellin
 import AnalyticNumberTheory.PrimeDistribution.RiemannPrimeCounting
@@ -280,6 +281,36 @@ $`D_\rho` 是 $`v^\rho/\rho` 沿实区间的平均。若 $`\Re\rho=1/2`，被平
 {docstring AnalyticNumberTheory.AnalyticTools.norm_linearPoleSlope_sub_residue_le_critical}
 
 {docstring AnalyticNumberTheory.AnalyticTools.norm_linearPoleSlope_le_height}
+
+# 带数值误差界的零点截断公式
+%%%
+tag := "linear-zero-truncation"
+file := "linear-zero-truncation"
+%%%
+
+{index}[截断显式公式的数值常数]设黎曼假设成立。截断高度 $`T` 充分大时，对所有实数 $`x\ge3` 同时有
+
+$$`\left\lvert\psi(x)-x+\sum_{\lvert\gamma\rvert\le T}\frac{x^\rho}{\rho}\right\rvert
+<\frac{x}{2T}+\frac43\sqrt{x}\log T.`
+
+这里 $`\rho=\tfrac12+i\gamma`，零点按重数计。高度阈值与 $`x` 无关。在 $`\lvert\gamma\rvert=T` 上，可以保留或舍去任意几个不同的零点；每个保留的零点带上其完整重数。于是严格截断和包含端点的截断都满足同一不等式。
+
+{docstring eventually_sharpZetaZeroSum_goldston_explicit_of_rh}
+
+{docstring eventually_goldston_truncation_explicit_of_rh}
+
+证明从{ref "linear-mangoldt-slope"}[正负实步长平均]开始。实步长 $`h` 满足 $`0<\lvert h\rvert\le x/2` 时，保留一个零点的误差至多为 $`\lvert h\rvert/(2\sqrt{x-\lvert h\rvert})`。对舍去的零点，误差总量由{ref "positive-zero-reciprocal-tail"}[两侧纵坐标的平方倒数尾和]控制。对充分大的 $`T`，低、高两组的误差之和至多为
+
+$$`\frac{13}{40}\frac{\lvert h\rvert T\log T}{\sqrt{x}}
++\frac{39}{40}\frac{x^{3/2}\log T}{\lvert h\rvert T}.`
+
+{docstring eventually_linear_zero_sum_sub_sharp_le_of_rh}
+
+若另有 $`\lvert h\rvert T\le x`，高处零点的误差界还有余量，可吸收常数项和平凡零点的贡献。对两个方向分别取平均，把 $`\psi(x)` 夹在中间，再取 $`\lvert h\rvert=x/T` 便得上述不等式。这个选择也允许 $`x/T<1`，所以公式覆盖素数幂端点和任意高的截断。
+
+{docstring eventually_linearMangoldtSlope_truncation_of_rh}
+
+{docstring eventually_psi_truncation_linear_step_of_rh}
 
 # 半权 Chebyshev 函数的对称差分公式
 %%%

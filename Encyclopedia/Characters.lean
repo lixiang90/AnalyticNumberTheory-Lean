@@ -14,6 +14,7 @@ import AnalyticNumberTheory.DirichletLFunctions.OddRealCharacters
 import AnalyticNumberTheory.DirichletLFunctions.RealCharacterCounts
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterConvolution
 import AnalyticNumberTheory.DirichletLFunctions.CharacterHalfIntervals
+import AnalyticNumberTheory.DirichletLFunctions.LegendreFirstMoment
 import AnalyticNumberTheory.DirichletLFunctions.RootCharacterMean
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveOrthogonality
 import AnalyticNumberTheory.DirichletLFunctions.CharacterSums
@@ -499,6 +500,26 @@ $$`T=\chi(2)(2T+qH).`
 若 $`\chi(2)^2=1`，两边乘以 $`\chi(2)` 后可解出 $`qH=(\chi(2)-2)T`。这个恒等式在任意交换环中成立，因而可以直接用于整数值的二次特征。
 
 {docstring characterLowerHalfSum_mul_modulus}
+
+# Legendre 一次矩的符号与奇偶性
+%%%
+tag := "legendre-first-moment"
+file := "legendre-first-moment"
+%%%
+
+取奇素数 $`p\equiv3\pmod4`，记 $`T_p=\sum_{n=1}^{p-1}n\bigl(\frac np\bigr)`。这是一个负奇数。符号来自{ref "legendre-special-values"}[二次特征在一处的精确值]与{ref "square-root-character-mean"}[实特征的正性]，奇偶性则可直接在有限和上看出。
+
+{docstring legendreFirstMoment}
+
+{docstring legendreFirstMoment_eq_sum}
+
+由于 $`L(1,\chi_p)=-\pi T_p/(p\sqrt p)>0`，必有 $`T_p<0`。
+
+{docstring legendreFirstMoment_neg}
+
+每个非零剩余类的 Legendre 符号为 $`1` 或 $`-1`，在模二下都等于 $`1`。所以 $`T_p\equiv1+2+\cdots+(p-1)=p(p-1)/2\pmod2`。当 $`p\equiv3\pmod4` 时，右端是奇数。例如 $`p=7` 时，正号出现在 $`1,2,4`，故 $`T_7=1+2-3+4-5-6=-7`。
+
+{docstring legendreFirstMoment_odd}
 
 # 非主特征的临界线 Perron 反演
 %%%

@@ -24,6 +24,9 @@ import AnalyticNumberTheory.DirichletLFunctions.CriticalStripVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.CharacterVerticalOrder
 import AnalyticNumberTheory.DirichletLFunctions.AbsoluteDerivativeEstimates
 import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeBounds
+import AnalyticNumberTheory.DirichletLFunctions.SubcriticalCharacterGrowth
+import AnalyticNumberTheory.DirichletLFunctions.LogarithmicConvexity
+import AnalyticNumberTheory.DirichletLFunctions.NearOneDerivativeEstimates
 import AnalyticNumberTheory.DirichletLFunctions.LogarithmicDerivativeNeighborhood
 import AnalyticNumberTheory.DirichletLFunctions.BalancedHigherDerivatives
 import AnalyticNumberTheory.DirichletLFunctions.PolyaHigherDerivatives
@@ -572,6 +575,52 @@ $`|L^{(k)}(s,\chi)|\ll_{A,k}(\log Y)^{k+1}`。
 {docstring AnalyticNumberTheory.DirichletLFunctions.bounded_level_derivative_on_disk}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_log_region}
+
+# 实部为一两侧的导数估计
+%%%
+tag := "near-one-derivative-transition"
+file := "near-one-derivative-transition"
+%%%
+
+写 $`Y=q(|t|+2)`。在 $`\sigma>1` 上，绝对收敛估计和对数区域估计可同时使用，给出
+$`|L^{(k)}(s,\chi)|\ll_k\min\{\sigma/(\sigma-1)^{k+1},(\log Y)^{k+1}\}`。在 $`\sigma=1` 直接使用第二项。
+
+在 $`1/2\le\sigma<1`，令 $`u=1-\sigma`、$`H=\sqrt q\log q\,(|t|+2)`。则
+$`|L^{(k)}(s,\chi)|\ll_k\{H^u+(H^u-1)/u\}(\log Y)^k`。把截断点取为 $`\lfloor H\rfloor` 后，实际长度至多为 $`2H`。
+由 $`2^u\le1+u` 可知，取整给过渡项带来的误差至多为 $`H^u`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_right_min}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_iteratedDeriv_LFunction_subunit_transition}
+
+# 临界带上只损失一个对数的凸性界
+%%%
+tag := "logarithmic-conductor-convexity"
+file := "logarithmic-conductor-convexity"
+%%%
+
+对任意非主特征 $`\chi\bmod q`，记 $`s=\sigma+it`，$`Y=q(|t|+2)`。在整个闭临界带 $`0\le\sigma\le1` 上，
+$`|L(s,\chi)|\ll Y^{(1-\sigma)/2}\log Y`，常数是绝对的。
+
+将带的两条边界分别移至 $`-\delta` 和 $`1+\delta`。函数方程和有限 Euler 因子控制左边界，绝对收敛控制右边界。在指定高度做插值，可得
+$`|L(s,\chi)|\ll(1+1/\delta)Y^{(1-\sigma+\delta)/2}`，常数对 $`0<\delta\le1/4` 统一。取 $`\delta=1/(4+\log Y)`，额外的幂因子就有绝对上界。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_convexity_displaced}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_critical_strip_log_convexity}
+
+# 开临界带内直接截断的幂界
+%%%
+tag := "open-strip-polya-growth"
+file := "open-strip-polya-growth"
+%%%
+
+对非主特征，将级数截在 $`H=\sqrt q\log q\,(|t|+2)` 的整数部分。对 $`0<\sigma<1`，有限和用幂积分控制，余项用 Pólya–Vinogradov 特征和估计控制，得到
+$`|L(\sigma+it,\chi)|\le (1+(1-\sigma)^{-1}+4/\sigma)H^{1-\sigma}`。这个估计把常数在带的两个端点附近如何增大写了出来。在任何固定的内部竖直线上，它给出 $`q^{(1-\sigma)/2}` 的模数幂次。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.polya_length_bounds}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_LFunction_open_strip_polya}
 
 # 按导子计数零点
 %%%

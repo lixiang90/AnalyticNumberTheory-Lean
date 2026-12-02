@@ -6,6 +6,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalLogMean
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.Jensen
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.BorelCaratheodory
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HadamardThreeCircles
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianStripInterpolation
 import VersoManual
 
 open Verso.Genre Manual
@@ -81,6 +82,19 @@ $$`F(z)=\frac{\prod_n(z-i\gamma_n)}{(z+1)^m}.`
 {docstring norm_logDeriv_le_of_inward_modulus}
 
 {docstring norm_poleSum_le_at_boundary_max}
+
+# 在指定高度做竖直带插值
+%%%
+tag := "gaussian-conductor-height-interpolation"
+file := "gaussian-conductor-height-interpolation"
+%%%
+
+考虑 $`a\le\Re z\le b` 内的全纯函数，其内部有多项式增长。在左边界假设
+$`|f(a+iv)|\le D[Q(|v|+2)]^\alpha`，在右边界假设 $`|f(b+iv)|\le D`，其中 $`Q\ge1`、$`0\le\alpha\le1`。
+对带内一点 $`s`，乘上以它为中心的高斯因子 $`\exp((z-s)^2)`，边界上的高度差便产生衰减 $`\exp(-(v-\Im s)^2)`。再乘上一个实底数的复幂，即可应用带形域上的 Phragmén–Lindelöf 定理。所得界为
+$`|f(s)|\le 2e^{(b-a)^2}D[Q(|\Im s|+2)]^{\alpha(b-\Re s)/(b-a)}`，其常数对 $`Q` 和 $`\alpha` 都统一。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_conductor_height_interpolation}
 
 # 穿过零点的水平对数积分
 %%%

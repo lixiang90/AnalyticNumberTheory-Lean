@@ -19,6 +19,8 @@ import AnalyticNumberTheory.DirichletSeries.SharpPerronMeanBounds
 import AnalyticNumberTheory.DirichletSeries.SharpPerronIntegralBounds
 import AnalyticNumberTheory.DirichletSeries.LinearMeanDifferences
 import AnalyticNumberTheory.DirichletSeries.LinearRieszContour
+import AnalyticNumberTheory.DirichletSeries.UnitDifferenceBounds
+import AnalyticNumberTheory.DirichletSeries.UnitDifferenceShift
 import VersoManual
 
 open Verso.Genre Manual
@@ -204,6 +206,28 @@ file := "simple-pole-in-the-first-riesz-contour"
 {docstring AnalyticNumberTheory.DirichletSeries.unitDifferenceRieszIntegrand}
 
 {docstring AnalyticNumberTheory.DirichletSeries.integral_unitDifferenceRieszIntegrand}
+
+# Riesz 差分核的两段高度估计
+%%%
+tag := "low-and-high-frequencies-of-a-riesz-difference"
+file := "low-and-high-frequencies-of-a-riesz-difference"
+%%%
+
+设 $`|G(\sigma+it)|\le D\log(|t|+2)`。在 $`1/2\le\sigma\le2` 上用相邻复幂差的两个估计，得到一个可积上界，它在 $`|t|+2=x+2` 附近切换。由此差分核的积分绝对收敛，积分的模至多为 $`450Dx^\sigma(1+\log(x+2))^2`。估计对所有实截点 $`x\ge1` 成立。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_unitDifferenceRieszIntegrand_le_logarithmicCutoffWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_integral_unitDifferenceRieszIntegrand_le}
+
+# 对数增长带内的 Riesz 差分移线
+%%%
+tag := "shifting-a-riesz-difference-in-a-logarithmic-strip"
+file := "shifting-a-riesz-difference-in-a-logarithmic-strip"
+%%%
+
+若 $`G` 在 $`1/2\le a\le\Re s\le b\le2` 的闭带上全纯且只有对数增长，差分核的积分可从 $`b` 移到 $`a`。沿高度 $`\pm T` 的横边使用两个端点的独立上界，横边贡献随 $`T\to\infty` 消失。左侧积分的估计保留 $`x^a`，因而左移给出的幂次节省可以直接用于计数误差。
+
+{docstring AnalyticNumberTheory.DirichletSeries.integral_unitDifferenceRieszIntegrand_shift}
 
 # 平移狄利克雷级数的 Riesz 反演
 %%%

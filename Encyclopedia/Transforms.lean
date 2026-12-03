@@ -13,6 +13,7 @@ import AnalyticNumberTheory.AnalyticTools.LipschitzWeightContinuation
 import AnalyticNumberTheory.AnalyticTools.LipschitzTaylor
 import AnalyticNumberTheory.AnalyticTools.MellinHankelIntegral
 import AnalyticNumberTheory.AnalyticTools.GeometricKernelIntegral
+import AnalyticNumberTheory.AnalyticTools.LogarithmicCutoffIntegral
 import VersoManual
 
 open Verso.Genre Manual
@@ -62,6 +63,18 @@ file := "mellin-splitting-at-one"
 {docstring AnalyticNumberTheory.AnalyticTools.lower_mellin_of_functional_equation}
 
 {docstring AnalyticNumberTheory.AnalyticTools.regularized_mellin_eq_upper_pair}
+
+# 带高度截点的对数权积分
+%%%
+tag := "integrating-a-logarithmic-frequency-cutoff"
+file := "integrating-a-logarithmic-frequency-cutoff"
+%%%
+
+令 $`u=|t|+2`。对 $`X\ge2`，权函数 $`\log u\min(1/u,X/u^2)` 在实轴上可积，其积分等于 $`(\log X)^2-(\log2)^2+2(\log X+1)`。在 $`u=X` 处分开积分，较低部分给出对数的平方，高处的尾积分只再贡献一次对数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.logarithmicCutoffWeight}
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_logarithmicCutoffWeight}
 
 # 有界系数的平移 Mellin 尾积分
 %%%

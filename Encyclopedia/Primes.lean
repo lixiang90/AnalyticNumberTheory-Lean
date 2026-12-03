@@ -46,6 +46,7 @@ import AnalyticNumberTheory.AnalyticTools.LinearPoleSecondDifference
 import AnalyticNumberTheory.PrimeDistribution.MangoldtZeroDifferences
 import AnalyticNumberTheory.PrimeDistribution.ZeroDifferencesAtPrimes
 import AnalyticNumberTheory.PrimeDistribution.ZeroAbscissaLogDerivative
+import AnalyticNumberTheory.PrimeDistribution.ShiftedRegularRiesz
 import VersoManual
 
 open Verso.Genre Manual
@@ -902,6 +903,18 @@ $$`J_0(x)=\operatorname{Ei}(\log x)
 对 $`x^{1/d}` 作{ref "prime-counting-explicit-formula"}[有限 Möbius 反演]可恢复通常的 $`\pi(x)`。例如 $`J_0(4)=1+1+1/4=9/4`，而 $`J_0(2)=1/2`，所以 $`\pi(4)=9/4-(1/2)(1/2)=2`。当 $`x` 本身是素数时，在反演所得的中点值上再加 $`1/2`。
 
 {docstring primePi_eq_moebius_principalEi_formula}
+
+# 由零点实部上确界选择 Riesz 积分线
+%%%
+tag := "choosing-a-riesz-contour-beyond-the-zeta-zeros"
+file := "choosing-a-riesz-contour-beyond-the-zeta-zeros"
+%%%
+
+记 $`\Theta=\sup_\rho\Re\rho`，上确界取遍 ζ 的非平凡零点。对 $`\Theta<c\le2`，表示 $`\psi(x)-x` 的正则差分积分可以移到 $`\Re s=c`，并保留分数部分造成的端点修正。该线上的积分满足 $`O(x^c(c-\Theta)^{-2}(1+\log(x+2))^2)`。令 $`c=\Theta+1/(1+\log(x+2))`，便得到 $`|\psi(x)-x|\ll x^\Theta(1+\log(x+2))^4`，对全部 $`x\ge1` 有效。{ref "prime-counting"}[素数分布专题]中以零点和直接截断的证明还给出了二次对数界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.psi_sub_id_shifted_regular_difference_contour}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_psi_sub_id_le_zetaSupRe_log_fourth_from_riesz}
 
 # 最右零点实部与移线距离
 %%%

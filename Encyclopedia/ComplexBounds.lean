@@ -17,6 +17,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalPerronIntegr
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCircles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DiskLogInterpolation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianRectangle
+import AnalyticNumberTheory.AnalyticTools.ComplexPowerIncrements
 import VersoManual
 
 open Verso.Genre Manual
@@ -44,6 +45,20 @@ file := "complex-bounds"
 若已知内外两个同心圆上的最大模，Hadamard 三圆定理还给出中间圆上的界。正最大模的对数关于半径的对数具有凸性。
 
 {docstring hadamard_three_circles_log_convex}
+
+# 相邻正实截点的复幂差
+%%%
+tag := "complex-powers-at-neighboring-real-cutoffs"
+file := "complex-powers-at-neighboring-real-cutoffs"
+%%%
+
+在 $`0\le h\le x`、$`x>0`、$`\sigma=\Re s\le2` 时，沿正实轴积分导数给出 $`|(x+h)^{s+1}-x^{s+1}|\le4h|s+1|x^\sigma`。直接分别估计两项又给出 $`|(x+h)^{s+1}|+|x^{s+1}|\le9x^{\sigma+1}`。除以 Riesz 分母 $`s(s+1)` 后，第一个估计约去一个因子，第二个在高处保留两个因子的衰减。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_cpow_increment_le_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_cpow_increment_endpoints}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_cpow_increment_div_riesz_le_min}
 
 # 复指数二项式展开的最优余项
 %%%

@@ -34,6 +34,7 @@ import AnalyticNumberTheory.DirichletSeries.PolylogContinuation
 import AnalyticNumberTheory.DirichletSeries.PolylogMellinParameter
 import AnalyticNumberTheory.DirichletSeries.PolylogHankelParameter
 import AnalyticNumberTheory.DirichletSeries.PolylogSlitPlane
+import AnalyticNumberTheory.AnalyticTools.SeparatedFrequencyIntegral
 import VersoManual
 
 open Verso.Genre Manual
@@ -608,6 +609,18 @@ $$`\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|F(\sigma+it)|^2\,dt
 例如 $`F(s)=2+3e^{-\sqrt{2}s}` 的二次均值是 $`4+9e^{-2\sqrt{2}\sigma}`。交叉项在对称平均中趋于零。
 
 {docstring DirichletFrequency.tendsto_vertical_mean_square}
+
+# 远离零频率的指数级数积分
+%%%
+tag := "interval-integrals-with-a-frequency-gap"
+file := "interval-integrals-with-a-frequency-gap"
+%%%
+
+若 $`r\ne0`，直接求原函数给出 $`|\int_a^b e^{irt}\,dt|\le 2/|r|`。若指数级数绝对收敛，且每个频率的绝对值至少为 $`\delta>0`，则逐项积分后的上界为 $`(2/\delta)\sum_j|c_j|`。界与积分区间的长度、位置和方向均无关。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_integral_exp_frequency_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_integral_exponentialSeries_le_of_gap}
 
 # 移动区间上的系数反演与混合均值
 %%%

@@ -4,6 +4,7 @@ import AnalyticNumberTheory.DirichletLFunctions.CriticalConductorBound
 import AnalyticNumberTheory.DirichletLFunctions.DerivativeStrips
 import AnalyticNumberTheory.DirichletLFunctions.VinogradovStrips
 import AnalyticNumberTheory.DirichletLFunctions.WeylBound
+import AnalyticNumberTheory.RiemannZeta.WeylStripInterpolation
 import VersoManual
 
 open Verso.Genre Manual
@@ -45,6 +46,18 @@ $$`|L(1/2+it,\chi)|\ll \sqrt q\,|t|^{1/6}(1+\log |t|).`
 {docstring LFunction_weyl_bound}
 
 {docstring periodicLFunction_weyl_bound}
+
+# 从临界线插值到一线的 Weyl 界
+%%%
+tag := "weyl-interpolation-on-the-right-half-strip"
+file := "weyl-interpolation-on-the-right-half-strip"
+%%%
+
+在 $`\sigma=1/2` 使用 Weyl 界，在 $`\sigma=1` 使用对数增长界。对上半带应用 Phragmén–Lindelöf 插值，再利用共轭对称性，得到 $`|\zeta(\sigma+it)|\ll_\varepsilon (|t|+2)^{(1-\sigma)/3+\varepsilon}`，其中 $`1/2\le\sigma\le1` 且 $`|t|\ge2`。当 $`\sigma\ge1` 时，可以将指数中的 $`1-\sigma` 换成零。
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_weyl_strip_bound}
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_weyl_right_half_plane}
 
 # 靠近一线的 Vinogradov 阶估计
 %%%

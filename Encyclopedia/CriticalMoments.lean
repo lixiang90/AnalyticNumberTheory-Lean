@@ -19,6 +19,8 @@ import AnalyticNumberTheory.RiemannZeta.FourthMomentDiscrete
 import AnalyticNumberTheory.RiemannZeta.HurwitzStripMeanSquare
 import AnalyticNumberTheory.DirichletLFunctions.StripMeanSquare
 import AnalyticNumberTheory.PrimeDistribution.ConductorSharpLFunctionMoments
+import AnalyticNumberTheory.RiemannZeta.AbsoluteFirstMoment
+import AnalyticNumberTheory.RiemannZeta.FirstMomentContour
 import VersoManual
 
 open Verso.Genre Manual
@@ -42,6 +44,32 @@ $$`\int_1^T |\zeta(1/2+it)|^2\,dt\sim T\log T.`
 {docstring mean_sq_zeta_sub_long_dirichletPoly_half}
 
 为了从{ref "dirichlet-polynomials"}[Dirichlet 多项式均值定理]读出主项，把多项式在 $`M=\lfloor T/\sqrt{\log T}\rfloor+1` 处截短。对角项给出调和和 $`\sum_{m\le M}1/m\sim\log T`。在均值定理中，非对角项相对于对角项的误差受 $`2\pi M/T` 控制。删掉的长多项式尾段，其系数平方和至多为 $`O(\sqrt{\log T})`。最后对两次近似分别使用平方可积函数的三角不等式，便可把短多项式的主项传回 ζ 函数。
+
+# 绝对收敛半平面内的一阶矩
+%%%
+tag := "absolutely-convergent-zeta-first-moment"
+file := "absolutely-convergent-zeta-first-moment"
+%%%
+
+设 $`\sigma>1`。将 $`\zeta(\sigma+it)` 的常数项抽出，其余各项的频率绝对值都至少为 $`\log2`。因此 $`\int_a^b\zeta(\sigma+it)\,dt` 与 $`b-a` 之差的模至多为 $`(2/\log 2)\sum_{n\ge2}n^{-\sigma}`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_sub_one_eq_exponentialSeries}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_integral_riemannZeta_sub_length_of_one_lt}
+
+# 移动矩形围道与临界线一阶矩
+%%%
+tag := "critical-first-moment-by-contour-shift"
+file := "critical-first-moment-by-contour-shift"
+%%%
+
+沿矩形将竖线从 $`\sigma` 移到 $`2`，两条横边由 Weyl 插值控制。对 $`2\le a\le b`、$`1/2\le\sigma\le2`，一阶积分与 $`b-a` 之差为 $`O_\varepsilon((b+2)^{\max(1-\sigma,0)/3+\varepsilon})`。在临界线上取 $`[T,2T]`，得到 $`\int_T^{2T}\zeta(1/2+it)\,dt=T+O_\varepsilon(T^{1/6+\varepsilon})`，特别有 $`O(T^{1/4})` 的误差界。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_firstMoment_sub_length_weyl}
+
+{docstring AnalyticNumberTheory.RiemannZeta.criticalFirstMoment_dyadic_weyl}
+
+{docstring AnalyticNumberTheory.RiemannZeta.criticalFirstMoment_dyadic_quarter}
 
 # 周期系数与 Dirichlet 特征
 %%%

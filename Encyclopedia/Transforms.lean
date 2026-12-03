@@ -1,5 +1,7 @@
 import AnalyticNumberTheory.AnalyticTools.MellinJordanInversion
 import AnalyticNumberTheory.ExponentialSums.FiniteIntervalPoisson
+import AnalyticNumberTheory.AnalyticTools.ShiftedGaussianReciprocity
+import AnalyticNumberTheory.AnalyticTools.SplitMellinFunctionalEquation
 import VersoManual
 
 open Verso.Genre Manual
@@ -19,6 +21,36 @@ file := "fourier-mellin"
 {index}[Mellin 变换]Mellin 变换的核为 $`t^{s-1}`，它适合处理伸缩。对 $`t>0` 展开 $`1/(e^t-1)=\sum_{n\ge1}e^{-nt}`，在积分中作代换 $`u=nt`，每一项贡献 $`n^{-s}\Gamma(s)`。当 $`\operatorname{Re}(s)>1` 时，可以交换求和与积分，于是得到 $`\Gamma(s)\zeta(s)`。
 
 {docstring mellin_inv_exp_sub_one_eq_gamma_mul_zeta}
+
+# 整数格上平移高斯核的互反公式
+%%%
+tag := "poisson-reciprocity-for-shifted-gaussians"
+file := "poisson-reciprocity-for-shifted-gaussians"
+%%%
+
+将高斯核平移 $`a\in\mathbb R` 后作 Poisson 求和，会在频率 $`n` 处引入相位 $`e^{2\pi i n a}`。若 $`\theta(t,a)=\sum_{n\in\mathbb Z}e^{-\pi(n+a)^2t}`，则 $`\theta(1/t,a)=\sqrt t\sum_{n\in\mathbb Z}e^{-\pi n^2t+2\pi i n a}`。取 $`a=0`，得到 $`\theta(1/t)=\sqrt t\,\theta(t)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.shifted_gaussian_poisson}
+
+{docstring AnalyticNumberTheory.AnalyticTools.gaussian_theta_reciprocity}
+
+# 在一处分割带函数方程的 Mellin 积分
+%%%
+tag := "mellin-splitting-at-one"
+file := "mellin-splitting-at-one"
+%%%
+
+记 $`U(f,s)=\int_1^\infty t^{s-1}f(t)\,dt`。设两个核满足 $`f(1/t)=\varepsilon t^k g(t)`，在无穷远减去常数项 $`f_0,g_0` 后均比任意负幂衰减得快，并满足局部可积条件。下半段作代换 $`t\mapsto1/t`，正则化 Mellin 变换的整函数部分便等于 $`U(f-f_0,s)+\varepsilon U(g-g_0,k-s)`。两个积分对每个复参数都绝对收敛，公式也适用于取值在复赋范空间的核。
+
+{docstring AnalyticNumberTheory.AnalyticTools.upperMellin}
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellin_indicator_above_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.integrable_upper_mellin_kernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lower_mellin_of_functional_equation}
+
+{docstring AnalyticNumberTheory.AnalyticTools.regularized_mellin_eq_upper_pair}
 
 # 有限区间上的 Poisson 求和
 %%%

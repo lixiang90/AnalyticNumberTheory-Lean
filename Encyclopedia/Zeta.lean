@@ -10,6 +10,7 @@ import AnalyticNumberTheory.RiemannZeta.RiemannSharpApproximation
 import AnalyticNumberTheory.RiemannZeta.FunctionalEquation
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliValues
 import AnalyticNumberTheory.RiemannZeta.SmoothedDirichletSums
+import AnalyticNumberTheory.RiemannZeta.XiThetaIntegral
 import VersoManual
 
 open Verso.Genre Manual
@@ -39,6 +40,29 @@ file := "riemann-xi"
 {docstring riemannZeta_smoothed_functional_equation}
 
 {docstring riemannZeta_sq_smoothed_functional_equation}
+
+# 黎曼 ξ 函数的对称 theta 积分
+%%%
+tag := "riemann-xi-as-a-symmetric-theta-integral"
+file := "riemann-xi-as-a-symmetric-theta-integral"
+%%%
+
+写 $`\theta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2t}`。在高斯核的 Mellin 变换中，把 $`0<t<1` 上的积分用 Poisson 互反变到 $`t>1`，得到对所有复数 $`s` 成立的公式
+$$`\xi(s)=\frac12+\frac{s(s-1)}4\int_1^\infty
+\left(t^{s/2-1}+t^{(1-s)/2-1}\right)(\theta(t)-1)\,dt.`
+积分绝对收敛。将 $`s` 换成 $`1-s` 只会交换两个幂次，因而直接得到函数方程。一般平移 $`a` 的公式把偶 Hurwitz ζ 的整函数部分写成两个上半段积分，其中一个含平移高斯核，另一个含 Fourier 相位。
+
+{docstring AnalyticNumberTheory.RiemannZeta.thetaUpperIntegral}
+
+{docstring AnalyticNumberTheory.RiemannZeta.integrable_thetaUpperIntegral}
+
+{docstring AnalyticNumberTheory.RiemannZeta.completedHurwitzZetaEven₀_eq_theta_pair}
+
+{docstring AnalyticNumberTheory.RiemannZeta.completedRiemannZeta₀_eq_theta_pair}
+
+{docstring AnalyticNumberTheory.RiemannZeta.xi_eq_theta_integral}
+
+{docstring AnalyticNumberTheory.RiemannZeta.xi_functional_equation_by_poisson}
 
 # Hurwitz ζ 函数在非正整数处的值
 %%%

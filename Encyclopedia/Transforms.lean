@@ -6,6 +6,8 @@ import AnalyticNumberTheory.AnalyticTools.HankelMellin
 import AnalyticNumberTheory.AnalyticTools.HankelDeformation
 import AnalyticNumberTheory.AnalyticTools.ShiftedLipschitz
 import AnalyticNumberTheory.AnalyticTools.BoundedMellinTail
+import AnalyticNumberTheory.AnalyticTools.GammaLaplaceDerivatives
+import AnalyticNumberTheory.AnalyticTools.OscillatoryGamma
 import VersoManual
 
 open Verso.Genre Manual
@@ -119,6 +121,34 @@ $$`\sum_{r=0}^{q-1} F(r)=\sum_{k\in\mathbb Z}\int_0^q F(t)e(-kt)\,dt.`
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_fourierCoeffOn_of_equal_endpoints}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_fourierCoeffOn_of_equal_endpoints}
+
+# 指数阻尼 Gamma 核的空间导数
+%%%
+tag := "spatial-derivatives-of-the-damped-gamma-kernel"
+file := "spatial-derivatives-of-the-damped-gamma-kernel"
+%%%
+
+设 $`K_s(z,t)=e^{-zt}t^{s-1}`，其中 $`t>0`。对 $`t` 求导一次得到 $`(s-1)K_{s-1}-zK_s`。当 $`z=\varepsilon\ge0` 时，二阶导数的模至多为 $`(\lvert s-1\rvert\lvert s-2\rvert+2\lvert s-1\rvert+2)t^{\Re s-3}`。这一上界对全部阻尼参数通用，因而可用于令阻尼趋于零的积分极限。
+
+{docstring AnalyticNumberTheory.AnalyticTools.gammaLaplaceDerivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.gammaLaplaceSecondDerivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_gammaLaplaceKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_gammaLaplaceDerivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_gammaLaplaceSecondDerivative_le}
+
+# 在 Mellin 积分中去除实阻尼
+%%%
+tag := "removing-real-damping-from-a-mellin-integral"
+file := "removing-real-damping-from-a-mellin-integral"
+%%%
+
+在正半轴的可测子集上，若 $`t^{\Re s-1}` 可积，则可在积分号内令 $`\varepsilon\downarrow0`，把 $`e^{-(\varepsilon+i\tau)t}t^{s-1}` 替换为 $`e^{-i\tau t}t^{s-1}`。这一结论同时覆盖有限区间的零端点和幂可积的无穷尾部。
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_gammaLaplaceKernel_integral_boundary}
 
 # 平移 Gamma 核的 Poisson 求和
 %%%

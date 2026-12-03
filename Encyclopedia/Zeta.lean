@@ -40,6 +40,8 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFunctionalEquation
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaConvergence
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaReflection
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaContinuation
+import AnalyticNumberTheory.RiemannZeta.DampedHurwitzSummation
+import AnalyticNumberTheory.RiemannZeta.HurwitzAbelCutoff
 import VersoManual
 
 open Verso.Genre Manual
@@ -194,6 +196,34 @@ file := "hurwitz-zeta-as-one-bernoulli-integral-per-strip"
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_bernoulliIntegral}
 
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_secondBernoulliIntegral}
+
+# 指数阻尼 Hurwitz 和的端点与余项
+%%%
+tag := "endpoint-corrections-for-the-damped-hurwitz-sum"
+file := "endpoint-corrections-for-the-damped-hurwitz-sum"
+%%%
+
+把半直线求和公式应用于 $`f(t)=e^{-\varepsilon(t+a)}(t+a)^{s-1}`，其中 $`a>0`。完整的 Gamma 积分为 $`\Gamma(s)\varepsilon^{-s}`。两者的差由 $`(0,a]` 上的积分、在 $`a` 处的两个端点值及二阶 Bernoulli 积分给出。若 $`0<\Re s<2`，则这些修正在 $`\varepsilon=0` 处右连续。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzAbelCorrection}
+
+{docstring AnalyticNumberTheory.RiemannZeta.dampedHurwitz_sub_gamma}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzAbelCorrection}
+
+# Hurwitz ζ 作为指数截断和的有限部分
+%%%
+tag := "hurwitz-zeta-as-a-finite-part-of-exponential-damping"
+file := "hurwitz-zeta-as-a-finite-part-of-exponential-damping"
+%%%
+
+设 $`0<a\le1` 且 $`0<\Re s<2`。去除 Gamma 主项后有
+$`\displaystyle\lim_{\varepsilon\downarrow0}\left(\sum_{n=0}^\infty (n+a)^{s-1}e^{-\varepsilon(n+a)}-\Gamma(s)\varepsilon^{-s}\right)=\zeta(1-s,a)`。
+证明将零阻尼的二阶 Bernoulli 余项与 Hurwitz 函数在截点零处的展开逐项对齐。取 $`s=1` 时同样得到有限值 $`\zeta(0,a)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzAbelCorrection_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_dampedHurwitz_sub_gamma}
 
 # 截断 Fourier–Mellin 积分的误差
 %%%

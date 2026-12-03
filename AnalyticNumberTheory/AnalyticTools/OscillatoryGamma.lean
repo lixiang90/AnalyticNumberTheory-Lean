@@ -63,7 +63,9 @@ private theorem laplace_split {s z : ℂ} (hs₀ : 0<s.re) (hs₁ : s.re<1) (hz 
   apply (eq_div_iff hzne).mpr
   linear_combination hi
 
-private theorem tendsto_boundary_integral (s z : ℂ) (hz : z.re=0) {S : Set ℝ}
+/-- Removing positive real damping under a Mellin integral, assuming the undamped
+power is integrable on the domain. The remaining Laplace frequency may be imaginary. -/
+theorem tendsto_gammaLaplaceKernel_integral_boundary (s z : ℂ) (hz : z.re=0) {S : Set ℝ}
     (hS : MeasurableSet S) (hpos : ∀ u∈S,0<u) (hdom : IntegrableOn (fun u : ℝ => u^(s.re-1)) S) :
     Tendsto (fun ε : ℝ => ∫ u in S,gammaLaplaceKernel s ((ε:ℂ)+z) u) (𝓝[>] 0)
       (𝓝 (∫ u in S,gammaLaplaceKernel s z u)) := by
@@ -89,9 +91,9 @@ theorem oscillatoryGamma_split {s z : ℂ} (hs₀ : 0<s.re) (hs₁ : s.re<1)
   have hzsl : z∈Complex.slitPlane := Or.inr (by
     intro he; exact hz₀ (Complex.ext (by simpa using hz) (by simpa using he)))
   have hl := (continuousAt_cpow_const (b:=-s) hzsl).tendsto.comp hZ
-  have hleft := tendsto_boundary_integral s z hz measurableSet_Ioc (fun u hu => hu.1)
+  have hleft := tendsto_gammaLaplaceKernel_integral_boundary s z hz measurableSet_Ioc (fun u hu => hu.1)
     ((intervalIntegrable_iff_integrableOn_Ioc_of_le hx.le).mp (intervalIntegral.intervalIntegrable_rpow' (by linarith : -1<s.re-1)))
-  have hright := tendsto_boundary_integral (s-1) z hz measurableSet_Ioi (fun u hu => hx.trans hu)
+  have hright := tendsto_gammaLaplaceKernel_integral_boundary (s-1) z hz measurableSet_Ioi (fun u hu => hx.trans hu)
     (integrableOn_Ioi_rpow_of_lt (by dsimp; linarith : (s-1).re-1 < -1) hx)
   have hc : Continuous (fun w => gammaLaplaceKernel s w x) := by unfold gammaLaplaceKernel; fun_prop
   apply tendsto_nhds_unique (hl.mul_const (Complex.Gamma s))

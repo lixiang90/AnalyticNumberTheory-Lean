@@ -31,6 +31,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.DyadicTails
 import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicWindowTails
 import AnalyticNumberTheory.AnalyticTools.Summation.DyadicUniformBounds
 import AnalyticNumberTheory.AnalyticTools.Summation.ComplexEulerMaclaurin
+import AnalyticNumberTheory.AnalyticTools.Summation.HalfLineEulerMaclaurin
 import VersoManual
 
 open Verso.Genre Manual
@@ -62,6 +63,20 @@ file := "complex-euler-maclaurin-at-real-endpoints"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalIntegrable_bernoulliKernel_mul_complex}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_Ioc_real_complex}
+
+# 半直线上的二阶 Euler–Maclaurin 求和
+%%%
+tag := "second-order-euler-maclaurin-on-the-half-line"
+file := "second-order-euler-maclaurin-on-the-half-line"
+%%%
+
+从包含两个端点的整数和出发，对周期函数 $`b_1` 再作一次分部积分。若 $`\sum_{n\ge0}f(n)` 绝对收敛，$`f'(N)\to0`，且 $`f` 与 $`b_2 f''` 均可积，则
+$`\sum_{n\ge0} f(n)-\int_0^\infty f(t)\,dt=f(0)/2-b_2(0)f'(0)-\int_0^\infty b_2(t) f''(t)\,dt`。
+保留零端点的两项可直接用于带平移的指数和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_range_eulerMaclaurin_two}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tsum_eulerMaclaurin_halfLine_two}
 
 # 所有部分和的和与一次矩
 %%%

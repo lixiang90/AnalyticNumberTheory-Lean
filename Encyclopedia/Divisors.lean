@@ -13,6 +13,9 @@ import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientMeans
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientEulerProduct
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientTailBounds
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientAsymptotic
+import AnalyticNumberTheory.DivisorProblems.WeightedDivisorHyperbola
+import AnalyticNumberTheory.DivisorProblems.LinearReciprocalTotients
+import AnalyticNumberTheory.DivisorProblems.QuadraticReciprocalTotients
 import VersoManual
 
 open Verso.Genre Manual
@@ -174,6 +177,48 @@ file := "error-term-in-the-inverse-totient-mean"
 {docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientConstant_eq_mass_sub_moment}
 
 {docstring AnalyticNumberTheory.DivisorProblems.abs_sum_inv_totient_sub_log_constant}
+
+# 双曲线下的双变量加权求和
+%%%
+tag := "two-variable-weights-under-a-divisor-hyperbola"
+file := "two-variable-weights-under-a-divisor-hyperbola"
+%%%
+
+任给二元权 $`f(d,m)`，可将所有 $`dm\le N` 的正整数点按乘积 $`n=dm` 或按第一因子 $`d` 求和。两边通过显式双射对应，权函数可以同时依赖两个因子。
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_divisor_pairs_eq_sum_hyperbola}
+
+# 欧拉函数倒数的一次平滑常数
+%%%
+tag := "linear-smoothing-of-inverse-totients"
+file := "linear-smoothing-of-inverse-totients"
+%%%
+
+设普通和为 $`A\log x+B+o(1)`。一次权 $`1-n/x` 从普通和中恰好扣除 $`x^{-1}\sum_{n\le x} n/\varphi(n)`，所以加权和为 $`A\log x+(B-A)+o(1)`。由于 $`B\le A\gamma` 且 $`\gamma<1`，常数 $`B-A` 严格为负。
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearReciprocalTotientSum}
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearReciprocalTotientSum_eq}
+
+{docstring AnalyticNumberTheory.DivisorProblems.tendsto_linearReciprocalTotientSum_centered}
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearReciprocalTotient_constant_neg}
+
+# 欧拉函数倒数的二次平滑常数
+%%%
+tag := "quadratic-smoothing-of-inverse-totients"
+file := "quadratic-smoothing-of-inverse-totients"
+%%%
+
+Hooley 素数对公式中出现 $`(1-n/x)^2/\varphi(n)`。因子换序将其和写为各尺度 $`x/d` 的二次调和和。扣除主项 $`A\log x` 后，极限是严格为负的 $`B-3A/2`。这里 $`A=\zeta(2)\zeta(3)/\zeta(6)`，$`B` 是无权倒数和的常数项。
+
+{docstring AnalyticNumberTheory.DivisorProblems.quadraticReciprocalTotientSum}
+
+{docstring AnalyticNumberTheory.DivisorProblems.quadraticReciprocalTotientSum_eq_convolution}
+
+{docstring AnalyticNumberTheory.DivisorProblems.tendsto_quadraticReciprocalTotientSum_centered}
+
+{docstring AnalyticNumberTheory.DivisorProblems.quadraticReciprocalTotient_constant_neg}
 
 # 与给定整数互素的最大因子
 %%%

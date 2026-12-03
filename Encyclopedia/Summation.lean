@@ -13,6 +13,9 @@ import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
 import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicAbelTransform
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicMeans
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicDerivative
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicRemainder
 import VersoManual
 
 open Verso.Genre Manual
@@ -48,6 +51,50 @@ $$`\sum_{a<N}P(a)+\sum_{n<N}nf(n)=(N-1)\sum_{n<N}f(n).`
 若整个周期的总和为零，右侧消失。于是{ref "cyclic-prefix-fourier"}[周期部分和]在所有剩余类上的和等于负的一次矩。一次矩的权取各剩余类的最小非负代表。
 
 {docstring sum_cyclicPrefix_eq_neg_first_moment}
+
+# 调和和的二次平滑
+%%%
+tag := "quadratically-weighted-harmonic-sum"
+file := "quadratically-weighted-harmonic-sum"
+%%%
+
+在调和和中乘入 $`(1-n/x)^2` 后，新常数项为 $`\gamma-3/2`。展开平方得到只含普通调和数与 $`\lfloor x\rfloor` 的恒等式。被平滑权去掉的部分在所有正实截点都至多为 $`2`，在无穷远处趋于 $`3/2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.quadraticHarmonicSum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_initial_natCast_real}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.quadraticHarmonicSum_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_quadraticHarmonicSum_sub_log}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_quadraticHarmonicSum_sub_harmonic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_quadraticHarmonicSum_sub_harmonic}
+
+# 二次截点在整数处的导数
+%%%
+tag := "differentiating-a-moving-quadratic-cutoff"
+file := "differentiating-a-moving-quadratic-cutoff"
+%%%
+
+当实截点穿过整数，新加入的项及其一阶导数都为零。因此二次加权调和和在整个正实轴可微。写 $`m=\lfloor y\rfloor`，其导数为 $`2m/y^2-m(m+1)/y^3`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_quadraticHarmonicSum}
+
+# 二次调和和的倒数项
+%%%
+tag := "secondary-term-of-the-quadratic-harmonic-sum"
+file := "secondary-term-of-the-quadratic-harmonic-sum"
+%%%
+
+从二次调和和中减去 $`\log y+\gamma-3/2+1/y`，剩余函数的导数恰为 $`\{y\}(1-\{y\})/y^3`。它在无穷远处的极限为零，对导数作尾积分便得余项绝对值至多 $`1/(2y^2)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.quadraticHarmonicRemainder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_quadraticHarmonicRemainder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_quadraticHarmonicRemainder_le}
 
 # 周期阶梯函数的积分平均
 %%%

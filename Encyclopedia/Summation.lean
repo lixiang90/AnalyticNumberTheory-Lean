@@ -25,6 +25,8 @@ import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileDifference
 import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileSlopeMoments
 import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileTruncatedIntegrals
 import AnalyticNumberTheory.AnalyticTools.Summation.TruncatedLogarithmicDilates
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileFactorial
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileLogMoment
 import VersoManual
 
 open Verso.Genre Manual
@@ -258,6 +260,28 @@ file := "logarithmic-averages-with-a-kernel-cutoff"
 把每一项的积分上限截为 $`\min(x/n,Y)`。对数主项和误差只涉及 $`(0,Y]` 上的核矩，因此可用于导数在无穷远处缺乏绝对可积性的情形。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_truncated_smoothed_logarithmic_mean}
+
+# 二次调和核对数矩的有限公式
+%%%
+tag := "quadratic-profile-moment-at-integer-endpoints"
+file := "quadratic-profile-moment-at-integer-endpoints"
+%%%
+
+对整数 $`N\ge1`，$`\int_0^N(\log t)k_2'(t)\,dt` 等于 $`(\log N)k_2(N)` 减去 $`NH_N-3N\log N+2\log(N!)+(2-\gamma)N-\tfrac12`。逐个单位区间积分时，两侧原函数在整数处的值相等。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integrableOn_log_mul_deriv_quadraticHarmonicProfile}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_log_quadraticHarmonicProfile_nat}
+
+# 二次调和核的对数矩与 Stirling 常数
+%%%
+tag := "log-two-pi-in-the-harmonic-profile"
+file := "log-two-pi-in-the-harmonic-profile"
+%%%
+
+把调和数的 $`1/(2N)` 次项与 Stirling 公式代入有限公式。随 $`N\to\infty`，增长项抵消，得到 $`\int_0^\infty(\log t)k_2'(t)\,dt=-\log(2\pi)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_log_mul_deriv_quadraticHarmonicProfile}
 
 # 周期阶梯函数的积分平均
 %%%

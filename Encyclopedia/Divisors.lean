@@ -26,6 +26,7 @@ import AnalyticNumberTheory.DivisorProblems.LinearTotientProfile
 import AnalyticNumberTheory.DivisorProblems.LinearTotientProfileCutoff
 import AnalyticNumberTheory.DivisorProblems.LinearTotientScaleEstimate
 import AnalyticNumberTheory.DivisorProblems.LinearTotientAsymptotic
+import AnalyticNumberTheory.DivisorProblems.SmoothedTotientConstants
 import VersoManual
 
 open Verso.Genre Manual
@@ -346,6 +347,22 @@ $$`\sum_{n\le x}\frac{1-n/x}{\varphi(n)}
 {docstring AnalyticNumberTheory.DivisorProblems.linearTotientSecondaryConstant}
 
 {docstring AnalyticNumberTheory.DivisorProblems.abs_linearReciprocalTotientSum_expansion}
+
+# 两种平滑次项常数的闭式与符号
+%%%
+tag := "explicit-secondary-inverse-totient-constants"
+file := "explicit-secondary-inverse-totient-constants"
+%%%
+
+设 $`C_S=\gamma+\sum_p\log p/[p(p-1)]` 是筛分母的常数。二次加权和的 $`1/x` 系数为 $`C_2=C_S+\log(2\pi)`，一次加权和的系数为 $`C_1=(1+C_S+\log(2\pi))/2`，两者均为正数。原书第 317 页习题 1 的三个记号分别满足 $`c_1=1/2`、$`c_2=C_1>0`、$`c_3=B<0`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.quadraticTotientSecondaryConstant_eq}
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearTotientSecondaryConstant_eq}
+
+{docstring AnalyticNumberTheory.DivisorProblems.quadraticTotientSecondaryConstant_pos}
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearTotientSecondaryConstant_pos}
 
 # 大模数区间上的欧拉函数倒数和
 %%%

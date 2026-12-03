@@ -18,6 +18,7 @@ import AnalyticNumberTheory.PrimeDistribution.LogarithmicVarianceCutoff
 import AnalyticNumberTheory.PrimeDistribution.HooleyVariance
 import AnalyticNumberTheory.PrimeDistribution.SparseModulusVariance
 import AnalyticNumberTheory.PrimeDistribution.SingleModulusVariance
+import AnalyticNumberTheory.PrimeDistribution.HooleyModulusConstant
 import VersoManual
 
 open Verso.Genre Manual
@@ -314,6 +315,18 @@ file := "hooley-variance-secondary-constants"
 {docstring AnalyticNumberTheory.PrimeDistribution.hooleyTotalVarianceConstant_neg}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.hooley_variance_interval_asymptotic}
+
+# Hooley 方差中乘在 Qx 前的常数
+%%%
+tag := "explicit-hooley-modulus-coefficient"
+file := "explicit-hooley-modulus-coefficient"
+%%%
+
+在含有 $`Qx\log Q` 的区间公式中，次项系数为 $`D_2=-1-C_S-\log(2\pi)`。因为 $`C_S+\log(2\pi)>0`，所以 $`D_2<-1`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooleyModulusVarianceConstant_eq}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooleyModulusVarianceConstant_lt_neg_one}
 
 # 方差估计中的辅助模数截点
 %%%

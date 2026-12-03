@@ -29,6 +29,8 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzRealCutoff
 import AnalyticNumberTheory.RiemannZeta.HurwitzEulerMaclaurin
 import AnalyticNumberTheory.RiemannZeta.HurwitzEulerMaclaurinBounds
 import AnalyticNumberTheory.RiemannZeta.RiemannEulerMaclaurin
+import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliHead
+import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliStrips
 import VersoManual
 
 open Verso.Genre Manual
@@ -155,6 +157,34 @@ file := "all-order-euler-maclaurin-for-riemann-zeta"
 {docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliRemainder_one}
 
 {docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_eulerMaclaurin_all_orders}
+
+# 零端点的 Bernoulli 积分
+%%%
+tag := "bernoulli-integrals-at-the-zero-endpoint"
+file := "bernoulli-integrals-at-the-zero-endpoint"
+%%%
+
+截断点移到第一个正格点 $`a` 时，左侧补上的一段为 $`J_k=\int_0^a b_k(t-a)t^{-s-k}\,dt`。周期 Bernoulli 函数有界，所以在 $`\Re s+k<1` 时这段积分绝对收敛。若进一步有 $`\Re s+k<0`，分部积分在零点的边界项消失，在右端留下 $`b_{k+1}(0)a^{-s-k}`，并把积分阶数提高一阶。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliHead}
+
+{docstring AnalyticNumberTheory.RiemannZeta.intervalIntegrable_hurwitzBernoulliHead}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliHead_parts}
+
+# 左半平面条带上的单一 Bernoulli 积分
+%%%
+tag := "hurwitz-zeta-as-one-bernoulli-integral-per-strip"
+file := "hurwitz-zeta-as-one-bernoulli-integral-per-strip"
+%%%
+
+在每条开带 $`-k<\Re s<1-k` 内，把零端点的一段和无穷远的余项拼接起来，Euler–Maclaurin 展开的各个端点项恰好抵消。对 $`0<a\le1` 得到 $`\zeta(s,a)=-(s)_k\lim_{Y\to\infty}\int_0^Y b_k(t-a)t^{-s-k}\,dt`。零点处绝对可积，无穷端按普通的截断极限取值。取 $`k=2` 时，因子变成 $`-s(s+1)`，连续的周期函数 $`b_2` 可以再展开为 Fourier 级数。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eq_bernoulli_strip}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_bernoulliIntegral}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_secondBernoulliIntegral}
 
 # 平移 Hurwitz ζ 函数的 Mellin 核
 %%%

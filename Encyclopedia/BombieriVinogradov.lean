@@ -11,6 +11,11 @@ import AnalyticNumberTheory.PrimeDistribution.PrimePairDivisorSwitch
 import AnalyticNumberTheory.PrimeDistribution.PrimePairSliceWeights
 import AnalyticNumberTheory.PrimeDistribution.PrimePairSliceEstimate
 import AnalyticNumberTheory.PrimeDistribution.HooleyPrimePairTail
+import AnalyticNumberTheory.PrimeDistribution.PrimeWeightedBarbanBound
+import AnalyticNumberTheory.PrimeDistribution.HooleyVarianceInterval
+import AnalyticNumberTheory.PrimeDistribution.HooleyVarianceConstants
+import AnalyticNumberTheory.PrimeDistribution.LogarithmicVarianceCutoff
+import AnalyticNumberTheory.PrimeDistribution.HooleyVariance
 import VersoManual
 
 open Verso.Genre Manual
@@ -259,6 +264,82 @@ file := "hooley-large-modulus-prime-pair-correlation"
 取 $`1\le Q\le x` 且 $`Q\ge x/(\log x)^B`。把 $`Q<q\le x` 上的异素数对相关和相加，互补模数范围内的主项合为 $`x^2\sum_{l\le x/Q}(1-lQ/x)^2/\varphi(l)`。当 $`x/Q` 为整数时，末项权重恰为零。对任意固定的 $`A`，总误差为 $`O_{A,B}(x^2/(\log x)^A)`。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.hooley_prime_pair_tail}
+
+# 素数权的 Barban–Davenport–Halberstam 定理
+%%%
+tag := "barban-davenport-halberstam-for-prime-weights"
+file := "barban-davenport-halberstam-for-prime-weights"
+%%%
+
+从 $`\psi` 改用 $`\theta` 时，要删去指数至少为二的素数幂。固定模数，对所有剩余类的删去量求和恰为 $`\psi(x)-\theta(x)`。由此得到不超过 $`O(x)` 的额外平方和，并导出素数权的 $`O_b(xQ\log x)` 大模数均方界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_psiAP_sub_thetaAP_all}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionVariance_le_psi_mean}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.barban_davenport_halberstam_theta}
+
+# 模数区间上的 Hooley 方差分解
+%%%
+tag := "hooley-reduction-for-a-variance-interval"
+file := "hooley-reduction-for-a-variance-interval"
+%%%
+
+记 $`G(x,Q)=\sum_{q\le Q}\sum_{a\bmod q}^{*}(\theta(x;q,a)-x/\varphi(q))^2`，星号表示只取既约剩余类。大模数区间 $`(Q,x]` 的方差由对角项 $`(x-Q)(x\log x-x)`、异素数对给出的二次加权和 $`x^2 S_2(x/Q)`，以及中心化项 $`-x^2\sum_{Q<q\le x}1/\varphi(q)` 确定。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaVarianceSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaVarianceSum_nonneg}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaVarianceSum_mono}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaVarianceSum_sub}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooley_variance_interval_reduction}
+
+# Hooley 方差的两个次项系数
+%%%
+tag := "hooley-variance-secondary-constants"
+file := "hooley-variance-secondary-constants"
+%%%
+
+设 $`\sum_{n\le u}1/\varphi(n)=A\log u+B+o(1)`，二次加权和的倒数次项为 $`(\log u+C_2)/u`。代入区间方差后，$`A\log(x/Q)` 相消，得到全模数系数 $`D_1=B-3A/2-1<0` 和截断系数 $`D_2=-(1+C_2)`。其中 $`D_1` 的最后一项来自素数对角和。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooleyTotalVarianceConstant}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooleyModulusVarianceConstant}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooleyTotalVarianceConstant_neg}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooley_variance_interval_asymptotic}
+
+# 方差估计中的辅助模数截点
+%%%
+tag := "logarithmic-cutoff-for-hooley-variance"
+file := "logarithmic-cutoff-for-hooley-variance"
+%%%
+
+给定目标节省 $`(\log x)^{-a}`，可选择一个 $`V=\max(1,x/(\log x)^b)`，使 $`xV\log x\ll_a x^2/(\log x)^a`。对 $`1\le Q\le V`，方差的候选主项以及 $`Q^{5/4}x^{3/4}` 都能用同一误差尺度控制。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_logarithmic_variance_cutoff}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooley_power_error_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_modulus_variance_main_le}
+
+# Hooley 的素数剩余类方差渐近式
+%%%
+tag := "hooley-asymptotic-for-primes-in-residue-classes"
+file := "hooley-asymptotic-for-primes-in-residue-classes"
+%%%
+
+固定实数 $`a`。对每个 $`x\ge3`，全模数方差满足 $`G(x,x)=x^2\log x+D_1x^2+O_a(x^2/(\log x)^a)`，其中 $`D_1<0`。对整个实数范围 $`1\le Q\le x`，还有 $`G(x,Q)=Qx\log Q+D_2Qx+O_a(Q^{5/4}x^{3/4}+x^2/(\log x)^a)`。证明在大模数端使用互补因子换序，在小模数端使用素数权的均方上界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_hooley_initial_range}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooley_total_variance}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooley_variance}
 
 # 素数在剩余类中的平方均值
 %%%

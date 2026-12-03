@@ -18,6 +18,7 @@ import AnalyticNumberTheory.DivisorProblems.LinearReciprocalTotients
 import AnalyticNumberTheory.DivisorProblems.QuadraticReciprocalTotients
 import AnalyticNumberTheory.DivisorProblems.QuadraticTotientProfile
 import AnalyticNumberTheory.DivisorProblems.QuadraticTotientAsymptotic
+import AnalyticNumberTheory.DivisorProblems.LargeModulusTotients
 import VersoManual
 
 open Verso.Genre Manual
@@ -245,6 +246,20 @@ file := "secondary-expansion-of-the-quadratic-inverse-totient-sum"
 {docstring AnalyticNumberTheory.DivisorProblems.quadraticTotientSecondaryConstant}
 
 {docstring AnalyticNumberTheory.DivisorProblems.abs_quadraticReciprocalTotientSum_expansion}
+
+# 大模数区间上的欧拉函数倒数和
+%%%
+tag := "inverse-totients-on-large-modulus-intervals"
+file := "inverse-totients-on-large-modulus-intervals"
+%%%
+
+当 $`x/(\log x)^b\le Q\le x` 且 $`Q\ge1` 时，$`\sum_{Q<q\le x}1/\varphi(q)` 的主项是 $`A\log(x/Q)`，其中 $`A=\zeta(2)\zeta(3)/\zeta(6)`。两个端点共有的常数项抵消，剩下的误差可节省任意固定次对数。
+
+{docstring AnalyticNumberTheory.DivisorProblems.log_rpow_le_const_mul_self}
+
+{docstring AnalyticNumberTheory.DivisorProblems.large_modulus_log_error}
+
+{docstring AnalyticNumberTheory.DivisorProblems.abs_sum_inv_totient_large_interval}
 
 # 与给定整数互素的最大因子
 %%%

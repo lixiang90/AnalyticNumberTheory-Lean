@@ -12,6 +12,8 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianStripInterpola
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalSimpleResidues
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.TwoRealPoles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleBoundaryAdd
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleSubdivision
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalPerronIntegral
 import VersoManual
 
 open Verso.Genre Manual
@@ -199,6 +201,32 @@ file := "additivity-along-rectangle-edges"
 若 $`f,g` 在矩形边界各点连续，则 $`f+g` 的边界积分等于两项边界积分之和。沿四条边分别应用区间积分的可加性即可，矩形内部允许有极点。
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_add_on_edges}
+
+# 将矩形沿竖线分割
+%%%
+tag := "vertical-subdivision-of-contours"
+file := "vertical-subdivision-of-contours"
+%%%
+
+两块相邻矩形的公共竖边方向相反，相加后消去。若两条候选右边界之间的带内全纯，就可将积分右边界从一条移到另一条。原矩形的其余部分仍允许有极点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.continuous_horizontal_of_differentiableAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_add_adjacent_vertical}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_eq_of_holomorphic_right_strip}
+
+# 任意右纵线上的水平 Perron 积分
+%%%
+tag := "horizontal-perron-weight-on-variable-lines"
+file := "horizontal-perron-weight-on-variable-lines"
+%%%
+
+在高度 $`t\ne0` 的横边上，若 $`|F|\le M`，则 $`F(s)x^s/s` 从实部 $`a` 到 $`b` 的积分模至多 $`Mx^b/(|t|\log x)`。这里 $`a\le b` 且 $`x>1`。直接积分 $`x^\sigma` 去掉了与横边宽度成正比的因子。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integral_horizontal_rpow_to_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_horizontal_perron_integral_le}
 
 # 矩形留数与带 Cauchy 核的辐角原理
 %%%

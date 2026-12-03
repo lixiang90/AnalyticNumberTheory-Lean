@@ -24,6 +24,15 @@ import AnalyticNumberTheory.PrimeDistribution.ProgressionExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.PrimePowerCutoffDistance
 import AnalyticNumberTheory.PrimeDistribution.TwistedPerronCutoffDistance
 import AnalyticNumberTheory.PrimeDistribution.CharacterPerronCutoff
+import AnalyticNumberTheory.PrimeDistribution.VariableCharacterPerronContour
+import AnalyticNumberTheory.PrimeDistribution.CharacterTrivialZeroTail
+import AnalyticNumberTheory.PrimeDistribution.UniformCharacterRectangleHeights
+import AnalyticNumberTheory.PrimeDistribution.FiniteCharacterPerronEdges
+import AnalyticNumberTheory.PrimeDistribution.PrimitiveExplicitFormulaError
+import AnalyticNumberTheory.PrimeDistribution.SharpCharacterUnitInterval
+import AnalyticNumberTheory.PrimeDistribution.GoodHeightPrimitiveExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.UniformPrimitiveExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.NonprincipalSharpExplicitFormula
 import VersoManual
 
 open Verso.Genre Manual
@@ -439,6 +448,112 @@ $$`600\left(\frac{x\log^2 x}{T}+\log x\min\!\left(1,\frac{x}{T\langle x\rangle}\
 {docstring AnalyticNumberTheory.PrimeDistribution.norm_twisted_perron_sub_midpoint_le}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.norm_twisted_perron_sub_midpoint_nat_le}
+
+# 可移动右纵线的特征留数公式
+%%%
+tag := "sharp-character-contour-on-any-right-line"
+file := "sharp-character-contour-on-any-right-line"
+%%%
+
+在同一好高度与同一负半整数左边界上，右边界可取绝对收敛域内任意 $`c>1`。{ref "vertical-subdivision-of-contours"}[矩形分割]说明两条右边界之间没有新增留数。这样既可用固定直线证明极限，也可取 $`c=1+1/\log x` 控制有限高度的误差。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerronHorizontalTo}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sharpCharacterZeroSum_eq_contour_at_abscissa}
+
+# 严格负平凡零点的截断余项
+%%%
+tag := "trivial-character-zero-remainder"
+file := "trivial-character-zero-remainder"
+%%%
+
+保留前 $`N` 个严格负的平凡零点后，被略去的初等项为正项级数的尾和。对 $`x\ge2`，该余项介于 0 与 $`2x^{-N}` 之间。这个不等式同时适用于奇、偶特征，并可直接放入复留数公式。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterTrivialZeroTerm_sub_partial_bounds}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_characterTrivialZeroTerm_sub_residues_le}
+
+# 对导子与高度一致的好矩形
+%%%
+tag := "good-rectangles-uniform-in-conductor-and-height"
+file := "good-rectangles-uniform-in-conductor-and-height"
+%%%
+
+每个 $`[n,n+1]` 内都可选一个对所有截点 $`x` 同时有效的高度。记 $`L=\log(q(n+3))`。上下两条横边的对数导数为 $`O(L^2)`，负半整数竖边上为 $`O(L)`。这两个常数均为绝对常数，允许 $`q` 大于 $`n`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_uniform_characterPerron_rectangle_heights}
+
+# 有限高度的三条辅助边
+%%%
+tag := "finite-height-bounds-on-three-auxiliary-edges"
+file := "finite-height-bounds-on-three-auxiliary-edges"
+%%%
+
+取左边界 $`-2n-1/2` 与{ref "logarithmic-perron-abscissa"}[对数右纵线]。在{ref "good-rectangles-uniform-in-conductor-and-height"}[好高度]，三条辅助边各自的模都至多为 $`K(x/n)\log^2(q(n+3))`。左边界尽管高度随 $`n` 增长，但 $`x^{-n}` 足以吸收这一增长。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.nat_succ_mul_inv_pow_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_uniform_characterPerron_edge_bounds}
+
+# 原特征零点近似的误差分解
+%%%
+tag := "error-in-the-primitive-zero-approximation"
+file := "error-in-the-primitive-zero-approximation"
+%%%
+
+有限高度的近似包含对称截断的非平凡零点和、原点留数及全部{ref "elementary-series-of-trivial-character-zeros"}[平凡零点初等项]。在好高度，近似与 $`\psi_0(x,\chi)` 的差由三部分控制，即右边界上的 Perron 误差、严格负平凡零点的尾和，以及三条辅助边的积分。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primitiveCharacterExplicitApproximation}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_primitiveCharacterExplicitApproximation_sub_midpoint_le_edges}
+
+# 同一单位区间内的两个截断高度
+%%%
+tag := "two-truncations-in-one-unit-interval"
+file := "two-truncations-in-one-unit-interval"
+%%%
+
+若 $`T,U\in[a,a+1]` 且 $`a>0`，在两个高度间移动时，只会增减这一单位窗中的零点。按重数计数给出 $`O((x/a)\log(q(a+3)))` 的变化量。两高度的先后顺序任意。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_sharpCharacterZeroSum_sub_in_unit_interval}
+
+# 各单位区间中好高度的锐截断公式
+%%%
+tag := "sharp-character-formula-on-good-heights"
+file := "sharp-character-formula-on-good-heights"
+%%%
+
+固定模数与原特征后，可在每个单位高度区间选定一个高度，对所有 $`x\ge2` 同时使用。有限误差包含 $`(x/n)(\log^2 x+\log^2(q(n+3)))`，以及截点接近素数幂时的局部项。该局部项由{ref "nearest-distinct-prime-power"}[到最近不同素数幂的距离]控制。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_good_height_primitive_explicit_formula_bound}
+
+# 任意有限高度上的原特征显式公式
+%%%
+tag := "uniform-sharp-explicit-formula-for-primitive-characters"
+file := "uniform-sharp-explicit-formula-for-primitive-characters"
+%%%
+
+设 $`\chi` 是模 $`q\ge2` 的原特征，$`x,T\ge2`。以 $`P_\chi(x,T)` 表示{ref "error-in-the-primitive-zero-approximation"}[截断的原特征显式公式]，令 $`d=\langle x\rangle` 为到最近不同素数幂的距离。则有绝对常数 $`C` 使
+$$`|P_\chi(x,T)-\psi_0(x,\chi)|\le C\left[\frac{x}{T}\bigl(\log^2 x+\log^2(q(T+3))\bigr)+\log x\min\!\left(1,\frac{x}{Td}\right)\right].`
+截断包含 $`|\operatorname{Im}\rho|=T` 的零点。由{ref "two-truncations-in-one-unit-interval"}[单位区间中的高度变化界]，此式也覆盖 $`T` 恰为零点纵坐标的情形。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_primitive_character_explicit_formula}
+
+# 诱导特征的有限高度公式及整数端点
+%%%
+tag := "uniform-explicit-formula-for-induced-characters"
+file := "uniform-explicit-formula-for-induced-characters"
+%%%
+
+对非主特征，{ref "midpoint-character-sums-and-conductor-reduction"}[被删去的 Euler 素数幂]在零点近似和算术中值和中完全抵消。因此{ref "uniform-sharp-explicit-formula-for-primitive-characters"}[误差上界]中的模数可取诱导原特征的导子。在整数 $`N` 处，先补上 $`\chi(N)\Lambda(N)/2` 就得到包含端点的和。此时 $`\langle N\rangle\ge1`，误差可界为 $`O((N/T)(\log^2 N+\log^2(\operatorname{cond}(\chi)(T+3))))`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.nonprincipal_explicit_error_eq_primitive}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_nonprincipal_character_explicit_formula}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.one_le_primePowerCutoffDistance_nat}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_nonprincipal_character_explicit_formula_nat}
 
 # 特征和的截断显式不等式
 %%%

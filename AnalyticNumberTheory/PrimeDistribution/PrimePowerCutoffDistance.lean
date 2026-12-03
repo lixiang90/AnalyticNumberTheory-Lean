@@ -66,4 +66,19 @@ theorem exists_primePower_at_cutoffDistance {x : ℝ} (hx : 2 ≤ x) :
   · obtain ⟨n, hn, he⟩ := mem_image.mp hi
     exact ⟨n, (mem_filter.mp hn).2.1, (mem_filter.mp hn).2.2, he⟩
 
+/-- At an integer cutoff at least two the distance to any distinct prime power
+is at least one. -/
+theorem one_le_primePowerCutoffDistance_nat {N : ℕ} (hN : 2 ≤ N) :
+    1 ≤ primePowerCutoffDistance N := by
+  obtain ⟨n, _, hne, he⟩ := exists_primePower_at_cutoffDistance (by exact_mod_cast hN : (2 : ℝ) ≤ N)
+  rw [← he]
+  have h : n ≠ N := fun he => hne (by rw [he])
+  rcases lt_or_gt_of_ne h with hn | hn
+  · have hh : (n : ℝ)+1 ≤ N := by exact_mod_cast Nat.succ_le_of_lt hn
+    rw [abs_of_nonneg (by linarith : 0 ≤ (N : ℝ)-n)]
+    linarith
+  · have hh : (N : ℝ)+1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt hn
+    rw [abs_of_nonpos (by linarith : (N : ℝ)-n ≤ 0)]
+    linarith
+
 end AnalyticNumberTheory.PrimeDistribution

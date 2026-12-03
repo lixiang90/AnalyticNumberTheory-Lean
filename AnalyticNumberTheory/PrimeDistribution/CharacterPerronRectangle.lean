@@ -17,6 +17,13 @@ variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
 def sharpCharacterZeroSum (χ : DirichletCharacter ℂ q) (x T : ℝ) : ℂ :=
   ∑ z ∈ criticalStripZeroFinset χ (-T) T,(analyticOrderNatAt χ.LFunction z : ℂ)*((x : ℂ)^z/z)
 
+/-- The height-truncated primitive explicit formula, including the origin and
+the full elementary correction from the strictly negative trivial zeros. -/
+def primitiveCharacterExplicitApproximation {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (x T : ℝ) : ℂ :=
+  -sharpCharacterZeroSum χ x T - characterOriginConstant χ -
+    (1 - (parityExp χ : ℂ)) * (Real.log x : ℂ) + (characterTrivialZeroTerm χ x : ℂ)
+
 set_option maxHeartbeats 800000 in
 /-- The regularized sharp Perron rectangle gives the origin residue, all nontrivial
 zeros up to the chosen height, and precisely N strictly negative trivial zeros.

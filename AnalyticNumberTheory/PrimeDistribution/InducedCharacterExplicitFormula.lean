@@ -22,9 +22,7 @@ def characterExplicitApproximation {q : ℕ} [NeZero q] (χ : DirichletCharacter
       (Real.log (1 - (x ^ 2)⁻¹) : ℂ) / 2 - omittedMidpointPrimePowers x q (fun _ => 1)
   else
     let ψ := χ.primitiveCharacter
-    show ℂ from -sharpCharacterZeroSum ψ x T - characterOriginConstant ψ -
-      (1 - (parityExp ψ : ℂ)) * (Real.log x : ℂ) + (characterTrivialZeroTerm ψ x : ℂ) -
-      omittedMidpointPrimePowers x q (fun n => ψ n)
+    primitiveCharacterExplicitApproximation ψ x T - omittedMidpointPrimePowers x q (fun n => ψ n)
 
 /-- The exact midpoint explicit formula for every positive modulus and every character,
 with symmetric truncation of the primitive zero sum at arbitrary real heights. -/
@@ -41,7 +39,7 @@ theorem tendsto_characterExplicitApproximation {q : ℕ} [NeZero q] (χ : Dirich
   · have hq' := three_le_conductor_of_ne_one hn
     have H := tendsto_explicit_formula_midpointPsiChar χ.primitiveCharacter_isPrimitive (by omega) hx
     rw [midpointPsiChar_eq_primitive_sub χ x]
-    simpa only [characterExplicitApproximation,ite_eq_right hn] using
+    simpa only [characterExplicitApproximation, primitiveCharacterExplicitApproximation, ite_eq_right hn] using
       H.sub_const (omittedMidpointPrimePowers x q (fun n => χ.primitiveCharacter n))
 
 end AnalyticNumberTheory.PrimeDistribution

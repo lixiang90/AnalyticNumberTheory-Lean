@@ -37,6 +37,7 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFourierLimit
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaFourier
 import AnalyticNumberTheory.RiemannZeta.HurwitzDualFourierSeries
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFunctionalEquation
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaConvergence
 import VersoManual
 
 open Verso.Genre Manual
@@ -235,6 +236,22 @@ file := "fourier-expansion-of-the-improper-bernoulli-integral"
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_bernoulliFourierMellin}
 
 {docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eq_bernoulliFourierMellin}
+
+# 周期 ζ 在右半平面的自然顺序级数
+%%%
+tag := "ordered-periodic-zeta-series-on-the-right-half-plane"
+file := "ordered-periodic-zeta-series-on-the-right-half-plane"
+%%%
+
+非整数平移 $`a` 给出 $`q=e^{2\pi ia}\ne1`。函数 $`F(a,s)` 在整个右半平面都是有限和 $`\sum_{n=1}^N q^n/n^s` 的局部一致极限。在 $`0<\Re s\le1`，自然顺序尤其重要。保留前 $`N` 项的误差至多为 $`2|s|(N+1)^{-\Re s}/(|e^{2\pi ia}-1|\Re s)`，这个界也显示了平移趋近整数时的一致性损失。
+
+{docstring AnalyticNumberTheory.RiemannZeta.periodicZeta_partialSum}
+
+{docstring AnalyticNumberTheory.RiemannZeta.dirichletSum_eq_expZeta}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendstoLocallyUniformlyOn_periodicZeta}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_expZeta_sub_partialSum_le}
 
 # 函数方程中成对的周期 ζ 函数
 %%%

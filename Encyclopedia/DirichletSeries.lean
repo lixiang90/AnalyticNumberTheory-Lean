@@ -25,6 +25,7 @@ import AnalyticNumberTheory.DirichletSeries.BoundarySectors
 import AnalyticNumberTheory.DirichletSeries.IntegerZetaEulerProducts
 import AnalyticNumberTheory.DirichletSeries.HarmonicConvolutionRemainders
 import AnalyticNumberTheory.DirichletSeries.EulerLogMoment
+import AnalyticNumberTheory.DirichletSeries.UnitCircleTwists
 import VersoManual
 
 open Verso.Genre Manual
@@ -46,6 +47,24 @@ $$`\zeta(s)=\prod_p(1-p^{-s})^{-1}.`
 对 Euler 乘积作对数求导，素数 $`p` 的局部因子给出 $`(\log p)p^{-s}/(1-p^{-s})`。再展开分母，可以读出每个素数幂的权重 $`\log p`。这正是{ref "prime-counting"}[素数计数]中使用的 von Mangoldt 权重。
 
 {docstring riemannZeta_neg_logDeriv_eq_tsum_primes}
+
+# 单位圆扭曲级数的两个收敛横标
+%%%
+tag := "two-abscissae-for-unit-circle-twists"
+file := "two-abscissae-for-unit-circle-twists"
+%%%
+
+取 $`|q|=1` 且 $`q\ne1`。系数 $`q^n` 的任一连续区段之和的模至多为 $`2/|q-1|`。Abel 求和给出的尾界为 $`\frac{2}{|q-1|}\frac{|s|}{\sigma}(M+1)^{-\sigma}`，其中 $`\sigma=\Re s>0`。按正整数顺序求和的收敛横标恰为零。在 $`\sigma\le0` 时通项的模不能趋于零。取绝对值后系数的模恒等于一，因此绝对收敛恰在 $`\sigma>1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_unitTwist_partialSum_sub_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletConvergesAt_unitTwist_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfConvergence_unitTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_unitTwist_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_unitTwist_sum_sub_partialSum_le}
 
 # ζ 函数在整数点的实 Euler 乘积
 %%%

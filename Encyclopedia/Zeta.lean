@@ -38,6 +38,8 @@ import AnalyticNumberTheory.RiemannZeta.PeriodicZetaFourier
 import AnalyticNumberTheory.RiemannZeta.HurwitzDualFourierSeries
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFunctionalEquation
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaConvergence
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaReflection
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaContinuation
 import VersoManual
 
 open Verso.Genre Manual
@@ -292,6 +294,32 @@ file := "hurwitz-functional-equation-by-euler-maclaurin"
 {docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_one_sub_of_bernoulli}
 
 {docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_one_sub_of_bernoulli}
+
+# 从两条 Hurwitz 等式解出周期 ζ
+%%%
+tag := "inverting-the-two-hurwitz-functional-equations"
+file := "inverting-the-two-hurwitz-functional-equations"
+%%%
+
+同时写出平移 $`a` 与 $`-a` 的 Hurwitz 函数方程。分别乘以相反的半角相位后相加，含 $`F(-a,1-s)` 的两项抵消。剩余系数含 $`2\sin(\pi s)`。在 $`0<\Re s<1` 上，Euler 反射公式 $`\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)` 把这个系数和径向复幂一并化为一。这样就从 Hurwitz 方程解出了 $`F(a,1-s)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.periodicZetaReflectionFactor}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_one_sub_of_hurwitz_on_strip}
+
+# 周期 ζ 的反射公式与极点抵消
+%%%
+tag := "periodic-zeta-reflection-and-pole-cancellation"
+file := "periodic-zeta-reflection-and-pole-cancellation"
+%%%
+
+周期 ζ 方程把 $`F(a,1-s)` 写成 $`(2\pi)^{-s}\Gamma(s)` 乘以 $`e^{\pi i s/2}\zeta(s,a)+e^{-\pi i s/2}\zeta(s,-a)`。除去 Gamma 因子后所得的等式延伸到负整数，也覆盖非整数平移时的 $`s=0`。在 $`s=1`，两个 Hurwitz 项各有简单极点，合并后的去心极限等于 $`F(a,0)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_div_gamma_of_hurwitz}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_one_sub_of_hurwitz}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_periodicZetaReflectionFactor_one}
 
 # 平移 Hurwitz ζ 函数的 Mellin 核
 %%%

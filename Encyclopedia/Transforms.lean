@@ -8,6 +8,7 @@ import AnalyticNumberTheory.AnalyticTools.ShiftedLipschitz
 import AnalyticNumberTheory.AnalyticTools.BoundedMellinTail
 import AnalyticNumberTheory.AnalyticTools.GammaLaplaceDerivatives
 import AnalyticNumberTheory.AnalyticTools.OscillatoryGamma
+import AnalyticNumberTheory.AnalyticTools.LipschitzRegularPart
 import VersoManual
 
 open Verso.Genre Manual
@@ -149,6 +150,26 @@ file := "removing-real-damping-from-a-mellin-integral"
 在正半轴的可测子集上，若 $`t^{\Re s-1}` 可积，则可在积分号内令 $`\varepsilon\downarrow0`，把 $`e^{-(\varepsilon+i\tau)t}t^{s-1}` 替换为 $`e^{-i\tau t}t^{s-1}`。这一结论同时覆盖有限区间的零端点和幂可积的无穷尾部。
 
 {docstring AnalyticNumberTheory.AnalyticTools.tendsto_gammaLaplaceKernel_integral_boundary}
+
+# Lipschitz 格点和的零项与正则部分
+%%%
+tag := "regular-part-of-the-lipschitz-lattice-sum"
+file := "regular-part-of-the-lipschitz-lattice-sum"
+%%%
+
+从 $`\sum_{n\in\mathbb Z} e^{2\pi ian}(z+ni)^{-s}` 中取出零项 $`z^{-s}`，其余部分记为 $`G(s,z,a)`。在 $`|z|\le r<1` 上，非零格点与 $`-z` 的距离至少为 $`(1-r)|n|`。由此得到对 $`z` 一致的可求和上界，并证明当 $`\Re s>1` 时，$`G` 在整个开单位圆盘上全纯。逐项求导将权从 $`s` 提升至 $`s+1`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitzRegularTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitzRegularPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_lipschitzRegularTerm_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_lipschitzRegularTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.analyticAt_lipschitzRegularPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitz_row_eq_singular_add_regular}
 
 # 平移 Gamma 核的 Poisson 求和
 %%%

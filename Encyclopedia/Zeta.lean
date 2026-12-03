@@ -42,6 +42,9 @@ import AnalyticNumberTheory.RiemannZeta.PeriodicZetaReflection
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaContinuation
 import AnalyticNumberTheory.RiemannZeta.DampedHurwitzSummation
 import AnalyticNumberTheory.RiemannZeta.HurwitzAbelCutoff
+import AnalyticNumberTheory.RiemannZeta.LipschitzBoundaryValues
+import AnalyticNumberTheory.RiemannZeta.HurwitzFourierUniqueness
+import AnalyticNumberTheory.RiemannZeta.HurwitzLipschitzFunctionalEquation
 import VersoManual
 
 open Verso.Genre Manual
@@ -224,6 +227,44 @@ $`\displaystyle\lim_{\varepsilon\downarrow0}\left(\sum_{n=0}^\infty (n+a)^{s-1}e
 {docstring AnalyticNumberTheory.RiemannZeta.hurwitzAbelCorrection_zero}
 
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_dampedHurwitz_sub_gamma}
+
+# Lipschitz 格点和在原点的两个 Fourier 相位
+%%%
+tag := "two-fourier-phases-of-the-lipschitz-boundary-value"
+file := "two-fourier-phases-of-the-lipschitz-boundary-value"
+%%%
+
+在 $`\Re s>1` 上除去零项后，格点和可取 $`z=0`。正、负整数上的主值复幂分别带来 $`e^{-\pi is/2}` 与 $`e^{\pi is/2}`。因此边界值为 $`e^{-\pi is/2}F(a,s)+e^{\pi is/2}F(-a,s)`，其中 $`F(a,s)=\sum_{n\ge1}e^{2\pi ian}n^{-s}`。沿正实轴靠近零时，原格点和减去 $`z^{-s}` 也趋于这一值。
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzRegularPart_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_lipschitz_row_sub_singular}
+
+# 归一化 Hurwitz 函数方程的唯一延拓
+%%%
+tag := "uniqueness-of-the-normalized-hurwitz-fourier-identity"
+file := "uniqueness-of-the-normalized-hurwitz-fourier-identity"
+%%%
+
+去掉 Gamma 因子后，$`\zeta(1-s,a)/\Gamma(s)` 与 Fourier 表达式在共同的开连通域上全纯。参数空间只需去掉 $`s=0`，整平移时再去掉 $`s=1`。因此在任一点的邻域中建立的等式，足以确定整个域上的等式。Euler–Maclaurin 和 Lipschitz 求和两种证明可以共用这一步。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_div_gamma_of_fourier_germ}
+
+# 由 Lipschitz 求和得到 Hurwitz 函数方程
+%%%
+tag := "hurwitz-functional-equation-from-lipschitz-summation"
+file := "hurwitz-functional-equation-from-lipschitz-summation"
+%%%
+
+在 $`1<\Re s<2` 上，取 $`\varepsilon=2\pi x`，令平移 Lipschitz 公式中的 $`x\downarrow0`。格点侧去掉的 $`x^{-s}` 恰好是阻尼和侧的 Gamma 主项乘以 $`(2\pi)^s/\Gamma(s)`。比较两边的有限部分给出 Hurwitz 函数方程。经唯一延拓可得一般权的反射公式，取 $`a=1` 则得到含 $`\cos(\pi s/2)` 的黎曼函数方程。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_div_gamma_lipschitz_strip}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_div_gamma_of_lipschitz}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_one_sub_of_lipschitz}
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_one_sub_of_lipschitz}
 
 # 截断 Fourier–Mellin 积分的误差
 %%%

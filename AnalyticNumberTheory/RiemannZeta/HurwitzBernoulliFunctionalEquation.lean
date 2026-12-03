@@ -1,6 +1,6 @@
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFourierLimit
 import AnalyticNumberTheory.RiemannZeta.HurwitzDualFourierSeries
-import Mathlib.Analysis.Normed.Module.Connected
+import AnalyticNumberTheory.RiemannZeta.HurwitzFourierUniqueness
 
 /-! # The Hurwitz functional equation from Euler–Maclaurin summation -/
 
@@ -60,34 +60,7 @@ factor. This identity includes the negative integers. -/
 theorem hurwitzZeta_div_gamma_of_bernoulli {a : ℝ} (ha : a∈Ioc (0:ℝ) 1) {v : ℂ}
     (h₀ : v≠0) (h₁ : v≠1 ∨ (a:UnitAddCircle)≠0) :
     hurwitzZeta a (1-v)/Complex.Gamma v=hurwitzFourierFactor a v := by
-  let U := {z : ℂ | z≠0 ∧ (z≠1 ∨ (a:UnitAddCircle)≠0)}
-  have hrank : 1<Module.rank ℝ ℂ := by norm_num [Complex.rank_real_complex]
-  have hdom : IsOpen U ∧ IsPreconnected U := by
-    by_cases haz : (a:UnitAddCircle)=0
-    · have he : U=({0,1}ᶜ : Set ℂ) := by ext z;simp [U,haz,not_or]
-      rw [he]
-      have hfin : ({0,1}:Set ℂ).Finite := (finite_singleton 1).insert 0
-      exact ⟨hfin.isClosed.isOpen_compl,(hfin.countable.isConnected_compl_of_one_lt_rank hrank).isPreconnected⟩
-    · have he : U=({0}ᶜ : Set ℂ) := by ext z;simp [U,haz]
-      rw [he]
-      exact ⟨isOpen_compl_singleton,(isConnected_compl_singleton_of_one_lt_rank hrank 0).isPreconnected⟩
-  have hL : AnalyticOnNhd ℂ (fun z : ℂ => hurwitzZeta a (1-z)/Complex.Gamma z) U := by
-    apply DifferentiableOn.analyticOnNhd _ hdom.1
-    intro z hz
-    have hn : 1-z≠1 := by intro e;apply hz.1;linear_combination -e
-    have hd := (differentiableAt_hurwitzZeta (a:UnitAddCircle) hn).comp z
-      (show DifferentiableAt ℂ (fun u : ℂ => 1-u) z by fun_prop)
-    apply DifferentiableAt.differentiableWithinAt
-    change DifferentiableAt ℂ (fun u : ℂ => hurwitzZeta a (1-u)/Complex.Gamma u) z
-    simp only [div_eq_mul_inv]
-    apply DifferentiableAt.mul
-    · exact hd
-    · exact Complex.differentiable_one_div_Gamma z
-  have hR : AnalyticOnNhd ℂ (hurwitzFourierFactor a) U :=
-    (show DifferentiableOn ℂ (hurwitzFourierFactor a) U from fun z hz =>
-      (differentiableAt_hurwitzFourierFactor a hz.2).differentiableWithinAt).analyticOnNhd hdom.1
   let w : ℂ := 5/2
-  have hw : w∈U := ⟨by norm_num [w],Or.inl (by norm_num [w])⟩
   have ho : IsOpen {z : ℂ | 2<z.re ∧ z.re<3} :=
     (isOpen_lt (continuous_const (y:=(2:ℝ))) Complex.continuous_re).inter
       (isOpen_lt Complex.continuous_re (continuous_const (y:=(3:ℝ))))
@@ -96,7 +69,7 @@ theorem hurwitzZeta_div_gamma_of_bernoulli {a : ℝ} (ha : a∈Ioc (0:ℝ) 1) {v
     intro z hz
     apply (div_eq_iff (Complex.Gamma_ne_zero_of_re_pos (lt_trans (by norm_num) hz.1))).mpr
     rw [hurwitzZeta_one_sub_fourier_on_strip ha hz.1 hz.2,mul_comm]
-  exact hL.eqOn_of_preconnected_of_eventuallyEq hR hdom.2 hw near ⟨h₀,h₁⟩
+  exact hurwitzZeta_div_gamma_of_fourier_germ (by norm_num [w]) (Or.inl (by norm_num [w])) near h₀ h₁
 
 /-- Hurwitz's functional equation proved by Euler–Maclaurin summation and the
 Fourier series of b₂; the shift a=1 gives the Riemann case. -/

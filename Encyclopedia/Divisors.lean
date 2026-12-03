@@ -6,6 +6,7 @@ import AnalyticNumberTheory.AnalyticTools.CoprimeDivisorPart
 import AnalyticNumberTheory.DivisorProblems.ConvolutionMeanRemainder
 import AnalyticNumberTheory.DivisorProblems.DivisorPowerMeans
 import AnalyticNumberTheory.DivisorProblems.DivisorCubeRoot
+import AnalyticNumberTheory.DivisorProblems.ComplementaryDivisorCutoffs
 import VersoManual
 
 open Verso.Genre Manual
@@ -41,6 +42,16 @@ $$`\sum_{n\le N}d(n)+u^2=2\sum_{a=1}^u\lfloor N/a\rfloor.`
 $$`\Delta(x)=O\bigl(x^{1/3}\log x\bigr).`
 
 {docstring abs_divisorError_le_cubeRoot_mul_log}
+
+# 实数截点两侧的互补因子
+%%%
+tag := "complementary-divisors-at-real-cutoffs"
+file := "complementary-divisors-at-real-cutoffs"
+%%%
+
+固定正整数 $`n\le x` 和实数 $`Q>0`。把 $`q\mid n` 对应到 $`l=n/q`，就把 $`Q<q\le x` 精确地改写为 $`1\le l\le x/Q` 且 $`lQ<n`。因子互换为双射，截点取整数时也保留了严格不等号。
+
+{docstring AnalyticNumberTheory.DivisorProblems.card_large_divisors_eq_complementary}
 
 # 有界部分和因子的卷积平均
 %%%

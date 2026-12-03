@@ -53,6 +53,8 @@ import AnalyticNumberTheory.PrimeDistribution.LargeModulusChebyshev
 import AnalyticNumberTheory.PrimeDistribution.PageWindowExceptionalPower
 import AnalyticNumberTheory.PrimeDistribution.PageWindowProgressions
 import AnalyticNumberTheory.PrimeDistribution.PageWindowPrimeCounts
+import AnalyticNumberTheory.PrimeDistribution.SiegelWalfiszEndpoints
+import AnalyticNumberTheory.PrimeDistribution.StrictProgressionEndpoints
 import VersoManual
 
 open Verso.Genre Manual
@@ -980,6 +982,36 @@ file := "uniform-prime-counts-outside-exceptional-multiples"
 先给定 $`Q\ge3`，只依赖于 $`Q` 选取例外导子 $`d`。随后 $`x\ge Q` 可以任意变化。对每个 $`q\le Q`、$`d\nmid q` 和 $`(a,q)=1`，普通素数计数 $`\pi(x;q,a)` 的主项为 $`\operatorname{Li}(x)/\varphi(q)`，误差由同样的两个指数项控制。证明在整个 $`[2,x]` 上对 $`\theta` 作 Abel 分部求和。定理同时给出 $`d` 存在时的下界。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.page_window_prime_counts}
+
+# Siegel–Walfisz 定理对整段端点的一致性
+%%%
+tag := "siegel-walfisz-at-every-partial-endpoint"
+file := "siegel-walfisz-at-every-partial-endpoint"
+%%%
+
+令 $`q\le(\log x)^A`，其中模数上界在固定的 $`x` 处选定。对每个 $`0\le y\le x`，$`\theta(y;q,a)-y/\varphi(q)` 都由 $`C_Axe^{-c_A\sqrt{\log x}}` 控制。小于 $`\sqrt{x}` 的端点可直接估计；较大的端点满足 $`\log y\ge(\log x)/2`，可应用普通 Siegel–Walfisz 定理。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_thetaAP_sub_linear_le_endpoint}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.siegelWalfisz_thetaAP_uniform_endpoints}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.siegelWalfisz_thetaAP_uniform_log_power}
+
+# 严格截点处的素数权和
+%%%
+tag := "strict-prime-cutoffs-in-a-reduced-class"
+file := "strict-prime-cutoffs-in-a-reduced-class"
+%%%
+
+严格求和 $`\sum_{p<y,\,p\equiv a\bmod q}\log p` 位于两个闭截点 $`\max(y-1,0)` 和 $`y` 的 Chebyshev 和之间。两处主项相差至多 $`1/\varphi(q)`，故每个固定的对数幂节省仍对所有严格端点一致成立。这样可直接处理素数差恰在边界上的情形。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.strictThetaAP}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.strictThetaAP_eq_filter}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.strictThetaAP_between}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.siegelWalfisz_strictThetaAP_uniform}
 
 # 主特征和的统一端点误差
 %%%

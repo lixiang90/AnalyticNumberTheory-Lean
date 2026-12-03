@@ -7,6 +7,10 @@ import AnalyticNumberTheory.PrimeDistribution.CongruentPrimePairs
 import AnalyticNumberTheory.PrimeDistribution.ThetaVarianceCentering
 import AnalyticNumberTheory.PrimeDistribution.ThetaVarianceDiagonal
 import AnalyticNumberTheory.PrimeDistribution.BarbanPrimePairReduction
+import AnalyticNumberTheory.PrimeDistribution.PrimePairDivisorSwitch
+import AnalyticNumberTheory.PrimeDistribution.PrimePairSliceWeights
+import AnalyticNumberTheory.PrimeDistribution.PrimePairSliceEstimate
+import AnalyticNumberTheory.PrimeDistribution.HooleyPrimePairTail
 import VersoManual
 
 open Verso.Genre Manual
@@ -209,6 +213,52 @@ file := "hooley-reduction-of-the-interval-variance"
 在实数端点 $`0\le U\le V\le x` 之间取模数。记未减主项的二次矩为 $`H`，异素数对贡献为 $`J`。则 $`H=(V-U)(x\log x-x)+J+O_A(x^2/(\log x)^A)`；中心化的方差为 $`H-x^2\sum_{U<q\le V}1/\varphi(q)+O_A(x^2/(\log x)^A)`。从整数模数个数改为区间长度所产生的端点误差也已计入。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.barban_theta_interval_decomposition}
+
+# 以互补因子替换素数对的大模数
+%%%
+tag := "switching-large-prime-pair-moduli"
+file := "switching-large-prime-pair-moduli"
+%%%
+
+固定一对素数 $`r<p`。每个 $`q>Q` 且 $`q\mid p-r` 都对应于 $`l=(p-r)/q\le x/Q`。交换求和次序后，条件变为 $`r\equiv p\bmod l` 和 $`p-r>lQ`。两个排列的对数权相同，所以只对 $`r<p` 求和再乘以二即可。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.congruentPrimePairSum_eq_twice_ordered}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primePairSlice}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_large_modulus_prime_pairs_switch}
+
+# 互补因子固定后的严格素数和
+%%%
+tag := "strict-prime-sums-after-divisor-switching"
+file := "strict-prime-sums-after-divisor-switching"
+%%%
+
+固定较大的素数 $`p` 及互补模数 $`l` 后，较小素数的上界为 $`p-h`，并且必须严格小于这个上界。由{ref "strict-prime-cutoffs-in-a-reduced-class"}[严格截点估计]得到主权 $`(p-h)_+/\varphi(l)`。去掉 $`p\mid l` 的线性对数权，损失至多为 $`x\log l`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primePairSlice_eq_strictThetaAP}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLinearWeightSum_sub_reduced}
+
+# 具有给定最小间距的素数对
+%%%
+tag := "triangular-main-term-for-congruent-prime-pairs"
+file := "triangular-main-term-for-congruent-prime-pairs"
+%%%
+
+对 $`1\le h\le x`，限制素数对满足 $`p-r>h`、$`r\equiv p\bmod l`。当 $`l\le\min(x,(\log x)^B)` 时，其对数权主项为 $`(x-h)^2/(2\varphi(l))`。分子正是区域 $`0<r<p-h,\ p\le x` 面积的两倍。误差对阈值和模数同时一致。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primePairSlice_asymptotic}
+
+# Hooley 的大模数素数对相关和
+%%%
+tag := "hooley-large-modulus-prime-pair-correlation"
+file := "hooley-large-modulus-prime-pair-correlation"
+%%%
+
+取 $`1\le Q\le x` 且 $`Q\ge x/(\log x)^B`。把 $`Q<q\le x` 上的异素数对相关和相加，互补模数范围内的主项合为 $`x^2\sum_{l\le x/Q}(1-lQ/x)^2/\varphi(l)`。当 $`x/Q` 为整数时，末项权重恰为零。对任意固定的 $`A`，总误差为 $`O_{A,B}(x^2/(\log x)^A)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hooley_prime_pair_tail}
 
 # 素数在剩余类中的平方均值
 %%%

@@ -40,6 +40,7 @@ import AnalyticNumberTheory.PrimeDistribution.ZetaExplicitFormulaError
 import AnalyticNumberTheory.PrimeDistribution.UniformZetaExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.UniformThetaRemainder
 import AnalyticNumberTheory.PrimeDistribution.PrimeLogSquareMean
+import AnalyticNumberTheory.PrimeDistribution.LinearPrimeWeights
 import VersoManual
 
 open Verso.Genre Manual
@@ -97,6 +98,20 @@ file := "diagonal-sum-of-squared-prime-logarithms"
 {docstring AnalyticNumberTheory.PrimeDistribution.abs_primeLogSquareSum_sub_main_le}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.primeLogSquareSum_asymptotic}
+
+# 从实数阈值起算的素数线性权
+%%%
+tag := "primes-with-a-linear-threshold-weight"
+file := "primes-with-a-linear-threshold-weight"
+%%%
+
+素数 $`p` 超过阈值 $`h` 的部分按 $`\log p` 加权。其总和等于 $`(x-h)\theta(x)-\int_h^x\theta(t)\,dt`。对 $`1\le h\le x` 一致地代入素数定理，得到主项 $`(x-h)^2/2`，误差是 $`O_A(x^2/(\log x)^A)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLinearWeightSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLinearWeightSum_eq_abel}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLinearWeightSum_asymptotic}
 
 # 两个截点之间的素数倒数和
 %%%

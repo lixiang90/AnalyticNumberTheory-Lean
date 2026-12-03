@@ -38,6 +38,22 @@ theorem abs_bernoulliKernel_even_le {m : ℕ} (hm : 0 < m) (x : ℝ) :
   simpa [bernoulliKernel, periodicBernoulli, abs_div] using
     div_le_div_of_nonneg_right hb (abs_nonneg (((2*m)! : ℕ) : ℝ))
 
+/-- A normalized periodic Bernoulli function times a continuous complex factor is
+integrable on each compact interval, also for the discontinuous first Bernoulli function. -/
+theorem intervalIntegrable_bernoulliKernel_mul_complex (k : ℕ) {a b : ℝ} (hab : a≤b)
+    {f : ℝ→ℂ} (hf : ContinuousOn f (Icc a b)) :
+    IntervalIntegrable (fun t => (bernoulliKernel k t:ℂ)*f t) volume a b := by
+  rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
+  obtain ⟨M, _, hM⟩ := bernoulliKernel_bounded k
+  have hm : Measurable (bernoulliKernel k) :=
+    ((continuous_bernoulliFun k).measurable.comp measurable_fract).div_const _
+  apply (hf.norm.integrableOn_Icc.const_mul M).mono'
+  · exact (Complex.continuous_ofReal.measurable.comp hm).aestronglyMeasurable.mul
+      (hf.aestronglyMeasurable measurableSet_Icc)
+  · filter_upwards with t
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_right (hM t) (norm_nonneg _)
+
 /-- Integration by parts for complex multipliers of a periodic Bernoulli
 kernel on any real interval, including integer endpoints. -/
 theorem integral_bernoulliKernel_mul_complex {j : ℕ} (hj : 1 ≤ j) {a b : ℝ} (hab : a ≤ b)
@@ -46,20 +62,8 @@ theorem integral_bernoulliKernel_mul_complex {j : ℕ} (hj : 1 ≤ j) {a b : ℝ
     ∫ t in a..b, (bernoulliKernel j t : ℂ) * g t =
       ((bernoulliKernel (j+1) b : ℂ) * g b - (bernoulliKernel (j+1) a : ℂ) * g a) -
         ∫ t in a..b, (bernoulliKernel (j+1) t : ℂ) * g' t := by
-  have hint (k : ℕ) {f : ℝ → ℂ} (hf : ContinuousOn f (Icc a b)) :
-      IntervalIntegrable (fun t => (bernoulliKernel k t : ℂ)*f t) volume a b := by
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    obtain ⟨M, _, hM⟩ := bernoulliKernel_bounded k
-    have hm : Measurable (bernoulliKernel k) :=
-      ((continuous_bernoulliFun k).measurable.comp measurable_fract).div_const _
-    apply (hf.norm.integrableOn_Icc.const_mul M).mono'
-    · exact (Complex.continuous_ofReal.measurable.comp hm).aestronglyMeasurable.mul
-        (hf.aestronglyMeasurable measurableSet_Icc)
-    · filter_upwards with t
-      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
-      exact mul_le_mul_of_nonneg_right (hM t) (norm_nonneg _)
-  have h₁ := hint j (fun t ht => (hg t ht).continuousAt.continuousWithinAt)
-  have h₂ := hint (j+1) hg'
+  have h₁ := intervalIntegrable_bernoulliKernel_mul_complex j hab (fun t ht => (hg t ht).continuousAt.continuousWithinAt)
+  have h₂ := intervalIntegrable_bernoulliKernel_mul_complex (j+1) hab hg'
   have project (L : ℂ →L[ℝ] ℝ) :
       L (∫ t in a..b, (bernoulliKernel j t : ℂ)*g t) =
         L (((bernoulliKernel (j+1) b : ℂ)*g b - (bernoulliKernel (j+1) a : ℂ)*g a) -

@@ -24,17 +24,24 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzHankelResidueSum
 import AnalyticNumberTheory.RiemannZeta.HurwitzResidueFourier
 import AnalyticNumberTheory.RiemannZeta.HurwitzContourFunctionalEquation
 import AnalyticNumberTheory.RiemannZeta.HurwitzCosineSeries
+import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliRemainder
+import AnalyticNumberTheory.RiemannZeta.HurwitzRealCutoff
+import AnalyticNumberTheory.RiemannZeta.HurwitzEulerMaclaurin
+import AnalyticNumberTheory.RiemannZeta.HurwitzEulerMaclaurinBounds
+import AnalyticNumberTheory.RiemannZeta.RiemannEulerMaclaurin
 import VersoManual
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
 open AnalyticNumberTheory.RiemannZeta
 
-#doc (Manual) "黎曼 ξ 函数与临界线" =>
+#doc (Manual) "黎曼与 Hurwitz ζ 函数的延拓和函数方程" =>
 %%%
 tag := "riemann-xi"
 file := "riemann-xi"
 %%%
+
+{index}[Hurwitz ζ 函数]平移参数把普通的 ζ 级数推广到 $`\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}`。{ref "all-order-euler-maclaurin-for-hurwitz-zeta"}[Euler–Maclaurin 展开]给出实截点的余项，{ref "hurwitz-functional-equation-by-residues"}[Hankel 围道]揭示正、负 Fourier 频率。对于黎曼 ζ 函数，{ref "riemann-xi-as-a-symmetric-theta-integral"}[theta 积分]直接给出完备化后的对称性。
 
 {index}[黎曼 ξ 函数]将 $`\zeta(s)` 与 Gamma 因子配成整函数 $`\xi(s)` 后，函数方程成为关于 $`s\mapsto 1-s` 的对称关系。按本库的归一化，$`\xi(0)=\xi(1)=1/2`。
 
@@ -76,6 +83,78 @@ $$`\xi(s)=\frac12+\frac{s(s-1)}4\int_1^\infty
 {docstring AnalyticNumberTheory.RiemannZeta.xi_eq_theta_integral}
 
 {docstring AnalyticNumberTheory.RiemannZeta.xi_functional_equation_by_poisson}
+
+# Bernoulli 余项的绝对收敛与反常收敛
+%%%
+tag := "absolute-and-improper-hurwitz-bernoulli-tails"
+file := "absolute-and-improper-hurwitz-bernoulli-tails"
+%%%
+
+记 $`b_k(u)=B_k(\{u\})/k!`。在 $`x+a>0` 时，积分 $`\int_x^\infty b_k(u)(u+a)^{-s-k}\,du` 在 $`\Re s>1-k` 绝对收敛。对 $`k\ge1`，在有限区间上用 $`b_{k+1}` 分部积分，再让右端趋于无穷，所得极限 $`R_k(a,x,s)` 在更大的半平面 $`\Re s>-k` 全纯。这一极限保留了周期系数在各整周之间的抵消。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliIntegrand}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliTail_absolute}
+
+{docstring AnalyticNumberTheory.RiemannZeta.integral_hurwitzBernoulliIntegrand_parts}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliRemainder}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzBernoulliRemainder}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiableAt_hurwitzBernoulliRemainder}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliRemainder_eq_integral}
+
+# Hurwitz ζ 在实截点的一阶展开
+%%%
+tag := "hurwitz-first-order-formula-at-a-real-cutoff"
+file := "hurwitz-first-order-formula-at-a-real-cutoff"
+%%%
+
+取 $`0<a\le1,\ x\ge0`。在 $`\Re s>0,\ s\ne1`，从 $`\zeta(s,a)` 扣去 $`0\le n\le x` 的有限和，余下三项分别是 $`(x+a)^{1-s}/(s-1)`、$`b_1(x)(x+a)^{-s}` 和 $`-sR_1(a,x,s)`。当 $`x` 是整数时，端点包含在有限和内，此时 $`b_1(x)=-1/2`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eq_eulerMaclaurin_real_cutoff}
+
+# Hurwitz ζ 的任意阶 Euler–Maclaurin 展开
+%%%
+tag := "all-order-euler-maclaurin-for-hurwitz-zeta"
+file := "all-order-euler-maclaurin-for-hurwitz-zeta"
+%%%
+
+令 $`(s)_j=s(s+1)\cdots(s+j-1)`，并令 $`(s)_0=1`。保留 $`0\le n\le x` 的有限和以及积分项 $`(x+a)^{1-s}/(s-1)`，再加上 $`\sum_{j=0}^{k-1}(s)_j b_{j+1}(x)(x+a)^{-s-j}`，最后减去 $`(s)_k R_k(a,x,s)`，便得到 $`\zeta(s,a)`。公式对每个正整数 $`k` 及 $`\Re s>-k,\ s\ne1` 成立。每多保留一项，余项的全纯范围就向左扩展一个单位。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzEulerMaclaurinTerm}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzEulerMaclaurinExpansion}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzEulerMaclaurinExpansion_succ}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eulerMaclaurin_all_orders}
+
+# 各阶 Bernoulli 余项的显式上界
+%%%
+tag := "explicit-bounds-for-hurwitz-bernoulli-remainders"
+file := "explicit-bounds-for-hurwitz-bernoulli-remainders"
+%%%
+
+写 $`\sigma=\Re s`，并取 $`|b_j(u)|\le M_j`。当 $`\sigma+k>1` 时，绝对积分给出 $`M_k(x+a)^{1-\sigma-k}/(\sigma+k-1)`。在整个 $`\sigma+k>0` 中，一次分部积分给出 $`|R_k|\le M_{k+1}(x+a)^{-\sigma-k}(1+|s+k|/(\sigma+k))`。用于 ζ 展开时，还须乘以 $`|(s)_k|`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_hurwitzBernoulliTail_le}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_hurwitzBernoulliRemainder_le}
+
+# 黎曼 ζ 在实截点的任意阶展开
+%%%
+tag := "all-order-euler-maclaurin-for-riemann-zeta"
+file := "all-order-euler-maclaurin-for-riemann-zeta"
+%%%
+
+在 Hurwitz 公式中取 $`a=1`，将原截点换成 $`x-1`。有限和便是 $`\sum_{1\le n\le x}n^{-s}`。由 $`b_j(u-1)=b_j(u)`，各阶边界系数都取在 $`x`，余项也变为 $`\int_x^\infty b_k(u)u^{-s-k}\,du` 的反常极限。这给出每个实截点 $`x\ge1` 上的黎曼 ζ 公式。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliRemainder_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_eulerMaclaurin_all_orders}
 
 # 平移 Hurwitz ζ 函数的 Mellin 核
 %%%

@@ -30,13 +30,14 @@ import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileLogMoment
 import AnalyticNumberTheory.AnalyticTools.Summation.DyadicTails
 import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicWindowTails
 import AnalyticNumberTheory.AnalyticTools.Summation.DyadicUniformBounds
+import AnalyticNumberTheory.AnalyticTools.Summation.ComplexEulerMaclaurin
 import VersoManual
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
 open AnalyticNumberTheory.AnalyticTools.Summation
 
-#doc (Manual) "Abel 分部求和与调和数" =>
+#doc (Manual) "分部求和、Euler–Maclaurin 公式与调和数" =>
 %%%
 tag := "abel-summation"
 file := "abel-summation"
@@ -49,6 +50,18 @@ file := "abel-summation"
 从 $`1` 积到无穷远，余项产生 Euler 常数 $`\gamma`。截断在 $`x` 处时，调和数与 $`\log x+\gamma` 的距离至多为 $`1/x`。这个误差界对非整数端点同样成立。
 
 {docstring abs_sum_inv_sub_log_sub_gamma_le}
+
+# 复值函数在实截点的 Euler–Maclaurin 公式
+%%%
+tag := "complex-euler-maclaurin-at-real-endpoints"
+file := "complex-euler-maclaurin-at-real-endpoints"
+%%%
+
+对 $`0\le u\le v` 和复值连续可微函数 $`f`，区间 $`u<n\le v` 内的和等于 $`\int_u^v f(t)\,dt+\int_u^v b_1(t)f'(t)\,dt-[b_1(t)f(t)]_u^v`，其中 $`b_1(t)=\{t\}-1/2`。因此当端点跨过一个整数时，部分和与端点项的跳跃可以直接核对。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalIntegrable_bernoulliKernel_mul_complex}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_Ioc_real_complex}
 
 # 所有部分和的和与一次矩
 %%%

@@ -5,6 +5,7 @@ import AnalyticNumberTheory.AnalyticTools.SplitMellinFunctionalEquation
 import AnalyticNumberTheory.AnalyticTools.HankelMellin
 import AnalyticNumberTheory.AnalyticTools.HankelDeformation
 import AnalyticNumberTheory.AnalyticTools.ShiftedLipschitz
+import AnalyticNumberTheory.AnalyticTools.BoundedMellinTail
 import VersoManual
 
 open Verso.Genre Manual
@@ -54,6 +55,18 @@ file := "mellin-splitting-at-one"
 {docstring AnalyticNumberTheory.AnalyticTools.lower_mellin_of_functional_equation}
 
 {docstring AnalyticNumberTheory.AnalyticTools.regularized_mellin_eq_upper_pair}
+
+# 有界系数的平移 Mellin 尾积分
+%%%
+tag := "mellin-tail-with-a-bounded-translated-coefficient"
+file := "mellin-tail-with-a-bounded-translated-coefficient"
+%%%
+
+若 $`f` 有界可测且 $`x+a>0`，则 $`\int_x^\infty f(u)(u+a)^{w-1}\,du` 在 $`\Re w<0` 绝对收敛，并且关于 $`w` 全纯。换元 $`t=u+a` 后，将 $`f(t-a)` 在 $`t\le x+a` 处截为零，就能用通常的 Mellin 变换处理这个尾积分。
+
+{docstring AnalyticNumberTheory.AnalyticTools.shiftedMellinTail}
+
+{docstring AnalyticNumberTheory.AnalyticTools.shiftedMellinTail_of_bounded}
 
 # Hankel 圆弧收缩与核的奇性阶数
 %%%

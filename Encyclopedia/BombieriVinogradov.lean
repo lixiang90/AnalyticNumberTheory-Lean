@@ -1,6 +1,12 @@
 import AnalyticNumberTheory.PrimeDistribution.BarbanDavenportHalberstam
 import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovByZeroDensity
 import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovPrimeCounting
+import AnalyticNumberTheory.PrimeDistribution.ReducedPrimeClassMoments
+import AnalyticNumberTheory.PrimeDistribution.ThetaProgressionVariance
+import AnalyticNumberTheory.PrimeDistribution.CongruentPrimePairs
+import AnalyticNumberTheory.PrimeDistribution.ThetaVarianceCentering
+import AnalyticNumberTheory.PrimeDistribution.ThetaVarianceDiagonal
+import AnalyticNumberTheory.PrimeDistribution.BarbanPrimePairReduction
 import VersoManual
 
 open Verso.Genre Manual
@@ -123,6 +129,86 @@ $$`\sum_{Q<q\le R}\frac1{\varphi(q)}\sum_{\chi\bmod q}^{*}M_\chi(x)
 {docstring bombieriVinogradov_maximal_theta_by_zero_density}
 
 {docstring bombieriVinogradov_maximal_pi_by_zero_density}
+
+# 既约剩余类上的一次矩
+%%%
+tag := "first-moment-of-primes-over-reduced-classes"
+file := "first-moment-of-primes-over-reduced-classes"
+%%%
+
+把所有 $`p\le x` 按 $`p\bmod q` 分组。只取既约类时，遗漏的恰好是整除 $`q` 的素数，它们的对数权之和介于 $`0` 与 $`\log q` 之间。分组恒等式保留了任意素数权和任意剩余类权，所以同一等式也可以展开二次矩。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeClassSum_eq_primesLE_filter}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_reduced_primeClassSum_mul}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_reduced_thetaAP}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primesLE_filter_not_coprime}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.theta_sub_sum_reduced_thetaAP}
+
+# 减去主项怎样改变二次矩
+%%%
+tag := "centering-the-prime-weighted-variance"
+file := "centering-the-prime-weighted-variance"
+%%%
+
+固定 $`q`，在既约类上分别对 $`\theta(x;q,a)^2` 与 $`(\theta(x;q,a)-x/\varphi(q))^2` 求和。展开平方，两者相差主项 $`x^2/\varphi(q)` 和一项一次矩误差。后一项的绝对值至多为 $`2x(|\theta(x)-x|+\log q)/\varphi(q)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionVariance}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionSquareSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionVariance_centering}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_thetaProgressionVariance_centering}
+
+# 二次矩中相同与不同的素数
+%%%
+tag := "distinct-congruent-primes-in-the-second-moment"
+file := "distinct-congruent-primes-in-the-second-moment"
+%%%
+
+每个 $`\theta(x;q,a)^2` 都是一组有序素数对的加权和。若 $`p\ne r` 且 $`p\equiv r\bmod q`，则 $`p` 不可能整除 $`q`，否则 $`p` 也要整除 $`r`。所以对既约类求和时，异素数对可全部计入，而相同素数的对角和只取 $`p\nmid q`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.congruentPrimePairSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.coprime_of_distinct_congruent_primes}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionSquareSum_eq_diagonal_add_pairs}
+
+# 任意一组模数的方差修正
+%%%
+tag := "centering-error-on-a-set-of-moduli"
+file := "centering-error-on-a-set-of-moduli"
+%%%
+
+对任意 $`S\subseteq[1,x]` 中的正整数模数，将逐模数的一次矩误差相加。因 $`\sum_{q\le x}1/\varphi(q)\ll\log x`，总误差仍为 $`O_A(x^2/(\log x)^A)`。方差的主修正因而是 $`-x^2\sum_{q\in S}1/\varphi(q)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_thetaProgressionVariance_centering}
+
+# 方差中的素数对角项
+%%%
+tag := "diagonal-of-the-prime-progression-variance"
+file := "diagonal-of-the-prime-progression-variance"
+%%%
+
+每个模数所遗漏的对角贡献至多为 $`(\log q)^2`。利用{ref "diagonal-sum-of-squared-prime-logarithms"}[素数对数平方和]，在任意模数集 $`S\subseteq[1,x]` 上，对角主项为 $`|S|(x\log x-x)`。余下的主和只计互不相同的同余素数对。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLogSquareSum_sub_coprime}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_thetaProgressionSquareSum_diagonal}
+
+# Hooley 的模数区间方差分解
+%%%
+tag := "hooley-reduction-of-the-interval-variance"
+file := "hooley-reduction-of-the-interval-variance"
+%%%
+
+在实数端点 $`0\le U\le V\le x` 之间取模数。记未减主项的二次矩为 $`H`，异素数对贡献为 $`J`。则 $`H=(V-U)(x\log x-x)+J+O_A(x^2/(\log x)^A)`；中心化的方差为 $`H-x^2\sum_{U<q\le V}1/\varphi(q)+O_A(x^2/(\log x)^A)`。从整数模数个数改为区间长度所产生的端点误差也已计入。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.barban_theta_interval_decomposition}
 
 # 素数在剩余类中的平方均值
 %%%

@@ -38,6 +38,8 @@ import AnalyticNumberTheory.PrimeDistribution.ZetaPerronCutoffErrors
 import AnalyticNumberTheory.PrimeDistribution.FiniteZetaPerronEdges
 import AnalyticNumberTheory.PrimeDistribution.ZetaExplicitFormulaError
 import AnalyticNumberTheory.PrimeDistribution.UniformZetaExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.UniformThetaRemainder
+import AnalyticNumberTheory.PrimeDistribution.PrimeLogSquareMean
 import VersoManual
 
 open Verso.Genre Manual
@@ -69,6 +71,32 @@ $$`|\psi(x)-x|\le Cx\exp(-c\sqrt{\log x}).`
 对任意固定的 $`ε>0`，把{ref "primes-in-progressions"}[Siegel–Walfisz 定理]中的截点取作 $`x=\exp(Cq^ε)`，可以使主项压过误差。取充分大的常数 $`C`，此结论对每个正模数和每个简化剩余类都成立。
 
 {docstring leastPrimeAP_le_exp_rpow}
+
+# 控制整段区间上的 θ 误差
+%%%
+tag := "uniform-prime-theorem-remainder-with-logarithms"
+file := "uniform-prime-theorem-remainder-with-logarithms"
+%%%
+
+在部分求和中需要同时控制 $`1\le t\le x` 的每个端点。对任意固定 $`A`，普通素数定理给出 $`|\theta(t)-t|+\log x+1\le C_A x/(\log x)^A`。额外的 $`\log x` 可以容纳模数 $`q\le x` 的素因子对数和，常数项可容纳积分下端点。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.theta_remainder_add_log_uniform}
+
+# 素数对数平方和的两个主项
+%%%
+tag := "diagonal-sum-of-squared-prime-logarithms"
+file := "diagonal-sum-of-squared-prime-logarithms"
+%%%
+
+令 $`D(x)=\sum_{p\le x}(\log p)^2`。对 $`\theta` 作 Abel 分部求和，得到 $`D(x)=\theta(x)\log x-\int_1^x\theta(t)\,dt/t`。以 $`t` 代换 $`\theta(t)` 后，积分给出第二项 $`-x`。余项对每个固定 $`A` 都是 $`O_A(x/(\log x)^A)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLogSquareSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLogSquareSum_eq_abel}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_primeLogSquareSum_sub_main_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primeLogSquareSum_asymptotic}
 
 # 两个截点之间的素数倒数和
 %%%

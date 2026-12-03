@@ -70,8 +70,9 @@ private theorem gammaDensity_decay {s v : ℂ} (hv : 0<v.re) :
     calc _ ≤ t^(s.re-1)*(C*t^(-2-(s.re-1))) := mul_le_mul_of_nonneg_left ht (by positivity)
          _ = _ := by rw [mul_left_comm,←Real.rpow_add hp]; congr 2; ring
 
-private theorem summable_row_cpow {s z : ℂ} (hs : 1<s.re) :
-    Summable fun n : ℤ => (z+(n:ℂ))^(-s) := by
+/-- Complex powers on a translated integer line of any unit direction are absolutely summable for Re s > 1. -/
+theorem summable_unit_lattice_cpow (z u : ℂ) (hu : ‖u‖=1) {s : ℂ} (hs : 1<s.re) :
+    Summable fun n : ℤ => (z+u*(n:ℂ))^(-s) := by
   apply summable_norm_iff.mp
   apply Summable.of_norm_bounded_eventually
     ((Real.summable_abs_int_rpow hs).mul_left ((2:ℝ)^s.re*Real.exp (π*|s.im|)))
@@ -81,28 +82,70 @@ private theorem summable_row_cpow {s z : ℂ} (hs : 1<s.re) :
   have hn' : ‖(n:ℂ)‖=|(n:ℝ)| := by rw [←Complex.ofReal_intCast,Complex.norm_real,Real.norm_eq_abs]
   rw [Real.norm_eq_abs] at hn
   have hp : 0 < |(n:ℝ)| := by linarith [norm_nonneg z]
-  have hzn : |(n:ℝ)|/2≤‖z+(n:ℂ)‖ := by
-    have h := norm_sub_le (z+(n:ℂ)) z
-    rw [add_sub_cancel_left,hn'] at h
+  have hzn : |(n:ℝ)|/2≤‖z+u*(n:ℂ)‖ := by
+    have h := norm_sub_le (z+u*(n:ℂ)) z
+    rw [add_sub_cancel_left,norm_mul,hu,one_mul,hn'] at h
     linarith
   have hpow := Real.rpow_le_rpow_of_nonpos (half_pos hp) hzn (by linarith : -s.re≤0)
   have heq : (|(n:ℝ)|/2)^(-s.re)=(2:ℝ)^s.re*|(n:ℝ)|^(-s.re) := by
     rw [Real.div_rpow hp.le (by norm_num),Real.rpow_neg (by norm_num : (0:ℝ)≤2),div_inv_eq_mul,mul_comm]
   rw [heq] at hpow
   rw [Real.norm_of_nonneg (norm_nonneg _)]
-  have H := norm_cpow_le_arg_bound (z+n) (-s)
+  have H := norm_cpow_le_arg_bound (z+u*n) (-s)
   simp only [Complex.neg_im,Complex.neg_re,abs_neg] at H
   calc _ ≤ _ := H
        _ ≤ ((2:ℝ)^s.re*|(n:ℝ)|^(-s.re))*Real.exp (π*|s.im|) :=
          mul_le_mul_of_nonneg_right hpow (Real.exp_pos _).le
        _ = _ := by ring
 
-/-- The Lipschitz summation formula for every complex weight with real
-part greater than one. The row is written with its natural Laplace
-normalization `-2πi(z+n)`. -/
-theorem lipschitz_summation_laplace {s z : ℂ} (hs : 1<s.re) (hz : 0<z.im) :
-    (∑' n : ℕ, ((n+1:ℕ):ℂ)^(s-1)*Complex.exp (2*π*I*z*(n+1))) =
-      (∑' n : ℤ,(-2*π*I*(z+n))^(-s))*Complex.Gamma s := by
+private theorem summable_row_cpow {s z : ℂ} (hs : 1<s.re) :
+    Summable fun n : ℤ => (z+(n:ℂ))^(-s) := by
+  simpa only [one_mul] using summable_unit_lattice_cpow z 1 norm_one hs
+
+/-- Exponential damping makes the translated positive lattice sum absolutely convergent at every weight. -/
+theorem summable_shifted_gamma_density (s : ℂ) {v : ℂ} (hv : 0<v.re) {a : ℝ} (ha : 0<a) :
+    Summable (fun n : ℕ => ((n:ℂ)+(a:ℂ))^(s-1)*Complex.exp (-v*((n:ℂ)+(a:ℂ)))) := by
+  have ht : Tendsto (fun n : ℕ => (n:ℝ)+a) atTop (cocompact ℝ) :=
+    (tendsto_atTop_add_const_right atTop a tendsto_natCast_atTop_atTop).mono_right atTop_le_cocompact
+  obtain ⟨C,hC,H⟩ := ((gammaDensity_decay (s:=s) hv).comp_tendsto ht).exists_pos
+  apply Summable.of_norm_bounded_eventually
+    ((Real.summable_nat_rpow.mpr (by norm_num : -(2:ℝ)< -1)).mul_left C)
+  rw [Nat.cofinite_eq_atTop]
+  filter_upwards [H.bound,eventually_ge_atTop (1:ℕ)] with n hn hn₁
+  have hp : 0<(n:ℝ)+a := add_pos_of_nonneg_of_pos n.cast_nonneg ha
+  simp only [Function.comp_apply,positiveGammaDensity,indicator_of_mem (show (n:ℝ)+a∈Ioi 0 from hp),gammaLaplaceKernel,
+    abs_of_pos hp,Complex.ofReal_add,Complex.ofReal_natCast,Real.norm_of_nonneg (Real.rpow_nonneg hp.le _)] at hn
+  rw [mul_comm];apply hn.trans
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos (by exact_mod_cast (show 0<n by omega))
+    (by linarith : (n:ℝ)≤n+a) (by norm_num)) hC.le
+
+private theorem gammaDensity_shifted_lattice (s v : ℂ) {a : ℝ} (ha : a∈Ioc (0:ℝ) 1) :
+    (∑' n : ℤ,positiveGammaDensity s v (a+n)) =
+      ∑' n : ℕ,((n:ℂ)+(a:ℂ))^(s-1)*Complex.exp (-v*((n:ℂ)+(a:ℂ))) := by
+  let f := fun n : ℤ => positiveGammaDensity s v (a+n)
+  have hsup : Function.support f ⊆ Set.range ((↑) : ℕ→ℤ) := by
+    rintro (n|n) hn
+    · exact ⟨n,rfl⟩
+    · exfalso
+      apply hn
+      apply indicator_of_notMem
+      change ¬0<a+((Int.negSucc n:ℤ):ℝ)
+      rw [Int.cast_negSucc,Nat.cast_add_one];linarith [ha.2,Nat.cast_nonneg (α:=ℝ) n]
+  change ∑' n : ℤ,f n=_
+  rw [←(Nat.cast_injective (R:=ℤ)).tsum_eq hsup]
+  apply tsum_congr
+  intro n
+  dsimp only [f,positiveGammaDensity]
+  rw [Int.cast_natCast,indicator_of_mem (show 0<a+(n:ℝ) from add_pos_of_pos_of_nonneg ha.1 n.cast_nonneg)]
+  simp only [gammaLaplaceKernel,Complex.ofReal_add,Complex.ofReal_natCast,add_comm (a:ℂ)]
+  ring
+
+/-- Shifted Lipschitz summation in the upper half-plane. A translation of the positive
+Gamma density by a in (0,1] gives the phase exp(-2πina) on the lattice row. -/
+theorem lipschitz_summation_laplace_shifted {s z : ℂ} (hs : 1<s.re) (hz : 0<z.im)
+    {a : ℝ} (ha : a∈Ioc (0:ℝ) 1) :
+    (∑' n : ℕ,((n:ℂ)+(a:ℂ))^(s-1)*Complex.exp (2*π*I*z*((n:ℂ)+(a:ℂ)))) =
+      (∑' n : ℤ,(-2*π*I*(z+n))^(-s)*Complex.exp (-(2*π*I)*(n:ℂ)*(a:ℂ)))*Complex.Gamma s := by
   let v := -2*(Real.pi:ℂ)*I*z
   have hv : 0<v.re := by simpa [v,Complex.mul_re] using mul_pos (show 0<2*π by positivity) hz
   have Hf (n : ℤ) : 𝓕 (positiveGammaDensity s v) (n:ℝ)=(-2*π*I*(z+(-n:ℤ)))^(-s)*Complex.Gamma s := by
@@ -121,28 +164,30 @@ theorem lipschitz_summation_laplace {s z : ℂ} (hs : 1<s.re) (hz : 0<z.im) :
     simpa only [he] using (summable_row_cpow (z:=z) hs).mul_left ((-2*(π:ℂ)*I)^(-s))
   have H := Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable (continuous_positiveGammaDensity hs v)
     (by norm_num : (1:ℝ)<2) (gammaDensity_decay hv) (by
-      simpa only [Hf,Function.comp_def,Equiv.neg_apply] using (hsG.mul_right (Complex.Gamma s)).comp_injective (Equiv.neg ℤ).injective) 0
-  simp only [zero_add,Hf,QuotientAddGroup.mk_zero,fourier_eval_zero,mul_one] at H
-  have hsum : Summable (fun n : ℤ => positiveGammaDensity s v (n:ℝ)) := by
-    apply summable_of_isBigO (Real.summable_abs_int_rpow (by norm_num : (1:ℝ)<2))
-    simpa only [Function.comp_def] using (gammaDensity_decay (s:=s) hv).comp_tendsto Int.tendsto_coe_cofinite
-  have hz0 : positiveGammaDensity s v 0=0 := by apply indicator_of_notMem; simp
-  have hp (n : ℕ) : positiveGammaDensity s v ((n+1:ℕ):ℝ)=
-      ((n+1:ℕ):ℂ)^(s-1)*Complex.exp (2*π*I*z*(n+1)) := by
-    rw [positiveGammaDensity,indicator_of_mem (show (0:ℝ)<(n+1:ℕ) by positivity),gammaLaplaceKernel,mul_comm]
-    push_cast; dsimp [v]; ring_nf
-  rw [tsum_int_eq_zero_add_tsum_pnat hsum] at H
-  have hneg : (∑' n : ℕ+,positiveGammaDensity s v ((Int.cast (R:=ℝ)) (-(n:ℤ))))=0 := by
-    calc _ = ∑' _n : ℕ+,(0:ℂ) := by
-           apply tsum_congr; intro n
-           apply indicator_of_notMem; simp
-         _ = 0 := tsum_zero
-  simp only [hneg,add_zero,Int.cast_zero,hz0,zero_add,Int.cast_natCast] at H
-  rw [tsum_pnat_eq_tsum_succ (f:=fun n : ℕ => positiveGammaDensity s v (n:ℝ))] at H
-  simp only [hp,tsum_mul_right] at H
-  apply H.trans
-  congr 1
-  exact tsum_comp_neg (f:=fun n : ℤ => (-2*π*I*(z+n))^(-s))
+      simpa only [Hf,Function.comp_def,Equiv.neg_apply] using (hsG.mul_right (Complex.Gamma s)).comp_injective (Equiv.neg ℤ).injective) a
+  let row (n : ℤ) := (-2*π*I*(z+n))^(-s)*Complex.exp (-(2*π*I)*(n:ℂ)*(a:ℂ))
+  have hphase (n : ℤ) : 𝓕 (positiveGammaDensity s v) (n:ℝ)*fourier n (a:UnitAddCircle)=row (-n)*Complex.Gamma s := by
+    rw [Hf,fourier_coe_apply]
+    dsimp only [row]
+    push_cast
+    ring_nf
+  simp_rw [hphase] at H
+  rw [gammaDensity_shifted_lattice s v ha,tsum_mul_right,tsum_comp_neg] at H
+  refine Eq.trans (tsum_congr (fun n => ?_)) H
+  dsimp only [v]
+  congr 2;ring
+
+/-- The Lipschitz summation formula for every complex weight with real
+part greater than one. The row is written with its natural Laplace
+normalization `-2πi(z+n)`. -/
+theorem lipschitz_summation_laplace {s z : ℂ} (hs : 1<s.re) (hz : 0<z.im) :
+    (∑' n : ℕ, ((n+1:ℕ):ℂ)^(s-1)*Complex.exp (2*π*I*z*(n+1))) =
+      (∑' n : ℤ,(-2*π*I*(z+n))^(-s))*Complex.Gamma s := by
+  have hphase (n : ℤ) : Complex.exp (-(2*π*I)*(n:ℂ))=1 := by
+    rw [show -(2*π*I)*(n:ℂ)=((-n:ℤ):ℂ)*(2*π*I) by push_cast;ring,
+      Complex.exp_int_mul_two_pi_mul_I]
+  simpa only [Complex.ofReal_one,Nat.cast_add_one,hphase,mul_one] using
+    lipschitz_summation_laplace_shifted hs hz (a:=1) ⟨zero_lt_one,le_rfl⟩
 
 /-- Lipschitz summation with the principal power in the upper
 half-plane. The Fourier coefficients have the factor `(-2πi)^s/Γ(s)`. -/

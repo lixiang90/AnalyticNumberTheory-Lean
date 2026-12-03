@@ -4,6 +4,7 @@ import AnalyticNumberTheory.AnalyticTools.ShiftedGaussianReciprocity
 import AnalyticNumberTheory.AnalyticTools.SplitMellinFunctionalEquation
 import AnalyticNumberTheory.AnalyticTools.HankelMellin
 import AnalyticNumberTheory.AnalyticTools.HankelDeformation
+import AnalyticNumberTheory.AnalyticTools.ShiftedLipschitz
 import VersoManual
 
 open Verso.Genre Manual
@@ -105,6 +106,36 @@ $$`\sum_{r=0}^{q-1} F(r)=\sum_{k\in\mathbb Z}\int_0^q F(t)e(-kt)\,dt.`
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_fourierCoeffOn_of_equal_endpoints}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_fourierCoeffOn_of_equal_endpoints}
+
+# 平移 Gamma 核的 Poisson 求和
+%%%
+tag := "poisson-summation-of-a-shifted-gamma-density"
+file := "poisson-summation-of-a-shifted-gamma-density"
+%%%
+
+取 $`f(t)=e^{-vt}t^{s-1}` 于 $`t>0`，在 $`t\le0` 令它为零。若 $`\Re s>1,\ \Re v>0`，这个函数连续，其 Fourier 变换为 $`\Gamma(s)(v+2\pi i\xi)^{-s}`。在 $`a\in(0,1]` 处使用 Poisson 求和时，正实轴上只留下 $`k+a,\ k\ge0`，对偶的整数格点上则出现相位 $`e^{2\pi i n a}`。平移等于一时，零点的函数值为零，公式仍然成立。
+
+{docstring AnalyticNumberTheory.AnalyticTools.summable_unit_lattice_cpow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.summable_shifted_gamma_density}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitz_summation_laplace_shifted}
+
+# 带加性特征的 Lipschitz 公式
+%%%
+tag := "shifted-lipschitz-formula-on-a-vertical-lattice"
+file := "shifted-lipschitz-formula-on-a-vertical-lattice"
+%%%
+
+设 $`0<a\le1,\ \Re s>1,\ \Re z>0`。将{ref "poisson-summation-of-a-shifted-gamma-density"}[平移 Gamma 核的求和公式]写在右半平面，得到
+$`\sum_{n\in\mathbb Z}\frac{e^{2\pi ina}}{(z+ni)^s}=\frac{(2\pi)^s}{\Gamma(s)}\sum_{k\ge0}(k+a)^{s-1}e^{-2\pi z(k+a)}`。
+左边使用主值复幂，且绝对收敛。右边的指数衰减更强，对任意复权 $`s` 都有绝对收敛性。
+
+{docstring AnalyticNumberTheory.AnalyticTools.summable_lipschitz_twisted_row}
+
+{docstring AnalyticNumberTheory.AnalyticTools.summable_lipschitz_damped_series}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitz_summation_shifted}
 
 # 从 Fourier 反演到竖线积分
 %%%

@@ -17,6 +17,8 @@ import AnalyticNumberTheory.DirichletSeries.LogarithmicCutoffDifferences
 import AnalyticNumberTheory.DirichletSeries.LogPerronDifferenceBounds
 import AnalyticNumberTheory.DirichletSeries.SharpPerronMeanBounds
 import AnalyticNumberTheory.DirichletSeries.SharpPerronIntegralBounds
+import AnalyticNumberTheory.DirichletSeries.LinearMeanDifferences
+import AnalyticNumberTheory.DirichletSeries.LinearRieszContour
 import VersoManual
 
 open Verso.Genre Manual
@@ -164,6 +166,44 @@ w_{\mathrm R}(v)=\frac{(1-e^{-v})^k}{k!}.`
 对于普通 Dirichlet 级数，取 $`u=\log x` 和 $`\lambda_n=\log n`，两种权分别变成 $`(\log(x/n))^k/k!` 与 $`(1-n/x)^k/k!`。例如在 $`x=4`、$`k=2` 时，$`n=1` 的两种权分别是 $`(\log 4)^2/2` 和 $`9/32`。
 
 {docstring powerLogWeightedSum_eq_perron}
+
+# 从一阶 Riesz 均值恢复单个系数
+%%%
+tag := "recovering-coefficients-by-additive-riesz-differences"
+file := "recovering-coefficients-by-additive-riesz-differences"
+%%%
+
+对任意复系数列，记 $`L_a(x)=\sum_{1\le n\le x}a_n(x-n)`。当 $`x\ge0` 时，一步差分 $`L_a(x+1)-L_a(x)` 等于截至 $`\lfloor x\rfloor` 的部分和加上 $`(x-\lfloor x\rfloor)a_{\lfloor x\rfloor+1}`。因此在整数 $`m` 处，二次差分 $`L_a(m+2)-2L_a(m+1)+L_a(m)` 恰好恢复 $`a_{m+1}`。这些恒等式只涉及有限和。
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearRieszMean}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearRieszMean_eq_sum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearWeightedSum_add_one_sub}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearWeightedSum_nat_succ_sub}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearWeightedSum_second_difference}
+
+# 一阶 Riesz 积分中的简单极点与差分核
+%%%
+tag := "simple-pole-in-the-first-riesz-contour"
+file := "simple-pole-in-the-first-riesz-contour"
+%%%
+
+竖线上的核 $`x^s/(s(s+1))` 从绝对收敛的 Dirichlet 级数恢复归一化均值 $`L_a(x)/x`。在 $`c>1` 的积分线上，将函数取为 $`1/(s-1)`，换元 $`w=s-1` 后即得二阶 Riesz 核。其贡献在 $`x\ge1` 时为 $`x(1-x^{-1})^2/2`，在 $`0<x<1` 时为零。相邻截点的差也可直接放进被积函数，得到分子 $`(x+1)^{s+1}-x^{s+1}`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearRieszIntegrand}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearRieszIntegral}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearRieszIntegral_lSeries}
+
+{docstring AnalyticNumberTheory.DirichletSeries.linearRieszIntegral_one_pole}
+
+{docstring AnalyticNumberTheory.DirichletSeries.unitDifferenceRieszIntegrand}
+
+{docstring AnalyticNumberTheory.DirichletSeries.integral_unitDifferenceRieszIntegrand}
 
 # 平移狄利克雷级数的 Riesz 反演
 %%%

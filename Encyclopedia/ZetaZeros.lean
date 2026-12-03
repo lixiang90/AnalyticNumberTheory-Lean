@@ -18,6 +18,7 @@ import AnalyticNumberTheory.RiemannZeta.RightHalfPlaneDisk
 import AnalyticNumberTheory.RiemannZeta.ReflectedGrowth
 import AnalyticNumberTheory.RiemannZeta.ZeroFreeDiskLog
 import AnalyticNumberTheory.RiemannZeta.ZeroGapsFromDisks
+import AnalyticNumberTheory.RiemannZeta.RegularLogDerivative
 import VersoManual
 
 open Verso.Genre Manual
@@ -129,6 +130,22 @@ $$`|S_1(T)|\le C\log T\qquad(T\ge8).`
 {docstring abs_integral_arg_riemannZeta_two_le}
 
 {docstring integratedArgument_increment}
+
+# 移除极点后的 ζ 对数导数
+%%%
+tag := "regular-logarithmic-derivative-of-zeta"
+file := "regular-logarithmic-derivative-of-zeta"
+%%%
+
+取 $`Z_1(s)=(s-1)\zeta(s)` 在 $`s=1` 的全纯延拓，则 $`Z_1(1)=1`。在 $`s\ne1` 且 $`\zeta(s)\ne0` 处有 $`Z_1'/Z_1=\zeta'/\zeta+1/(s-1)`。该对数导数在 $`1` 处的值是 Euler 常数，在 $`0` 处的值是 $`\log(2\pi)-1`。这两个归一化值可直接用于移线和留数计算。
+
+{docstring AnalyticNumberTheory.RiemannZeta.logDeriv_riemannZeta₁_eq}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiableAt_logDeriv_riemannZeta₁}
+
+{docstring AnalyticNumberTheory.RiemannZeta.logDeriv_riemannZeta₁_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.logDeriv_riemannZeta₁_zero}
 
 # 分离 ζ 对数导数的全部极点
 %%%

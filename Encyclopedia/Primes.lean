@@ -41,6 +41,7 @@ import AnalyticNumberTheory.PrimeDistribution.UniformZetaExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.UniformThetaRemainder
 import AnalyticNumberTheory.PrimeDistribution.PrimeLogSquareMean
 import AnalyticNumberTheory.PrimeDistribution.LinearPrimeWeights
+import AnalyticNumberTheory.PrimeDistribution.RegularRieszFormula
 import VersoManual
 
 open Verso.Genre Manual
@@ -336,6 +337,22 @@ $$`P(x)=\frac{x^2-1}{2}-(x-1)\log(2\pi)
 {docstring AnalyticNumberTheory.AnalyticTools.hasSum_linearPoleWeight}
 
 {docstring AnalyticNumberTheory.DirichletSeries.exponentialShiftOfPrimitive_neg_one_logWeightedSum}
+
+# Chebyshev 误差的一步差分积分公式
+%%%
+tag := "regularized-riesz-contour-for-the-chebyshev-error"
+file := "regularized-riesz-contour-for-the-chebyshev-error"
+%%%
+
+对 $`\Lambda(n)` 取归一化线性均值。移除 $`-\zeta'/\zeta` 在 $`1` 处的极点后，留下的余项是 $`Z_1'/Z_1` 的绝对收敛 Riesz 积分。以 $`I(x)` 记带有分子 $`(x+1)^{s+1}-x^{s+1}` 的相应差分积分，则对 $`x\ge1` 有
+$`\psi(x)-x=-\tfrac12-\Lambda(\lfloor x\rfloor+1)(x-\lfloor x\rfloor)-I(x)`。
+这里的 $`\psi` 计入截点；在整数处，分数部分的修正恰好消失。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.linearWeightedSum_vonMangoldt_add_one}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.linearRieszMean_vonMangoldt_regular_contour}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.psi_sub_id_regular_difference_contour}
 
 # 正负实步长下的 Chebyshev 平均
 %%%

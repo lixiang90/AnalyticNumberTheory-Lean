@@ -6,6 +6,7 @@ import AnalyticNumberTheory.DirichletSeries.Operations
 import AnalyticNumberTheory.DirichletSeries.Perron
 import AnalyticNumberTheory.RiemannZeta.FunctionalEquation
 import AnalyticNumberTheory.RiemannZeta.PoleAndBounds
+import AnalyticNumberTheory.RiemannZeta.RegularLogDerivative
 import AnalyticNumberTheory.PrimeDistribution.Chebyshev
 import AnalyticNumberTheory.PrimeDistribution.TwistedPerron
 
@@ -411,14 +412,7 @@ structure ZetaZeroFreeData where
 
 private lemma logDeriv_riemannZeta_eq_sub {s : ℂ} (hs : s ≠ 1) (h1 : riemannZeta₁ s ≠ 0) :
     logDeriv riemannZeta s = logDeriv riemannZeta₁ s - (s - 1)⁻¹ := by
-  have hz : riemannZeta s ≠ 0 := by
-    rw [riemannZeta_eq_inv_sub_mul hs]
-    exact mul_ne_zero (inv_ne_zero (sub_ne_zero.mpr hs)) h1
-  rw [logDeriv_apply, logDeriv_apply, deriv_riemannZeta_eq_neg_inv_sub_sq_mul_add hs,
-    riemannZeta_eq_inv_sub_mul hs]
-  have hs' : s - 1 ≠ 0 := sub_ne_zero.mpr hs
-  field_simp [hs', h1]
-  ring
+  rw [RiemannZeta.logDeriv_riemannZeta₁_eq hs h1, add_sub_cancel_right]
 
 /-- Upper bound for `-(logDeriv riemannZeta σ).re` on the real interval `σ ∈ (1, 2]`:
 `-(logDeriv riemannZeta σ).re ≤ 1 / (σ - 1) + C₀`. -/

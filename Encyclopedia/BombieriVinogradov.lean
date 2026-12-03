@@ -24,6 +24,10 @@ import AnalyticNumberTheory.PrimeDistribution.ConductorBlockMeans
 import AnalyticNumberTheory.PrimeDistribution.ConductorTailPolynomialEnergy
 import AnalyticNumberTheory.PrimeDistribution.ConductorPrimeTailMean
 import AnalyticNumberTheory.PrimeDistribution.MaximalCharacterContourBound
+import AnalyticNumberTheory.ExponentialSums.FactoredPrimeContour
+import AnalyticNumberTheory.PrimeDistribution.ConductorShortPrimeMoments
+import AnalyticNumberTheory.PrimeDistribution.ConductorCriticalNumerator
+import AnalyticNumberTheory.PrimeDistribution.ConductorRegularContourMean
 import VersoManual
 
 open Verso.Genre Manual
@@ -208,6 +212,56 @@ file := "maximal-character-prime-sums-on-two-contours"
 令 $`\lfloor x\rfloor\le X`，并取 $`H=2X+1`。对于每个非主特征，$`\sup_{0\le y\le x}|\psi(y,\chi)|` 至多为两个整轴范数积分之和。临界线的因子是 $`3\sqrt X`，实部为一的直线因子是 $`3X`。取上确界时两个分子和积分权都保持固定，因此可对每个特征单独最大化，再对导子求和。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.maximalPsiCharNorm_le_two_contours}
+
+# 临界素数轮廓中短卷积的精确分解
+%%%
+tag := "factorization-of-the-critical-prime-numerator"
+file := "factorization-of-the-critical-prime-numerator"
+%%%
+
+令 $`M` 为截到 $`U` 的 Möbius 多项式，$`P` 为截到 $`V` 的 von Mangoldt 多项式。短卷积系数的完整多项式恰为 $`MP`，因此轮廓分子可写为 $`P-ML'-MPL`。这一恒等式允许在三重乘积中对 $`P` 使用二次矩，对 $`M` 和 $`L` 使用四阶矩。
+
+{docstring AnalyticNumberTheory.ExponentialSums.vaughanTypeI_polynomial_eq_product}
+
+{docstring AnalyticNumberTheory.ExponentialSums.primeContourRegularPart_eq_factored}
+
+# 平衡截点下两个短多项式的矩
+%%%
+tag := "short-polynomial-moments-at-balanced-conductor-cutoffs"
+file := "short-polynomial-moments-at-balanced-conductor-cutoffs"
+%%%
+
+设 $`1\le D\le Q\le X`，$`Q<q\le R\le2Q`，并把两个多项式同时截在 $`QD`。记 $`\ell=1+\log X`。素数多项式与 Möbius 多项式的导子二次矩分别至多为 $`130Q\ell^2` 与 $`10Q\ell^2`，后者的四阶矩至多为 $`1280QD^2\ell^4`。这些界对临界线上的高度一致。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductorBlockMean_one_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_short_prime_moments}
+
+# 短多项式与 L 函数的混合乘积
+%%%
+tag := "mixed-products-in-the-critical-prime-numerator"
+file := "mixed-products-in-the-critical-prime-numerator"
+%%%
+
+记 $`\ell=1+\log X`。将素数多项式除以 $`\ell`，将三重乘积中的 Möbius 多项式除以 $`\sqrt D\,\ell`，按各自的矩估计。取导子平均后，短多项式贡献至多 $`2000Q`，剩余两项为 $`|L|^4/\ell^4` 与 $`|L'|^4/\ell^8` 的导子平均，整体因子为 $`\sqrt D\,\ell^3`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.familyPrimeRegular}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.familyPrimeRegular_eq}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_regular_numerator_le}
+
+# 临界素数轮廓的整轴积分均值
+%%%
+tag := "integrated-critical-prime-conductor-mean"
+file := "integrated-critical-prime-conductor-mean"
+%%%
+
+取 $`H=2X+1`，用尖锐 Perron 权积遍整条临界线。积分权本身的质量贡献一个对数。$`L` 和 $`L'` 的整轴四阶矩分别被 $`(1+\log X)^4` 与 $`(1+\log X)^8` 归一化，也各只余一个对数。由此得到临界分子积分的绝对均值界 $`O(Q\sqrt D(1+\log X)^4)`，常数对所有导子区间一致。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.continuous_familyPrimeRegular_critical}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_regular_integral_mean}
 
 # 既约剩余类上的一次矩
 %%%

@@ -60,6 +60,7 @@ import AnalyticNumberTheory.DirichletLFunctions.VinogradovNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
 import AnalyticNumberTheory.DirichletLFunctions.InducingCharacterRecovery
+import AnalyticNumberTheory.DirichletLFunctions.IntervalPolynomialConvolution
 import VersoManual
 
 open Verso.Genre Manual
@@ -1386,6 +1387,16 @@ file := "quadratic-residue-excess"
 $$`L(1,\chi_p)=\frac{\pi H_p}{\sqrt p\,(2-\chi_p(2))}.`
 
 {docstring legendre_LFunction_one_eq_excess}
+
+# 两条有限特征多项式的乘积
+%%%
+tag := "products-of-two-short-character-polynomials"
+file := "products-of-two-short-character-polynomials"
+%%%
+
+将长度为 $`U,V` 的两个特征多项式相乘，乘法性把 $`\chi(m)\chi(n)` 化为 $`\chi(mn)`。按 $`k=mn` 重排后，乘积成为长度 $`UV` 的单个特征多项式，第 $`k` 项的系数只对 $`m\le U,n\le V` 的有序因子对求和。公式对所有复数 $`s` 成立。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.intervalCharacterPolynomial_product}
 
 # 非主特征的临界线 Perron 反演
 %%%

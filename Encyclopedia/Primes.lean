@@ -42,6 +42,9 @@ import AnalyticNumberTheory.PrimeDistribution.UniformThetaRemainder
 import AnalyticNumberTheory.PrimeDistribution.PrimeLogSquareMean
 import AnalyticNumberTheory.PrimeDistribution.LinearPrimeWeights
 import AnalyticNumberTheory.PrimeDistribution.RegularRieszFormula
+import AnalyticNumberTheory.AnalyticTools.LinearPoleSecondDifference
+import AnalyticNumberTheory.PrimeDistribution.MangoldtZeroDifferences
+import AnalyticNumberTheory.PrimeDistribution.ZeroDifferencesAtPrimes
 import VersoManual
 
 open Verso.Genre Manual
@@ -353,6 +356,54 @@ $`\psi(x)-x=-\tfrac12-\Lambda(\lfloor x\rfloor+1)(x-\lfloor x\rfloor)-I(x)`。
 {docstring AnalyticNumberTheory.PrimeDistribution.linearRieszMean_vonMangoldt_regular_contour}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.psi_sub_id_regular_difference_contour}
+
+# 一个极点对线性均值二次差分的贡献
+%%%
+tag := "linear-pole-weights-and-second-differences"
+file := "linear-pole-weights-and-second-differences"
+%%%
+
+设 $`W_\rho(x)=(x^{\rho+1}-1)/(\rho(\rho+1))`，其中 $`\rho\ne0,-1`。在 $`x>0` 处连取两次单位差分，等于先对 $`v^{\rho-1}` 在 $`[u,u+1]` 上积分、再令 $`u` 在 $`[x,x+1]` 上积分。当 $`\operatorname{Re}\rho\le1` 时，其模至多为 $`x^{\operatorname{Re}\rho-1}`。因此每个实部严格小于一的固定极点对二次差分的贡献都趋于零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.linearPoleSecondDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasSum_linearPoleSecondDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.linearPoleSecondDifference_eq_double_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_linearPoleSecondDifference_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_linearPoleSecondDifference_atTop}
+
+# 从 ζ 的零点恢复单个 von Mangoldt 系数
+%%%
+tag := "individual-mangoldt-coefficients-from-zeta-zeros"
+file := "individual-mangoldt-coefficients-from-zeta-zeros"
+%%%
+
+记上面的二次差分为 $`D_\rho(x)`。在线性显式公式两端同步取二次差分，常数和一次项消去，$`1` 处极点的二次项贡献恰为一。由此对整数 $`m\ge1` 得到 $`\Lambda(m+1)=1-\sum_\rho D_\rho(m)-\sum_{n\ge1}D_{-2n}(m)`，非平凡零点按重数计。两个级数都绝对收敛。对 $`m\ge2`，删去全部平凡零点的误差至多为 $`1/(m^3-m)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.summable_norm_linearPoleSecondDifference_zeta}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.vonMangoldt_eq_zero_second_differences}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_tsum_trivial_zero_second_differences}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_zero_second_differences_sub_vonMangoldt}
+
+# 素数处的零点和与有限截断的余项
+%%%
+tag := "zero-sum-tails-at-prime-arguments"
+file := "zero-sum-tails-at-prime-arguments"
+%%%
+
+当 $`p=m+1` 是素数时，非平凡零点的二次差分之和与 $`1-\log p` 的距离至多为 $`1/(m^3-m)`。另一方面，任意固定有限组零点的贡献都随 $`m` 趋于无穷而趋于零。因而删去任何固定有限组后，余和的模仍可在任意大的素数处超过任意给定常数。这解释了为何每个截点上的绝对收敛无法给出对所有整数一致的有限截断。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_finite_zero_second_differences}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_zero_second_differences_at_prime}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.frequently_unbounded_prime_zero_second_difference_tail}
 
 # 正负实步长下的 Chebyshev 平均
 %%%

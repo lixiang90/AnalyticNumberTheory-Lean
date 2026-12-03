@@ -16,6 +16,11 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzMellinEstimates
 import AnalyticNumberTheory.RiemannZeta.HurwitzHankel
 import AnalyticNumberTheory.RiemannZeta.HurwitzHankelContinuation
 import AnalyticNumberTheory.RiemannZeta.HurwitzHankelValues
+import AnalyticNumberTheory.RiemannZeta.HurwitzKernelResidues
+import AnalyticNumberTheory.RiemannZeta.HurwitzKernelOuterCircles
+import AnalyticNumberTheory.RiemannZeta.HurwitzLogPoles
+import AnalyticNumberTheory.RiemannZeta.HurwitzOuterLimit
+import AnalyticNumberTheory.RiemannZeta.HurwitzHankelResidueSum
 import VersoManual
 
 open Verso.Genre Manual
@@ -154,6 +159,98 @@ file := "integer-values-of-the-normalized-hurwitz-contour"
 {docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_nat_add_two}
 
 {docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_neg_nat}
+
+# Hurwitz 核的格点与留数
+%%%
+tag := "lattice-residues-of-the-hurwitz-kernel"
+file := "lattice-residues-of-the-hurwitz-kernel"
+%%%
+
+复平面上，分母 $`1-e^{-z}` 的零点恰为 $`p=2\pi i n`，其中 $`n\in\mathbb Z`。在每个零点分母的导数等于一，因此核的留数为 $`e^{-ap}`。取对数坐标后，分母在 $`e^w=p\ne0` 处的导数为 $`p`，提升后的 Mellin 核的留数成为 $`e^{(s-1)w-ae^w}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hasSimplePrincipalPartAt_quotient}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzKernelPole}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzKernel_denominator_eq_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinKernel_principal_part}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogKernel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogKernel_principal_part}
+
+# 避开极点的奇数倍 π 圆
+%%%
+tag := "bounded-kernel-on-odd-pi-circles"
+file := "bounded-kernel-on-odd-pi-circles"
+%%%
+
+取 $`R_N=(2N+1)\pi`，它在相邻的两个正极点高度中间。在圆的中央部分 $`|\Re z|\le1`，有 $`\bigl||\Im z|-R_N\bigr|\le1`，因而 $`\cos(\Im z)\le0`，分母的实部至少为一。在右侧用 $`e^{-z}` 估计，在左侧改写为 $`-e^{(1-a)z}/(1-e^z)`。得到的核上界对所有 $`N` 和 $`0\le a\le1` 一致。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzOuterRadius}
+
+{docstring AnalyticNumberTheory.RiemannZeta.cos_nonpos_on_hurwitzOuterRadius}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinKernel_reflect}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinKernel_outer_bound}
+
+# 一个整周内的两列极点
+%%%
+tag := "two-rows-of-poles-in-a-logarithmic-turn"
+file := "two-rows-of-poles-in-a-logarithmic-turn"
+%%%
+
+当辐角从 $`0` 连续增加到 $`2\pi`，正、负虚轴上的极点分别位于 $`\Im w=\pi/2` 与 $`\Im w=3\pi/2`。半径 $`R_N` 内每列恰有 $`N` 个点，实部依次为 $`\log(2\pi n)`，$`1\le n\le N`。内圆半径至多为 $`\pi` 时，这些点全在矩形内部，四条边都避开极点。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzPoleHeight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogPole}
+
+{docstring AnalyticNumberTheory.RiemannZeta.exp_hurwitzLogPole}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogPoleSet}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogPole_classification}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogPoleSet_exact}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogPoleSet_interior}
+
+# 左半平面中外圆和尾积分的极限
+%%%
+tag := "vanishing-of-the-outer-hurwitz-contour"
+file := "vanishing-of-the-outer-hurwitz-contour"
+%%%
+
+在 $`|z|=R_N` 上，圆弧积分的绝对值至多是 $`R_N^{\Re s}` 的常数倍。故 $`\Re s<0` 时它趋于零。对 $`a>0`，正实轴上任何固定正半径以外的 Mellin 积分都绝对收敛，射线起点移向无穷远时，尾积分也趋于零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.integrable_mellinTail}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzOuterRadius}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzMellinArc_outer}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzHankel_outer}
+
+# 由扩张围道得到的 Hurwitz 留数和
+%%%
+tag := "hurwitz-contour-as-a-limit-of-residue-sums"
+file := "hurwitz-contour-as-a-limit-of-residue-sums"
+%%%
+
+从半径小于 $`\pi` 的内圆扩张到 $`R_N`，完整围道积分增加 $`2\pi i\sum_p e^{(s-1)p-ae^p}`，求和遍历两列极点。令 $`N\to\infty`。当 $`0<a\le1,\ \Re s<0` 时，外围道趋于零，因此这个有限和乘以 $`2\pi i` 的极限是内围道积分的负值。将两列分别求和就保留了正负 Fourier 频率各自的相位。
+
+{docstring AnalyticNumberTheory.RiemannZeta.exists_small_hurwitzHankelRadius}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogResidue}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel_outer_sub}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzLogResidue_sum}
+
+{docstring AnalyticNumberTheory.RiemannZeta.sum_hurwitzLogPoleSet}
 
 # Hurwitz ζ 函数在非正整数处的值
 %%%

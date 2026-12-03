@@ -3,6 +3,7 @@ import AnalyticNumberTheory.ExponentialSums.FiniteIntervalPoisson
 import AnalyticNumberTheory.AnalyticTools.ShiftedGaussianReciprocity
 import AnalyticNumberTheory.AnalyticTools.SplitMellinFunctionalEquation
 import AnalyticNumberTheory.AnalyticTools.HankelMellin
+import AnalyticNumberTheory.AnalyticTools.HankelDeformation
 import VersoManual
 
 open Verso.Genre Manual
@@ -64,6 +65,26 @@ file := "shrinking-a-hankel-circle-at-real-order"
 {docstring AnalyticNumberTheory.AnalyticTools.tendsto_hankelMellinArc_atBot_of_order}
 
 {docstring AnalyticNumberTheory.AnalyticTools.hankelMellinArc_eq_of_order}
+
+# 跨过有限多个极点的 Hankel 围道
+%%%
+tag := "deforming-a-hankel-contour-across-poles"
+file := "deforming-a-hankel-contour-across-poles"
+%%%
+
+令 $`z=e^w`，把带连续辐角的 Mellin 核写成 $`F_s(w)=e^{sw}K(e^w)`。在 $`x\le\Re w\le X,\ 0\le\Im w\le2\pi` 的矩形上积分。两条水平边合成正实轴上的跳跃，两条竖边给出外圆与内圆之差。加上两条射线的尾积分，完整围道之差就等于矩形内部留数之和的 $`2\pi i` 倍。圆上的点态界还可以单独用来估计任一条竖边。
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelLogKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelLogKernel_upper}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelLogKernel_substitute}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_hankelMellinArc_le_of_order}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelLogKernel_rectangle}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelMellin_deform_simplePoles}
 
 # 有限区间上的 Poisson 求和
 %%%

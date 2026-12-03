@@ -19,27 +19,30 @@ logarithmic radius `X`. -/
 noncomputable def hankelMellinArc (K : ℂ→ℂ) (s : ℂ) (X : ℝ) : ℂ :=
   I * ∫ θ : ℝ in 0..2*π,Complex.exp (s*((X:ℂ)+θ*I))*K (Complex.exp ((X:ℂ)+θ*I))
 
-private noncomputable def hankelLogKernel (K : ℂ→ℂ) (s w : ℂ) : ℂ := Complex.exp (s*w)*K (Complex.exp w)
+/-- The single-valued lift of the Mellin kernel to the logarithm plane. -/
+noncomputable def hankelLogKernel (K : ℂ→ℂ) (s w : ℂ) : ℂ := Complex.exp (s*w)*K (Complex.exp w)
 
-private theorem hankelLogKernel_upper (K : ℂ→ℂ) (s : ℂ) (t : ℝ) :
+/-- Increasing the argument by one turn multiplies the lift by its monodromy factor. -/
+theorem hankelLogKernel_upper (K : ℂ→ℂ) (s : ℂ) (t : ℝ) :
     hankelLogKernel K s ((t:ℂ)+((2*π:ℝ):ℂ)*I)=
     Complex.exp (s*(2*π*I))*hankelLogKernel K s t := by
   unfold hankelLogKernel; push_cast
   rw [mul_add,Complex.exp_add,Complex.exp_add,Complex.exp_two_pi_mul_I,mul_one]; ring
 
-private theorem hankelLogKernel_substitute {K : ℂ→ℂ} {s : ℂ} {x X : ℝ} (hx : x≤X)
-    (hK : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → DifferentiableAt ℂ K u) :
+/-- Substitution along a positive ray only requires continuity along the segment of integration. -/
+theorem hankelLogKernel_substitute {K : ℂ→ℂ} {s : ℂ} {x X : ℝ} (hx : x≤X)
+    (hK : ContinuousOn (fun t : ℝ => K t) (Icc (Real.exp x) (Real.exp X))) :
     (∫ t : ℝ in x..X,hankelLogKernel K s t)=
       ∫ t : ℝ in Real.exp x..Real.exp X,K t*(t:ℂ)^(s-1) := by
   let g (t : ℝ) : ℂ := K t*(t:ℂ)^(s-1)
-  have hc : ContinuousOn g (Real.exp '' uIcc x X) := by
+  have hsub : Real.exp '' uIcc x X ⊆ Icc (Real.exp x) (Real.exp X) := by
     rintro _ ⟨v,hv,rfl⟩
     rw [uIcc_of_le hx] at hv
-    have hp := Real.exp_pos v
-    have hu : ‖((Real.exp v:ℝ):ℂ)‖=Real.exp v := by simp [abs_of_pos hp]
-    exact (((hK _ (hu.symm ▸ hp) (hu.symm ▸ Real.exp_le_exp.mpr hv.2)).continuousAt.comp
-      Complex.continuous_ofReal.continuousAt).mul
-      (Complex.continuousAt_ofReal_cpow_const _ _ (Or.inr hp.ne'))).continuousWithinAt
+    exact ⟨Real.exp_le_exp.mpr hv.1,Real.exp_le_exp.mpr hv.2⟩
+  have hc : ContinuousOn g (Real.exp '' uIcc x X) := by
+    intro t ht
+    have hp := (Real.exp_pos x).trans_le (hsub ht).1
+    exact (hK.mono hsub t ht).mul (Complex.continuousAt_ofReal_cpow_const _ _ (Or.inr hp.ne')).continuousWithinAt
   have H := intervalIntegral.integral_deriv_smul_comp' (g:=g) (fun v _ => Real.hasDerivAt_exp v)
     Real.continuous_exp.continuousOn hc
   refine Eq.trans (intervalIntegral.integral_congr (fun t _ => ?_)) H
@@ -67,7 +70,13 @@ theorem hankelMellinArc_sub {K : ℂ→ℂ} {s : ℂ} {x X : ℝ} (hx : x≤X)
   simp only [Complex.add_re,Complex.add_im,Complex.ofReal_re,Complex.ofReal_im,Complex.mul_re,Complex.I_re,
     Complex.I_im,Complex.mul_im,mul_zero,mul_one,zero_mul,sub_zero,add_zero,zero_add,zero_smul,
     smul_eq_mul,Complex.ofReal_zero,F,hankelLogKernel_upper,intervalIntegral.integral_const_mul] at H
-  rw [←hankelLogKernel_substitute hx hK]
+  have hc : ContinuousOn (fun t : ℝ => K t) (Icc (Real.exp x) (Real.exp X)) := by
+    intro t ht
+    have hp := (Real.exp_pos x).trans_le ht.1
+    have hnorm : ‖(t:ℂ)‖=t := by simp [abs_of_pos hp]
+    exact ((hK t (hnorm.symm ▸ hp) (hnorm.symm ▸ ht.2)).continuousAt.comp
+      Complex.continuous_ofReal.continuousAt).continuousWithinAt
+  rw [←hankelLogKernel_substitute hx hc]
   unfold hankelMellinArc
   change _-Complex.exp (s*(2*π*I))*(∫ t : ℝ in x..X,hankelLogKernel K s t)+
     I*(∫ y : ℝ in 0..2*π,hankelLogKernel K s ((X:ℂ)+y*I))-
@@ -76,25 +85,18 @@ theorem hankelMellinArc_sub {K : ℂ→ℂ} {s : ℂ} {x X : ℝ} (hx : x≤X)
   linear_combination H
 
 
-/-- A local bound of order r on a punctured disk lets the Hankel
-circle shrink to zero whenever the real part of the Mellin weight exceeds r. -/
-theorem tendsto_hankelMellinArc_atBot_of_order {K : ℂ→ℂ} {s : ℂ} {X C r : ℝ}
-    (hs : r<s.re) (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^r*‖K u‖≤C) :
-    Tendsto (hankelMellinArc K s) atBot (𝓝 0) := by
+/-- A pointwise bound on a single circle estimates its lifted Mellin integral at any weight. -/
+theorem norm_hankelMellinArc_le_of_order {K : ℂ→ℂ} {s : ℂ} {x C r : ℝ}
+    (hb : ∀ u : ℂ, ‖u‖=Real.exp x → ‖u‖^r*‖K u‖≤C) :
+    ‖hankelMellinArc K s x‖ ≤ C*Real.exp (2*π*|s.im|)*(2*π)*Real.exp ((s.re-r)*x) := by
   let A := Real.exp (2*π*|s.im|)
-  have hlim : Tendsto (fun x : ℝ => Real.exp ((s.re-r)*x)) atBot (𝓝 0) :=
-    Real.tendsto_exp_atBot.comp ((tendsto_const_mul_atBot_of_pos (sub_pos.mpr hs)).mpr tendsto_id)
-  apply tendsto_zero_iff_norm_tendsto_zero.mpr
-  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
-    (by simpa using (hlim.const_mul (C*A*(2*π))))
-  filter_upwards [eventually_le_atBot X] with x hx
   have hθ (θ : ℝ) (hθ : θ∈uIoc 0 (2*π)) :
       ‖Complex.exp (s*((x:ℂ)+θ*I))*K (Complex.exp ((x:ℂ)+θ*I))‖≤
         C*A*Real.exp ((s.re-r)*x) := by
     rw [uIoc_of_le (by positivity)] at hθ
     let u := Complex.exp ((x:ℂ)+θ*I)
     have hu : ‖u‖=Real.exp x := by simp [u,Complex.norm_exp]
-    have hb' := hb u (hu.symm ▸ Real.exp_pos _) (hu.symm ▸ Real.exp_le_exp.mpr hx)
+    have hb' := hb u hu
     rw [hu] at hb'
     have hy : -(s.im*θ)≤2*π*|s.im| := by
       nlinarith only [mul_le_mul_of_nonneg_right (neg_le_abs s.im) hθ.1.le,
@@ -115,6 +117,21 @@ theorem tendsto_hankelMellinArc_atBot_of_order {K : ℂ→ℂ} {s : ℂ} {X C r 
   rw [hankelMellinArc,norm_mul,Complex.norm_I,one_mul]
   simp only [sub_zero,abs_of_pos (by positivity : 0<2*π)] at h
   exact h.trans_eq (by ring)
+
+/-- A local bound of order r on a punctured disk lets the Hankel
+circle shrink to zero whenever the real part of the Mellin weight exceeds r. -/
+theorem tendsto_hankelMellinArc_atBot_of_order {K : ℂ→ℂ} {s : ℂ} {X C r : ℝ}
+    (hs : r<s.re) (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^r*‖K u‖≤C) :
+    Tendsto (hankelMellinArc K s) atBot (𝓝 0) := by
+  let A := Real.exp (2*π*|s.im|)
+  have hlim : Tendsto (fun x : ℝ => Real.exp ((s.re-r)*x)) atBot (𝓝 0) :=
+    Real.tendsto_exp_atBot.comp ((tendsto_const_mul_atBot_of_pos (sub_pos.mpr hs)).mpr tendsto_id)
+  apply tendsto_zero_iff_norm_tendsto_zero.mpr
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
+    (by simpa using (hlim.const_mul (C*A*(2*π))))
+  filter_upwards [eventually_le_atBot X] with x hx
+  exact norm_hankelMellinArc_le_of_order (fun u hu => hb u (hu.symm ▸ Real.exp_pos _)
+    (hu.symm ▸ Real.exp_le_exp.mpr hx))
 
 /-- Shrinking the circular part to zero is valid to the right of a
 double pole. The norm bound is uniform in the argument of the kernel. -/

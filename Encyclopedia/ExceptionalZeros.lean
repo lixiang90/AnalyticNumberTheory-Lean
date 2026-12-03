@@ -40,6 +40,7 @@ import AnalyticNumberTheory.DirichletLFunctions.GoldfeldResidueLowerBound
 import AnalyticNumberTheory.DirichletLFunctions.GoldfeldArithmeticCutoff
 import AnalyticNumberTheory.DirichletLFunctions.GoldfeldResidueFamily
 import AnalyticNumberTheory.DirichletLFunctions.GoldfeldSiegel
+import AnalyticNumberTheory.DirichletLFunctions.LogPowerConductorGap
 import VersoManual
 
 open Verso.Genre Manual
@@ -605,6 +606,28 @@ file := "siegel-theorem-via-goldfeld"
 给定 $`\varepsilon>0`，存在 $`c_\varepsilon>0`，使每个模 $`n` 的非主原实特征都满足 $`L(1,\psi)\ge c_\varepsilon n^{-\varepsilon}`。取{ref "common-sign-point-for-goldfeld-products"}[共同符号点]使 $`4(1-\beta)\le\varepsilon/2`，再用 $`L(1,\chi\psi)\ll\log(mn)` 从留数中分离出 $`L(1,\psi)`。最后把固定特征自身的正函数值计入常数。共同符号点的选择使这个证明所得的常数没有给出有效数值。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.siegel_lower_bound_via_goldfeld}
+
+# 对数模数范围内的实零点间距
+%%%
+tag := "explicit-real-zero-gap-for-logarithmic-moduli"
+file := "explicit-real-zero-gap-for-logarithmic-moduli"
+%%%
+
+设 $`L\ge1`、$`\varepsilon>0`，实非主特征的模数满足 $`q\le L^{2-\varepsilon}`。把{ref "quadratic-zero-gap-by-primitive-conductor"}[实零点的算术间距]中的导子和对数因子用 $`L` 控制，得到
+
+$$`(1-\beta)L\ge \frac{\pi}{864(2+24/\varepsilon)^2}\,L^{\varepsilon/3}.`
+
+取 $`L=\log x` 后，这个数值系数直接给出例外项 $`x^\beta` 的上界。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logPowerConductorGapConstant}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logPowerConductorGapConstant_pos}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.sqrt_mul_log_sq_le_logPower}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.logPowerConductorGap_le_real_zero_distance}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.rpow_real_zero_le_logPower}
 
 # 对其他原特征的复零点
 %%%

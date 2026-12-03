@@ -36,6 +36,11 @@ import AnalyticNumberTheory.PrimeDistribution.NonprincipalSharpExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.ExplicitFormulaErrorScale
 import AnalyticNumberTheory.PrimeDistribution.UniformCharacterExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.UniformProgressionExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.LogPowerPageRange
+import AnalyticNumberTheory.PrimeDistribution.EffectiveLogPowerCharacterSums
+import AnalyticNumberTheory.PrimeDistribution.EffectiveLogPowerProgressions
+import AnalyticNumberTheory.PrimeDistribution.ProgressionLogWeightRemoval
+import AnalyticNumberTheory.PrimeDistribution.EffectiveLogPowerPrimeCounts
 import VersoManual
 
 open Verso.Genre Manual
@@ -721,6 +726,70 @@ $$`\left\lvert\psi(y,\chi)+\frac{y^\beta-1}{\beta}\right\rvert
 {docstring sqrtLog_zeroFreeThreshold}
 
 {docstring nonprincipal_psi_sqrtLog_explicit}
+
+# 把对数模数置于 Page 范围
+%%%
+tag := "logarithmic-moduli-in-the-page-range"
+file := "logarithmic-moduli-in-the-page-range"
+%%%
+
+写 $`L=\log x`。当 $`L\ge1` 且 $`L\ge(8/\kappa)^4` 时，$`L^{2-\varepsilon}\le e^{\kappa\sqrt L}`。这给出了应用{ref "exceptional-character-main-term"}[Page 特征估计]的明确门槛。若 $`q\le L^{2-\varepsilon}` 且幂指数为正，有正整数模数就已保证 $`L\ge1`。在此范围还同时有 $`q\le x`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.logPower_le_page_range}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.one_le_of_logPower_modulus}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.logPower_le_exp}
+
+# 小对数模数中非主特征和的抵消
+%%%
+tag := "effective-character-sums-at-logarithmic-moduli"
+file := "effective-character-sums-at-logarithmic-moduli"
+%%%
+
+固定 $`0<\varepsilon\le1/2`，令 $`q\le(\log x)^{2-\varepsilon}`。Page 公式至多保留一个实零点项，其绝对值由{ref "explicit-real-zero-gap-for-logarithmic-moduli"}[数值化间距]控制。于是所有非主特征在每个 $`1\le y\le x` 处都满足 $`|\psi(y,\chi)|\le C_\varepsilon x\exp(-c_\varepsilon(\log x)^{\varepsilon/3})`。指数常数取 Page 常数的一半与实零点间距系数的较小值。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.effective_logPower_nonprincipal_psi}
+
+# 小对数模数中 ψ 和 θ 的一致估计
+%%%
+tag := "effective-chebyshev-counts-at-logarithmic-moduli"
+file := "effective-chebyshev-counts-at-logarithmic-moduli"
+%%%
+
+对每个既约类 $`a\bmod q`，{ref "effective-character-sums-at-logarithmic-moduli"}[非主特征和估计]与主特征的素数定理合起来得到
+
+$$`\left|\psi(y;q,a)-\frac y{\varphi(q)}\right|\le C_\varepsilon x\exp\!\big(-c_\varepsilon(\log x)^{\varepsilon/3}\big).`
+
+同一对常数对 $`\theta(y;q,a)` 也成立，因为高次素数幂的总贡献是 $`O(\sqrt y)`。两条结论同时覆盖 $`1\le y\le x`，可以直接交给分部求和使用。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.effective_logPower_psiAP_thetaAP}
+
+# 从 θ 的主项推出素数计数主项
+%%%
+tag := "from-a-theta-model-to-a-prime-count"
+file := "from-a-theta-model-to-a-prime-count"
+%%%
+
+若 $`\theta(t;q,a)` 在 $`[2,x]` 上与可微主项 $`F(t)` 相差至多 $`E`，应用{ref "removing-a-logarithmic-weight"}[除去对数权的 Abel 公式]可得 $`\pi(x;q,a)` 与 $`F(2)/\log2+\int_2^x F'(t)/\log t\,dt` 相差至多 $`E/\log 2`。取 $`F(t)=t/\varphi(q)` 时，$`\operatorname{Li}(x)=\int_2^x dt/\log t` 的下端归一化贡献为 $`2/(\varphi(q)\log2)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_piAP_sub_density_integral_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_piAP_sub_logIntegral_of_uniform_theta}
+
+# 小对数模数中的普通素数计数
+%%%
+tag := "effective-prime-counts-at-logarithmic-moduli"
+file := "effective-prime-counts-at-logarithmic-moduli"
+%%%
+
+取 $`0<\varepsilon\le1/2`。在 $`x\ge2`、$`1\le q\le(\log x)^{2-\varepsilon}` 和 $`(a,q)=1` 的范围内，有
+
+$$`\left|\pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}\right|\le C_\varepsilon x\exp\!\big(-c_\varepsilon(\log x)^{\varepsilon/3}\big).`
+
+证明将{ref "effective-chebyshev-counts-at-logarithmic-moduli"}[所有中间端点的 θ 估计]用于{ref "from-a-theta-model-to-a-prime-count"}[分部求和]。小端点贡献被统一吸收到同一误差中。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.effective_logPower_piAP}
 
 # 主特征和的统一端点误差
 %%%

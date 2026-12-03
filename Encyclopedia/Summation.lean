@@ -12,6 +12,7 @@ import AnalyticNumberTheory.AnalyticTools.ResiduePrefixEnergy
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepMean
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepFourier
 import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
+import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicAbelTransform
 import VersoManual
 
 open Verso.Genre Manual
@@ -204,6 +205,24 @@ $`x^{\max(1-\sigma,0)}(1+\log x)`。
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_rpow_neg_le_one_add_power_integral}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_rpow_neg_le_max_power_log}
+
+# 用 Abel 分部求和除去对数权
+%%%
+tag := "removing-a-logarithmic-weight"
+file := "removing-a-logarithmic-weight"
+%%%
+
+对定义在 $`[2,x]` 上的函数 $`F`，考虑
+
+$$`\frac{F(x)}{\log x}+\int_2^x\frac{F(t)}{t\log^2t}\,dt.`
+
+若 $`F` 和 $`G` 在整个区间相差至多 $`E`，这两个表达式相差至多 $`E/\log 2`。这是因为正积分核的总质量恰为 $`1/\log2-1/\log x`。当 $`F` 有连续导数时，分部积分把它写成 $`F(2)/\log2+\int_2^x F'(t)/\log t\,dt`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.logarithmicAbelTransform}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_logarithmicAbelTransform_sub_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.logarithmicAbelTransform_of_hasDerivAt}
 
 # 倒数权部分和的极限与余项
 %%%

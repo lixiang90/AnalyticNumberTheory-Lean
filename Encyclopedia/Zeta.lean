@@ -45,6 +45,10 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzAbelCutoff
 import AnalyticNumberTheory.RiemannZeta.LipschitzBoundaryValues
 import AnalyticNumberTheory.RiemannZeta.HurwitzFourierUniqueness
 import AnalyticNumberTheory.RiemannZeta.HurwitzLipschitzFunctionalEquation
+import AnalyticNumberTheory.RiemannZeta.HurwitzRegularPart
+import AnalyticNumberTheory.RiemannZeta.LipschitzBoundaryWeight
+import AnalyticNumberTheory.RiemannZeta.LipschitzTaylorBounds
+import AnalyticNumberTheory.RiemannZeta.LipschitzDiskContinuation
 import VersoManual
 
 open Verso.Genre Manual
@@ -265,6 +269,82 @@ file := "hurwitz-functional-equation-from-lipschitz-summation"
 {docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_one_sub_of_lipschitz}
 
 {docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_one_sub_of_lipschitz}
+
+# 扣除 Hurwitz ζ 的简单极点
+%%%
+tag := "entire-regular-part-of-hurwitz-zeta"
+file := "entire-regular-part-of-hurwitz-zeta"
+%%%
+
+所有平移的 Hurwitz ζ 函数在 $`s=1` 的留数均为一。利用 $`\zeta(s,a)-\zeta(s,1)` 的整性，可以定义 $`\zeta(s,a)-1/(s-1)` 的整函数延拓。该函数在 $`s=1` 的值由去心极限给出，在整平移时退化为黎曼 ζ 的正则部分。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZetaRegularPart}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiable_hurwitzZetaRegularPart}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eq_pole_add_regularPart}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZetaRegularPart_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_minus_pole}
+
+# 格点和的边界值在所有权上的延拓
+%%%
+tag := "interpolating-the-lipschitz-boundary-at-all-weights"
+file := "interpolating-the-lipschitz-boundary-at-all-weights"
+%%%
+
+当 $`s\ne0` 时，边界值等于 $`(2\pi)^s\zeta(1-s,a)/\Gamma(s)`。将 Hurwitz 的极点与 Gamma 的递推式合并，得到关于权的整函数，包括可去点处的值 $`G(0,0,a)=-1`。另一项可直接读出的值为 $`G(1,0,a)=2\pi(1/2-a)`，这里 $`0<a\le1`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzBoundaryWeight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiable_lipschitzBoundaryWeight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzBoundaryWeight_eq_hurwitz}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzBoundaryWeight_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzBoundaryWeight_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzBoundaryWeight_eq_regularPart}
+
+# 格点 Taylor 系数的一致上界
+%%%
+tag := "uniform-majorants-for-the-lipschitz-taylor-coefficients"
+file := "uniform-majorants-for-the-lipschitz-taylor-coefficients"
+%%%
+
+当 $`|s|\le M+1` 时，$`|(s)_k/k!|\le\binom{k+M}{M}`。对有界权集，边界值 $`G(s+k,0,a)` 也有与 $`k` 无关的上界。因此在每个 $`|z|\le r<1` 上，全部 Taylor 项可由 $`C\binom{k+M}{M}r^k` 控制，便于在两种变量中分别取极限和求导。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_ascPochhammer_div_factorial_le_choose}
+
+{docstring AnalyticNumberTheory.RiemannZeta.exists_bound_lipschitzBoundaryWeight_shifts}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzTaylorCoefficient}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzTaylor_uniform_majorant}
+
+# 任意权下从右半平面趋近格点边界
+%%%
+tag := "boundary-limit-of-the-lipschitz-sum-at-every-weight"
+file := "boundary-limit-of-the-lipschitz-sum-at-every-weight"
+%%%
+
+将已经延拓的系数代入 Taylor 级数，可在 $`|z|<1` 定义所有复权的格点和。固定 $`z` 时它是 $`s` 的整函数，固定 $`s` 时它关于 $`z` 全纯。在圆盘与右半平面的交集中，权变量的恒等定理把它与指数阻尼的表达式联系起来。因此从右半平面内沿任意方向令 $`z\to0`，都得到同一个边界值。
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzDiskContinuation}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiable_lipschitzDiskContinuation_weight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.analyticAt_lipschitzDiskContinuation}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzDiskContinuation_eq_regularPart}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzDiskContinuation_eq_weight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.lipschitzDiskContinuation_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_lipschitzWeightContinuation_zero}
 
 # 截断 Fourier–Mellin 积分的误差
 %%%

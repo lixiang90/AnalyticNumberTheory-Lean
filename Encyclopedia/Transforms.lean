@@ -9,6 +9,8 @@ import AnalyticNumberTheory.AnalyticTools.BoundedMellinTail
 import AnalyticNumberTheory.AnalyticTools.GammaLaplaceDerivatives
 import AnalyticNumberTheory.AnalyticTools.OscillatoryGamma
 import AnalyticNumberTheory.AnalyticTools.LipschitzRegularPart
+import AnalyticNumberTheory.AnalyticTools.LipschitzWeightContinuation
+import AnalyticNumberTheory.AnalyticTools.LipschitzTaylor
 import VersoManual
 
 open Verso.Genre Manual
@@ -170,6 +172,38 @@ file := "regular-part-of-the-lipschitz-lattice-sum"
 {docstring AnalyticNumberTheory.AnalyticTools.analyticAt_lipschitzRegularPart}
 
 {docstring AnalyticNumberTheory.AnalyticTools.lipschitz_row_eq_singular_add_regular}
+
+# Lipschitz 格点和关于权的整函数延拓
+%%%
+tag := "entire-weight-continuation-of-the-lipschitz-sum"
+file := "entire-weight-continuation-of-the-lipschitz-sum"
+%%%
+
+固定 $`\Re z>0`，带指数阻尼的正项指标级数在每个有界权集上一致绝对收敛。将级数乘以 $`(2\pi)^s/\Gamma(s)` 后减去 $`z^{-s}`，得到 $`G(s,z,a)` 关于权 $`s` 的整函数延拓。它在 $`\Re s>1` 上与去掉零项的格点和一致。
+
+{docstring AnalyticNumberTheory.AnalyticTools.dampedGammaSeries}
+
+{docstring AnalyticNumberTheory.AnalyticTools.differentiable_dampedGammaSeries}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitzWeightContinuation}
+
+{docstring AnalyticNumberTheory.AnalyticTools.differentiable_lipschitzWeightContinuation}
+
+{docstring AnalyticNumberTheory.AnalyticTools.lipschitzWeightContinuation_eq_regularPart}
+
+# 正则格点和的 Taylor 系数
+%%%
+tag := "taylor-coefficients-of-the-regular-lipschitz-sum"
+file := "taylor-coefficients-of-the-regular-lipschitz-sum"
+%%%
+
+对 $`(z+ni)^{-s}` 逐项求导得到 $`\partial_zG(s,z,a)=-sG(s+1,z,a)`。反复求导表明，$`z^k` 的系数为 $`(-1)^k(s)_kG(s+k,0,a)/k!`，其中 $`(s)_k=s(s+1)\cdots(s+k-1)`。Taylor 级数在 $`|z|<1` 上收敛到原函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_lipschitzRegularPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.iteratedDeriv_lipschitzRegularPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasSum_lipschitzRegularPart_taylor}
 
 # 平移 Gamma 核的 Poisson 求和
 %%%

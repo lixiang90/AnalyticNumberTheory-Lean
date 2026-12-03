@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.PrimeDistribution.VariableCharacterPerronContour
 import AnalyticNumberTheory.PrimeDistribution.CharacterTrivialZeroTail
+import AnalyticNumberTheory.PrimeDistribution.FinitePerronWeights
 
 /-! # Finite-height error in the primitive character explicit formula -/
 
@@ -35,15 +36,7 @@ theorem norm_primitiveCharacterExplicitApproximation_sub_midpoint_le_edges
       (R-midpointPsiChar x χ) + ((characterTrivialZeroTerm χ x : ℂ)-V) - A := by
     rw [primitiveCharacterExplicitApproximation, hZ]
     ring
-  have hden : 1 ≤ ‖(2*Real.pi*I : ℂ)‖ := by
-    rw [norm_mul, norm_mul, norm_I, mul_one, Complex.norm_ofNat, Complex.norm_real,
-      Real.norm_eq_abs, abs_of_pos Real.pi_pos]
-    linarith [Real.pi_gt_three]
-  have hedge : ‖A‖ ≤ ‖P‖+‖M‖+‖W‖ := by
-    calc
-      _ ≤ ‖P-M+I*W‖ := by dsimp [A]; rw [norm_div]; exact div_le_self (norm_nonneg _) hden
-      _ ≤ ‖P-M‖+‖I*W‖ := norm_add_le _ _
-      _ ≤ _ := by rw [norm_mul, norm_I, one_mul]; exact add_le_add (norm_sub_le _ _) le_rfl
+  have hedge : ‖A‖ ≤ ‖P‖+‖M‖+‖W‖ := norm_normalized_perron_edges_le P M W
   rw [hsplit]
   exact (norm_sub_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add le_rfl
     (norm_characterTrivialZeroTerm_sub_residues_le χ hx N))) hedge)

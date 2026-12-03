@@ -1,5 +1,5 @@
 import AnalyticNumberTheory.PrimeDistribution.SharpCharacterContour
-import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalPerronIntegral
+import AnalyticNumberTheory.PrimeDistribution.FinitePerronWeights
 
 /-! # Quantitative estimates on the three auxiliary sides of a character Perron rectangle -/
 
@@ -11,10 +11,6 @@ open AnalyticNumberTheory.DirichletLFunctions AnalyticNumberTheory.AnalyticTools
 namespace AnalyticNumberTheory.PrimeDistribution
 
 variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
-
-private theorem norm_integrand {x : ℝ} (hx : 0 < x) (s : ℂ) :
-    ‖characterPerronIntegrand χ x s‖ = ‖logDeriv χ.LFunction s‖ * x^s.re / ‖s‖ := by
-  rw [characterPerronIntegrand,norm_div,norm_mul,norm_neg,Complex.norm_cpow_eq_rpow_re_of_pos hx]
 
 /-- Integrating the horizontal weight saves the width of the rectangle at every fixed x>1. -/
 theorem integral_horizontal_rpow_le {x : ℝ} (hx : 1 < x) (a : ℝ) :
@@ -39,27 +35,9 @@ theorem norm_characterPerronLeftIntegral_le {x T M : ℝ} (hx : 1 ≤ x) (hT : 0
     {N : ℕ} (hN : 1 ≤ N) (H : ∀ t : ℝ, |t| ≤ T →
       ‖logDeriv χ.LFunction ((characterPerronLeftEdge N : ℂ)+t*I)‖ ≤ M) :
     ‖characterPerronLeftIntegral χ x N T‖ ≤ 2*T*M*(x^N)⁻¹ := by
-  have hx₀ := zero_lt_one.trans_le hx
   have hn : (1 : ℝ) ≤ N := by exact_mod_cast hN
-  have hs : characterPerronLeftEdge N ≤ -(N : ℝ) := by dsimp [characterPerronLeftEdge]; linarith
-  have hp : x^characterPerronLeftEdge N ≤ (x^N)⁻¹ := by
-    simpa [Real.rpow_neg hx₀.le] using Real.rpow_le_rpow_of_exponent_le hx hs
-  have H' := intervalIntegral.norm_integral_le_of_norm_le_const (a:=-T) (b:=T)
-    (f:=fun t : ℝ => characterPerronIntegrand χ x ((characterPerronLeftEdge N : ℂ)+t*I)) (C:=M*(x^N)⁻¹) (by
-      intro t ht
-      have hmem : t ∈ Icc (-T) T := Ioc_subset_Icc_self (by simpa [uIoc_of_le (by linarith : -T ≤ T)] using ht)
-      have hden : 1 ≤ ‖(characterPerronLeftEdge N : ℂ)+t*I‖ := by
-        apply le_trans _ (Complex.abs_re_le_norm _)
-        simp only [add_re,ofReal_re,mul_I_re,ofReal_im,neg_zero,add_zero]
-        rw [abs_of_nonpos (by linarith : characterPerronLeftEdge N ≤ 0)]
-        linarith
-      rw [norm_integrand hx₀]
-      apply (div_le_self (by positivity) hden).trans
-      simp only [add_re,ofReal_re,mul_I_re,ofReal_im,neg_zero,add_zero]
-      exact mul_le_mul (H t (abs_le.mpr hmem)) hp (Real.rpow_nonneg hx₀.le _) hM)
-  change ‖characterPerronLeftIntegral χ x N T‖ ≤ _ at H'
-  rw [abs_of_nonneg (by linarith : 0 ≤ T- -T)] at H'
-  apply H'.trans_eq
-  ring
+  have ha : characterPerronLeftEdge N ≤ -(N : ℝ) := by dsimp [characterPerronLeftEdge]; linarith
+  exact norm_left_perron_integral_le (fun z => -logDeriv χ.LFunction z) hx hT (by linarith) ha hM
+    (fun t ht => by simpa only [norm_neg] using H t ht)
 
 end AnalyticNumberTheory.PrimeDistribution

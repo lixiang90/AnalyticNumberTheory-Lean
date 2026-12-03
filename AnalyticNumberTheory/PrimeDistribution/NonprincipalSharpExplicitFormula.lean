@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.PrimeDistribution.InducedCharacterExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.UniformPrimitiveExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.ExplicitFormulaErrorScale
 
 /-! # Quantitative sharp explicit formulas for all nonprincipal characters -/
 
@@ -50,28 +51,10 @@ theorem uniform_nonprincipal_character_explicit_formula_nat :
   refine ⟨3*C,by positivity,?_⟩
   intro q _ χ hn N T hN hT
   have hx : (2 : ℝ) ≤ N := by exact_mod_cast hN
-  have hx₀ : (0 : ℝ) < N := by linarith
-  have hT₀ : 0 < T := by linarith
-  let L := Real.log N
-  let B := ((N : ℝ)/T)*(L^2+(Real.log ((χ.conductor : ℝ)*(T+3)))^2)
-  have hL : (1/2 : ℝ) ≤ L :=
-    (by linarith [Real.log_two_gt_d9] : (1/2 : ℝ) ≤ Real.log 2).trans (Real.log_le_log zero_lt_two hx)
-  have hD := one_le_primePowerCutoffDistance_nat hN
-  have hdiv : (N : ℝ)/(T*primePowerCutoffDistance N) ≤ (N : ℝ)/T :=
-    div_le_div_of_nonneg_left hx₀.le hT₀ (le_mul_of_one_le_right hT₀.le hD)
-  have hsm : L * min 1 ((N : ℝ)/(T*primePowerCutoffDistance N)) ≤ 2*B := by
-    have hpoly : L ≤ 2*L^2 := by nlinarith [mul_nonneg (by linarith : 0 ≤ 2*L-1) (by linarith : 0 ≤ L)]
-    have hb : ((N : ℝ)/T)*L^2 ≤ B := mul_le_mul_of_nonneg_left
-      (le_add_of_nonneg_right (sq_nonneg _)) (by positivity)
-    calc
-      _ ≤ L*((N : ℝ)/T) := mul_le_mul_of_nonneg_left ((min_le_right _ _).trans hdiv) (by linarith)
-      _ ≤ (2*L^2)*((N : ℝ)/T) := mul_le_mul_of_nonneg_right hpoly (by positivity)
-      _ = 2*(((N : ℝ)/T)*L^2) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hb (by norm_num)
   have he : characterExplicitApproximation χ N T + χ N*(Λ N : ℂ)/2 - psiChar N χ =
       characterExplicitApproximation χ N T - midpointPsiChar N χ := by rw [midpointPsiChar_nat]; ring
   rw [he]
-  have H := HC hn hx hT
-  exact H.trans ((mul_le_mul_of_nonneg_left (add_le_add le_rfl hsm) hC.le).trans_eq (by dsimp [B,L]; ring))
+  exact (HC hn hx hT).trans ((mul_le_mul_of_nonneg_left
+    (explicitFormulaErrorScale_nat_le χ.conductor hN (by linarith : 0 < T)) hC.le).trans_eq (by ring))
 
 end AnalyticNumberTheory.PrimeDistribution

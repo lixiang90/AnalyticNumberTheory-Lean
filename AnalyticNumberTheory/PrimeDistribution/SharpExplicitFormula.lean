@@ -57,14 +57,24 @@ theorem sharpZetaZeroSum_unit_variation :
       ((sum_le_sum_of_subset_of_nonneg hd (fun z _ _ => Nat.cast_nonneg _)).trans (H T hT)) (by positivity)
     _ = _ := by ring
 
-private theorem right_integral (x T : ℝ) :
-    (∫ t : ℝ in (-T)..T, zetaPerronIntegrand x ((2 : ℂ)+t*I)) =
-      (2*Real.pi : ℂ)*dirichletContourIntegral (fun n => (Λ n : ℂ)) x 2 T := by
-  rw [dirichletContourIntegral, ←mul_assoc, mul_one_div_cancel (by
-    exact mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)), one_mul]
-  refine intervalIntegral.integral_congr fun t _ => ?_
-  simp only [Complex.ofReal_ofNat]
-  rw [zetaPerronIntegrand, LSeries_vonMangoldt_eq (by simp : 1 < ((2 : ℂ)+t*I).re), logDeriv_apply, neg_div]
+/-- The height-truncated von Mangoldt explicit formula including the pole at one,
+the origin contribution, and the full sum over the strictly negative even zeros. -/
+def zetaExplicitApproximation (x T : ℝ) : ℂ :=
+  (x : ℂ) - sharpZetaZeroSum x T - Complex.log (2*(Real.pi : ℂ)) -
+    (Real.log (1-(x^2)⁻¹) : ℂ)/2
+
+/-- On every line of absolute convergence the right-line integral of the zeta
+logarithmic derivative is the Perron integral of the von Mangoldt coefficients. -/
+theorem zetaPerron_right_integral (x T : ℝ) {c : ℝ} (hc : 1 < c) :
+    (∫ t : ℝ in (-T)..T, zetaPerronIntegrand x ((c : ℂ)+t*I)) =
+      (2*Real.pi : ℂ)*dirichletContourIntegral (fun n => (Λ n : ℂ)) x c T := by
+  rw [dirichletContourIntegral, ← mul_assoc, mul_one_div_cancel
+    (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)), one_mul]
+  apply intervalIntegral.integral_congr
+  intro t _
+  simp only [zetaPerronIntegrand]
+  rw [LSeries_vonMangoldt_eq (by simpa using hc : 1 < ((c : ℂ)+t*I).re),
+    logDeriv_apply, neg_div]
 
 /-- The full rectangle solved for the nontrivial-zero sum, with the ordinary
 Perron integral on the right line and the remaining three oriented edge integrals. -/
@@ -79,7 +89,8 @@ theorem sharpZetaZeroSum_eq_contour {x T : ℝ} (hx : 0 < x) (hT : 0 < T) (R : �
   change zetaPerronHorizontal x R (-T) - zetaPerronHorizontal x R T +
     I*(∫ t : ℝ in (-T)..T, zetaPerronIntegrand x ((2 : ℂ)+t*I)) - I*zetaPerronLeft x R T =
       (2*Real.pi*I)*((x : ℂ)-Complex.log (2*(Real.pi : ℂ))-sharpZetaZeroSum x T-_) at h
-  rw [right_integral] at h
+  rw [show (∫ t : ℝ in (-T)..T, zetaPerronIntegrand x ((2 : ℂ)+t*I)) = _ from
+    zetaPerron_right_integral x T (by norm_num : (1 : ℝ) < 2)] at h
   have hπ := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp [hπ, Complex.I_ne_zero]
   linear_combination h

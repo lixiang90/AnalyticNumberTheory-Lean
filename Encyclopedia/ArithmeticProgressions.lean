@@ -33,6 +33,9 @@ import AnalyticNumberTheory.PrimeDistribution.SharpCharacterUnitInterval
 import AnalyticNumberTheory.PrimeDistribution.GoodHeightPrimitiveExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.UniformPrimitiveExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.NonprincipalSharpExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.ExplicitFormulaErrorScale
+import AnalyticNumberTheory.PrimeDistribution.UniformCharacterExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.UniformProgressionExplicitFormula
 import VersoManual
 
 open Verso.Genre Manual
@@ -554,6 +557,52 @@ file := "uniform-explicit-formula-for-induced-characters"
 {docstring AnalyticNumberTheory.PrimeDistribution.one_le_primePowerCutoffDistance_nat}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.uniform_nonprincipal_character_explicit_formula_nat}
+
+# 按导子和截点度量截断误差
+%%%
+tag := "error-scale-for-a-character-conductor"
+file := "error-scale-for-a-character-conductor"
+%%%
+
+对模数 $`q`，把{ref "sharp-zeta-formula-at-every-height"}[ζ 公式]中的 $`\log^2(T+3)` 换成 $`\log^2(q(T+3))` 就得到此处的误差尺度。它随正整数 $`q` 单调增加，因而能把不同导子的估计放在同一个模数下比较。整数端点到其他素数幂的距离至少为一，局部误差可吸收到含 $`1/T` 的项中。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.explicitFormulaErrorScale}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.explicitFormulaErrorScale_nonneg}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.explicitFormulaErrorScale_mono_modulus}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.explicitFormulaErrorScale_nat_le}
+
+# 统一的狄利克雷特征有限高度公式
+%%%
+tag := "sharp-explicit-formula-for-every-character"
+file := "sharp-explicit-formula-for-every-character"
+%%%
+
+对主特征，算术和与零点近似中扣除的 Euler 素数幂相同，两者之差恰等于普通 ζ 公式的误差。结合{ref "uniform-explicit-formula-for-induced-characters"}[非主特征的导子约化]，所有特征都满足同一个绝对常数下的估计。在整数 $`N` 处加上 $`\chi(N)\Lambda(N)/2` 后，公式对应包含端点的和。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.principal_explicit_error_eq_zeta}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_character_explicit_formula}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_character_explicit_formula_nat}
+
+# 既约剩余类中的有限高度显式公式
+%%%
+tag := "sharp-finite-height-formula-in-a-reduced-class"
+file := "sharp-finite-height-formula-in-a-reduced-class"
+%%%
+
+以 $`\overline{\chi(a)}/\varphi(q)` 加权平均各特征在同一高度的公式，得到每个既约剩余类中的中值公式。特征数恰为 $`\varphi(q)`，平均后的误差仍由一个绝对常数乘以{ref "error-scale-for-a-character-conductor"}[模数对应的尺度]控制。整数 $`N\equiv a\pmod q` 时补上 $`\Lambda(N)/2`。若此类在截点没有跳跃，就直接得到通常的包含端点计数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_inv_totient_character_sum_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_progression_explicit_formula}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_progression_explicit_formula_of_not_primePower}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_progression_explicit_formula_nat}
 
 # 特征和的截断显式不等式
 %%%

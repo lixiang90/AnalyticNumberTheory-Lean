@@ -18,8 +18,7 @@ either branch removes the Euler primes that are absent at the given level. -/
 def characterExplicitApproximation {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (x T : ℝ) : ℂ :=
   let _ := neZero_conductor χ
   if χ = 1 then
-    (x : ℂ) - sharpZetaZeroSum x T - Complex.log (2 * (Real.pi : ℂ)) -
-      (Real.log (1 - (x ^ 2)⁻¹) : ℂ) / 2 - omittedMidpointPrimePowers x q (fun _ => 1)
+    zetaExplicitApproximation x T - omittedMidpointPrimePowers x q (fun _ => 1)
   else
     let ψ := χ.primitiveCharacter
     primitiveCharacterExplicitApproximation ψ x T - omittedMidpointPrimePowers x q (fun n => ψ n)
@@ -34,7 +33,7 @@ theorem tendsto_characterExplicitApproximation {q : ℕ} [NeZero q] (χ : Dirich
   by_cases hn : χ = 1
   · subst χ
     rw [midpointPsiChar_one_eq_midpointPsi_sub]
-    simpa only [characterExplicitApproximation,ite_true,eq_self] using
+    simpa only [characterExplicitApproximation,zetaExplicitApproximation,ite_true,eq_self] using
       (tendsto_explicit_formula_midpointPsi hx).sub_const (omittedMidpointPrimePowers x q (fun _ => 1))
   · have hq' := three_le_conductor_of_ne_one hn
     have H := tendsto_explicit_formula_midpointPsiChar χ.primitiveCharacter_isPrimitive (by omega) hx

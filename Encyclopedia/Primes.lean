@@ -32,6 +32,12 @@ import AnalyticNumberTheory.PrimeDistribution.LeastPrimeSubexponential
 import AnalyticNumberTheory.PrimeDistribution.ReciprocalTotient
 import AnalyticNumberTheory.PrimeDistribution.PrimeHarmonicIntervals
 import AnalyticNumberTheory.PrimeDistribution.PrimeDivisorLogWeights
+import AnalyticNumberTheory.PrimeDistribution.UniformZetaRectangleHeights
+import AnalyticNumberTheory.PrimeDistribution.VariableZetaPerronContour
+import AnalyticNumberTheory.PrimeDistribution.ZetaPerronCutoffErrors
+import AnalyticNumberTheory.PrimeDistribution.FiniteZetaPerronEdges
+import AnalyticNumberTheory.PrimeDistribution.ZetaExplicitFormulaError
+import AnalyticNumberTheory.PrimeDistribution.UniformZetaExplicitFormula
 import VersoManual
 
 open Verso.Genre Manual
@@ -475,6 +481,78 @@ $$`\psi_0(x)=x-\lim_{T\to\infty}\sum_{|\Im\rho|\le T}
 {docstring hasSum_cpow_trivialZetaZero_div}
 
 {docstring tendsto_sharpZetaZeroSum_midpointPsi}
+
+# 选取靠近给定高度的无零水平线
+%%%
+tag := "zero-free-heights-near-a-prescribed-height"
+file := "zero-free-heights-near-a-prescribed-height"
+%%%
+
+给定实数 $`T\ge2`，在 $`(T,T+1)` 内可选一个 $`U`，使上下两整条水平线都避开 ζ 的零点。在矩形所用的线段上，$`|\zeta'/\zeta|` 由 $`C\log^2(T+3)` 控制。在实部为 $`-2\lceil T\rceil-1` 的左边界上只需一个对数因子。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_uniform_zetaPerron_rectangle_height}
+
+# 移动 ζ 显式公式的右边界
+%%%
+tag := "zeta-contour-on-any-right-abscissa"
+file := "zeta-contour-on-any-right-abscissa"
+%%%
+
+在 $`c>1` 上绝对收敛的狄利克雷级数把右边界积分写成 von Mangoldt 系数的 Perron 积分。移动右线所经过的区域全纯。分割矩形后，{ref "full-zeta-perron-contour"}[全部留数]保持原有的重数和符号，三条辅助边仍以积分的形式出现。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.zetaPerronHorizontalTo}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.zetaPerron_right_integral}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sharpZetaZeroSum_eq_contour_at_abscissa}
+
+# 截点附近的素数幂与负偶数零点的尾和
+%%%
+tag := "zeta-perron-cutoff-and-negative-zero-tail"
+file := "zeta-perron-cutoff-and-negative-zero-tail"
+%%%
+
+对模一的特征使用{ref "uniform-perron-error-for-character-sums"}[有限高度 Perron 估计]，就得到普通中值 Chebyshev 和的误差，数值常数仍为 $`600`。另一项来自负偶数零点。取前 $`N` 项后，与 $`\tfrac12\log(1-x^{-2})` 的差至多为 $`2x^{-N}`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_zeta_perron_sub_midpoint_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_trivialZetaZero_partial_sub_log_le}
+
+# ζ 矩形三条辅助边的共同界
+%%%
+tag := "finite-zeta-contour-edge-bounds"
+file := "finite-zeta-contour-edge-bounds"
+%%%
+
+沿{ref "zero-free-heights-near-a-prescribed-height"}[选出的高度] $`U`，{ref "weights-on-finite-perron-rectangles"}[矩形边上的权]给出一致估计。对每个 $`x\ge2`，上下水平积分和左边界积分分别至多为 $`Kx\log^2(T+3)/T`。高度的选择只依赖 $`T`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_uniform_zetaPerron_edge_bounds}
+
+# ζ 零点近似的误差分解
+%%%
+tag := "error-in-the-zeta-zero-approximation"
+file := "error-in-the-zeta-zero-approximation"
+%%%
+
+从留数等式移项，可将误差写成右线 Perron 误差、负偶数零点的尾和，以及带方向的三个边界积分。这里可以独立选择右线的实部、左边界的深度和截断高度。近似式中的 $`-\log(2\pi)` 来自原点的留数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_zetaExplicitApproximation_sub_midpoint_le_edges}
+
+# 任意有限高度上的 Chebyshev 显式公式
+%%%
+tag := "sharp-zeta-formula-at-every-height"
+file := "sharp-zeta-formula-at-every-height"
+%%%
+
+给定 $`x,T\ge2`，取对称和中的全部非平凡零点 $`|\operatorname{Im}\rho|\le T` 并计入重数。即使 $`T` 恰是零点纵坐标，也可由相邻单位区间的零点数把好高度的公式移回 $`T`。误差至多是绝对常数乘以
+
+$$`\frac{x}{T}\bigl(\log^2x+\log^2(T+3)\bigr)+\log x\min\!\left(1,\frac{x}{T\langle x\rangle}\right).`
+
+其中 $`\langle x\rangle` 是到{ref "nearest-distinct-prime-power"}[最近不同素数幂]的距离。截点若是素数幂，就取半权。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.zetaExplicitApproximation}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.uniform_zeta_explicit_formula}
 
 # 素数幂计数的区间显式公式
 %%%

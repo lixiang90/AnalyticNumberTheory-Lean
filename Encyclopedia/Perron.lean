@@ -12,6 +12,7 @@ import AnalyticNumberTheory.DirichletSeries.PerronKernelTransition
 import AnalyticNumberTheory.DirichletSeries.PerronNearBand
 import AnalyticNumberTheory.DirichletSeries.PerronCutoffLine
 import AnalyticNumberTheory.DirichletSeries.PerronCutoffDistance
+import AnalyticNumberTheory.PrimeDistribution.FinitePerronWeights
 import VersoManual
 
 open Verso.Genre Manual
@@ -244,6 +245,20 @@ file := "perron-error-by-coefficient-spacing"
 设中央区间内的系数满足 $`|a_n|\le A`。若与 $`x` 不同、距离小于 1 的非零系数位置与截点至少相距 $`d`，这些位置的总贡献至多为 $`6 A\,2^c\min(1,x/(Td))`。在整数截点处，端点本身保留半权，并有独立的 $`A c/(\pi T)` 误差。
 
 {docstring AnalyticNumberTheory.DirichletSeries.perron_midpoint_error_le_of_gap}
+
+# 有限 Perron 矩形的边权
+%%%
+tag := "weights-on-finite-perron-rectangles"
+file := "weights-on-finite-perron-rectangles"
+%%%
+
+沿{ref "logarithmic-perron-abscissa"}[对数截线]取右端点 $`c=1+1/\log x`，水平积分产生的权 $`x^c/\log x` 至多为 $`6x`。左边界的实部若不超过 $`-1` 和 $`-N`，长度为 $`2T` 的积分至多为 $`2TMx^{-N}`，其中 $`M` 控制分子函数。将三条辅助边相加再除以 $`2\pi i` 后，可直接使用三条边的模之和。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.perronCutoffAbscissa_weight_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_left_perron_integral_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_normalized_perron_edges_le}
 
 # 对称截断恢复带半权的部分和
 %%%

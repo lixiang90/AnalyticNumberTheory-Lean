@@ -2,7 +2,7 @@ import AnalyticNumberTheory.PrimeDistribution.UniformCharacterRectangleHeights
 import AnalyticNumberTheory.PrimeDistribution.VariableCharacterPerronContour
 import AnalyticNumberTheory.PrimeDistribution.CharacterPerronEdgeBounds
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalPerronIntegral
-import AnalyticNumberTheory.DirichletSeries.PerronCutoffLine
+import AnalyticNumberTheory.PrimeDistribution.FinitePerronWeights
 
 /-! # Uniform bounds for the three auxiliary edges at finite heights -/
 
@@ -13,26 +13,6 @@ open AnalyticNumberTheory.AnalyticTools.ComplexAnalysis AnalyticNumberTheory.Dir
 open AnalyticNumberTheory.DirichletLFunctions
 
 namespace AnalyticNumberTheory.PrimeDistribution
-
-/-- A depth n at base x at least two absorbs the length of the left contour and
-still saves a reciprocal factor n+1. -/
-theorem nat_succ_mul_inv_pow_le {x : ℝ} (hx : 2 ≤ x) (n : ℕ) :
-    ((n : ℝ)+1)*(x^n)⁻¹ ≤ 4/((n : ℝ)+1) := by
-  have hpow (k : ℕ) : ((k : ℝ)+1)^2 ≤ 4*(2 : ℝ)^k := by
-    induction k with
-    | zero => norm_num
-    | succ k ih =>
-      by_cases hk : k ≤ 1
-      · interval_cases k <;> norm_num
-      · have hk₂ : (2 : ℝ) ≤ k := by exact_mod_cast (by omega : 2 ≤ k)
-        rw [Nat.cast_succ, pow_succ (2 : ℝ) k]
-        nlinarith [sq_nonneg ((k : ℝ)-2)]
-  have hx₀ : 0 < x := by linarith
-  rw [le_div_iff₀ (by positivity)]
-  calc
-    _ = ((n : ℝ)+1)^2 / x^n := by ring
-    _ ≤ 4 := (div_le_iff₀ (pow_pos hx₀ n)).mpr ((hpow n).trans
-      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by norm_num) hx n) (by norm_num)))
 
 /-- For a primitive character there is a common good height in each unit interval.
 On the logarithmic right abscissa all three auxiliary contour edges cost at most
@@ -63,14 +43,9 @@ theorem exists_uniform_characterPerron_edge_bounds :
     have h := (conductor_log_bounds hq (x := (n : ℝ)+1) (by positivity)).1
     simpa [L, show (n : ℝ)+1+2=(n : ℝ)+3 by ring] using h
   have hL₀ : 0 ≤ L := by linarith
-  have hlogx : (1/2 : ℝ) ≤ Real.log x :=
-    (by linarith [Real.log_two_gt_d9] : (1/2 : ℝ) ≤ Real.log 2).trans (Real.log_le_log zero_lt_two hx)
   obtain ⟨hc, hc'⟩ := perronCutoffAbscissa_bounds hx
   have ha : a ≤ c := by dsimp [a,characterPerronLeftEdge]; linarith
-  have hnum : x^c/Real.log x ≤ 6*x := by
-    rw [div_le_iff₀ (Real.log_pos hx₁), show x^c=x*Real.exp 1 from rpow_perronCutoffAbscissa hx₁]
-    have h₁ : Real.exp 1 ≤ 3 := Real.exp_one_lt_d9.le.trans (by norm_num)
-    nlinarith only [mul_le_mul_of_nonneg_left h₁ hx₀.le, mul_le_mul_of_nonneg_left hlogx (by positivity : 0 ≤ 6*x)]
+  have hnum := perronCutoffAbscissa_weight_le hx
   constructor
   · intro y hy
     have habs : 0 < |y| := hy.symm ▸ ht₀
@@ -85,7 +60,8 @@ theorem exists_uniform_characterPerron_edge_bounds :
     calc
       _ ≤ C*L^2 / t n * (x^c/Real.log x) := h
       _ ≤ C*L^2 / (n : ℝ) * (6*x) := mul_le_mul
-        (div_le_div_of_nonneg_left (by positivity) hn₀ (ht n).1) hnum (by positivity) (by positivity)
+        (div_le_div_of_nonneg_left (by positivity) hn₀ (ht n).1) hnum
+        (div_nonneg (Real.rpow_nonneg hx₀.le _) (Real.log_pos hx₁).le) (by positivity)
       _ = (6*C)*(x/(n : ℝ)*L^2) := by ring
       _ ≤ E := mul_le_mul_of_nonneg_right (by linarith : 6*C ≤ 8*C) (by positivity)
   · have h := norm_characterPerronLeftIntegral_le hx₁.le ht₀.le (mul_nonneg hC.le hL₀)

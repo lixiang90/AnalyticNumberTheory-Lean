@@ -16,6 +16,8 @@ import AnalyticNumberTheory.PrimeDistribution.HooleyVarianceInterval
 import AnalyticNumberTheory.PrimeDistribution.HooleyVarianceConstants
 import AnalyticNumberTheory.PrimeDistribution.LogarithmicVarianceCutoff
 import AnalyticNumberTheory.PrimeDistribution.HooleyVariance
+import AnalyticNumberTheory.PrimeDistribution.SparseModulusVariance
+import AnalyticNumberTheory.PrimeDistribution.SingleModulusVariance
 import VersoManual
 
 open Verso.Genre Manual
@@ -340,6 +342,28 @@ file := "hooley-asymptotic-for-primes-in-residue-classes"
 {docstring AnalyticNumberTheory.PrimeDistribution.hooley_total_variance}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.hooley_variance}
+
+# 模数超过算术截点时的方差
+%%%
+tag := "variance-for-moduli-beyond-the-endpoint"
+file := "variance-for-moduli-beyond-the-endpoint"
+%%%
+
+当 $`q\ge x\ge3` 时，每个剩余类中很少有不超过 $`x` 的素数。结合 $`q/\varphi(q)\ll\log q` 及 $`(\log t)/t` 的单调性，可无条件地把这个模数的中心化方差控制在 $`O(x\log x)` 内。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionVariance_sparse}
+
+# 广义黎曼猜想下单个模数的素数方差
+%%%
+tag := "single-modulus-prime-variance-under-grh"
+file := "single-modulus-prime-variance-under-grh"
+%%%
+
+假设广义黎曼猜想。对每个正模数 $`q` 和每个实数 $`x\ge4`，有 $`\sum_{a\bmod q}^{*}(\theta(x;q,a)-x/\varphi(q))^2\ll x\log^4x`。对 $`q\le x`，Parseval 恒等式中的 $`1/\varphi(q)` 恰好抵消特征数。更大模数已有无条件的稀疏估计。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionVariance_le_of_character_bound}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionVariance_of_grh}
 
 # 素数在剩余类中的平方均值
 %%%

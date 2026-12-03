@@ -55,6 +55,9 @@ import AnalyticNumberTheory.PrimeDistribution.PageWindowProgressions
 import AnalyticNumberTheory.PrimeDistribution.PageWindowPrimeCounts
 import AnalyticNumberTheory.PrimeDistribution.SiegelWalfiszEndpoints
 import AnalyticNumberTheory.PrimeDistribution.StrictProgressionEndpoints
+import AnalyticNumberTheory.PrimeDistribution.CharacterReciprocalOrdinates
+import AnalyticNumberTheory.PrimeDistribution.CharacterSumsUnderGRH
+import AnalyticNumberTheory.PrimeDistribution.CenteredCharacterSumsUnderGRH
 import VersoManual
 
 open Verso.Genre Manual
@@ -82,6 +85,40 @@ $$`\left|\psi(x;q,a)-\frac{x}{\varphi(q)}\right|\le Cx\exp(-c\sqrt{\log x}).`
 {docstring perron_twist_halfInteger_error_le}
 
 这一模数范围足以处理{ref "goldbach"}[三元 Goldbach 问题]的主弧：主弧分母的截点可以选为对数的固定次幂。
+
+# 单个特征的零点纵坐标倒数和
+%%%
+tag := "reciprocal-ordinates-for-one-character"
+file := "reciprocal-ordinates-for-one-character"
+%%%
+
+给每个零点 $`\rho` 赋予其重数 $`m(\rho)`。从无条件零点计数界分段求和，得到非主特征的 $`\sum_{|\Im\rho|\le T}m(\rho)/(1+|\Im\rho|)\ll\log(q(T+3))(1+\log(T+1))`。分母加一使实零点也能直接计入。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_characterZeroMultiplicity_div_one_add_abs_im}
+
+# 广义黎曼猜想下的非主特征和
+%%%
+tag := "twisted-prime-sums-under-grh"
+file := "twisted-prime-sums-under-grh"
+%%%
+
+假设广义黎曼猜想。正则化显式公式中的因子 $`x^{\Re\rho}` 等于 $`\sqrt{x}`。在高度 $`T=\sqrt{x}` 截断，并应用纵坐标倒数和，得到 $`|\psi(x,\chi)|\ll\sqrt{x}(1+\log(qx))^2`。这一界对本原和非本原的非主特征都成立。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_characterPerronZeroSum_of_grh}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.nonprincipal_psi_character_of_grh}
+
+# 广义黎曼猜想下的中心化特征系数
+%%%
+tag := "centered-character-coefficients-under-grh"
+file := "centered-character-coefficients-under-grh"
+%%%
+
+对主特征，误差由普通的 $`\psi(x)-x` 与模数素因子上的素数幂贡献组成。若 $`q\le x`，后者为 $`O(\sqrt{x})`。结合非主特征界，对所有特征同时得到 $`|\psi(x,\chi)-\mathbf{1}_{\chi=1}x|\ll\sqrt{x}\log^2x`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.principal_psi_character_of_rh}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.centered_psi_character_of_grh}
 
 # 固定同余类的素数计数偏差
 %%%

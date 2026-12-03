@@ -97,6 +97,7 @@ import AnalyticNumberTheory.DirichletLFunctions.InducedQuadraticValues
 import AnalyticNumberTheory.DirichletLFunctions.LogDerivativeAtOrigin
 import AnalyticNumberTheory.DirichletLFunctions.OriginConstantZeroWindow
 import AnalyticNumberTheory.DirichletLFunctions.HalfIntegerLogDerivative
+import AnalyticNumberTheory.DirichletLFunctions.GeneralizedRiemannHypothesis
 import VersoManual
 
 open Verso.Genre Manual
@@ -116,6 +117,20 @@ file := "dirichlet-functional-equation"
 归一化 Gauss 和给出的根数决定相位。它的模为一，所以对函数方程两边取绝对值时，根数这一项消失。
 
 {docstring norm_rootNumber_primitive}
+
+# Dirichlet 特征的广义黎曼猜想
+%%%
+tag := "generalized-riemann-hypothesis-for-dirichlet-characters"
+file := "generalized-riemann-hypothesis-for-dirichlet-characters"
+%%%
+
+广义黎曼猜想说，每个正模数的 Dirichlet 特征 $`\chi` 在开临界带 $`0<\Re s<1` 内的每个零点都满足 $`\Re s=1/2`。诱导特征与本原特征在带内有相同的零点，故只检验本原特征就够了。导子为一的情形给出普通黎曼猜想。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.GeneralizedRiemannHypothesisProp}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.generalizedRiemannHypothesisProp_iff_primitive}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.GeneralizedRiemannHypothesisProp.riemannHypothesisProp}
 
 # Hurwitz ζ 函数与 Dirichlet 特征的相互反演
 %%%

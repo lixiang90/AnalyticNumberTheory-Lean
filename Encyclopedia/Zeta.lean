@@ -49,6 +49,9 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzRegularPart
 import AnalyticNumberTheory.RiemannZeta.LipschitzBoundaryWeight
 import AnalyticNumberTheory.RiemannZeta.LipschitzTaylorBounds
 import AnalyticNumberTheory.RiemannZeta.LipschitzDiskContinuation
+import AnalyticNumberTheory.RiemannZeta.HurwitzSubtractedKernel
+import AnalyticNumberTheory.RiemannZeta.HurwitzCriticalMellin
+import AnalyticNumberTheory.RiemannZeta.HurwitzExponentialMellin
 import VersoManual
 
 open Verso.Genre Manual
@@ -471,6 +474,44 @@ file := "periodic-zeta-reflection-and-pole-cancellation"
 {docstring AnalyticNumberTheory.RiemannZeta.expZeta_one_sub_of_hurwitz}
 
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_periodicZetaReflectionFactor_one}
+
+# Hurwitz 核在原点的一致估计
+%%%
+tag := "uniform-origin-bound-for-the-hurwitz-kernel"
+file := "uniform-origin-bound-for-the-hurwitz-kernel"
+%%%
+
+设 $`K_a(t)=e^{-at}/(1-e^{-t})`。当 $`0\le a\le1` 时，$`K_a(t)` 与 $`1/t` 都位于 $`[1/(e^t-1),\,1/(1-e^{-t})]` 内，区间长度恰为一。因此对全部 $`t>0` 都有 $`|K_a(t)-1/t|\le1`。当 $`a>0` 时，仅在 $`0<t\le1` 扣除 $`1/t` 即可保留远处的指数衰减，使所得核的 Mellin 变换在 $`\Re s>0` 绝对收敛且全纯。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_hurwitzMellinKernel_sub_inv_le_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinCutoffKernel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinCutoffKernel_properties}
+
+# 临界带上的 Hurwitz ζ 函数 Mellin 积分
+%%%
+tag := "critical-strip-mellin-integral-for-hurwitz-zeta"
+file := "critical-strip-mellin-integral-for-hurwitz-zeta"
+%%%
+
+在 $`0<\Re s<1` 和 $`0<a\le1` 时，$`\Gamma(s)\zeta(s,a)=\int_0^\infty(K_a(t)-1/t)t^{s-1}\,dt`。原点处的有界性给出左边界条件，远处的幂函数给出右边界条件。证明先在 $`\Re s>1` 算出带单位截断的变换，乘以 $`s-1` 后延拓至右半平面，再显式积分 $`t>1` 上补入的幂函数。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinCutoffKernel_continuation}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_critical_mellin}
+
+# Hurwitz ζ 正则部分的指数扣除积分
+%%%
+tag := "exponentially-subtracted-hurwitz-mellin-integral"
+file := "exponentially-subtracted-hurwitz-mellin-integral"
+%%%
+
+把扣除项换为 $`e^{-t}/t`，在原点仍抵消同一奇性，远处两项均指数衰减。对 $`0<a\le1` 和 $`\Re s>0`，所得 Mellin 积分等于 $`\Gamma(s)R_a(s)`，其中 $`R_a(s)=\zeta(s,a)-1/(s-1)` 按全纯性补上 $`s=1` 的值。证明在 $`\Re s>1` 将扣除项积分为 $`\Gamma(s-1)` 后应用恒等定理。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzExponentialMellinKernel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZetaRegularPart_exponential_mellin}
 
 # 平移 Hurwitz ζ 函数的 Mellin 核
 %%%

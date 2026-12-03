@@ -31,6 +31,12 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzEulerMaclaurinBounds
 import AnalyticNumberTheory.RiemannZeta.RiemannEulerMaclaurin
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliHead
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliStrips
+import AnalyticNumberTheory.RiemannZeta.HurwitzModeTruncation
+import AnalyticNumberTheory.RiemannZeta.BernoulliFourierMellin
+import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFourierLimit
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaFourier
+import AnalyticNumberTheory.RiemannZeta.HurwitzDualFourierSeries
+import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliFunctionalEquation
 import VersoManual
 
 open Verso.Genre Manual
@@ -43,7 +49,7 @@ tag := "riemann-xi"
 file := "riemann-xi"
 %%%
 
-{index}[Hurwitz ζ 函数]平移参数把普通的 ζ 级数推广到 $`\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}`。{ref "all-order-euler-maclaurin-for-hurwitz-zeta"}[Euler–Maclaurin 展开]给出实截点的余项，{ref "hurwitz-functional-equation-by-residues"}[Hankel 围道]揭示正、负 Fourier 频率。对于黎曼 ζ 函数，{ref "riemann-xi-as-a-symmetric-theta-integral"}[theta 积分]直接给出完备化后的对称性。
+{index}[Hurwitz ζ 函数]平移参数把普通的 ζ 级数推广到 $`\zeta(s,a)=\sum_{n\ge0}(n+a)^{-s}`。{ref "all-order-euler-maclaurin-for-hurwitz-zeta"}[Euler–Maclaurin 展开]给出实截点的余项，{ref "hurwitz-functional-equation-by-euler-maclaurin"}[周期 Bernoulli 函数的 Fourier 展开]把余项化为函数方程。{ref "hurwitz-functional-equation-by-residues"}[Hankel 围道]揭示正、负 Fourier 频率。对于黎曼 ζ 函数，{ref "riemann-xi-as-a-symmetric-theta-integral"}[theta 积分]直接给出完备化后的对称性。
 
 {index}[黎曼 ξ 函数]将 $`\zeta(s)` 与 Gamma 因子配成整函数 $`\xi(s)` 后，函数方程成为关于 $`s\mapsto 1-s` 的对称关系。按本库的归一化，$`\xi(0)=\xi(1)=1/2`。
 
@@ -185,6 +191,90 @@ file := "hurwitz-zeta-as-one-bernoulli-integral-per-strip"
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_bernoulliIntegral}
 
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_secondBernoulliIntegral}
+
+# 截断 Fourier–Mellin 积分的误差
+%%%
+tag := "truncation-error-for-fourier-mellin-modes"
+file := "truncation-error-for-fourier-mellin-modes"
+%%%
+
+对 $`0<\sigma=\Re s<1` 和 $`\omega\ne0`，积分 $`\int_0^X e^{i\omega t}t^{-s}\,dt` 随 $`X\to\infty` 趋于 $`(-i\omega)^{s-1}\Gamma(1-s)`，复幂取主支。在 $`X>0` 处分部积分一次，截断误差至多为 $`X^{-\sigma}(1+|s|/\sigma)/|\omega|`。这一估计同时适用于正、负频率。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_hurwitzTail_le_of_parts}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzTail_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzMode_halfLine}
+
+# 二阶 Bernoulli 函数的逐项积分
+%%%
+tag := "termwise-integration-of-the-second-bernoulli-fourier-series"
+file := "termwise-integration-of-the-second-bernoulli-fourier-series"
+%%%
+
+在 $`b_2(t-a)` 的 Fourier 展开中，每对频率 $`\pm2\pi n` 的两个系数都带有实权 $`1/(4\pi^2 n^2)`，平移 $`a` 则给出模为一的相位。在有限区间 $`[0,X]` 上，乘上 $`t^{-s}` 后，只要 $`\Re s<1` 便可逐项积分。证明把可求和的频率权与零点附近可积的实幂相乘，得到共同控制函数。
+
+{docstring AnalyticNumberTheory.RiemannZeta.bernoulliFourierWeight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.bernoulliFourierWeight_pos}
+
+{docstring AnalyticNumberTheory.RiemannZeta.summable_bernoulliFourierWeight}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_bernoulliFourierMode}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_integral_bernoulliFourierMode}
+
+# 从有限上限到 Bernoulli 积分的 Fourier 展开
+%%%
+tag := "fourier-expansion-of-the-improper-bernoulli-integral"
+file := "fourier-expansion-of-the-improper-bernoulli-integral"
+%%%
+
+先在有限区间积完每一对频率，再令积分上限趋于无穷。逐频误差有可求和的上界，所有误差之和因而趋于零。代入 $`-2<\Re s<-1` 上的单一 Bernoulli 积分，便把 $`\zeta(s,a)` 写成两列 Fourier–Mellin 变换的和。
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_bernoulliFourierMellin}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eq_bernoulliFourierMellin}
+
+# 函数方程中成对的周期 ζ 函数
+%%%
+tag := "periodic-zeta-combination-in-the-hurwitz-equation"
+file := "periodic-zeta-combination-in-the-hurwitz-equation"
+%%%
+
+记 $`F(a,v)=\sum_{n\ge1}e^{2\pi ina}n^{-v}`，先取 $`\Re v>1`。Hurwitz 函数方程的 Fourier 因子把 $`F(a,v)` 与 $`F(-a,v)` 分别乘以 $`e^{-\pi iv/2}` 和 $`e^{\pi iv/2}`，再乘以 $`(2\pi)^{-v}`。对于非整数平移，这个组合处处全纯。整数平移时，下面的引理给出 $`v\ne1` 处的全纯性。
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiableAt_hurwitzFourierFactor}
+
+# 正负频率的 Gamma 因子与相位
+%%%
+tag := "opposite-gamma-phases-in-the-hurwitz-fourier-series"
+file := "opposite-gamma-phases-in-the-hurwitz-fourier-series"
+%%%
+
+对于 $`\omega>0`，主对数在 $`-i\omega` 和 $`i\omega` 处的辐角分别为 $`-\pi/2`、$`\pi/2`。于是两个复幂各自产生一个相位，把它们和格点平移的相位一并整理，便逐项得到两个周期 Dirichlet 级数。对 $`\Re v>1`，其和正是 $`\Gamma(v)` 乘以上述 Fourier 因子。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzDualMode_opposite_phases}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzPair_dualMode_one_sub}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_hurwitzPair_dualMode}
+
+# 由 Euler–Maclaurin 公式推出 Hurwitz 函数方程
+%%%
+tag := "hurwitz-functional-equation-by-euler-maclaurin"
+file := "hurwitz-functional-equation-by-euler-maclaurin"
+%%%
+
+取 $`v=1-s`。二阶 Bernoulli 积分首先给出 $`2<\Re v<3` 上的等式。两次 Gamma 递推恰好抵消 $`-s(s+1)` 及 Fourier 系数中的平方分母。除去 Gamma 因子后，恒等定理把等式延伸到整个共同的全纯区域，包含负整数。恢复 Gamma 因子即得 Hurwitz 函数方程。取 $`a=1` 时，两个相位合成 $`2\cos(\pi v/2)`，给出黎曼 ζ 的非对称函数方程。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_one_sub_fourier_on_strip}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_div_gamma_of_bernoulli}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_one_sub_of_bernoulli}
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_one_sub_of_bernoulli}
 
 # 平移 Hurwitz ζ 函数的 Mellin 核
 %%%

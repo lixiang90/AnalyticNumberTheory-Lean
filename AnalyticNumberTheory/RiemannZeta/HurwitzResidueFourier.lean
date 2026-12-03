@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.RiemannZeta.HurwitzHankelResidueSum
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaFourier
 
 /-! # Summing the two rows of Hurwitz residues by periodic Dirichlet series -/
 
@@ -6,21 +7,6 @@ noncomputable section
 open Set Real Complex Finset Filter HurwitzZeta
 open scoped Topology
 namespace AnalyticNumberTheory.RiemannZeta
-
-/-- The positive-frequency Fourier coefficient, indexed from the first integer n+1. -/
-def hurwitzTwistedTerm (a : ℝ) (s : ℂ) (n : ℕ) : ℂ :=
-  Complex.exp (2*π*I*(a:ℂ)*((n:ℂ)+1))/((n:ℂ)+1)^s
-
-/-- The positive-index exponential Dirichlet series converges absolutely in Re s > 1
-and sums to the periodic zeta function. -/
-theorem hasSum_hurwitzTwistedTerm (a : ℝ) {s : ℂ} (hs : 1<s.re) :
-    HasSum (hurwitzTwistedTerm a s) (expZeta a s) := by
-  have H := hasSum_expZeta_of_one_lt_re a hs
-  rw [←hasSum_nat_add_iff' 1] at H
-  have hs₀ : s≠0 := by intro he;subst s;norm_num at hs
-  unfold hurwitzTwistedTerm
-  simpa only [sum_range_one,Nat.cast_zero,Complex.zero_cpow hs₀,div_zero,
-    sub_zero,Nat.cast_add,Nat.cast_one] using H
 
 /-- The common radial power and the phase of a row of poles. -/
 def hurwitzRowFactor (s : ℂ) (φ : ℝ) : ℂ :=

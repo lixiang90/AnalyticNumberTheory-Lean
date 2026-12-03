@@ -8,11 +8,6 @@ open Set Real Complex Filter HurwitzZeta
 open scoped Topology
 namespace AnalyticNumberTheory.RiemannZeta
 
-/-- The Fourier side of the Hurwitz functional equation with its Gamma factor removed. -/
-def hurwitzFourierFactor (a : UnitAddCircle) (s : ℂ) : ℂ :=
-  (2*(π:ℂ))^(-s)*(Complex.exp (-(π:ℂ)*I*s/2)*expZeta a s+
-    Complex.exp ((π:ℂ)*I*s/2)*expZeta (-a) s)
-
 /-- Summing the residues and rotating back by the continuous half-turn gives the
 normalized Hurwitz contour as two absolutely convergent Fourier series. -/
 theorem normalizedHurwitzHankel_fourier_of_one_lt_re {a X : ℝ} (ha : a∈Ioc (0:ℝ) 1)
@@ -32,17 +27,6 @@ theorem normalizedHurwitzHankel_fourier_of_one_lt_re {a X : ℝ} (ha : a∈Ioc (
   rw [hurwitzRowFactor,hurwitzRowFactor,phase (π/2) ((π:ℂ)*I*s/2) (by push_cast;ring),
     phase (3*π/2) (-(π:ℂ)*I*s/2) (by push_cast;ring),hurwitzFourierFactor,hshift]
   ring
-
-private theorem differentiableAt_hurwitzFourierFactor (a : UnitAddCircle) {s : ℂ}
-    (hs : s≠1 ∨ a≠0) : DifferentiableAt ℂ (hurwitzFourierFactor a) s := by
-  have h₁ := differentiableAt_expZeta a s hs
-  have h₂ := differentiableAt_expZeta (-a) s (hs.imp_right neg_ne_zero.mpr)
-  have hb : (2*(π:ℂ))≠0 := mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
-  have hpow : DifferentiableAt ℂ (fun z : ℂ => (2*(π:ℂ))^(-z)) s :=
-    differentiableAt_id.neg.const_cpow (Or.inl hb)
-  have hneg : DifferentiableAt ℂ (fun z : ℂ => Complex.exp (-(π:ℂ)*I*z/2)) s := by fun_prop
-  have hpos : DifferentiableAt ℂ (fun z : ℂ => Complex.exp ((π:ℂ)*I*z/2)) s := by fun_prop
-  exact hpow.mul ((hneg.mul h₁).add (hpos.mul h₂))
 
 /-- Continuing the two residue series gives their exact normalized contour formula.
 If the shift is nonzero modulo one, the identity also holds at s=1. -/

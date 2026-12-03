@@ -8,8 +8,8 @@ namespace AnalyticNumberTheory.PrimeDistribution
 
 /-- A pointwise comparison with the maximal Chebyshev discrepancy and a
 square-root error preserves both the saving k and the explicit cutoff
-exponent b whenever k ≤ b. -/
-theorem maximal_mean_transfer_at_level {k b : ℕ} (hkb : k≤b) {F : ℝ→ℕ→ℝ}
+real exponent b whenever k ≤ b. -/
+theorem maximal_mean_transfer_at_real_level {k b : ℝ} (hkb : k≤b) {F : ℝ→ℕ→ℝ}
     {D : ℝ} (hD : 0<D) (hcomp : ∀{x : ℝ},2≤x → ∀ {q : ℕ},1≤q →
       F x q≤D*(maximalPsiAPError x q+Real.sqrt x))
     (H : ∃ C : ℝ,0<C ∧ ∀{x Q : ℝ},4≤x → 1≤Q → Q≤Real.sqrt x/(Real.log x)^b →
@@ -25,14 +25,30 @@ theorem maximal_mean_transfer_at_level {k b : ℕ} (hkb : k≤b) {F : ℝ→ℕ�
   have hx₀ : 0≤x := by linarith
   have hN : (⌊Q⌋₊:ℝ)≤Q := Nat.floor_le (by linarith)
   have hcard : ((Icc 1 ⌊Q⌋₊).card:ℝ)=(⌊Q⌋₊:ℝ) := by simp [Nat.card_Icc]
-  have hlevel := pow_le_pow_right₀ hL hkb
+  have hlevel := Real.rpow_le_rpow_of_exponent_le hL hkb
   have htr : (⌊Q⌋₊:ℝ)*Real.sqrt x≤x/L^k := by
-    apply (mul_le_mul_of_nonneg_right (hN.trans (hcut.trans (div_le_div_of_nonneg_left (Real.sqrt_nonneg _) (pow_pos hL₀ _) hlevel))) (Real.sqrt_nonneg _)).trans_eq
+    apply (mul_le_mul_of_nonneg_right (hN.trans (hcut.trans (div_le_div_of_nonneg_left (Real.sqrt_nonneg _) (Real.rpow_pos_of_pos hL₀ _) hlevel))) (Real.sqrt_nonneg _)).trans_eq
     rw [div_mul_eq_mul_div,Real.mul_self_sqrt hx₀]
   have hh := sum_le_sum (s:=Icc 1 ⌊Q⌋₊) (fun q hq=>hcomp (by linarith : 2≤x) (mem_Icc.mp hq).1)
   rw [←mul_sum,sum_add_distrib,sum_const,nsmul_eq_mul,hcard] at hh
   apply hh.trans ((mul_le_mul_of_nonneg_left (add_le_add (HM hx hQ hcut) htr) hD.le).trans_eq ?_)
   change D*(C*x/L^k+x/L^k)=D*(C+1)*x/L^k
   ring
+
+/-- A pointwise comparison with the maximal Chebyshev discrepancy and a
+square-root error preserves both the saving k and the explicit cutoff
+exponent b whenever k ≤ b. -/
+theorem maximal_mean_transfer_at_level {k b : ℕ} (hkb : k≤b) {F : ℝ→ℕ→ℝ}
+    {D : ℝ} (hD : 0<D) (hcomp : ∀{x : ℝ},2≤x → ∀ {q : ℕ},1≤q →
+      F x q≤D*(maximalPsiAPError x q+Real.sqrt x))
+    (H : ∃ C : ℝ,0<C ∧ ∀{x Q : ℝ},4≤x → 1≤Q → Q≤Real.sqrt x/(Real.log x)^b →
+       (∑q∈Icc 1 ⌊Q⌋₊,maximalPsiAPError x q)≤C*x/(Real.log x)^k) :
+    ∃ C : ℝ,0<C ∧ ∀{x Q : ℝ},4≤x → 1≤Q → Q≤Real.sqrt x/(Real.log x)^b →
+      (∑q∈Icc 1 ⌊Q⌋₊,F x q)≤C*x/(Real.log x)^k := by
+  have H' : ∃ C : ℝ, 0<C ∧ ∀ {x Q : ℝ}, 4≤x → 1≤Q → Q≤Real.sqrt x/(Real.log x)^(b : ℝ) →
+      (∑ q∈Icc 1 ⌊Q⌋₊,maximalPsiAPError x q)≤C*x/(Real.log x)^(k : ℝ) := by
+    simpa only [Real.rpow_natCast] using H
+  simpa only [Real.rpow_natCast] using maximal_mean_transfer_at_real_level
+    (Nat.cast_le.mpr hkb : (k : ℝ)≤b) hD hcomp H'
 
 end AnalyticNumberTheory.PrimeDistribution

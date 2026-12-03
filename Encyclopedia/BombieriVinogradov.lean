@@ -28,6 +28,10 @@ import AnalyticNumberTheory.ExponentialSums.FactoredPrimeContour
 import AnalyticNumberTheory.PrimeDistribution.ConductorShortPrimeMoments
 import AnalyticNumberTheory.PrimeDistribution.ConductorCriticalNumerator
 import AnalyticNumberTheory.PrimeDistribution.ConductorRegularContourMean
+import AnalyticNumberTheory.PrimeDistribution.ConductorTwoContourBound
+import AnalyticNumberTheory.PrimeDistribution.LargeConductorContourMean
+import AnalyticNumberTheory.PrimeDistribution.ContourConductorLogSaving
+import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovByContours
 import VersoManual
 
 open Verso.Genre Manual
@@ -262,6 +266,66 @@ file := "integrated-critical-prime-conductor-mean"
 {docstring AnalyticNumberTheory.PrimeDistribution.continuous_familyPrimeRegular_critical}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.conductor_regular_integral_mean}
+
+# 两条轮廓给出的逐段导子均值
+%%%
+tag := "dyadic-two-contour-prime-mean"
+file := "dyadic-two-contour-prime-mean"
+%%%
+
+设 $`Q<q\le R\le2Q`，以 $`1/\varphi(q)` 为权对原始特征求和。所有截点共用同一个可积权，因此可先在每个特征上取最大值，再交换有限和与竖线积分。令 $`L=1+\log X`。取平衡的短截点后，两条竖线分别贡献 $`O(\sqrt X\,Q\sqrt D\,L^4)` 和 $`O(XL^5/D)`。这里 $`1\le D\le Q\le X`，而每个特征的截点可以独立选取。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductorBlockMean_weighted_integral}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_maximal_prime_le_integrals}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primitive_dyadic_mean_by_contours}
+
+# 大导子上的最大特征和
+%%%
+tag := "large-conductor-maximal-prime-mean"
+file := "large-conductor-maximal-prime-mean"
+%%%
+
+固定 $`1\le d`，在从 $`d` 到 $`N` 的每个二倍区间上使用同一个分割参数 $`D=d`。若 $`x\ge4,\ N\le x`，总和由 $`O(\sqrt x\,N\sqrt d\,(\log x)^5+x(\log x)^6/d)` 控制。两个指数中的最后一个对数来自区间数。当 $`N\le d` 时，大导子部分是空和。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primitive_large_conductor_mean_by_contours}
+
+# 小导子与大导子的对数节省
+%%%
+tag := "log-saving-from-the-two-contours"
+file := "log-saving-from-the-two-contours"
+%%%
+
+记 $`L=\log x`。对任意实数 $`A\ge0`，取 $`d=\lfloor L^{A+6}\rfloor`。小导子部分由允许截点变化的 Siegel–Walfisz 估计控制。大导子估计中的第二项由 $`d\ge L^{A+6}/2` 控制。第一项中 $`\sqrt d\le L^{A/2+3}`。于是在 $`Q\le\sqrt{x}/L^{3A/2+8}` 时，所有非平凡原始特征的加权最大和至多为 $`O_A(x/L^A)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primitive_contour_maximal_log_saving}
+
+# 实对数指数下的最大误差转移
+%%%
+tag := "real-exponents-for-maximal-progression-means"
+file := "real-exponents-for-maximal-progression-means"
+%%%
+
+设每个模数上待估计的量至多为 $`D(E_\psi(x,q)+\sqrt x)`，其中 $`E_\psi` 是对截点与既约类取最大值所得的误差。当模数上界为 $`\sqrt{x}/(\log x)^b` 且 $`k\le b` 时，所有平方根误差之和至多为 $`x/(\log x)^k`。这个转移允许 $`k,b` 取实数，因此保留了轮廓法给出的半整数常数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.maximal_mean_transfer_at_real_level}
+
+# 复积分法证明最大形式的 Bombieri–Vinogradov 定理
+%%%
+tag := "bombieri-vinogradov-by-complex-integration"
+file := "bombieri-vinogradov-by-complex-integration"
+%%%
+
+令 $`E_\psi(x,q)=\sup_{0\le y\le x}\max_{(a,q)=1}|\psi(y;q,a)-y/\varphi(q)|`。对每个实数 $`A\ge0`，双轮廓法给出 $`\sum_{q\le Q}E_\psi(x,q)\ll_A x/(\log x)^A`，其中 $`x\ge4` 且 $`1\le Q\le\sqrt x/(\log x)^{3A/2+19/2}`。由原始特征返回剩余类时，对导子的倍数求和花费一个对数，所以先在原始特征估计中使用 $`A+1`。对 $`\theta` 以及以 $`\operatorname{li}(y)/\varphi(q)` 为主项的 $`\pi`，相同的模数范围与误差阶仍然成立。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_by_contours}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_by_contours}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_theta_by_contours}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_pi_by_contours}
 
 # 既约剩余类上的一次矩
 %%%

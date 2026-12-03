@@ -32,7 +32,7 @@ Bombieri–Vinogradov mean estimate by Vaughan's identity and the large sieve. C
 is still in progress. The fixed-modulus and primitive-family zero counts satisfy both Ingham’s and Montgomery’s density exponents, with analytic multiplicity and both signs of the ordinate.
 The library also proves the exact Rademacher series and an unconditional
 zeta zero-density bound. It proves Linnik's polynomial bound for the least prime in each reduced residue class.
-The encyclopedia gives the rational Huxley exponent on the strip from three quarters to one. A separate zero-density argument estimates linear exponential sums over primes at rational and nearby real frequencies, including the four denominator terms and the saving of one logarithm in the unweighted sum. Its zero-density proof of Bombieri–Vinogradov uses a signed explicit formula for every nonprincipal Dirichlet character and weighted sums over primitive zeros.
+The encyclopedia gives the rational Huxley exponent on the strip from three quarters to one. A separate zero-density argument estimates linear exponential sums over primes at rational and nearby real frequencies, including the four denominator terms and the saving of one logarithm in the unweighted sum. Its zero-density proof of Bombieri–Vinogradov uses a signed explicit formula for every nonprincipal Dirichlet character and weighted sums over primitive zeros. A proof by complex integration uses two fixed Perron contours and fourth moments of primitive Dirichlet L-functions. For each real $A\ge 0$, it bounds the mean maximal errors for $\psi$, $\theta$, and $\pi$ by $O_A(x/(\log x)^A)$ for moduli up to $\sqrt{x}/(\log x)^{3A/2+19/2}$.
 
 ## Building
 

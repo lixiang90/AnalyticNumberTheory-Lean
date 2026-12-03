@@ -29,6 +29,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileFactorial
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileLogMoment
 import AnalyticNumberTheory.AnalyticTools.Summation.DyadicTails
 import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicWindowTails
+import AnalyticNumberTheory.AnalyticTools.Summation.DyadicUniformBounds
 import VersoManual
 
 open Verso.Genre Manual
@@ -306,6 +307,16 @@ file := "whole-line-integrals-from-logarithmic-window-means"
 设 $`f,g\ge0` 连续，且 $`g\le f`。若 $`f` 在 $`[-2^jH,2^jH]` 上的积分至多为 $`B(j+1)^k`，而在 $`|t|\ge2^jH` 时有 $`g(t)\le2^{-j} f(t)`，则 $`\int_{\mathbb R}g(t)\,dt\le C_kB`，并且绝对收敛。常数与起始高度 $`H>0` 无关。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_of_logarithmic_window_mean}
+
+# 从逐段上界到任意模数区间
+%%%
+tag := "summing-uniform-dyadic-bounds"
+file := "summing-uniform-dyadic-bounds"
+%%%
+
+设 $`1\le d\le N`。如果从 $`d` 起每一段 $`(Q,R]`（其中 $`Q\le N,\ R\le2Q`）的和都至多为 $`Z\ge0`，则 $`(d,N]` 上的总和至多为 $`2(1+\log N)Z`。将区间在二的各次幂处截开，首尾两段可以不完整。被求和的函数可以取负值。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Ioc_le_of_uniform_dyadic}
 
 # 周期阶梯函数的积分平均
 %%%

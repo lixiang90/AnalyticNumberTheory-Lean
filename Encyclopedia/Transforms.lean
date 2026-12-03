@@ -11,6 +11,8 @@ import AnalyticNumberTheory.AnalyticTools.OscillatoryGamma
 import AnalyticNumberTheory.AnalyticTools.LipschitzRegularPart
 import AnalyticNumberTheory.AnalyticTools.LipschitzWeightContinuation
 import AnalyticNumberTheory.AnalyticTools.LipschitzTaylor
+import AnalyticNumberTheory.AnalyticTools.MellinHankelIntegral
+import AnalyticNumberTheory.AnalyticTools.GeometricKernelIntegral
 import VersoManual
 
 open Verso.Genre Manual
@@ -72,6 +74,36 @@ file := "mellin-tail-with-a-bounded-translated-coefficient"
 {docstring AnalyticNumberTheory.AnalyticTools.shiftedMellinTail}
 
 {docstring AnalyticNumberTheory.AnalyticTools.shiftedMellinTail_of_bounded}
+
+# 正则核的归一化 Hankel 积分
+%%%
+tag := "normalized-mellin-hankel"
+file := "normalized-mellin-hankel"
+%%%
+
+设 $`K` 在正实轴尾部按指数衰减。将绕原点的圆弧与割线两岸的积分合并，固定半径所得的归一化积分是权 $`s` 的整函数。若 $`K` 在穿孔圆盘上全纯有界，且 Mellin 积分收敛，则在 $`\Re s>0` 内可将圆弧收缩到零。两岸幂函数的相位差给出归一化因子 $`\sin(\pi s)/\pi`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellinHankelIntegral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelMonodromy_eq_sine}
+
+{docstring AnalyticNumberTheory.AnalyticTools.differentiable_mellinHankelIntegral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellinHankelIntegral_eq_sine_mul_mellin}
+
+# 含几何级数核的积分求导
+%%%
+tag := "differentiating-geometric-kernels"
+file := "differentiating-geometric-kernels"
+%%%
+
+设 $`U` 一致有界，且 $`|1-zU(t)|` 在积分域上有正下界。这个下界在 $`z` 的一个邻域中仍可取为原来的一半。若 $`W(t)U(t)` 绝对可积，就可在积分号下对 $`W(t)zU(t)/(1-zU(t))` 求导，导数的核为 $`W(t)U(t)/(1-zU(t))^2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.geometric_denominator_nearby}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_geometricQuotient}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_integral_geometricQuotient}
 
 # Hankel 圆弧收缩与核的奇性阶数
 %%%

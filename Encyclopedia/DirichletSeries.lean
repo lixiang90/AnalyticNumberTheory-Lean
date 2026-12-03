@@ -29,6 +29,11 @@ import AnalyticNumberTheory.DirichletSeries.UnitCircleTwists
 import AnalyticNumberTheory.DirichletSeries.Polylogarithm
 import AnalyticNumberTheory.DirichletSeries.PolylogKernel
 import AnalyticNumberTheory.DirichletSeries.PolylogMellin
+import AnalyticNumberTheory.DirichletSeries.PolylogHankel
+import AnalyticNumberTheory.DirichletSeries.PolylogContinuation
+import AnalyticNumberTheory.DirichletSeries.PolylogMellinParameter
+import AnalyticNumberTheory.DirichletSeries.PolylogHankelParameter
+import AnalyticNumberTheory.DirichletSeries.PolylogSlitPlane
 import VersoManual
 
 open Verso.Genre Manual
@@ -118,6 +123,94 @@ file := "mellin-integral-of-the-polylogarithm"
 {docstring AnalyticNumberTheory.DirichletSeries.hasSum_polylogMellinKernel}
 
 {docstring AnalyticNumberTheory.DirichletSeries.polylogarithm_mellin}
+
+# 多重对数的 Hankel 积分与半径无关性
+%%%
+tag := "polylogarithm-hankel-contour"
+file := "polylogarithm-hankel-contour"
+%%%
+
+对 $`z\in\mathbb C\setminus[1,\infty)`，在原点附近选一个闭圆盘，使 $`1-z e^{-w}` 在其上处处非零。正半平面上的 Mellin 公式表明，两种合适半径给出相同的归一化 Hankel 积分。因为两个积分都是 $`s` 的整函数，等式延伸到所有权。
+
+{docstring AnalyticNumberTheory.DirichletSeries.PolylogHankelRadius}
+
+{docstring AnalyticNumberTheory.DirichletSeries.exists_polylogHankelRadius}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiable_polylogHankel_fixed}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel_fixed_eq_mellin}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel_radius_independent}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel_eq_of_radius}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiable_polylogHankel_weight}
+
+# 割平面上多重对数的整权延拓
+%%%
+tag := "entire-weight-polylogarithm"
+file := "entire-weight-polylogarithm"
+%%%
+
+固定 $`z\in\mathbb C\setminus[1,\infty)`。在 $`\Re s>0` 上将 Mellin 积分除以 $`\Gamma(s)`，在 $`\Re s<1` 上将归一化 Hankel 积分乘以 $`\Gamma(1-s)`。反射公式使这两种表示在 $`0<\Re s<1` 上相合，得到整函数 $`s\mapsto\operatorname{Li}_s(z)`。它在单位圆盘内恢复定义级数。归一化围道积分等于 $`\operatorname{Li}_s(z)/\Gamma(1-s)`，因而在每个正整数权处为零。
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation_eq_mellin}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation_eq_hankel}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiable_polylogContinuation_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation_eq_series}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel_eq_div_gamma}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel_positive_integer}
+
+# 多重对数的 Mellin 积分对变量求导
+%%%
+tag := "polylogarithm-mellin-argument"
+file := "polylogarithm-mellin-argument"
+%%%
+
+在 $`\Re s>0` 上，多重对数的整条正轴 Mellin 积分关于 $`z` 全纯。若积分从正数 $`r` 开始，原点附近的可积性限制随之消失，尾积分在任意复权下都关于 $`z` 全纯。
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiableAt_polylogMellin_argument}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiableAt_polylogMellinTail_argument}
+
+# 围道半径的局部稳定性与参数求导
+%%%
+tag := "polylogarithm-hankel-argument"
+file := "polylogarithm-hankel-argument"
+%%%
+
+当 $`z` 在割平面内变动时，可在它的一个邻域里固定同一个积分圆。紧圆盘上 $`|1-z e^{-w}|` 的正下界保证圆弧积分可逐参数求导。合并圆弧与正实轴尾积分得到 $`z\mapsto I(s,z)` 在割平面上的全纯性。
+
+{docstring AnalyticNumberTheory.DirichletSeries.eventually_polylogHankelRadius}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiableAt_polylogHankel_argument}
+
+# 割平面上的 Euler 微分关系与零权、一权
+%%%
+tag := "polylogarithm-euler-derivative"
+file := "polylogarithm-euler-derivative"
+%%%
+
+对任意复权 $`s`，函数 $`z\mapsto\operatorname{Li}_s(z)` 在割平面上全纯。单位圆盘上的逐项求导公式因此延拓为 $`z\,\frac{d}{dz}\operatorname{Li}_s(z)=\operatorname{Li}_{s-1}(z)`。特别地，$`\operatorname{Li}_0(z)=z/(1-z)`，而 $`\operatorname{Li}_1(z)=-\log(1-z)` 取主值分支。
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiableOn_polylogContinuation_argument}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation_weight_sub_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation_zero_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogContinuation_one_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogHankel_zero_weight}
 
 # 单位圆扭曲级数的两个收敛横标
 %%%

@@ -64,6 +64,7 @@ import AnalyticNumberTheory.RiemannZeta.RationalZetaFourier
 import AnalyticNumberTheory.RiemannZeta.RationalZetaCosineReflection
 import AnalyticNumberTheory.RiemannZeta.HalfShiftZeta
 import AnalyticNumberTheory.RiemannZeta.DyadicZetaZeros
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaPolylog
 import VersoManual
 
 open Verso.Genre Manual
@@ -394,6 +395,24 @@ file := "lerch-formula-for-the-hurwitz-derivative-at-zero"
 {docstring AnalyticNumberTheory.RiemannZeta.hasDerivAt_hurwitzZeta_zero_lerch}
 
 {docstring AnalyticNumberTheory.RiemannZeta.deriv_riemannZeta_zero_of_lerch}
+
+# 周期 ζ 是单位圆上的多重对数
+%%%
+tag := "periodic-zeta-as-polylogarithm"
+file := "periodic-zeta-as-polylogarithm"
+%%%
+
+对每个非整数实频率 $`a`，点 $`e(a)=e^{2\pi i a}` 位于多重对数的割平面中。绝对收敛半平面上的 Mellin 公式与权变量的解析延拓合起来给出 $`F(s,a)=\operatorname{Li}_s(e(a))`。由此得到 $`F(1,a)=-\log(1-e(a))`、$`F(0,a)=e(a)/(1-e(a))`，以及实频率导数 $`\partial_a F(s,a)=2\pi i F(s-1,a)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.additivePhase_mem_polylogSlitPlane}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_eq_polylogContinuation}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_one_eq_neg_log}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_zero_eq_geometric}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasDerivAt_expZeta_frequency}
 
 # 周期 ζ 在零处的余切公式
 %%%

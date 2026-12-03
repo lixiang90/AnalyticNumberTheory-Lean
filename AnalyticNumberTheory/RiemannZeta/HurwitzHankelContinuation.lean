@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.RiemannZeta.HurwitzHankel
 import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalSpecialDerivatives
+import AnalyticNumberTheory.AnalyticTools.MellinHankelIntegral
 import Mathlib.Analysis.Normed.Module.Connected
 
 /-! # Hankel continuation for Hurwitz zeta and the contour value at its pole -/
@@ -8,17 +9,6 @@ noncomputable section
 open Complex Real Filter Set HurwitzZeta
 open scoped Topology
 namespace AnalyticNumberTheory.RiemannZeta
-
-private theorem hankel_jump (s : ℂ) :
-    Complex.exp (s*(2*π*I))-1 = 2*I*Complex.exp ((π:ℂ)*s*I)*Complex.sin ((π:ℂ)*s) := by
-  let z := (π:ℂ)*s*I
-  have he := Complex.exp_ne_zero z
-  rw [show s*(2*π*I)=z+z by dsimp only [z];ring,Complex.exp_add,Complex.sin,
-    show -((π:ℂ)*s)*I = -z by dsimp only [z];ring,Complex.exp_neg]
-  change Complex.exp z*Complex.exp z-1 = 2*I*Complex.exp z*((((Complex.exp z)⁻¹-Complex.exp z)*I)/2)
-  calc
-    _ = -I^2*(Complex.exp z*Complex.exp z-1) := by rw [I_sq];ring
-    _ = _ := by field_simp [he];ring
 
 private theorem hankel_on_open {a X : ℝ} (ha : a ∈ Ioc (0:ℝ) 1) (hX : HurwitzHankelRadius a X)
     {s : ℂ} (hs : 1<s.re) (ht : 0<s.im) :
@@ -33,7 +23,7 @@ private theorem hankel_on_open {a X : ℝ} (ha : a ∈ Ioc (0:ℝ) 1) (hX : Hurw
   have hprod := (eq_div_iff hsin).mp (Complex.Gamma_mul_Gamma_one_sub s)
   have hg : Complex.Gamma (1-s)≠0 := by intro h;rw [h,mul_zero,zero_mul] at hprod;exact hπ hprod.symm
   apply (eq_div_iff hg).mpr
-  rw [hurwitzHankel_eq_on_right ha hX hs,hankel_jump]
+  rw [hurwitzHankel_eq_on_right ha hX hs,AnalyticNumberTheory.AnalyticTools.hankelMonodromy_eq_sine]
   calc
     _ = (2*I*Complex.exp ((π:ℂ)*s*I)*hurwitzZeta a s)*
         (Complex.Gamma s*Complex.Gamma (1-s)*Complex.sin ((π:ℂ)*s)) := by ring

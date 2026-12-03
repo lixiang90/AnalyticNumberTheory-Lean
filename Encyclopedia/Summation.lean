@@ -16,6 +16,10 @@ import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicAbelTransform
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicMeans
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicDerivative
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicRemainder
+import AnalyticNumberTheory.AnalyticTools.Summation.IntegratedDilates
+import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicDilates
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicProfile
+import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileIntegrals
 import VersoManual
 
 open Verso.Genre Manual
@@ -95,6 +99,64 @@ file := "secondary-term-of-the-quadratic-harmonic-sum"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_quadraticHarmonicRemainder}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_quadraticHarmonicRemainder_le}
+
+# 积分与乘法尺度上的求和
+%%%
+tag := "integrating-multiplicative-dilates"
+file := "integrating-multiplicative-dilates"
+%%%
+
+设 $`W(v)=\sum_{n\le v}w(n)`。把各项的积分上限取作 $`x/n`，换序后得到积分 $`\int_0^\infty W(x/t)D(t)\,dt`。先给出有限和恒等式，再在绝对可积条件下推广到无穷和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_integrated_dilates}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tsum_integrated_dilates}
+
+# 对数主项在平滑求和下的变化
+%%%
+tag := "logarithmic-means-under-smoothing"
+file := "logarithmic-means-under-smoothing"
+%%%
+
+若 $`W(v)=\log v+C+O(v^{-\delta})`，且积分核 $`D` 的总质量为一，则平滑后的常数项为 $`C-\int_0^\infty\log t\,D(t)\,dt`。核的绝对 $`\delta` 阶矩给出余项的显式界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_smoothed_logarithmic_mean}
+
+# 二次调和和的归一化余项
+%%%
+tag := "secondary-term-of-the-quadratic-harmonic-mean"
+file := "secondary-term-of-the-quadratic-harmonic-mean"
+%%%
+
+记 $`F(y)=\sum_{n\le y}(1-n/y)^2/n`。函数 $`k(y)=y(F(y)-\log y-\gamma+3/2)` 在零点的极限为零，在无穷远处的极限为一。其导数在正半轴上满足 $`|k'(y)|\le 2/y^2`，零点附近还可用显式对数表达式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.quadraticHarmonicProfile}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_quadraticHarmonicProfile}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.quadraticHarmonicProfile_of_lt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_quadraticHarmonicProfile_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_quadraticHarmonicProfile_atTop}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_deriv_quadraticHarmonicProfile_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.deriv_quadraticHarmonicProfile_of_lt_one}
+
+# 二次调和平滑核的质量与矩
+%%%
+tag := "moments-of-the-quadratic-harmonic-kernel"
+file := "moments-of-the-quadratic-harmonic-kernel"
+%%%
+
+在 $`(0,\infty)` 上，$`k'`、$`|\log t|\,|k'(t)|` 和 $`t^{1/4}|k'(t)|` 都可积。对导数积分可恢复 $`k(y)`，令上限趋于无穷便得到归一化条件 $`\int_0^\infty k'(t)\,dt=1`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.quadraticHarmonicProfile_integrable_moments}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_deriv_quadraticHarmonicProfile}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_quadraticHarmonicProfile_mass}
 
 # 周期阶梯函数的积分平均
 %%%

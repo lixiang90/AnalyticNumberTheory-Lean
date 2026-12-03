@@ -16,6 +16,8 @@ import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientAsymptotic
 import AnalyticNumberTheory.DivisorProblems.WeightedDivisorHyperbola
 import AnalyticNumberTheory.DivisorProblems.LinearReciprocalTotients
 import AnalyticNumberTheory.DivisorProblems.QuadraticReciprocalTotients
+import AnalyticNumberTheory.DivisorProblems.QuadraticTotientProfile
+import AnalyticNumberTheory.DivisorProblems.QuadraticTotientAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -219,6 +221,30 @@ Hooley 素数对公式中出现 $`(1-n/x)^2/\varphi(n)`。因子换序将其和�
 {docstring AnalyticNumberTheory.DivisorProblems.tendsto_quadraticReciprocalTotientSum_centered}
 
 {docstring AnalyticNumberTheory.DivisorProblems.quadraticReciprocalTotient_constant_neg}
+
+# 欧拉函数倒数次项中的无平方因子权
+%%%
+tag := "squarefree-weights-in-the-secondary-totient-term"
+file := "squarefree-weights-in-the-secondary-totient-term"
+%%%
+
+设 $`w(d)=\mu^2(d)/\varphi(d)`。它的部分和是未剔除任何素数的 Selberg 筛分母。二次加权和 $`S_2(x)` 扣除 $`A\log x+B-3A/2` 再乘以 $`x`，恰为收敛级数 $`\sum_d w(d)k(x/d)`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_reciprocalTotientWeight_eq_selbergDenominator}
+
+{docstring AnalyticNumberTheory.DivisorProblems.hasSum_dilated_quadraticTotientProfile}
+
+# 欧拉函数倒数二次加权和的次项
+%%%
+tag := "secondary-expansion-of-the-quadratic-inverse-totient-sum"
+file := "secondary-expansion-of-the-quadratic-inverse-totient-sum"
+%%%
+
+对每个实数 $`x>0`，有 $`S_2(x)=A\log x+B-3A/2+(\log x+C_2)/x+O(x^{-5/4})`，其中 $`S_2(x)=\sum_{n\le x}(1-n/x)^2/\varphi(n)`。次项中 $`(\log x)/x` 的系数恰为一。常数 $`C_2` 由 Selberg 筛分母的常数项和二次调和核的对数矩确定。
+
+{docstring AnalyticNumberTheory.DivisorProblems.quadraticTotientSecondaryConstant}
+
+{docstring AnalyticNumberTheory.DivisorProblems.abs_quadraticReciprocalTotientSum_expansion}
 
 # 与给定整数互素的最大因子
 %%%

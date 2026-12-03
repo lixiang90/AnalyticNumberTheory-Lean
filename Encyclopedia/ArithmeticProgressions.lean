@@ -9,6 +9,14 @@ import AnalyticNumberTheory.PrimeDistribution.PrimeCharacterSeries
 import AnalyticNumberTheory.PrimeDistribution.TwistedMidpointPerron
 import AnalyticNumberTheory.PrimeDistribution.CharacterTrivialZeroSeries
 import AnalyticNumberTheory.PrimeDistribution.CharacterPerronResidues
+import AnalyticNumberTheory.PrimeDistribution.CharacterRectangleZeros
+import AnalyticNumberTheory.PrimeDistribution.CharacterPerronRectangle
+import AnalyticNumberTheory.PrimeDistribution.SharpCharacterHeight
+import AnalyticNumberTheory.PrimeDistribution.SharpCharacterContour
+import AnalyticNumberTheory.PrimeDistribution.CharacterPerronEdgeBounds
+import AnalyticNumberTheory.PrimeDistribution.CharacterPerronHeights
+import AnalyticNumberTheory.PrimeDistribution.CharacterPerronEdgeLimits
+import AnalyticNumberTheory.PrimeDistribution.SharpCharacterExplicitFormula
 import VersoManual
 
 open Verso.Genre Manual
@@ -214,6 +222,114 @@ file := "character-perron-residue-at-the-origin"
 {docstring AnalyticNumberTheory.PrimeDistribution.characterPerron_principalPart_origin}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.characterPerron_principalPart_nonzero}
+
+# 特征 Perron 矩形里的全部非零零点
+%%%
+tag := "nonzero-character-zeros-in-a-perron-rectangle"
+file := "nonzero-character-zeros-in-a-perron-rectangle"
+%%%
+
+把左边取在 $`-2N-\tfrac12`，右边取在 $`2`。对两种奇偶性的原特征，左边都避开了平凡零点，而矩形恰好包含前 $`N` 个严格为负的平凡零点。若 $`\pm T` 避开非平凡零点的纵坐标，其余非零零点就是临界带内满足 $`|\Im\rho|\le T` 的零点，加权求和时保留解析重数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerronLeftEdge}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterRectangleZeros}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.mem_characterRectangleZeros_iff}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterRectangleZeros_mem_interior}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_characterRectangleZeros}
+
+# 原特征的有限矩形留数恒等式
+%%%
+tag := "finite-character-perron-residue-identity"
+file := "finite-character-perron-residue-identity"
+%%%
+
+定义 $`Z_\chi(x,T)=\sum_{|\Im\rho|\le T}m_\rho x^\rho/\rho`，其中只取临界带内的零点。从 Perron 被积函数扣除原点的二阶项后，完整矩形积分除以 $`2\pi i` 就等于原点留数减去 $`Z_\chi(x,T)`，再加上矩形内各负整数零点的留数。这里的深度 $`N`、高度 $`T` 与算术端点 $`x` 可以独立选取。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sharpCharacterZeroSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.rectangleBoundary_characterPerron}
+
+# 对称零点和随截断高度的变化
+%%%
+tag := "unit-variation-in-sharp-character-zero-sums"
+file := "unit-variation-in-sharp-character-zero-sums"
+%%%
+
+若 $`x\ge1` 且 $`0<T\le U\le T+1`，则非主特征满足
+$$`|Z_\chi(x,U)-Z_\chi(x,T)|\ll \frac{x\log(q(T+2))}{T}.`
+新加入的零点满足 $`|\rho|\ge T`，其总重数由单位高度带的零点计数控制。因此每个 $`[n,n+1]` 中选一个高度所得到的极限，可以延伸到全部实高度。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_sharpCharacterZeroSum_sub_height}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_sharpCharacterZeroSum_of_unit_heights}
+
+# 普通对数导数的完整 Perron 围道
+%%%
+tag := "ordinary-logarithmic-character-perron-contour"
+file := "ordinary-logarithmic-character-perron-contour"
+%%%
+
+函数 $`(1-\kappa)/s^2` 沿整个矩形的积分为零，这使有限留数公式直接适用于 $`-(L'/L)(s,\chi)x^s/s`。从该公式解出 $`Z_\chi(x,T)`，便可把右侧的对称 Perron 积分与上、下、左三条边的误差逐项估计。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.rectangleBoundary_ordinary_characterPerron}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerronHorizontal}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterPerronLeftIntegral}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sharpCharacterZeroSum_eq_contour}
+
+# 扭曲 Perron 积分三条辅助边的估计
+%%%
+tag := "three-auxiliary-character-perron-edges"
+file := "three-auxiliary-character-perron-edges"
+%%%
+
+固定 $`x>1`。若 $`M` 控制水平线段上的 $`|L'/L|`，则该段积分的绝对值至多为 $`Mx^2/(|t|\log x)`。这里对 $`x^\sigma` 直接积分，界与线段的宽度无关。在左边 $`\Re s=-2N-\tfrac12` 上，同样的对数导数上界给出 $`2TMx^{-N}`，适用于 $`N\ge1`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.integral_horizontal_rpow_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_characterPerronHorizontal_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_characterPerronLeftIntegral_le}
+
+# 为扭曲围道同时选择上下边的高度
+%%%
+tag := "simultaneous-heights-for-character-rectangles"
+file := "simultaneous-heights-for-character-rectangles"
+%%%
+
+可以在每个 $`[n,n+1]` 内选取 $`t_n`，使位于 $`\pm t_n` 的两条水平边都避开临界带零点。固定原特征，让左边取 $`-2n-\tfrac12`，则两条水平边上的 $`L'/L` 为 $`O(\log^2 n)`，左边上为 $`O(\log n)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_characterPerron_rectangle_heights}
+
+# 扩张矩形中三个辅助积分的极限
+%%%
+tag := "vanishing-character-perron-edge-integrals"
+file := "vanishing-character-perron-edge-integrals"
+%%%
+
+对于 $`x>1`，同一列高度 $`t_n\in[n,n+1]` 可使上下两边和左边的积分同时趋于零。水平边用 $`(\log n)^2/n\to0`，左边用 $`n^2/x^n\to0`。因此极限中只保留右边直线的 Perron 反演和矩形内的留数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_tendsto_characterPerron_edges}
+
+# 原 Dirichlet 特征的精确中值显式公式
+%%%
+tag := "exact-midpoint-explicit-formula-for-primitive-characters"
+file := "exact-midpoint-explicit-formula-for-primitive-characters"
+%%%
+
+设 $`\chi` 为模 $`q\ge2` 的原特征。对任意实数 $`x>1`，
+$$`\psi_0(x,\chi)= -\lim_{T\to\infty} Z_\chi(x,T)-b_\chi-(1-\kappa)\log x+E_\chi(x).`
+其中 $`b_\chi` 是{ref "constant-term-of-a-primitive-logarithmic-derivative"}[对数导数在原点的 Laurent 常数]。{ref "elementary-series-of-trivial-character-zeros"}[平凡零点项] $`E_\chi(x)` 对偶特征为 $`-\tfrac12\log(1-x^{-2})`，对奇特征为 $`\tfrac12\log((x+1)/(x-1))`。零点按纵坐标的绝对值对称截断。在素数幂端点，$`\psi_0` 对最后一项取半权。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_sharpCharacterZeroSum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_midpointPsiChar}
 
 # 特征和的截断显式不等式
 %%%

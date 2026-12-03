@@ -96,6 +96,7 @@ import AnalyticNumberTheory.DirichletLFunctions.EulerFactorLowerBounds
 import AnalyticNumberTheory.DirichletLFunctions.InducedQuadraticValues
 import AnalyticNumberTheory.DirichletLFunctions.LogDerivativeAtOrigin
 import AnalyticNumberTheory.DirichletLFunctions.OriginConstantZeroWindow
+import AnalyticNumberTheory.DirichletLFunctions.HalfIntegerLogDerivative
 import VersoManual
 
 open Verso.Genre Manual
@@ -1639,6 +1640,18 @@ $$`b_\chi=-\sum_{|\Im\rho|<1}\frac{m_\rho}{\rho}+O(\log q).`
 {docstring AnalyticNumberTheory.DirichletLFunctions.characterOriginConstant_closed_window_bound}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.characterOriginConstant_open_window_bound}
+
+# 负半整数竖线上的对数导数
+%%%
+tag := "logarithmic-derivative-on-negative-half-integers"
+file := "logarithmic-derivative-on-negative-half-integers"
+%%%
+
+取 $`\Re s=-k-\tfrac12`，其中 $`k` 为非负整数。此时 $`(s+\kappa)/2` 离每个 Gamma 函数极点至少 $`1/4`，而 $`s` 与临界带也至少相距 $`1/2`。因而任意原特征在整条竖线上满足 $`|(L'/L)(s,\chi)|\ll\log(q(|s|+2))`，常数对 $`k` 和特征一致。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.quarter_le_poleDistance_half_integer}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.norm_logDeriv_LFunction_half_integer}
 
 # 按导子计数零点
 %%%

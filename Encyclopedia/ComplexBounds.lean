@@ -11,6 +11,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HadamardThreeCircles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianStripInterpolation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalSimpleResidues
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.TwoRealPoles
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleBoundaryAdd
 import VersoManual
 
 open Verso.Genre Manual
@@ -188,6 +189,16 @@ file := "vertical-shift-across-two-real-poles"
 设 $`a<0<p<b`，且 $`g` 在闭带内解析。将 $`g(w)/[w(w-p)]` 的积分从 $`\Re w=b` 移到 $`\Re w=a`，所经过的两个留数之和是 $`(g(p)-g(0))/p`。这个公式也允许某个留数为零，即相应的奇点可以消去。
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integral_verticalLines_two_real_poles}
+
+# 矩形边界积分的可加性
+%%%
+tag := "additivity-along-rectangle-edges"
+file := "additivity-along-rectangle-edges"
+%%%
+
+若 $`f,g` 在矩形边界各点连续，则 $`f+g` 的边界积分等于两项边界积分之和。沿四条边分别应用区间积分的可加性即可，矩形内部允许有极点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_add_on_edges}
 
 # 矩形留数与带 Cauchy 核的辐角原理
 %%%

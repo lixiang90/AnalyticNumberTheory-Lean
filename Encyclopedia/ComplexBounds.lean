@@ -14,6 +14,8 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.TwoRealPoles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleBoundaryAdd
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleSubdivision
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalPerronIntegral
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCircles
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DiskLogInterpolation
 import VersoManual
 
 open Verso.Genre Manual
@@ -122,6 +124,28 @@ $$`K(\sigma,\beta,u)\ge \frac1{\sqrt5}K(v,\beta,u)\qquad(0\le\beta\le1).`
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedPoleKernel_eq_re_inv}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.stechkin_reflected_kernel_le}
+
+# 从两条圆周控制整个中间圆盘
+%%%
+tag := "hadamard-three-circles-on-closed-disks"
+file := "hadamard-three-circles-on-closed-disks"
+%%%
+
+设 $`h` 在较大圆盘上全纯，在两个同心圆 $`r_1<r_3` 上的模分别至多为 $`M_1,M_3`。当 $`r_1\le q\le r_3` 时，取 $`\theta=\log(q/r_1)/\log(r_3/r_1)`，则半径 $`q` 的整个闭盘上都有 $`|h|\le M_1^{1-\theta}M_3^\theta`。圆周上的界来自对数坐标中的竖带插值，最大模原理再将它推广到闭盘内。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_three_circles_annulus}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_three_circles_closedBall}
+
+# 无零圆盘上全纯对数的插值
+%%%
+tag := "interpolating-a-holomorphic-logarithm"
+file := "interpolating-a-holomorphic-logarithm"
+%%%
+
+当 $`f` 在圆盘内全纯且处处非零时，可以选取满足 $`h(z_0)=0`、$`e^{h(z)}=f(z)/f(z_0)` 的对数。给定实部 $`\log|f(z)/f(z_0)|` 在两个圆盘上的上界，Borel–Carathéodory 不等式分别给出内、外两个较小闭盘上的模界。三圆定理随后控制它们之间任一半径上的 $`|h|`，插值指数只取决于三个半径。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_interpolated_log_on_ball}
 
 # 分离有限个零点后的全纯对数
 %%%

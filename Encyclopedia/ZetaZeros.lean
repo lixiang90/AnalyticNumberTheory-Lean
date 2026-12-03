@@ -14,6 +14,10 @@ import AnalyticNumberTheory.RiemannZeta.IntegratedArgument
 import AnalyticNumberTheory.RiemannZeta.ZeroCounting
 import AnalyticNumberTheory.RiemannZeta.ZeroFreeRegion
 import AnalyticNumberTheory.PrimeDistribution.ZetaZeroDetector
+import AnalyticNumberTheory.RiemannZeta.RightHalfPlaneDisk
+import AnalyticNumberTheory.RiemannZeta.ReflectedGrowth
+import AnalyticNumberTheory.RiemannZeta.ZeroFreeDiskLog
+import AnalyticNumberTheory.RiemannZeta.ZeroGapsFromDisks
 import VersoManual
 
 open Verso.Genre Manual
@@ -35,6 +39,62 @@ $$`N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi e}+\frac78+O(\log T).`
 {index}[无零区域]计数控制零点的总数，无零区域则限制它们能靠实部一多近。存在 $`c>0` 使 $`\sigma\ge 1-c/\log(|t|+2)` 的区域没有零点。取素数计数的积分路径时，这条边界决定了能将路径向左移动的距离。
 
 {docstring riemannZeta_zero_free_region}
+
+# 右半平面中 ζ 的值所在的圆盘
+%%%
+tag := "disk-of-zeta-values-in-the-right-half-plane"
+file := "disk-of-zeta-values-in-the-right-half-plane"
+%%%
+
+当 $`\operatorname{Re}s\ge2` 时，把 Dirichlet 级数的常数项移到左边，逐项取模得到 $`|\zeta(s)-1|\le\pi^2/6-1`。这个半径在 $`s=2` 处取到，且严格小于 $`3/4`。因此在整个半平面中有 $`\operatorname{Re}\zeta(s)>1/4` 和 $`1/4<|\zeta(s)|<7/4`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_riemannZeta_sub_one_le_basel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_right_half_plane_disk}
+
+# 函数方程与左半平面的双边增长估计
+%%%
+tag := "two-sided-zeta-growth-on-left-vertical-lines"
+file := "two-sided-zeta-growth-on-left-vertical-lines"
+%%%
+
+在固定竖带内，函数方程乘子的模与 $`|t|^{1/2-\sigma}` 同阶。上界来自 Stirling 公式，下界来自同一上界和反射乘子的倒数关系。对固定 $`\sigma<0`，反射后的 ζ 值处于绝对收敛区，因此 $`|\zeta(\sigma+it)|\asymp_\sigma |t|^{1/2-\sigma}`。特别地，在 $`\sigma=-1` 时增长阶为 $`3/2`。给定左界线也能得到其右侧整个半平面上的一致多项式上界。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_riemannDualGamma_two_sided_on_strip}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_riemannZeta_left_vertical_line}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_riemannZeta_half_plane_polynomial}
+
+# 以高处为中心的无零圆盘与 ζ 的对数
+%%%
+tag := "sublogarithmic-zeta-logarithm-in-a-disk"
+file := "sublogarithmic-zeta-logarithm-in-a-disk"
+%%%
+
+假设以 $`3+iT` 为中心、半径为 $`6` 的开盘内没有 ζ 零点。从中心的 Euler 对数出发，选择一个全纯分支。在半径 $`5` 的闭盘上其模为 $`O(\log T)`，缩小到半径 $`4` 后得到 $`O((\log T)^\beta)`，其中 $`\beta=\log 4/\log 5<1`。小圆周的常数界来自绝对收敛区。
+
+{docstring AnalyticNumberTheory.RiemannZeta.zetaDiskLogExponent}
+
+{docstring AnalyticNumberTheory.RiemannZeta.zetaDiskLogExponent_mem_Ioo}
+
+{docstring AnalyticNumberTheory.RiemannZeta.exists_log_riemannZeta_on_zero_free_disk}
+
+# 非平凡零点纵坐标之间的有界间距
+%%%
+tag := "bounded-zero-gaps-from-local-disks"
+file := "bounded-zero-gaps-from-local-disks"
+%%%
+
+若上述大圆盘无零点，则在 $`-1+iT` 处，对每个固定的 $`\varepsilon>0` 有 $`|\zeta(-1+iT)|\le T^\varepsilon`。函数方程却给出 $`|\zeta(-1+iT)|\gg T^{3/2}`。故当 $`T` 足够大时，该开盘必有非平凡零点。将圆心移至 $`3+i(T+6)`，即得开区间 $`(T,T+12)` 包含零点纵坐标。这里数的是整个临界带里的零点，相邻不同纵坐标之差最终严格小于 $`12`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.subpower_growth_of_zero_free_zeta_disk}
+
+{docstring AnalyticNumberTheory.RiemannZeta.eventually_exists_zero_in_zeta_disk}
+
+{docstring AnalyticNumberTheory.RiemannZeta.eventually_exists_zeta_zero_in_twelve}
+
+{docstring AnalyticNumberTheory.RiemannZeta.eventually_zeta_zero_gap_lt_twelve}
 
 # 用 Dirichlet 多项式探测零点
 %%%

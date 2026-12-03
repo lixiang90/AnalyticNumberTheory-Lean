@@ -69,6 +69,7 @@ import AnalyticNumberTheory.AnalyticTools.CotangentDerivativePolynomials
 import AnalyticNumberTheory.AnalyticTools.CotangentDerivatives
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaFrequency
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaNegativeWeights
+import AnalyticNumberTheory.RiemannZeta.XiRealSymmetry
 import VersoManual
 
 open Verso.Genre Manual
@@ -100,6 +101,26 @@ file := "riemann-xi"
 {docstring riemannZeta_smoothed_functional_equation}
 
 {docstring riemannZeta_sq_smoothed_functional_equation}
+
+# 实轴上 ξ 的正性与中心偶次展开
+%%%
+tag := "positive-real-xi-and-even-taylor-series"
+file := "positive-real-xi-and-even-taylor-series"
+%%%
+
+黎曼 ξ 函数取实参数时为实数，在整条实轴上无零点。由 $`\xi(0)=1/2` 和连续性可知 $`\xi(x)>0` 对每个实数 $`x` 成立。反射公式给出 $`\xi^{(n)}(s)=(-1)^n\xi^{(n)}(1-s)`，所以中心 $`s=1/2` 的奇阶导数全部为零。共轭对称性又保证偶阶 Taylor 系数为实数，这个偶次幂级数在整个复平面收敛。
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_xi_conj}
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_xi_ofReal_im}
+
+{docstring AnalyticNumberTheory.RiemannZeta.xi_ofReal_re_pos}
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_xi_reflection}
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_xi_half_odd}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_xi_central_even}
 
 # 黎曼 ξ 函数的对称 theta 积分
 %%%

@@ -17,6 +17,10 @@ import AnalyticNumberTheory.PrimeDistribution.CharacterPerronEdgeBounds
 import AnalyticNumberTheory.PrimeDistribution.CharacterPerronHeights
 import AnalyticNumberTheory.PrimeDistribution.CharacterPerronEdgeLimits
 import AnalyticNumberTheory.PrimeDistribution.SharpCharacterExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.MidpointConductorReduction
+import AnalyticNumberTheory.PrimeDistribution.MidpointProgressions
+import AnalyticNumberTheory.PrimeDistribution.InducedCharacterExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.ProgressionExplicitFormula
 import VersoManual
 
 open Verso.Genre Manual
@@ -330,6 +334,68 @@ $$`\psi_0(x,\chi)= -\lim_{T\to\infty} Z_\chi(x,T)-b_\chi-(1-\kappa)\log x+E_\chi
 {docstring AnalyticNumberTheory.PrimeDistribution.tendsto_sharpCharacterZeroSum}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_midpointPsiChar}
+
+# 诱导特征在素数幂端点的导子修正
+%%%
+tag := "midpoint-character-sums-and-conductor-reduction"
+file := "midpoint-character-sums-and-conductor-reduction"
+%%%
+
+由模 $`q` 的特征换成诱导它的原特征时，须减去属于 $`p\mid q` 的素数幂贡献。截点恰好是这样的素数幂时，它也只占一半。例如取模 $`4` 的主特征及 $`x=8`，应从通常的中值 Chebyshev 函数减去 $`(1+1+\tfrac12)\log 2`。对 $`q,x\ge1`，修正项的模至多为 $`(\log q/\log 2)\log x`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiChar_eq_weighted_sum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.omittedMidpointPrimePowers}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiChar_eq_primitive_sub}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiChar_one_eq_midpointPsi_sub}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_omittedMidpointPrimePowers_le}
+
+# 算术级数的半权端点与特征正交性
+%%%
+tag := "midpoint-weights-in-residue-classes"
+file := "midpoint-weights-in-residue-classes"
+%%%
+
+把剩余类中所有 $`n\le x` 的 von Mangoldt 权重相加，在 $`n=x` 时取半权，记为 $`\psi_0(x;q,a)`。对既约剩余类，特征正交性把它写成扭曲中值和的有限平均。在整数截点 $`N` 处，若 $`N\equiv a\pmod q`，包含端点的和与中值和之差为 $`\Lambda(N)/2`，其余情形差为零。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiAP}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiAP_eq_psiAP_of_not_primePower}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiAP_nat}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.midpointPsiAP_eq_inv_totient_mul_sum}
+
+# 任意 Dirichlet 特征的精确显式公式
+%%%
+tag := "exact-explicit-formula-at-arbitrary-character-level"
+file := "exact-explicit-formula-at-arbitrary-character-level"
+%%%
+
+主特征的主项是 $`x`，其余项来自 Riemann ζ 函数的零点和被删去的 Euler 素数。对非主特征，使用{ref "exact-midpoint-explicit-formula-for-primitive-characters"}[诱导原特征的显式公式]，再减去{ref "midpoint-character-sums-and-conductor-reduction"}[有限素数幂修正]。两种情形都允许任意实数截点 $`x>1`，也允许截断高度连续趋于无穷。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterExplicitApproximation}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_characterExplicitApproximation}
+
+# 既约剩余类中的精确素数显式公式
+%%%
+tag := "exact-prime-progression-explicit-formula"
+file := "exact-prime-progression-explicit-formula"
+%%%
+
+设 $`(a,q)=1`。将每个特征的显式公式乘以 $`\overline{\chi(a)}/\varphi(q)` 后相加，主特征给出 $`x/\varphi(q)`，各原特征的零点采用同一个对称截断高度。取极限即得 $`\psi_0(x;q,a)`。例如在 $`x=9`，模 $`4` 的 $`1` 类恢复包含端点的和时须补上 $`\tfrac12\log 3`，而 $`3` 类无须补项。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionExplicitApproximation}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_midpointPsiAP}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_psiAP_of_not_primePower}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_psiAP_nat}
 
 # 特征和的截断显式不等式
 %%%

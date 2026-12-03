@@ -11,6 +11,11 @@ import AnalyticNumberTheory.RiemannZeta.FunctionalEquation
 import AnalyticNumberTheory.RiemannZeta.HurwitzBernoulliValues
 import AnalyticNumberTheory.RiemannZeta.SmoothedDirichletSums
 import AnalyticNumberTheory.RiemannZeta.XiThetaIntegral
+import AnalyticNumberTheory.RiemannZeta.HurwitzMellinKernel
+import AnalyticNumberTheory.RiemannZeta.HurwitzMellinEstimates
+import AnalyticNumberTheory.RiemannZeta.HurwitzHankel
+import AnalyticNumberTheory.RiemannZeta.HurwitzHankelContinuation
+import AnalyticNumberTheory.RiemannZeta.HurwitzHankelValues
 import VersoManual
 
 open Verso.Genre Manual
@@ -63,6 +68,92 @@ $$`\xi(s)=\frac12+\frac{s(s-1)}4\int_1^\infty
 {docstring AnalyticNumberTheory.RiemannZeta.xi_eq_theta_integral}
 
 {docstring AnalyticNumberTheory.RiemannZeta.xi_functional_equation_by_poisson}
+
+# 平移 Hurwitz ζ 函数的 Mellin 核
+%%%
+tag := "geometric-mellin-kernel-for-hurwitz-zeta"
+file := "geometric-mellin-kernel-for-hurwitz-zeta"
+%%%
+
+对 $`0<a\le1` 定义 $`K_a(z)=e^{-az}/(1-e^{-z})`。在正实轴上，分母可按几何级数展开，得到 $`K_a(t)=\sum_{n\ge0}e^{-(n+a)t}`。取 Mellin 变换后，每个指数项给出 $`\Gamma(s)/(n+a)^s`，所以 $`\int_0^\infty t^{s-1}K_a(t)\,dt=\Gamma(s)\zeta(s,a)` 对 $`\Re s>1` 成立。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinKernel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_hurwitzMellinKernel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.mellin_hurwitzMellinKernel}
+
+# Hurwitz 核在零点与无穷远的估计
+%%%
+tag := "simple-pole-and-decay-of-the-hurwitz-kernel"
+file := "simple-pole-and-decay-of-the-hurwitz-kernel"
+%%%
+
+因为 $`(1-e^{-z})/z\to1`，核在原点的留数等于一。在足够小的去心圆盘内，$`|z|\,|K_a(z)|\le2`。正实轴上处处没有极点，且 $`K_a(t)=O(e^{-at})`。原点与无穷远的这两个界保证 $`a>0,\ \Re s>1` 时 Mellin 积分绝对收敛。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinKernel_residue}
+
+{docstring AnalyticNumberTheory.RiemannZeta.exists_hurwitzMellinKernel_disk}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiableAt_hurwitzMellinKernel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzMellinKernel_isBigO_atTop}
+
+{docstring AnalyticNumberTheory.RiemannZeta.integrable_hurwitzMellinKernel}
+
+# 从正实轴积分到 Hurwitz 的 Hankel 围道
+%%%
+tag := "hankel-contour-for-the-hurwitz-kernel"
+file := "hankel-contour-for-the-hurwitz-kernel"
+%%%
+
+取小圆 $`|z|=e^X`，沿正实轴的上岸从无穷远进入，再逆时针绕圆并沿下岸返回。连续辐角从 $`0` 走到 $`2\pi`。这定义了权参数 $`s` 的整函数 $`H_a(X,s)`。在 $`\Re s>1` 收缩内圆，留下的两段射线之差给出 $`H_a(X,s)=(e^{2\pi i s}-1)\Gamma(s)\zeta(s,a)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.HurwitzHankelRadius}
+
+{docstring AnalyticNumberTheory.RiemannZeta.exists_hurwitzHankelRadius}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiable_hurwitzHankel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel_eq_on_right}
+
+# 围道积分的延拓与极点处的值
+%%%
+tag := "continued-hurwitz-contour-at-the-pole"
+file := "continued-hurwitz-contour-at-the-pole"
+%%%
+
+用 Gamma 反射公式把跳跃因子与 $`\Gamma(s)` 合并。对 $`s\ne1`，得到 $`H_a(X,s)=2\pi i\,e^{\pi i s}\zeta(s,a)/\Gamma(1-s)`，等式延拓到整个去心平面。在 $`s=1`，$`\zeta(s,a)` 的留数等于一，$`1/\Gamma(1-s)` 的导数为负一，因此 $`H_a(X,1)=2\pi i`。这些等式也说明可以自由选取合适的内圆半径。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel_eq_reflected}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel_radius_independent}
+
+# 归一化围道的整数值
+%%%
+tag := "integer-values-of-the-normalized-hurwitz-contour"
+file := "integer-values-of-the-normalized-hurwitz-contour"
+%%%
+
+记 $`I_a(s)=H_a(X,s)/(2\pi i e^{\pi i s})`。它是整函数，在 $`\Re s<1` 有 $`\zeta(s,a)=\Gamma(1-s)I_a(s)`。归一化后的特殊值包括 $`I_a(1)=-1` 和 $`I_a(n)=0`（$`n\ge2` 为整数）。对非负整数 $`m` 有 $`I_a(-m)=-B_{m+1}(a)/(m+1)!`，特别地 $`I_a(0)=1/2-a`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiable_normalizedHurwitzHankel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_eq}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_eq_hankel_of_re_lt_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_nat_add_two}
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_neg_nat}
 
 # Hurwitz ζ 函数在非正整数处的值
 %%%

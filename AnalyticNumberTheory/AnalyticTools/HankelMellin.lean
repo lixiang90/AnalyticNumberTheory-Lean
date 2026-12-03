@@ -76,13 +76,13 @@ theorem hankelMellinArc_sub {K : ℂ→ℂ} {s : ℂ} {x X : ℝ} (hx : x≤X)
   linear_combination H
 
 
-/-- Shrinking the circular part to zero is valid to the right of a
-double pole. The norm bound is uniform in the argument of the kernel. -/
-theorem tendsto_hankelMellinArc_atBot {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
-    (hs : 2<s.re) (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^2*‖K u‖≤C) :
+/-- A local bound of order r on a punctured disk lets the Hankel
+circle shrink to zero whenever the real part of the Mellin weight exceeds r. -/
+theorem tendsto_hankelMellinArc_atBot_of_order {K : ℂ→ℂ} {s : ℂ} {X C r : ℝ}
+    (hs : r<s.re) (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^r*‖K u‖≤C) :
     Tendsto (hankelMellinArc K s) atBot (𝓝 0) := by
   let A := Real.exp (2*π*|s.im|)
-  have hlim : Tendsto (fun x : ℝ => Real.exp ((s.re-2)*x)) atBot (𝓝 0) :=
+  have hlim : Tendsto (fun x : ℝ => Real.exp ((s.re-r)*x)) atBot (𝓝 0) :=
     Real.tendsto_exp_atBot.comp ((tendsto_const_mul_atBot_of_pos (sub_pos.mpr hs)).mpr tendsto_id)
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
@@ -90,7 +90,7 @@ theorem tendsto_hankelMellinArc_atBot {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
   filter_upwards [eventually_le_atBot X] with x hx
   have hθ (θ : ℝ) (hθ : θ∈uIoc 0 (2*π)) :
       ‖Complex.exp (s*((x:ℂ)+θ*I))*K (Complex.exp ((x:ℂ)+θ*I))‖≤
-        C*A*Real.exp ((s.re-2)*x) := by
+        C*A*Real.exp ((s.re-r)*x) := by
     rw [uIoc_of_le (by positivity)] at hθ
     let u := Complex.exp ((x:ℂ)+θ*I)
     have hu : ‖u‖=Real.exp x := by simp [u,Complex.norm_exp]
@@ -105,23 +105,30 @@ theorem tendsto_hankelMellinArc_atBot {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
         mul_zero,zero_mul,mul_one,sub_zero,add_zero,zero_add]; linarith
     rw [norm_mul]
     apply (mul_le_mul_of_nonneg_right hM (norm_nonneg _)).trans
-    have he : Real.exp (s.re*x+2*π*|s.im|)=(Real.exp x)^2*(A*Real.exp ((s.re-2)*x)) := by
-      dsimp [A]; rw [pow_two,←Real.exp_add,←Real.exp_add,←Real.exp_add]; congr 1; ring
+    have he : Real.exp (s.re*x+2*π*|s.im|)=(Real.exp x)^r*(A*Real.exp ((s.re-r)*x)) := by
+      dsimp [A]; rw [←Real.exp_mul,←Real.exp_add,←Real.exp_add]; congr 1; ring
     rw [he]
-    change (Real.exp x)^2*(A*Real.exp ((s.re-2)*x))*‖K u‖≤_
+    change (Real.exp x)^r*(A*Real.exp ((s.re-r)*x))*‖K u‖≤_
     have hA : 0≤A := (Real.exp_pos _).le
-    nlinarith only [mul_le_mul_of_nonneg_right hb' (mul_nonneg hA (Real.exp_pos ((s.re-2)*x)).le)]
+    nlinarith only [mul_le_mul_of_nonneg_right hb' (mul_nonneg hA (Real.exp_pos ((s.re-r)*x)).le)]
   have h := intervalIntegral.norm_integral_le_of_norm_le_const hθ
   rw [hankelMellinArc,norm_mul,Complex.norm_I,one_mul]
   simp only [sub_zero,abs_of_pos (by positivity : 0<2*π)] at h
   exact h.trans_eq (by ring)
 
-/-- The Hankel circle is the discontinuity of the Mellin integral over
-the part of the positive ray it surrounds. -/
-theorem hankelMellinArc_eq {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
-    (hs : 2<s.re)
+/-- Shrinking the circular part to zero is valid to the right of a
+double pole. The norm bound is uniform in the argument of the kernel. -/
+theorem tendsto_hankelMellinArc_atBot {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
+    (hs : 2<s.re) (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^2*‖K u‖≤C) :
+    Tendsto (hankelMellinArc K s) atBot (𝓝 0) :=
+  tendsto_hankelMellinArc_atBot_of_order hs (by simpa only [Real.rpow_two] using hb)
+
+/-- For a kernel of order at most r, the circular part of the Hankel
+contour is the jump times the Mellin integral inside the circle for Re s > r. -/
+theorem hankelMellinArc_eq_of_order {K : ℂ→ℂ} {s : ℂ} {X C r : ℝ}
+    (hs : r<s.re)
     (hK : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → DifferentiableAt ℂ K u)
-    (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^2*‖K u‖≤C)
+    (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^r*‖K u‖≤C)
     (hi : IntegrableOn (fun t : ℝ => K t*(t:ℂ)^(s-1)) (Ioc 0 (Real.exp X))) :
     hankelMellinArc K s X=(Complex.exp (s*(2*π*I))-1)*
       ∫ t : ℝ in 0..Real.exp X,K t*(t:ℂ)^(s-1) := by
@@ -133,10 +140,21 @@ theorem hankelMellinArc_eq {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
     refine tendsto_nhdsWithin_iff.mpr ⟨Real.tendsto_exp_atBot,?_⟩
     filter_upwards [eventually_le_atBot X] with x hx
     rw [uIcc_of_le hr.le]; exact ⟨(Real.exp_pos x).le,Real.exp_le_exp.mpr hx⟩
-  have hl := (tendsto_const_nhds (x:=hankelMellinArc K s X)).sub (tendsto_hankelMellinArc_atBot hs hb)
+  have hl := (tendsto_const_nhds (x:=hankelMellinArc K s X)).sub (tendsto_hankelMellinArc_atBot_of_order hs hb)
   have hR := ((hc 0 left_mem_uIcc).tendsto.comp he).const_mul (Complex.exp (s*(2*π*I))-1)
   rw [sub_zero] at hl
   exact tendsto_nhds_unique (hl.congr' ((eventually_le_atBot X).mono fun _ hx => hankelMellinArc_sub hx hK)) hR
+
+/-- The Hankel circle is the discontinuity of the Mellin integral over
+the part of the positive ray it surrounds. -/
+theorem hankelMellinArc_eq {K : ℂ→ℂ} {s : ℂ} {X C : ℝ}
+    (hs : 2<s.re)
+    (hK : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → DifferentiableAt ℂ K u)
+    (hb : ∀ u : ℂ, 0<‖u‖ → ‖u‖≤Real.exp X → ‖u‖^2*‖K u‖≤C)
+    (hi : IntegrableOn (fun t : ℝ => K t*(t:ℂ)^(s-1)) (Ioc 0 (Real.exp X))) :
+    hankelMellinArc K s X=(Complex.exp (s*(2*π*I))-1)*
+      ∫ t : ℝ in 0..Real.exp X,K t*(t:ℂ)^(s-1) :=
+  hankelMellinArc_eq_of_order hs hK (by simpa only [Real.rpow_two] using hb) hi
 
 
 set_option backward.isDefEq.respectTransparency false in

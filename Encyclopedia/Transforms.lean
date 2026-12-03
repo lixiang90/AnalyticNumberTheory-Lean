@@ -2,6 +2,7 @@ import AnalyticNumberTheory.AnalyticTools.MellinJordanInversion
 import AnalyticNumberTheory.ExponentialSums.FiniteIntervalPoisson
 import AnalyticNumberTheory.AnalyticTools.ShiftedGaussianReciprocity
 import AnalyticNumberTheory.AnalyticTools.SplitMellinFunctionalEquation
+import AnalyticNumberTheory.AnalyticTools.HankelMellin
 import VersoManual
 
 open Verso.Genre Manual
@@ -51,6 +52,18 @@ file := "mellin-splitting-at-one"
 {docstring AnalyticNumberTheory.AnalyticTools.lower_mellin_of_functional_equation}
 
 {docstring AnalyticNumberTheory.AnalyticTools.regularized_mellin_eq_upper_pair}
+
+# Hankel 圆弧收缩与核的奇性阶数
+%%%
+tag := "shrinking-a-hankel-circle-at-real-order"
+file := "shrinking-a-hankel-circle-at-real-order"
+%%%
+
+设 $`K` 在原点的去心圆盘内全纯，并有 $`|z|^r|K(z)|\le C`，其中 $`r` 是实数。用从 $`0` 到 $`2\pi` 连续变化的辐角定义圆上的复幂。当 $`\Re s>r` 时，半径 $`\rho` 的圆弧积分为 $`O_{s,C}(\rho^{\Re s-r})`，于是可让内圆收缩到零。圆弧的值等于正实轴两侧的跳跃因子 $`e^{2\pi i s}-1` 乘上圆内的 Mellin 积分。
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_hankelMellinArc_atBot_of_order}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hankelMellinArc_eq_of_order}
 
 # 有限区间上的 Poisson 求和
 %%%

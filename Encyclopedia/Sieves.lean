@@ -24,6 +24,9 @@ import AnalyticNumberTheory.SieveMethods.PrimeHybridSieve
 import AnalyticNumberTheory.SieveMethods.LinearSieveFunctions
 import AnalyticNumberTheory.SieveMethods.RosserSiftedCount
 import AnalyticNumberTheory.SieveMethods.SelbergDenominatorRemainder
+import AnalyticNumberTheory.SieveMethods.BrunLayerWeights
+import AnalyticNumberTheory.SieveMethods.BrunGeometricSupport
+import AnalyticNumberTheory.SieveMethods.BrunLayerRemainder
 import VersoManual
 
 open Verso.Genre Manual
@@ -55,6 +58,58 @@ $$`\#\{a\in A:\gcd(a,P)=1\}=\sum_{d\mid P}\mu(d)\,\#A_d.`
 {index}[Selberg 上界筛]同时筛去使 $`n` 或 $`n+2` 有小素因子的剩余类，便可控制孪生素数对的个数。对于 $`x\ge3`，Selberg 筛给出 $`O(x/(\log x)^2)` 的上界。
 
 {docstring selberg_twin_primes_bound}
+
+# 按大素因子个数分层的 Brun 筛权
+%%%
+tag := "brun-weights-with-nested-prime-cutoffs"
+file := "brun-weights-with-nested-prime-cutoffs"
+%%%
+
+把无平方因子整数 $`d` 的素因子从大到小排列。对每个截点 $`w_i`，限制不小于 $`w_i` 的素因子个数至多为 $`k_i`。全部限制成立时取权 $`\mu(d)`，否则取零。若所有 $`k_i` 为偶数，就得到上界筛权，若全为奇数，就得到下界筛权。原因是某层第一次越界时，已选取的素因子恰有 $`k_i+1` 个，并且全部落在该层的上方。这也给出了按奇偶前缀检验筛权的等价写法。
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerCount}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerAdmissible}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_upper_prefix_iff}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_lower_prefix_iff}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerWeight}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerWeight_eq_rosserPlus}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerWeight_eq_rosserMinus}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerWeight_isUpper}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerWeight_isLower}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_first_failure}
+
+# 几何截点下筛因子的大小
+%%%
+tag := "support-of-brun-weights-at-geometric-cutoffs"
+file := "support-of-brun-weights-at-geometric-cutoffs"
+%%%
+
+取 $`0\le q<1`，第 $`i` 个截点为 $`w_i=z^{q^{i+1}}`，容量为 $`r+2i`，从 $`i=0` 开始。若 $`d` 的素因子均不超过 $`z` 且满足各层限制，则 $`d\le z^{r+2q/(1-q)}`。最大的 $`r` 个素因子每个贡献至多 $`\log z`，余下素因子每两个分成一组，每组对 $`\log d` 的贡献依次至多为 $`2q\log z,2q^2\log z,\ldots`。因此筛余项只涉及一个固定幂次以下的除数。
+
+{docstring AnalyticNumberTheory.SieveMethods.brunGeometricCutoff}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunGeometric_divisor_le}
+
+# 分层 Brun 筛的主项损失
+%%%
+tag := "euler-product-error-in-bruns-layered-sieve"
+file := "euler-product-error-in-bruns-layered-sieve"
+%%%
+
+令 $`V=\prod_p(1-g(p))`，其中 $`0\le g(p)<1`。把首次越界的前缀按长度分类。若第 $`i` 层的倒欧拉乘积至多为 $`D_i`，则任选 $`a_i>0`，该层给主项带来的损失至多为 $`V D_i^{1+a_i}/a_i^{k_i+1}`。对互异的容量将这些量求和即可。在 $`k_i=r+2i`、$`D_i\le D H^{i+1}` 且统一取 $`a_i=a` 时，各层上界构成公比 $`H^{1+a}/a^2` 的几何级数。公比小于一即给出与层数无关的显式误差。
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_remainder_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_geometric_remainder_le}
 
 # 孪生素数与二元 Goldbach 表示
 %%%

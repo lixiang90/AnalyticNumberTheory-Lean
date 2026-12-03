@@ -23,6 +23,7 @@ import AnalyticNumberTheory.PrimeDistribution.SharpCharacterPerronDifference
 import AnalyticNumberTheory.PrimeDistribution.ConductorBlockMeans
 import AnalyticNumberTheory.PrimeDistribution.ConductorTailPolynomialEnergy
 import AnalyticNumberTheory.PrimeDistribution.ConductorPrimeTailMean
+import AnalyticNumberTheory.PrimeDistribution.MaximalCharacterContourBound
 import VersoManual
 
 open Verso.Genre Manual
@@ -197,6 +198,16 @@ file := "dyadic-conductor-mean-of-the-prime-tail"
 {docstring AnalyticNumberTheory.PrimeDistribution.conductor_prime_tail_mean}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.conductor_prime_tail_dyadic}
+
+# 扭曲素数和在所有实截点上的轮廓上界
+%%%
+tag := "maximal-character-prime-sums-on-two-contours"
+file := "maximal-character-prime-sums-on-two-contours"
+%%%
+
+令 $`\lfloor x\rfloor\le X`，并取 $`H=2X+1`。对于每个非主特征，$`\sup_{0\le y\le x}|\psi(y,\chi)|` 至多为两个整轴范数积分之和。临界线的因子是 $`3\sqrt X`，实部为一的直线因子是 $`3X`。取上确界时两个分子和积分权都保持固定，因此可对每个特征单独最大化，再对导子求和。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.maximalPsiCharNorm_le_two_contours}
 
 # 既约剩余类上的一次矩
 %%%

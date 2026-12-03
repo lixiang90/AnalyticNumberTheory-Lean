@@ -18,6 +18,7 @@ import AnalyticNumberTheory.RiemannZeta.FourthMomentIngham
 import AnalyticNumberTheory.RiemannZeta.FourthMomentDiscrete
 import AnalyticNumberTheory.RiemannZeta.HurwitzStripMeanSquare
 import AnalyticNumberTheory.DirichletLFunctions.StripMeanSquare
+import AnalyticNumberTheory.PrimeDistribution.ConductorSharpLFunctionMoments
 import VersoManual
 
 open Verso.Genre Manual
@@ -423,6 +424,22 @@ $$`\frac1{\varphi(q)}\sum_{\chi\bmod q}\int_0^T|L(1/2+it,\chi)|^2\,dt
 {docstring AnalyticNumberTheory.AnalyticTools.reduced_sqrt_ratio_sum_le}
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.full_character_second_moment_uniform}
+
+# 尖锐截断下原始特征族的整轴四阶矩
+%%%
+tag := "whole-line-fourth-moments-with-a-sharp-perron-weight"
+file := "whole-line-fourth-moments-with-a-sharp-perron-weight"
+%%%
+
+在临界线上取积分权 $`w(t)=\min(|s|^{-1},H|s|^{-2})`。对 $`Q<q\le R` 的原始特征按 $`1/\varphi(q)` 加权后，$`|L(s,\chi)|^4` 在整轴上的积分为 $`O(R\log^5(RH))`，$`|L'(s,\chi)|^4` 相应为 $`O(R\log^9(RH))`。两个结论都包含绝对可积性，适用于每个 $`H\ge2`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.familyLFunction_eq_of_neZero}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.continuous_familyLFunction_critical}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_sharp_L_fourth_moment}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_sharp_deriv_L_fourth_moment}
 
 # Perron 积分中的加权四阶矩
 %%%

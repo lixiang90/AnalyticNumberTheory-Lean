@@ -28,6 +28,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.TruncatedLogarithmicDilates
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileFactorial
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileLogMoment
 import AnalyticNumberTheory.AnalyticTools.Summation.DyadicTails
+import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicWindowTails
 import VersoManual
 
 open Verso.Genre Manual
@@ -295,6 +296,16 @@ file := "dyadic-blocks-for-a-clipped-tail"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Ioc_eq_dyadic_tails}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_sum_Ioc_sq_le_dyadic_tails}
+
+# 对数增长的区间质量与整轴积分
+%%%
+tag := "whole-line-integrals-from-logarithmic-window-means"
+file := "whole-line-integrals-from-logarithmic-window-means"
+%%%
+
+设 $`f,g\ge0` 连续，且 $`g\le f`。若 $`f` 在 $`[-2^jH,2^jH]` 上的积分至多为 $`B(j+1)^k`，而在 $`|t|\ge2^jH` 时有 $`g(t)\le2^{-j} f(t)`，则 $`\int_{\mathbb R}g(t)\,dt\le C_kB`，并且绝对收敛。常数与起始高度 $`H>0` 无关。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_of_logarithmic_window_mean}
 
 # 周期阶梯函数的积分平均
 %%%

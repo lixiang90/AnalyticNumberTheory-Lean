@@ -15,6 +15,8 @@ import AnalyticNumberTheory.DirichletSeries.PerronCutoffDistance
 import AnalyticNumberTheory.PrimeDistribution.FinitePerronWeights
 import AnalyticNumberTheory.DirichletSeries.LogarithmicCutoffDifferences
 import AnalyticNumberTheory.DirichletSeries.LogPerronDifferenceBounds
+import AnalyticNumberTheory.DirichletSeries.SharpPerronMeanBounds
+import AnalyticNumberTheory.DirichletSeries.SharpPerronIntegralBounds
 import VersoManual
 
 open Verso.Genre Manual
@@ -102,6 +104,30 @@ file := "vertical-weight-of-a-sharp-perron-difference"
 {docstring AnalyticNumberTheory.DirichletSeries.continuous_sharpPerronWeight}
 
 {docstring AnalyticNumberTheory.DirichletSeries.norm_logPerronTrace_half_step_le}
+
+# 有限高度矩延伸到整条 Perron 纵线
+%%%
+tag := "sharp-perron-moments-on-the-whole-line"
+file := "sharp-perron-moments-on-the-whole-line"
+%%%
+
+记 $`w_{\sigma,H}(t)=\min(1/|s|,H/|s|^2)`，其中 $`s=\sigma+it`。若非负密度 $`a` 在每个 $`T\ge H\ge2` 上满足 $`\int_{-T}^{T}a(t)/|s|\,dt\le B(\log(qT))^k`，则整轴上的 $`\int w_{\sigma,H}(t)a(t)\,dt` 至多为 $`C_k B(\log(qH))^k`。因高度超过 $`H` 后多出一个衰减因子，对数次数得以保留。当 $`\sigma\ge1/2` 时，积分权本身的总质量为 $`O(\log H)`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.sharpPerron_integral_of_truncated_moment}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sharpPerronWeight_integral}
+
+# 同时控制所有整数截点的范数积分
+%%%
+tag := "common-integral-bound-for-sharp-perron-sums"
+file := "common-integral-bound-for-sharp-perron-sums"
+%%%
+
+设原有对数 Perron 积分绝对收敛。把半步差分的逐点估计放入积分，再把过渡高度从 $`2N+1` 提升为 $`2X+1`，得到所有 $`1\le N\le X` 共用的上界 $`3X^\sigma\int_{\mathbb R}w_{\sigma,2X+1}(t)|F(\sigma+it)|\,dt`。这一步保证随后可以把截点取到上确界。
+
+{docstring AnalyticNumberTheory.DirichletSeries.integrable_sharpPerronWeight_mul_norm}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_logPerronIntegral_half_step_le}
 
 # 任意阶的对数权与 Riesz 权
 %%%

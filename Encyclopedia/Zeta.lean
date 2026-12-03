@@ -57,6 +57,9 @@ import AnalyticNumberTheory.RiemannZeta.StieltjesCutoffs
 import AnalyticNumberTheory.RiemannZeta.GeneralizedStieltjesConstants
 import AnalyticNumberTheory.RiemannZeta.StieltjesSpecialValues
 import AnalyticNumberTheory.RiemannZeta.StieltjesMellin
+import AnalyticNumberTheory.RiemannZeta.HurwitzLerchFormula
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaAtZero
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaAtOne
 import VersoManual
 
 open Verso.Genre Manual
@@ -373,6 +376,44 @@ file := "real-integrals-for-the-hurwitz-constant-and-digamma"
 {docstring AnalyticNumberTheory.RiemannZeta.generalizedStieltjesConstant_zero_integral}
 
 {docstring AnalyticNumberTheory.RiemannZeta.realDigamma_eq_exponential_integral}
+
+# Lerch 公式与 Hurwitz ζ 在原点的导数
+%%%
+tag := "lerch-formula-for-the-hurwitz-derivative-at-zero"
+file := "lerch-formula-for-the-hurwitz-derivative-at-zero"
+%%%
+
+对 $`0<a\le1`，有 $`\partial_s\zeta(0,a)=\log\Gamma(a)-\tfrac12\log(2\pi)`。在截断点零取一阶 Euler–Maclaurin 展开，积分余项在 $`s=0` 恰好等于对数 Gamma 的 Stirling 余项的相反数。因此对权求一次导数，便能用含同一余项的 Stirling 公式识别结果。取 $`a=1` 得 $`\zeta'(0)=-\tfrac12\log(2\pi)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzBernoulliRemainder_zero_eq_neg_stirling}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasDerivAt_hurwitzZeta_zero_lerch}
+
+{docstring AnalyticNumberTheory.RiemannZeta.deriv_riemannZeta_zero_of_lerch}
+
+# 周期 ζ 在零处的余切公式
+%%%
+tag := "cotangent-value-of-periodic-zeta-at-zero"
+file := "cotangent-value-of-periodic-zeta-at-zero"
+%%%
+
+记 $`F(s,a)` 为加性频率 $`a` 的周期 ζ 函数。在反射公式右侧，两项 Hurwitz 函数在 $`s=1` 的留数互相抵消。对相位之和取差商，得到 $`2\pi F(0,a)=-\pi+i(\gamma_0(a)-\gamma_0(-a))`。若 $`0<a<1`，代入常数项的互补移位反射式，就得到 $`F(0,a)=(-1+i\cot(\pi a))/2`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_zero_of_stieltjes}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_at_zero_cotangent}
+
+# 周期 ζ 在一处的对数正弦公式
+%%%
+tag := "log-sine-value-of-periodic-zeta-at-one"
+file := "log-sine-value-of-periodic-zeta-at-one"
+%%%
+
+对 $`0<a<1`，有 $`F(1,a)=-\log 2-\log(\sin\pi a)+i\pi(1/2-a)`。将除以 $`\Gamma(s)` 的反射方程在 $`s=0` 求导，左边留下 $`F(1,a)`，右边的实数部分来自一对互补移位的 Hurwitz 导数。Lerch 公式和 Gamma 反射公式将它们化为对数正弦，两个相位的导数给出虚部。
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_one_of_hurwitz_derivatives}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_at_one_log_sine}
 
 # 格点和的边界值在所有权上的延拓
 %%%

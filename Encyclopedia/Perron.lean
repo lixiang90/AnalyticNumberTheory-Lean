@@ -13,6 +13,8 @@ import AnalyticNumberTheory.DirichletSeries.PerronNearBand
 import AnalyticNumberTheory.DirichletSeries.PerronCutoffLine
 import AnalyticNumberTheory.DirichletSeries.PerronCutoffDistance
 import AnalyticNumberTheory.PrimeDistribution.FinitePerronWeights
+import AnalyticNumberTheory.DirichletSeries.LogarithmicCutoffDifferences
+import AnalyticNumberTheory.DirichletSeries.LogPerronDifferenceBounds
 import VersoManual
 
 open Verso.Genre Manual
@@ -68,6 +70,38 @@ $$`\sum_{n\le x}a_n\log(x/n)=\frac{1}{2\pi}\int_{\mathbb R}
 {docstring logWeightedSum_eq_integral}
 
 {docstring logWeightedSum_sub_eq_short_sum}
+
+# 半步对数差精确恢复整数截点
+%%%
+tag := "sharp-sums-from-logarithmic-half-steps"
+file := "sharp-sums-from-logarithmic-half-steps"
+%%%
+
+记 $`S(x)=\sum_{n\le x}a_n\log(x/n)`。正整数 $`N` 到 $`N+1/2` 之间没有新项，而每个已有项的对数权都增加了 $`\ell_N=\log(1+1/(2N))`。所以 $`(S(N+1/2)-S(N))/\ell_N=\sum_{n\le N}a_n`，端点 $`a_N` 带全权。归一化因子满足 $`1/\ell_N\le 2N+1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.logWeightedSum_sub_of_floor_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.logWeightedSum_half_step}
+
+{docstring AnalyticNumberTheory.DirichletSeries.inv_log_half_step_le}
+
+# 尖锐截点在两段高度上的积分权
+%%%
+tag := "vertical-weight-of-a-sharp-perron-difference"
+file := "vertical-weight-of-a-sharp-perron-difference"
+%%%
+
+写 $`s=\sigma+it`，其中 $`0<\sigma\le1`。在两个截点处相减并除以 $`\ell_N` 后，被积函数的模至多为 $`3N^\sigma |F(s)|\min(1/|s|,(2N+1)/|s|^2)`。小高度的估计来自指数增量，大高度保留平方分母。积分权关于高度连续，且随着上界参数增大而单调增加。
+
+{docstring AnalyticNumberTheory.DirichletSeries.sharpPerronWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sharpPerronWeight_nonneg}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sharpPerronWeight_mono}
+
+{docstring AnalyticNumberTheory.DirichletSeries.continuous_sharpPerronWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_logPerronTrace_half_step_le}
 
 # 任意阶的对数权与 Riesz 权
 %%%

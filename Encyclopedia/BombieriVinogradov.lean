@@ -19,6 +19,10 @@ import AnalyticNumberTheory.PrimeDistribution.HooleyVariance
 import AnalyticNumberTheory.PrimeDistribution.SparseModulusVariance
 import AnalyticNumberTheory.PrimeDistribution.SingleModulusVariance
 import AnalyticNumberTheory.PrimeDistribution.HooleyModulusConstant
+import AnalyticNumberTheory.PrimeDistribution.SharpCharacterPerronDifference
+import AnalyticNumberTheory.PrimeDistribution.ConductorBlockMeans
+import AnalyticNumberTheory.PrimeDistribution.ConductorTailPolynomialEnergy
+import AnalyticNumberTheory.PrimeDistribution.ConductorPrimeTailMean
 import VersoManual
 
 open Verso.Genre Manual
@@ -141,6 +145,58 @@ $$`\sum_{Q<q\le R}\frac1{\varphi(q)}\sum_{\chi\bmod q}^{*}M_\chi(x)
 {docstring bombieriVinogradov_maximal_theta_by_zero_density}
 
 {docstring bombieriVinogradov_maximal_pi_by_zero_density}
+
+# 所有整数截点共用的两条积分轮廓
+%%%
+tag := "two-fixed-contours-for-sharp-prime-sums"
+file := "two-fixed-contours-for-sharp-prime-sums"
+%%%
+
+对非主特征 $`\chi` 固定两个 Vaughan 截断参数以及整数上界 $`X`。临界线上的分子由短多项式、$`L` 和 $`L'` 组成，直线 $`\Re s=1` 上的分子是两个尾多项式之积。后者的求和范围可以在所有截点上固定，因为超出乘积限制的项经对数反演后权重为零。由此，$`\psi(N,\chi)` 在每个 $`1\le N\le X` 处都精确等于同一对轮廓在 $`N` 与 $`N+1/2` 处的归一化差。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.logSmoothedPsiChar_two_contours_fixed}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.psiChar_eq_two_contour_difference}
+
+# 原始特征的倒欧拉权平均
+%%%
+tag := "reciprocal-totient-mean-on-a-conductor-block"
+file := "reciprocal-totient-mean-on-a-conductor-block"
+%%%
+
+对 $`Q<q\le R` 的每个原始特征赋权 $`1/\varphi(q)`。这种写法可把每个模数上的特征求和合成一个有限加权和。它保持大小关系，与有限求和及常数倍交换，两个特征函数乘积的平均可用它们的加权二次矩控制。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductorBlockCharacters}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductorBlockMean}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductorBlockMean_eq_sum}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductorBlockMean_mul_le}
+
+# 实部为一的尾多项式二次矩
+%%%
+tag := "large-sieve-energy-of-a-conductor-tail"
+file := "large-sieve-energy-of-a-conductor-tail"
+%%%
+
+在 $`\Re s=1` 上写 $`P_\chi(s)=\sum_{A<n\le X}a_n\chi(n)n^{-s}`。若 $`X\le2^k` 且 $`A,Q\ge1`，倒欧拉权下 $`|P_\chi(s)|^2` 的导子区间平均至多为 $`k(2R/A+1/Q)\sum_{A<n\le X}|a_n|^2/n`。证明对每个二倍区间分别使用大筛，保留了下端点 $`A` 带来的节省。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_interval_polynomial_second_one}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_tail_polynomial_second}
+
+# 素数双轮廓中长乘积的导子平均
+%%%
+tag := "dyadic-conductor-mean-of-the-prime-tail"
+file := "dyadic-conductor-mean-of-the-prime-tail"
+%%%
+
+取 $`1\le D\le Q`，$`R\le2Q`，并使两个尾多项式都从 $`A=QD` 开始。第一个因子的系数由约数个数控制，第二个因子的对角和由 von Mangoldt 函数的 Mertens 估计控制。对两者应用加权 Cauchy–Schwarz，在直线 $`\Re s=1` 的每个高度，长乘积分子的导子平均至多为 $`40(1+\log X)^4/D`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_prime_tail_mean}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.conductor_prime_tail_dyadic}
 
 # 既约剩余类上的一次矩
 %%%

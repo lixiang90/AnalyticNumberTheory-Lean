@@ -27,6 +27,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileTruncatedInte
 import AnalyticNumberTheory.AnalyticTools.Summation.TruncatedLogarithmicDilates
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileFactorial
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileLogMoment
+import AnalyticNumberTheory.AnalyticTools.Summation.DyadicTails
 import VersoManual
 
 open Verso.Genre Manual
@@ -282,6 +283,18 @@ file := "log-two-pi-in-the-harmonic-profile"
 把调和数的 $`1/(2N)` 次项与 Stirling 公式代入有限公式。随 $`N\to\infty`，增长项抵消，得到 $`\int_0^\infty(\log t)k_2'(t)\,dt=-\log(2\pi)`。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_log_mul_deriv_quadraticHarmonicProfile}
+
+# 从任意下端点开始的二倍区间
+%%%
+tag := "dyadic-blocks-for-a-clipped-tail"
+file := "dyadic-blocks-for-a-clipped-tail"
+%%%
+
+设 $`1\le A` 且 $`X\le 2^k`。把 $`(A,X]` 与各个 $`(2^j,2^{j+1}]` 相交，每个整数恰好出现一次。对复数项逐块取范数，再用 Cauchy–Schwarz 不等式，整个尾和的范数平方至多为各块范数平方之和的 $`k` 倍。截点可以落在同一块内。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Ioc_eq_dyadic_tails}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_sum_Ioc_sq_le_dyadic_tails}
 
 # 周期阶梯函数的积分平均
 %%%

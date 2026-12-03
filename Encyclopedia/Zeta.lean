@@ -21,6 +21,9 @@ import AnalyticNumberTheory.RiemannZeta.HurwitzKernelOuterCircles
 import AnalyticNumberTheory.RiemannZeta.HurwitzLogPoles
 import AnalyticNumberTheory.RiemannZeta.HurwitzOuterLimit
 import AnalyticNumberTheory.RiemannZeta.HurwitzHankelResidueSum
+import AnalyticNumberTheory.RiemannZeta.HurwitzResidueFourier
+import AnalyticNumberTheory.RiemannZeta.HurwitzContourFunctionalEquation
+import AnalyticNumberTheory.RiemannZeta.HurwitzCosineSeries
 import VersoManual
 
 open Verso.Genre Manual
@@ -251,6 +254,58 @@ file := "hurwitz-contour-as-a-limit-of-residue-sums"
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzLogResidue_sum}
 
 {docstring AnalyticNumberTheory.RiemannZeta.sum_hurwitzLogPoleSet}
+
+# 两列留数的 Fourier 级数
+%%%
+tag := "fourier-series-of-the-two-hurwitz-residue-rows"
+file := "fourier-series-of-the-two-hurwitz-residue-rows"
+%%%
+
+写 $`F(s,a)=\sum_{n\ge1}e^{2\pi i n a}/n^s`。在 $`\Re s>1`，用权 $`1-s` 计算{ref "hurwitz-contour-as-a-limit-of-residue-sums"}[扩张围道的留数]。上方一列的和为 $`(2\pi)^{-s}e^{-\pi i s/2}F(s,-a)`，下方一列的和为 $`(2\pi)^{-s}e^{-3\pi i s/2}F(s,a)`。两列各自绝对收敛。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzTwistedTerm}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_hurwitzTwistedTerm}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzRowFactor}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzLogResidue_fourier_terms}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_hurwitzLogResidue_rows}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzHankel_eq_expZeta_rows}
+
+# 由围道积分推出 Hurwitz 函数方程
+%%%
+tag := "hurwitz-functional-equation-by-residues"
+file := "hurwitz-functional-equation-by-residues"
+%%%
+
+把两列留数相加并除去围道的归一化因子，得到
+$`\zeta(1-s,a)=(2\pi)^{-s}\Gamma(s)\bigl(e^{-\pi is/2}F(s,a)+e^{\pi is/2}F(s,-a)\bigr)`。
+对 $`0<a\le1`，先在 $`\Re s>1` 求和，再用解析函数的恒等定理延拓。除去 Gamma 因子后的等式也涵盖非正整数。在 $`s=1`，非整数平移的两个周期 ζ 函数仍然正则。取 $`a=1` 时，两项合并为 $`2\cos(\pi s/2)\zeta(s)`，给出黎曼 ζ 函数的非对称函数方程。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzFourierFactor}
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_fourier_of_one_lt_re}
+
+{docstring AnalyticNumberTheory.RiemannZeta.normalizedHurwitzHankel_fourier}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_one_sub_of_hankel}
+
+{docstring AnalyticNumberTheory.RiemannZeta.riemannZeta_one_sub_of_hankel}
+
+# Hurwitz ζ 的余弦展开
+%%%
+tag := "hurwitz-zeta-cosine-series"
+file := "hurwitz-zeta-cosine-series"
+%%%
+
+对 $`0<a\le1,\ \Re s>1`，把第 $`n` 个正频率与相应负频率配对，得到
+$`\zeta(1-s,a)=2(2\pi)^{-s}\Gamma(s)\sum_{n=1}^{\infty}n^{-s}\cos(2\pi n a-\pi s/2)`。
+这里的 $`s` 可以是复数，余弦按复解析函数理解。形式化定理同时给出级数的绝对收敛及其和。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_hurwitzZeta_cosine_of_hankel}
 
 # Hurwitz ζ 函数在非正整数处的值
 %%%

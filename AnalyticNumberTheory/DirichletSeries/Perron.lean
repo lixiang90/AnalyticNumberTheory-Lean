@@ -1450,7 +1450,8 @@ private theorem one_sub_inv_le_log_of_pos {t : ℝ} (ht : 0 < t) : 1 - t⁻¹ �
   rw [Real.log_inv] at h
   linarith
 
-private theorem abs_log_div_ge_of_band {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+/-- Inside a factor of two, logarithmic distance dominates scaled ordinary distance. -/
+theorem abs_log_div_ge_of_band {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
     (hlo : x / 2 ≤ y) (hhi : y ≤ 2 * x) :
     |x - y| / (2 * x) ≤ |Real.log (x / y)| := by
   rcases lt_trichotomy x y with hxy | rfl | hyx
@@ -1508,15 +1509,24 @@ private theorem summable_ite_mem_Icc {E : Type*} [AddCommMonoid E] [TopologicalS
     by_contra hmem
     exact hn (ite_eq_right hmem)
 
-/-- **Truncated Perron's Formula (half-weight at integer `x`)**:
-effective pointwise error bound comparing `dirichletContourIntegral a x c T` to
-`∑_{1 ≤ n ≤ x} a n` (with weight `1/2` when `n = x`). -/
-theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
+/-- At a point distinct from the jump, the Perron kernel error decays with both
+the height and the logarithmic distance from one. -/
+theorem norm_perronKernel_sub_limit_le {y c T : ℝ} (hy : 0 < y) (hne : y ≠ 1)
+    (hc : 0 < c) (hT : 0 < T) :
+    ‖perronKernel y c T - (perronLimit y : ℂ)‖ ≤ y ^ c / (Real.pi * T * |Real.log y|) := by
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · simpa [perronLimit, hlt.not_gt, hne] using norm_perronKernel_lt_one_le hy hlt hc hT
+  · simpa [perronLimit, hgt, abs_of_pos (Real.log_pos hgt)] using
+      norm_perronKernel_gt_one_sub_one_le hgt hc hT
+
+/-- The midpoint Perron error consists of a reciprocal-height tail, the actual
+kernel errors in the central band, and a separate reciprocal-height term at an integer jump. -/
+theorem perron_midpoint_error_le_local_kernel {a : ℕ → ℂ} {x c T : ℝ}
     (hx : 0 < x) (hc : 0 < c) (hT : 0 < T) (ha : LSeriesSummable a (c : ℂ)) :
     let offBand := (x ^ c / (Real.pi * T * Real.log 2)) * ∑' n : ℕ, ‖LSeries.term a (c : ℂ) n‖
     let nearBand := ∑ n ∈ Finset.Icc 1 ⌊2 * x⌋₊,
       if x / 2 ≤ n ∧ (n : ℝ) ≠ x then
-        ‖a n‖ * ((x / n) ^ c / (Real.pi * T * |Real.log (x / n)|))
+        ‖a n‖ * ‖perronKernel (x / n) c T - (perronLimit (x / n) : ℂ)‖
       else 0
     let hitTerm := ∑ n ∈ Finset.Icc 1 ⌊2 * x⌋₊,
       if (n : ℝ) = x then ‖a n‖ * (c / (Real.pi * T)) else 0
@@ -1533,7 +1543,7 @@ theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
   let bNear : ℕ → ℝ := fun n ↦
     if n ∈ Finset.Icc 1 ⌊2 * x⌋₊ then
       (if x / 2 ≤ n ∧ (n : ℝ) ≠ x then
-        ‖a n‖ * ((x / n) ^ c / (Real.pi * T * |Real.log (x / n)|))
+        ‖a n‖ * ‖perronKernel (x / n) c T - (perronLimit (x / n) : ℂ)‖
       else 0)
     else 0
   let bHit : ℕ → ℝ := fun n ↦
@@ -1559,36 +1569,25 @@ theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
     · simp [g, bOff, bNear, bHit]
     have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hn0)
     have hyn_pos : 0 < x / n := div_pos hx hn_pos
-    have hgn_eq : ‖g n‖ ≤
-        (if (n : ℝ) = x then ‖a n‖ * (c / (Real.pi * T))
-         else ‖a n‖ * ((x / n) ^ c / (Real.pi * T * |Real.log (x / n)|))) := by
+    have hgn : ‖g n‖ = ‖a n‖ * ‖perronKernel (x / n) c T - (perronLimit (x / n) : ℂ)‖ := by
       rcases lt_trichotomy (n : ℝ) x with hnx | hnx | hxn
       · have hmem : n ∈ Finset.Icc 1 ⌊x⌋₊ := Finset.mem_Icc.mpr
           ⟨Nat.pos_of_ne_zero hn0, (Nat.le_floor_iff hx.le).mpr hnx.le⟩
-        have hy1 : 1 < x / n := (one_lt_div hn_pos).mpr hnx
-        have hne : (n : ℝ) ≠ x := hnx.ne
-        simp only [g, hn0, ↓reduceIte, hmem, hne]
-        rw [show a n * perronKernel (x / n) c T - a n = a n * (perronKernel (x / n) c T - 1) by ring,
-          norm_mul]
-        exact mul_le_mul_of_nonneg_left ((norm_perronKernel_gt_one_sub_one_le hy1 hc hT).trans_eq
-          (by rw [abs_of_pos (Real.log_pos hy1)])) (norm_nonneg _)
+        have hy1 := (one_lt_div hn_pos).mpr hnx
+        simp only [g, hn0, hmem, hnx.ne, ↓reduceIte, perronLimit, hy1, Complex.ofReal_one]
+        rw [show a n * perronKernel (x/n) c T - a n = a n * (perronKernel (x/n) c T - 1) by ring, norm_mul]
       · have hmem : n ∈ Finset.Icc 1 ⌊x⌋₊ := Finset.mem_Icc.mpr
           ⟨Nat.pos_of_ne_zero hn0, (Nat.le_floor_iff hx.le).mpr hnx.le⟩
-        have hy1 : x / n = 1 := by rw [hnx, div_self hx.ne']
-        simp only [g, hn0, ↓reduceIte, hmem, hnx]
-        rw [div_self hx.ne', show a n * perronKernel 1 c T - (1 / 2 : ℂ) * a n =
-          a n * (perronKernel 1 c T - 1 / 2) by ring, norm_mul]
-        exact mul_le_mul_of_nonneg_left (norm_perronKernel_one_sub_half_le hc hT) (norm_nonneg _)
-      · have hnmem : n ∉ Finset.Icc 1 ⌊x⌋₊ := by
-          simp only [Finset.mem_Icc, not_and]
-          intro _
-          exact not_le_of_gt ((Nat.floor_lt hx.le).mpr hxn)
-        have hne : (n : ℝ) ≠ x := hxn.ne'
-        have hy1 : x / n < 1 := (div_lt_one hn_pos).mpr hxn
-        simp only [g, hn0, ↓reduceIte, hnmem, sub_zero, hne]
-        rw [norm_mul]
-        exact mul_le_mul_of_nonneg_left (norm_perronKernel_lt_one_le hyn_pos hy1 hc hT)
-          (norm_nonneg _)
+        simp only [g, hn0, hmem, hnx, ↓reduceIte, div_self hx.ne', perronLimit, lt_irrefl,
+          eq_self, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+        rw [← norm_mul]
+        congr 1
+        ring
+      · have hnmem : n ∉ Finset.Icc 1 ⌊x⌋₊ := fun h =>
+          hxn.not_ge ((Nat.le_floor_iff hx.le).mp (Finset.mem_Icc.mp h).2)
+        have hy1 := (div_lt_one hn_pos).mpr hxn
+        simp only [g, ite_eq_right hn0, ite_eq_right hnmem, perronLimit, ite_eq_right hy1.not_gt,
+          ite_eq_right hy1.ne, Complex.ofReal_zero, sub_zero, norm_mul]
     by_cases heq : (n : ℝ) = x
     · have hmem2 : n ∈ Finset.Icc 1 ⌊2 * x⌋₊ := Finset.mem_Icc.mpr
         ⟨Nat.pos_of_ne_zero hn0, (Nat.le_floor_iff (by positivity)).mpr (by linarith)⟩
@@ -1597,8 +1596,11 @@ theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
         rw [ite_eq_left hmem2, ite_eq_left heq]
       have hb1 : 0 ≤ bOff n := by dsimp [bOff]; split_ifs <;> positivity
       have hb2 : 0 ≤ bNear n := by dsimp [bNear]; split_ifs <;> positivity
-      simp only [heq, ↓reduceIte] at hgn_eq
-      linarith
+      have hy1 : x / n = 1 := by rw [heq, div_self hx.ne']
+      rw [hgn, hy1]
+      have hk : ‖perronKernel 1 c T - (perronLimit 1 : ℂ)‖ ≤ c / (Real.pi * T) := by
+        simpa [perronLimit] using norm_perronKernel_one_sub_half_le hc hT
+      linarith [mul_le_mul_of_nonneg_left hk (norm_nonneg (a n))]
     · by_cases hband : (n : ℝ) < x / 2 ∨ 2 * x < n
       · have hlog_ge : Real.log 2 ≤ |Real.log (x / n)| :=
           abs_log_div_ge_log_two_of_not_band hx hn_pos hband
@@ -1620,19 +1622,21 @@ theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
           simp [bOff, hn0, hband]
         have hb2 : 0 ≤ bNear n := by dsimp [bNear]; split_ifs <;> positivity
         have hb3 : 0 ≤ bHit n := by simp [bHit, heq]
-        simp only [heq, ↓reduceIte] at hgn_eq
-        linarith
+        have hy1 : x / n ≠ 1 := fun h => heq ((div_eq_one_iff_eq hn_pos.ne').mp h).symm
+        rw [hgn]
+        linarith [mul_le_mul_of_nonneg_left (norm_perronKernel_sub_limit_le hyn_pos hy1 hc hT)
+          (norm_nonneg (a n))]
       · have hle_2x : (n : ℝ) ≤ 2 * x := not_lt.mp fun h ↦ hband (Or.inr h)
         have hge_x2 : x / 2 ≤ n := not_lt.mp fun h ↦ hband (Or.inl h)
         have hmem2 : n ∈ Finset.Icc 1 ⌊2 * x⌋₊ := Finset.mem_Icc.mpr
           ⟨Nat.pos_of_ne_zero hn0, (Nat.le_floor_iff (by positivity)).mpr hle_2x⟩
         have hbNear_val : bNear n =
-            ‖a n‖ * ((x / n) ^ c / (Real.pi * T * |Real.log (x / n)|)) := by
+            ‖a n‖ * ‖perronKernel (x / n) c T - (perronLimit (x / n) : ℂ)‖ := by
           dsimp [bNear]
           rw [ite_eq_left hmem2, ite_eq_left ⟨hge_x2, heq⟩]
         have hb1 : 0 ≤ bOff n := by dsimp [bOff]; split_ifs <;> positivity
         have hb3 : 0 ≤ bHit n := by simp [bHit, heq]
-        simp only [heq, ↓reduceIte] at hgn_eq
+        rw [hgn, hbNear_val]
         linarith
   have hg_sum : Summable g :=
     (((hbOff_sum.add hbNear_sum).add hbHit_sum).of_nonneg_of_le
@@ -1678,6 +1682,32 @@ theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
     _ ≤ offBand + nearBand + hitTerm := by
       rw [hbNear_eq, hbHit_eq]
       gcongr
+
+/-- **Truncated Perron's Formula (half-weight at integer `x`)**:
+effective pointwise error bound comparing `dirichletContourIntegral a x c T` to
+`∑_{1 ≤ n ≤ x} a n` (with weight `1/2` when `n = x`). -/
+theorem perron_truncated_sum_with_half {a : ℕ → ℂ} {x c T : ℝ}
+    (hx : 0 < x) (hc : 0 < c) (hT : 0 < T) (ha : LSeriesSummable a (c : ℂ)) :
+    let offBand := (x ^ c / (Real.pi * T * Real.log 2)) * ∑' n : ℕ, ‖LSeries.term a (c : ℂ) n‖
+    let nearBand := ∑ n ∈ Finset.Icc 1 ⌊2 * x⌋₊,
+      if x / 2 ≤ n ∧ (n : ℝ) ≠ x then
+        ‖a n‖ * ((x / n) ^ c / (Real.pi * T * |Real.log (x / n)|))
+      else 0
+    let hitTerm := ∑ n ∈ Finset.Icc 1 ⌊2 * x⌋₊,
+      if (n : ℝ) = x then ‖a n‖ * (c / (Real.pi * T)) else 0
+    ‖dirichletContourIntegral a x c T -
+        ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (if (n : ℝ) = x then (1 / 2 : ℂ) * a n else a n)‖ ≤
+      offBand + nearBand + hitTerm := by
+  refine (perron_midpoint_error_le_local_kernel hx hc hT ha).trans ?_
+  refine add_le_add (add_le_add le_rfl ?_) le_rfl
+  apply Finset.sum_le_sum
+  intro n hn
+  split_ifs with h
+  · have hn' : (0 : ℝ) < n := Nat.cast_pos.mpr (Finset.mem_Icc.mp hn).1
+    have hy1 : x / n ≠ 1 := fun he => h.2 ((div_eq_one_iff_eq hn'.ne').mp he).symm
+    exact mul_le_mul_of_nonneg_left (norm_perronKernel_sub_limit_le (div_pos hx hn') hy1 hc hT)
+      (norm_nonneg _)
+  · rfl
 
 /-- **Truncated Perron's Formula (non-integral `x`)**: when `∀ n : ℕ, (n : ℝ) ≠ x`
 (for example `x = N + 1 / 2`), the `1/2`-weight and integer-hit error term vanish cleanly. -/

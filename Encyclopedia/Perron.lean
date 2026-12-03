@@ -8,6 +8,10 @@ import AnalyticNumberTheory.DirichletSeries.LogPerronPolynomials
 import AnalyticNumberTheory.DirichletSeries.TranslatedRiesz
 import AnalyticNumberTheory.DirichletSeries.PositiveRieszMeans
 import AnalyticNumberTheory.DirichletSeries.QuarticRieszKernel
+import AnalyticNumberTheory.DirichletSeries.PerronKernelTransition
+import AnalyticNumberTheory.DirichletSeries.PerronNearBand
+import AnalyticNumberTheory.DirichletSeries.PerronCutoffLine
+import AnalyticNumberTheory.DirichletSeries.PerronCutoffDistance
 import VersoManual
 
 open Verso.Genre Manual
@@ -174,6 +178,72 @@ $`\mathcal P_\sigma(PF;x)=\sum_{n\in S}a_n\mathcal P_\sigma(F;x/n)`。
 {docstring logPerronIntegral_finset_mul}
 
 {docstring logPerronIntegral_finset}
+
+# 中值 Perron 公式中的局部核误差
+%%%
+tag := "local-perron-error-and-midpoint-jump"
+file := "local-perron-error-and-midpoint-jump"
+%%%
+
+比较有限高度积分与半权部分和，只须在 $`x/2\le n\le 2x` 保留逐项的核误差。带外由绝对收敛级数的范数控制。在 $`n=x` 处，误差单独由 $`|a_n|c/(\pi T)` 控制。这个分解允许在端点两侧使用不同的估计。
+
+{docstring AnalyticNumberTheory.DirichletSeries.abs_log_div_ge_of_band}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronKernel_sub_limit_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perron_midpoint_error_le_local_kernel}
+
+# 截断 Perron 核在跳跃点两侧的过渡
+%%%
+tag := "perron-kernel-near-its-jump"
+file := "perron-kernel-near-its-jump"
+%%%
+
+截断核在跳跃点附近仍然有界。当 $`x/2\le y\le 2x` 且 $`0<d\le |x-y|` 时，核与阶跃函数之差的模至多为 $`3\cdot 2^c\min(1,x/(Td))`。例如 $`Td=x` 就是这两个估计交接的位置。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronKernel_sub_limit_le_min}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronKernel_div_sub_limit_le}
+
+# 截点附近的整数间距
+%%%
+tag := "integer-spacing-near-a-perron-cutoff"
+file := "integer-spacing-near-a-perron-cutoff"
+%%%
+
+与 $`x` 距离严格小于 1 的整数只能是 $`\lfloor x\rfloor` 及其后继。在 $`1\le n\le 2x` 内，其余整数的距离倒数之和至多为 $`12\log x`。这允许把相邻两项与可按调和级数求和的部分分开。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perron_harmonic_near_band_sum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.mem_floor_pair_of_abs_sub_lt_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.card_filter_abs_sub_lt_one_le_two}
+
+# 截断 Perron 积分的对数纵线
+%%%
+tag := "logarithmic-perron-abscissa"
+file := "logarithmic-perron-abscissa"
+%%%
+
+取 $`c=1+1/\log x`。当 $`x\ge2` 时，$`1<c\le3`，并有 $`x^c=e x` 与 $`(c-1)^{-1}=\log x`。这两个恒等式分别控制被积函数的幂次与 Dirichlet 级数的绝对收敛估计。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronCutoffAbscissa}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronCutoffAbscissa_bounds}
+
+{docstring AnalyticNumberTheory.DirichletSeries.rpow_perronCutoffAbscissa}
+
+{docstring AnalyticNumberTheory.DirichletSeries.inv_perronCutoffAbscissa_sub_one}
+
+# 有限高度误差与非零系数的间距
+%%%
+tag := "perron-error-by-coefficient-spacing"
+file := "perron-error-by-coefficient-spacing"
+%%%
+
+设中央区间内的系数满足 $`|a_n|\le A`。若与 $`x` 不同、距离小于 1 的非零系数位置与截点至少相距 $`d`，这些位置的总贡献至多为 $`6 A\,2^c\min(1,x/(Td))`。在整数截点处，端点本身保留半权，并有独立的 $`A c/(\pi T)` 误差。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perron_midpoint_error_le_of_gap}
 
 # 对称截断恢复带半权的部分和
 %%%

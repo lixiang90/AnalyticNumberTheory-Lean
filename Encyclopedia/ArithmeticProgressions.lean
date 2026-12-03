@@ -21,6 +21,9 @@ import AnalyticNumberTheory.PrimeDistribution.MidpointConductorReduction
 import AnalyticNumberTheory.PrimeDistribution.MidpointProgressions
 import AnalyticNumberTheory.PrimeDistribution.InducedCharacterExplicitFormula
 import AnalyticNumberTheory.PrimeDistribution.ProgressionExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.PrimePowerCutoffDistance
+import AnalyticNumberTheory.PrimeDistribution.TwistedPerronCutoffDistance
+import AnalyticNumberTheory.PrimeDistribution.CharacterPerronCutoff
 import VersoManual
 
 open Verso.Genre Manual
@@ -396,6 +399,46 @@ file := "exact-prime-progression-explicit-formula"
 {docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_psiAP_of_not_primePower}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.tendsto_explicit_formula_psiAP_nat}
+
+# 到最近不同素数幂的距离
+%%%
+tag := "nearest-distinct-prime-power"
+file := "nearest-distinct-prime-power"
+%%%
+
+对 $`x\ge2`，记 $`\langle x\rangle` 为 $`x` 到所有与它不同的素数幂的最短距离。这个距离为正，且由某个素数幂达到。只须检查 $`n\le2x`，因为 $`x=2` 时可取 4，其他情形可取 2，两者都给出至多 $`x` 的距离。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primePowerCutoffDistance}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primePowerCutoffDistance_pos}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.primePowerCutoffDistance_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_primePower_at_cutoffDistance}
+
+# 扭曲 von Mangoldt 和的有限高度误差
+%%%
+tag := "twisted-perron-error-with-a-prime-power-gap"
+file := "twisted-perron-error-with-a-prime-power-gap"
+%%%
+
+特征满足 $`|\chi(n)|\le1`，而 $`\Lambda(n)` 只在素数幂上非零。把{ref "perron-error-by-coefficient-spacing"}[系数间距估计]用于 $`\chi(n)\Lambda(n)`，得到与模数和特征无关的常数。参数 $`d` 只须控制与 $`x` 不同且距离小于 1 的素数幂。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_twisted_perron_sub_midpoint_le_of_primePower_gap}
+
+# 任意实截点和整数截点的统一估计
+%%%
+tag := "uniform-perron-error-for-character-sums"
+file := "uniform-perron-error-for-character-sums"
+%%%
+
+对 $`x\ge2`、$`T>0`，取{ref "logarithmic-perron-abscissa"}[对数纵线]。截断积分与扭曲中值和之差的模至多为
+$$`600\left(\frac{x\log^2 x}{T}+\log x\min\!\left(1,\frac{x}{T\langle x\rangle}\right)\right).`
+这里 $`\langle x\rangle` 是{ref "nearest-distinct-prime-power"}[到最近不同素数幂的距离]。在整数截点 $`N\ge2`，没有其他整数与它相距不到 1，故可直接取上界 $`1200 N\log^2 N/T`，素数幂端点同样适用。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_twisted_perron_sub_midpoint_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_twisted_perron_sub_midpoint_nat_le}
 
 # 特征和的截断显式不等式
 %%%

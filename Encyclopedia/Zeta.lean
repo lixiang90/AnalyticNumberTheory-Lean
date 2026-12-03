@@ -60,6 +60,10 @@ import AnalyticNumberTheory.RiemannZeta.StieltjesMellin
 import AnalyticNumberTheory.RiemannZeta.HurwitzLerchFormula
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaAtZero
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaAtOne
+import AnalyticNumberTheory.RiemannZeta.RationalZetaFourier
+import AnalyticNumberTheory.RiemannZeta.RationalZetaCosineReflection
+import AnalyticNumberTheory.RiemannZeta.HalfShiftZeta
+import AnalyticNumberTheory.RiemannZeta.DyadicZetaZeros
 import VersoManual
 
 open Verso.Genre Manual
@@ -414,6 +418,68 @@ file := "log-sine-value-of-periodic-zeta-at-one"
 {docstring AnalyticNumberTheory.RiemannZeta.expZeta_one_of_hurwitz_derivatives}
 
 {docstring AnalyticNumberTheory.RiemannZeta.expZeta_at_one_log_sine}
+
+# 有理移位 ζ 值的有限 Fourier 反演
+%%%
+tag := "finite-fourier-inversion-for-rational-zeta-values"
+file := "finite-fourier-inversion-for-rational-zeta-values"
+%%%
+
+模 $`q` 的全部剩余类组成有限 Fourier 变换的一组指标。写 $`e(x)=\exp(2\pi i x)`，则 $`F(s,r/q)=q^{-s}\sum_{j\bmod q}e(rj/q)\zeta(s,j/q)`。在 $`s\ne1` 时，反演给出 $`\zeta(s,r/q)=q^{s-1}\sum_{j\bmod q} e(-rj/q)F(s,j/q)`。剩余类零表示圆群上的整数移位，对应普通 Riemann ζ。
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_rational_fourier}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_rational_fourier}
+
+# 有理移位 ζ 向量的余弦反射公式
+%%%
+tag := "finite-cosine-reflection-of-rational-zeta-values"
+file := "finite-cosine-reflection-of-rational-zeta-values"
+%%%
+
+将有限 Fourier 反演代入函数方程，合并两个相位，所得矩阵元素为 $`\cos(\pi s/2-2\pi rj/q)`。这个矩阵把权 $`s` 的 Hurwitz 值向量变为权 $`1-s` 的向量，外部因子为 $`2\Gamma(s)(2\pi)^{-s}q^{-s}`。对周期 ζ 值向量使用同一矩阵时，最后一项变为 $`q^{s-1}`。定理适用于模 $`q` 的每个剩余类，权取在 $`s=1,0,-1,\ldots` 以外。
+
+{docstring AnalyticNumberTheory.RiemannZeta.rationalZetaCosineSum}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_rational_cosine_reflection}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_rational_cosine_reflection}
+
+# 半移位 ζ 函数与交错级数
+%%%
+tag := "half-shifted-zeta-and-the-alternating-series"
+file := "half-shifted-zeta-and-the-alternating-series"
+%%%
+
+模二的变换只有两项，因此 $`\zeta(s,1/2)=(2^s-1)\zeta(s)`，而 $`F(s,1/2)=(2^{1-s}-1)\zeta(s)`，两式均取 $`s\ne1`。加性相位在首项为负一。取其相反数，便得到从正一开始的交错级数 $`\sum_{n\ge1}(-1)^{n-1}n^{-s}`。它在整个 $`\Re s>0` 按正整数顺序收敛到 $`-F(s,1/2)`，包括实点一。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_half_eq_riemann}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_half_eq_riemann}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_alternatingDirichlet}
+
+# 两条垂直直线上的显式零点列
+%%%
+tag := "dyadic-zeros-on-two-vertical-lines"
+file := "dyadic-zeros-on-two-vertical-lines"
+%%%
+
+置 $`w_k=2\pi i k/\log 2`。整数 $`k` 给出互异的纯虚数，均满足 $`2^{w_k}=1`。半移位 Hurwitz ζ 在每个 $`w_k` 为零。对 $`k\ne0`，交错 Dirichlet 级数在 $`1+w_k` 的自然部分和趋于零。由此分别得到 $`\Re s=0` 与 $`\Re s=1` 上无穷多个不同的零点。
+
+{docstring AnalyticNumberTheory.RiemannZeta.dyadicImaginaryPeriod}
+
+{docstring AnalyticNumberTheory.RiemannZeta.dyadicImaginaryPeriod_properties}
+
+{docstring AnalyticNumberTheory.RiemannZeta.injective_dyadicImaginaryPeriod}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_half_dyadic_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.alternatingDirichlet_dyadic_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.infinite_hurwitzZeta_half_zeros}
+
+{docstring AnalyticNumberTheory.RiemannZeta.infinite_alternatingDirichlet_line_one}
 
 # 格点和的边界值在所有权上的延拓
 %%%

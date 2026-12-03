@@ -32,6 +32,8 @@ import AnalyticNumberTheory.PrimeDistribution.ConductorTwoContourBound
 import AnalyticNumberTheory.PrimeDistribution.LargeConductorContourMean
 import AnalyticNumberTheory.PrimeDistribution.ContourConductorLogSaving
 import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovByContours
+import AnalyticNumberTheory.PrimeDistribution.MaximalProgressionUnderGRH
+import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovUnderGRH
 import VersoManual
 
 open Verso.Genre Manual
@@ -562,6 +564,34 @@ file := "single-modulus-prime-variance-under-grh"
 {docstring AnalyticNumberTheory.PrimeDistribution.progressionVariance_le_of_character_bound}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.thetaProgressionVariance_of_grh}
+
+# 广义黎曼猜想下所有截点的剩余类误差
+%%%
+tag := "maximal-progression-error-under-grh"
+file := "maximal-progression-error-under-grh"
+%%%
+
+单个既约类的 $`\theta` 误差平方是单模数方差中的一项。在狄利克雷 $`L` 函数的广义黎曼猜想下，开平方得到 $`|\theta(y;q,a)-y/\varphi(q)|\ll\sqrt y(\log y)^2`，对 $`y\ge4` 及每个正模数一致。素数幂的贡献至多为 $`O(\sqrt y)`。单独处理 $`0\le y<4` 后，$`\psi` 在全部 $`0\le y\le x` 及全部既约类上的最大误差为 $`O(\sqrt x(\log x)^2)`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.thetaAP_class_sq_le_variance}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_thetaAP_sub_main_of_grh}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.maximalPsiAPError_of_grh}
+
+# 广义黎曼猜想下的模数上界
+%%%
+tag := "bombieri-vinogradov-level-under-grh"
+file := "bombieri-vinogradov-level-under-grh"
+%%%
+
+对每个正模数，广义黎曼猜想给出同一绝对常数下的 $`O(\sqrt x(\log x)^2)` 最大误差。把它在 $`q\le Q` 上相加，若 $`Q\le\sqrt x/(\log x)^{A+2}`，总和便至多为 $`O(x/(\log x)^A)`。同一上界对 $`\theta` 和以 $`\int_2^y dt/\log t` 为主项分子的 $`\pi` 成立。这里的假设覆盖所有原始狄利克雷特征，导子一的情形包含黎曼 $`\zeta` 函数。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_psi_of_grh}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_theta_of_grh}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_pi_of_grh}
 
 # 素数在剩余类中的平方均值
 %%%

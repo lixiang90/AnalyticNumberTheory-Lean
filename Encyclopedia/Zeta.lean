@@ -65,6 +65,10 @@ import AnalyticNumberTheory.RiemannZeta.RationalZetaCosineReflection
 import AnalyticNumberTheory.RiemannZeta.HalfShiftZeta
 import AnalyticNumberTheory.RiemannZeta.DyadicZetaZeros
 import AnalyticNumberTheory.RiemannZeta.PeriodicZetaPolylog
+import AnalyticNumberTheory.AnalyticTools.CotangentDerivativePolynomials
+import AnalyticNumberTheory.AnalyticTools.CotangentDerivatives
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaFrequency
+import AnalyticNumberTheory.RiemannZeta.PeriodicZetaNegativeWeights
 import VersoManual
 
 open Verso.Genre Manual
@@ -413,6 +417,72 @@ file := "periodic-zeta-as-polylogarithm"
 {docstring AnalyticNumberTheory.RiemannZeta.expZeta_zero_eq_geometric}
 
 {docstring AnalyticNumberTheory.RiemannZeta.hasDerivAt_expZeta_frequency}
+
+# 余切导数多项式的系数
+%%%
+tag := "cotangent-derivative-polynomials"
+file := "cotangent-derivative-polynomials"
+%%%
+
+令 $`P_0(X)=X`，并递推定义 $`P_{n+1}(X)=(1+X^2)P_n'(X)`。所有系数都是自然数。若 $`a_{n,k}=[X^k]P_n(X)`，则 $`a_{n+1,0}=a_{n,1}`，正次数的系数满足 $`a_{n+1,k}=(k+1)a_{n,k+1}+(k-1)a_{n,k-1}`。由递推可知 $`P_n` 恰有 $`n+1` 次，首项系数为 $`n!`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial_coeff_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial_coeff_succ}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial_coeff_eq_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial_top_coeff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial_natDegree}
+
+{docstring AnalyticNumberTheory.AnalyticTools.cotDerivativePolynomial_first_four}
+
+# 余切的任意阶实导数
+%%%
+tag := "higher-derivatives-of-cotangent"
+file := "higher-derivatives-of-cotangent"
+%%%
+
+在 $`\sin(ux)\ne0` 处，链式法则给出 $`\frac{d}{dx}\cot(ux)=-u(1+\cot^2(ux))`。反复求导便得到 $`\frac{d^n}{dx^n}\cot(ux)=(-u)^nP_n(\cot(ux))`。同一个等式可经过连续实线性映射，例如将实值函数嵌入复数后再按实变量求导。
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_cot_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasDerivAt_aeval_cotDerivativePolynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.iteratedDeriv_cot_mul_linear}
+
+{docstring AnalyticNumberTheory.AnalyticTools.iteratedDeriv_cot_mul}
+
+# 高阶频率导数与周期 ζ 的降权
+%%%
+tag := "higher-frequency-derivatives-of-periodic-zeta"
+file := "higher-frequency-derivatives-of-periodic-zeta"
+%%%
+
+设实数 $`a\notin\mathbb Z`。将 $`F(0,a)=e(a)/(1-e(a))` 写成三角函数，得到 $`F(0,a)=(-1+i\cot(\pi a))/2`。在 $`a` 的邻域里反复使用一阶频率公式，得到 $`\partial_a^nF(s,a)=(2\pi i)^n F(s-n,a)`。令 $`s=0`，每个负整数权都可写成余切的相应阶导数。
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_zero_eq_cotangent}
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_expZeta_frequency}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_neg_nat_eq_iteratedDeriv_cotangent}
+
+# 周期 ζ 在负整数处的余切多项式
+%%%
+tag := "periodic-zeta-at-negative-integers"
+file := "periodic-zeta-at-negative-integers"
+%%%
+
+令 $`x=\cot(\pi a)`，其中 $`a\notin\mathbb Z`。对 $`n\ge1` 有 $`F(-n,a)=(i/2)^{n+1}P_n(x)`。前四个值依次为 $`-(1+x^2)/4`、$`-i(x+x^3)/4`、$`(1+4x^2+3x^4)/8` 和 $`i(2x+5x^3+3x^5)/4`。有限系数和的上界 $`n+1` 来自多项式的精确次数。
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_neg_nat_eq_cotDerivativePolynomial}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_neg_nat_eq_cotangent_sum}
+
+{docstring AnalyticNumberTheory.RiemannZeta.expZeta_first_four_negative_weights}
 
 # 周期 ζ 在零处的余切公式
 %%%

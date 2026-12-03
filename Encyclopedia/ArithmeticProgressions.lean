@@ -47,6 +47,12 @@ import AnalyticNumberTheory.PrimeDistribution.ExceptionalProgressionMainTerms
 import AnalyticNumberTheory.PrimeDistribution.PageProgressionMainEstimate
 import AnalyticNumberTheory.PrimeDistribution.ExceptionalProgressionDensity
 import AnalyticNumberTheory.PrimeDistribution.PageExceptionalPrimeCounts
+import AnalyticNumberTheory.PrimeDistribution.PageModulusWindow
+import AnalyticNumberTheory.PrimeDistribution.PageConductorSize
+import AnalyticNumberTheory.PrimeDistribution.LargeModulusChebyshev
+import AnalyticNumberTheory.PrimeDistribution.PageWindowExceptionalPower
+import AnalyticNumberTheory.PrimeDistribution.PageWindowProgressions
+import AnalyticNumberTheory.PrimeDistribution.PageWindowPrimeCounts
 import VersoManual
 
 open Verso.Genre Manual
@@ -898,6 +904,82 @@ file := "page-exceptional-prime-counts"
 对 $`q\le e^{\kappa\sqrt{\log x}}`，同一个可能的例外特征同时决定 $`\psi`、$`\theta` 和 $`\pi` 的主项。前两者使用{ref "exceptional-prime-number-theorem-for-chebyshev-counts"}[例外幂]，普通素数计数使用{ref "exceptional-density-and-its-logarithmic-integral"}[次要对数积分]。借助{ref "from-a-theta-model-to-a-prime-count"}[对整个区间的一致分部求和估计]，三种误差都至多为 $`Cx\exp(-c\sqrt{\log x})`，其中常数与模数、既约剩余类及端点无关。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.page_exceptional_prime_counts}
+
+# 给定模数上界时的实零点间距
+%%%
+tag := "real-zero-gap-for-a-fixed-modulus-window"
+file := "real-zero-gap-for-a-fixed-modulus-window"
+%%%
+
+先固定 $`Q\ge3`。Page 定理给出至多一个例外导子 $`d`。对 $`q\le Q`、$`d\nmid q`，任何模 $`q` 的非主特征的实零点 $`\beta` 都满足 $`1-\beta\ge b/(3\log Q)`。取 $`d=0` 表示所有正模数都可用。把间距乘以 $`\log x` 再取指数，就得到 $`x^\beta` 的一致上界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.PageRealZeroWindow}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exists_page_real_zero_window}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_exceptional_conductor_lower_bound}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.rpow_le_of_page_window_gap}
+
+# 例外导子至少有多大
+%%%
+tag := "size-of-the-excluded-page-conductor"
+file := "size-of-the-excluded-page-conductor"
+%%%
+
+设 $`d` 是 $`Q` 所对应的例外导子。当 $`\log Q\ge3` 时，二次特征的实零点下界给出 $`d\ge(\log Q)^2/[M^2(\log\log Q)^4]`，其中 $`M=\max(1,7776b/\pi)`。将 $`3\le Q<e^3` 单独估计，就得到对全部 $`Q\ge3` 成立的 $`d\ge k(\log Q)^2/(\log\log Q)^8`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_conductor_log_fourth_bound}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_conductor_log_eighth_bound}
+
+# 由大模数同余类的稀疏性估计 ψ 与 θ
+%%%
+tag := "sparsity-of-large-progression-moduli"
+file := "sparsity-of-large-progression-moduli"
+%%%
+
+当 $`e^{\kappa\sqrt{\log x}}\le q\le x` 时，一个同余类在 $`[1,x]` 内至多出现 $`x/q+1` 次。给素数加上权 $`\log p` 并估计较高的素数幂，便能对所有 $`1\le t\le x` 控制 $`\psi(t;q,a)` 与 $`\theta(t;q,a)`。主项 $`t/\varphi(q)` 中的比值 $`q/\varphi(q)` 也由 $`\log x` 控制。最后误差为 $`O_\kappa(xe^{-(\kappa/2)\sqrt{\log x}})`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.div_totient_le_log_cutoff}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.large_modulus_psiAP_thetaAP}
+
+# 模数范围内的例外幂次项
+%%%
+tag := "bounding-the-secondary-power-in-a-modulus-window"
+file := "bounding-the-secondary-power-in-a-modulus-window"
+%%%
+
+在同余类 $`a\bmod q` 中，例外主项的分子含有 $`\chi(a)t^\beta/\beta`。由 $`|\chi(a)|\le1`、$`\beta\ge1/2` 及 $`d\nmid q` 时的实零点间距，这一项的绝对值至多为 $`2x\exp[-(b/3)\log x/\log Q]`，对全部 $`1\le t\le x` 成立。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_progressionExceptionalPower_le_window}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_progressionPowerMain_sub_linear_le_window}
+
+# 两个指数误差下的 ψ 与 θ
+%%%
+tag := "two-exponential-errors-for-chebyshev-counts"
+file := "two-exponential-errors-for-chebyshev-counts"
+%%%
+
+给定 $`3\le Q\le x`。较小的模数使用{ref "exceptional-prime-number-theorem-for-chebyshev-counts"}[带例外零点的素数定理]，较大的模数直接估计一个同余类的项数。对所有 $`q\le Q` 且 $`d\nmid q` 的既约类，两段估计共同给出主项 $`t/\varphi(q)`。两个误差分别为 $`xe^{-c\sqrt{\log x}}` 和 $`xe^{-c\log x/\log Q}`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.pageWindowError}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.one_le_pageWindowError}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_window_psiAP_thetaAP}
+
+# 避开例外导子倍数后的素数计数
+%%%
+tag := "uniform-prime-counts-outside-exceptional-multiples"
+file := "uniform-prime-counts-outside-exceptional-multiples"
+%%%
+
+先给定 $`Q\ge3`，只依赖于 $`Q` 选取例外导子 $`d`。随后 $`x\ge Q` 可以任意变化。对每个 $`q\le Q`、$`d\nmid q` 和 $`(a,q)=1`，普通素数计数 $`\pi(x;q,a)` 的主项为 $`\operatorname{Li}(x)/\varphi(q)`，误差由同样的两个指数项控制。证明在整个 $`[2,x]` 上对 $`\theta` 作 Abel 分部求和。定理同时给出 $`d` 存在时的下界。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_window_prime_counts}
 
 # 主特征和的统一端点误差
 %%%

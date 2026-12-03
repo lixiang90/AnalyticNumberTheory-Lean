@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.PrimeDistribution.ProgressionExplicitFormula
+import AnalyticNumberTheory.PrimeDistribution.CharacterAverageErrors
 import AnalyticNumberTheory.PrimeDistribution.UniformCharacterExplicitFormula
 
 /-! # Uniform finite-height explicit formulas in arithmetic progressions -/
@@ -10,21 +11,6 @@ open scoped Classical ArithmeticFunction.vonMangoldt
 open AnalyticNumberTheory.DirichletLFunctions
 
 namespace AnalyticNumberTheory.PrimeDistribution
-
-/-- A uniform bound on a family indexed by all characters is preserved by its
-normalized character average, including at modulus one. -/
-theorem norm_inv_totient_character_sum_le {q : ℕ} [NeZero q] (a : ℕ)
-    (F : DirichletCharacter ℂ q → ℂ) {B : ℝ} (hB : ∀ χ, ‖F χ‖ ≤ B) :
-    ‖(q.totient : ℂ)⁻¹ * ∑ χ : DirichletCharacter ℂ q, star (χ a)*F χ‖ ≤ B := by
-  have hφ : (0 : ℝ) < q.totient := Nat.cast_pos.mpr (Nat.totient_pos.mpr (NeZero.pos q))
-  have hsum : ‖∑ χ : DirichletCharacter ℂ q, star (χ a)*F χ‖ ≤ (q.totient : ℝ)*B := calc
-    _ ≤ ∑ χ : DirichletCharacter ℂ q, ‖star (χ a)*F χ‖ := norm_sum_le _ _
-    _ ≤ ∑ _χ : DirichletCharacter ℂ q, B := sum_le_sum fun χ _ => by
-      rw [norm_mul,norm_star]
-      exact (mul_le_of_le_one_left (norm_nonneg _) (χ.norm_le_one (a : ZMod q))).trans (hB χ)
-    _ = _ := by simp [card_dirichletCharacter_eq_totient]
-  rw [norm_mul,norm_inv,← Complex.ofReal_natCast,Complex.norm_of_nonneg (Nat.cast_nonneg _)]
-  exact (mul_le_mul_of_nonneg_left hsum (inv_nonneg.mpr hφ.le)).trans_eq (by field_simp)
 
 /-- The common-height explicit formula approximates the midpoint count in every
 reduced class with one absolute constant for all moduli and all x,T at least two. -/

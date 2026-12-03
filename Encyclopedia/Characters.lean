@@ -59,6 +59,7 @@ import AnalyticNumberTheory.DirichletLFunctions.NonresidueCutoffs
 import AnalyticNumberTheory.DirichletLFunctions.VinogradovNonresidue
 import AnalyticNumberTheory.DirichletLFunctions.PolyaDerivativeTruncation
 import AnalyticNumberTheory.DirichletLFunctions.CriticalLogPerron
+import AnalyticNumberTheory.DirichletLFunctions.InducingCharacterRecovery
 import VersoManual
 
 open Verso.Genre Manual
@@ -160,6 +161,18 @@ file := "conductor-congruences"
 若只想判定本原性，每个素因子 $`p\mid q` 只需检验模 $`q/p` 的剩余类 $`1`。当且仅当对每个这样的 $`p` 都存在 $`a\equiv1\pmod{q/p}`、$`(a,q)=1` 且 $`\chi(a)\ne1`，特征 $`\chi` 本原。若导子是 $`q` 的真因子，从 $`q/f` 取一个素因子就会在检验中发现它。
 
 {docstring isPrimitive_iff_exists_nontrivial_on_prime_quotients}
+
+# 在给定模数上恢复诱导特征
+%%%
+tag := "recovering-a-character-at-a-fixed-level"
+file := "recovering-a-character-at-a-fixed-level"
+%%%
+
+设本原特征 $`\eta` 的导子为 $`d\mid q`。将它提升到模 $`q` 后，就恢复了给定诱导对 $`(d,\eta)` 所对应的特征。因此在同一模数上，两个不同特征的诱导对不同。这个唯一性同时用于例外零点和圆法中的特征展开。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.recover_character_of_inducing_pair}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.inducingPair_injective}
 
 # 本原特征的正交关系
 %%%

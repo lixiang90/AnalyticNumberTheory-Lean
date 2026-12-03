@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.PrimeDistribution.LeastPrimeMomentZeros
 import AnalyticNumberTheory.PrimeDistribution.DirichletZeroCountDensity
+import AnalyticNumberTheory.DirichletLFunctions.InducingCharacterRecovery
 
 /-!
 # The primitive-family moment inequality in Linnik's theorem
@@ -46,14 +47,7 @@ private def inducingIndex {q : ℕ} (χ : DirichletCharacter ℂ q) : LinnikChar
   ⟨χ.conductor,χ.primitiveCharacter⟩
 
 private theorem inducingIndex_injective (q : ℕ) : Function.Injective (inducingIndex (q:=q)) := by
-  intro χ ψ h
-  let recover (p : LinnikCharacterIndex) : DirichletCharacter ℂ q :=
-    if hp : p.1 ∣ q then p.2.changeLevel hp else 1
-  have hrec (ξ : DirichletCharacter ℂ q) : recover (inducingIndex ξ) = ξ := by
-    dsimp only [recover,inducingIndex]
-    rw [dif_pos ξ.conductor_dvd_level]
-    exact ξ.changeLevel_primitiveCharacter
-  exact (hrec χ).symm.trans ((congrArg recover h).trans (hrec ψ))
+  exact AnalyticNumberTheory.DirichletLFunctions.inducingPair_injective q
 
 private theorem inducingIndex_mem {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
     inducingIndex χ ∈ primitiveCharacterFamily q := by

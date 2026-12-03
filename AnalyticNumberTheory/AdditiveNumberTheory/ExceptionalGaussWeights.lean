@@ -1,4 +1,5 @@
 import AnalyticNumberTheory.AdditiveNumberTheory.GaussCoefficientBounds
+import AnalyticNumberTheory.DirichletLFunctions.InducingCharacterRecovery
 
 /-! # The two possible main terms in a finite character expansion -/
 
@@ -13,8 +14,7 @@ namespace AnalyticNumberTheory.AdditiveNumberTheory
 theorem character_inducingPair_injective (q : ℕ) :
     Function.Injective (fun χ : DirichletCharacter ℂ q =>
       (⟨χ.conductor, χ.primitiveCharacter⟩ : Σ m : ℕ, DirichletCharacter ℂ m)) := by
-  intro χ ψ he
-  exact (eq_changeLevel_of_inducingPair_eq ψ.conductor_dvd_level he).trans ψ.changeLevel_primitiveCharacter
+  exact AnalyticNumberTheory.DirichletLFunctions.inducingPair_injective q
 
 /-- In a finite character expansion only the principal character and the
 one induced by a selected primitive pair can use the larger bound E+M.

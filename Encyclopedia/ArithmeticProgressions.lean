@@ -41,6 +41,12 @@ import AnalyticNumberTheory.PrimeDistribution.EffectiveLogPowerCharacterSums
 import AnalyticNumberTheory.PrimeDistribution.EffectiveLogPowerProgressions
 import AnalyticNumberTheory.PrimeDistribution.ProgressionLogWeightRemoval
 import AnalyticNumberTheory.PrimeDistribution.EffectiveLogPowerPrimeCounts
+import AnalyticNumberTheory.PrimeDistribution.CharacterAverageErrors
+import AnalyticNumberTheory.PrimeDistribution.ProgressionExceptionalZero
+import AnalyticNumberTheory.PrimeDistribution.ExceptionalProgressionMainTerms
+import AnalyticNumberTheory.PrimeDistribution.PageProgressionMainEstimate
+import AnalyticNumberTheory.PrimeDistribution.ExceptionalProgressionDensity
+import AnalyticNumberTheory.PrimeDistribution.PageExceptionalPrimeCounts
 import VersoManual
 
 open Verso.Genre Manual
@@ -790,6 +796,108 @@ $$`\left|\pi(x;q,a)-\frac{\operatorname{Li}(x)}{\varphi(q)}\right|\le C_\varepsi
 证明将{ref "effective-chebyshev-counts-at-logarithmic-moduli"}[所有中间端点的 θ 估计]用于{ref "from-a-theta-model-to-a-prime-count"}[分部求和]。小端点贡献被统一吸收到同一误差中。
 
 {docstring AnalyticNumberTheory.PrimeDistribution.effective_logPower_piAP}
+
+# 把特征和近似传给指定剩余类
+%%%
+tag := "passing-character-models-to-a-residue-class"
+file := "passing-character-models-to-a-residue-class"
+%%%
+
+用 $`\overline{\chi(a)}/\varphi(q)` 对特征族求平均，就得到它在剩余类 $`a` 上的分量。平均与减法可交换，只含一个特征的项可直接求值。逐特征逼近 $`\psi(y,\chi)` 的误差若都至多为 $`E`，则近似的平均与 $`\psi(y;q,a)` 相差也至多为 $`E`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterClassAverage}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterClassAverage_sub}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterClassAverage_single}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_psiAP_sub_characterClassAverage_le}
+
+# 每个模数上共同的例外特征
+%%%
+tag := "one-exceptional-character-at-each-level"
+file := "one-exceptional-character-at-each-level"
+%%%
+
+固定上界 $`x`，Page 定理在 $`q\le e^{\kappa\sqrt{\log x}}` 的全部模数中给出同一个可能的本原诱导对。由{ref "recovering-a-character-at-a-fixed-level"}[诱导特征的唯一性]，每个模数至多需要保留一个特征。记录它的实性、简单实零点 $`1/2\le\beta<1` 及其重数后，同一选择适用于所有 $`1\le y\le x`。特征和的端点修正取 $`(y^\beta-1)/\beta`，在 $`y=1` 处消失。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.ProgressionExceptionalZero}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exceptionalCharacterCorrection}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.exceptionalCharacterCorrection_principal}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_character_models}
+
+# 例外零点在各剩余类中的符号
+%%%
+tag := "signed-exceptional-power-in-a-residue-class"
+file := "signed-exceptional-power-in-a-residue-class"
+%%%
+
+例外特征为实特征，归一化的{ref "passing-character-models-to-a-residue-class"}[特征平均]给出实主项
+
+$$`M(y;q,a)=\frac{y-\chi(a)y^\beta/\beta}{\varphi(q)}.`
+
+若没有例外特征，就取 $`M(y;q,a)=y/\varphi(q)`。特征和从一开始计数，首先得到的是 $`M(y;q,a)-M(1;q,a)`，对 $`|M(1;q,a)|` 的界可以把下端点贡献吸收到余项中。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionExceptionalPower}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionPowerMain}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.abs_progressionPowerMain_le}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterClassAverage_exceptionalCorrection}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.characterClassAverage_page_model}
+
+# 带例外实零点的 ψ 和 θ 素数定理
+%%%
+tag := "exceptional-prime-number-theorem-for-chebyshev-counts"
+file := "exceptional-prime-number-theorem-for-chebyshev-counts"
+%%%
+
+对每个既约类，$`\psi(y;q,a)` 与 $`\theta(y;q,a)` 都以{ref "signed-exceptional-power-in-a-residue-class"}[同一个有符号幂函数]为主项。误差可由 $`Cx\exp(-c\sqrt{\log x})` 控制，对所有 $`1\le y\le x` 一致。先在整个模数范围内选定可能的例外诱导对，再为每个模数确定例外特征。这个选择与剩余类和计数端点无关。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_height_le_cutoff}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.one_le_page_error_scale}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_psiAP_thetaAP_exceptional}
+
+# 例外密度与次要对数积分
+%%%
+tag := "exceptional-density-and-its-logarithmic-integral"
+file := "exceptional-density-and-its-logarithmic-integral"
+%%%
+
+对例外幂 $`\chi(a)t^\beta/\beta` 求导得到 $`\chi(a)t^{\beta-1}`。把{ref "signed-exceptional-power-in-a-residue-class"}[主项的导数]除以 $`\log t`，从二积分到 $`x`，便得到普通素数计数中的主项
+
+$$`\frac{1}{\varphi(q)}\left(\operatorname{Li}(x)-\chi(a)\int_2^x\frac{t^{\beta-1}}{\log t}\,dt\right).`
+
+此处 $`\operatorname{Li}(2)=0`。若没有例外特征，次要积分恒为零。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionExceptionalDensity}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionExceptionalPrimeIntegral}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.progressionExceptionalPrimeIntegral_some}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.hasDerivAt_progressionPowerMain}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.continuousOn_progressionExceptionalDensity}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.integral_progression_density_div_log}
+
+# 同一例外零点下的三种素数计数
+%%%
+tag := "page-exceptional-prime-counts"
+file := "page-exceptional-prime-counts"
+%%%
+
+对 $`q\le e^{\kappa\sqrt{\log x}}`，同一个可能的例外特征同时决定 $`\psi`、$`\theta` 和 $`\pi` 的主项。前两者使用{ref "exceptional-prime-number-theorem-for-chebyshev-counts"}[例外幂]，普通素数计数使用{ref "exceptional-density-and-its-logarithmic-integral"}[次要对数积分]。借助{ref "from-a-theta-model-to-a-prime-count"}[对整个区间的一致分部求和估计]，三种误差都至多为 $`Cx\exp(-c\sqrt{\log x})`，其中常数与模数、既约剩余类及端点无关。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.page_exceptional_prime_counts}
 
 # 主特征和的统一端点误差
 %%%

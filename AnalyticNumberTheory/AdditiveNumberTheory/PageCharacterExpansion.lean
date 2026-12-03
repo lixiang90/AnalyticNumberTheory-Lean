@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.AdditiveNumberTheory.GoldbachMajorArcs
 import AnalyticNumberTheory.PrimeDistribution.PageProgressions
+import AnalyticNumberTheory.DirichletLFunctions.InducingCharacterRecovery
 
 /-! # Separating exceptional character sums on a major arc
 
@@ -123,10 +124,7 @@ theorem eq_changeLevel_of_inducingPair_eq {q d : ℕ} (hdq : d∣q)
     {χ : DirichletCharacter ℂ q} {ψ : DirichletCharacter ℂ d}
     (he : (⟨χ.conductor,χ.primitiveCharacter⟩ : Σ m : ℕ,DirichletCharacter ℂ m)=⟨d,ψ⟩) :
     χ=ψ.changeLevel hdq := by
-  let recover := fun z : Σ m : ℕ,DirichletCharacter ℂ m =>
-    if h : z.1∣q then z.2.changeLevel h else 1
-  have h := congrArg recover he
-  simpa only [recover,dif_pos χ.conductor_dvd_level,dif_pos hdq,χ.changeLevel_primitiveCharacter] using h
+  exact recover_character_of_inducing_pair hdq he
 
 /-- The shifted von Mangoldt sum with a multiplicative character. -/
 def characterPrimeSum {q : ℕ} (χ : DirichletCharacter ℂ q) (N : ℕ) (β : ℝ) : ℂ :=

@@ -19,6 +19,8 @@ import AnalyticNumberTheory.DivisorProblems.QuadraticReciprocalTotients
 import AnalyticNumberTheory.DivisorProblems.QuadraticTotientProfile
 import AnalyticNumberTheory.DivisorProblems.QuadraticTotientAsymptotic
 import AnalyticNumberTheory.DivisorProblems.LargeModulusTotients
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientPrimeConstant
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientConstantSign
 import VersoManual
 
 open Verso.Genre Manual
@@ -180,6 +182,34 @@ file := "error-term-in-the-inverse-totient-mean"
 {docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientConstant_eq_mass_sub_moment}
 
 {docstring AnalyticNumberTheory.DivisorProblems.abs_sum_inv_totient_sub_log_constant}
+
+# 欧拉函数倒数均值常数的素数级数
+%%%
+tag := "prime-series-for-the-inverse-totient-constant"
+file := "prime-series-for-the-inverse-totient-constant"
+%%%
+
+记 $`A=\zeta(2)\zeta(3)/\zeta(6)`，令 $`B` 为 $`\sum_{n\le x}1/\varphi(n)-A\log x` 的极限。系数 $`\mu^2(n)/(n\varphi(n))` 在素数幂中只有 $`p^0,p^1` 可能非零。将它的局部对数矩除以局部质量，得到
+
+$$`B=A\left(\gamma-\sum_p\frac{\log p}{p(p-1)+1}\right).`
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientCoefficient_local_log}
+
+{docstring AnalyticNumberTheory.DivisorProblems.hasSum_reciprocalTotient_prime_log}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientConstant_eq_prime_sum}
+
+# 欧拉函数倒数均值常数的符号
+%%%
+tag := "sign-of-the-inverse-totient-constant"
+file := "sign-of-the-inverse-totient-constant"
+%%%
+
+上式中只取不超过 $`31` 的素数，部分和就已严格大于 $`579/1000`。由第八个调和数和 Euler–Maclaurin 余项可得 $`\gamma<579/1000`，所以 $`B<0`。《解析数论基础》第 317 页习题 1(b) 把这个常数 $`c_3` 列为正数。上述两个有理界确定了它的符号。
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotient_prime_sum_gt}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientConstant_neg}
 
 # 双曲线下的双变量加权求和
 %%%

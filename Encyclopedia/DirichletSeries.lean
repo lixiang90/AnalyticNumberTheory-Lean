@@ -24,6 +24,7 @@ import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
 import AnalyticNumberTheory.DirichletSeries.BoundarySectors
 import AnalyticNumberTheory.DirichletSeries.IntegerZetaEulerProducts
 import AnalyticNumberTheory.DirichletSeries.HarmonicConvolutionRemainders
+import AnalyticNumberTheory.DirichletSeries.EulerLogMoment
 import VersoManual
 
 open Verso.Genre Manual
@@ -75,6 +76,18 @@ file := "power-savings-in-harmonic-divisor-means"
 {docstring AnalyticNumberTheory.DirichletSeries.harmonic_convolution_remainder}
 
 {docstring AnalyticNumberTheory.DirichletSeries.abs_harmonic_convolution_remainder}
+
+# Euler 乘积的归一化对数矩
+%%%
+tag := "normalized-logarithmic-moment-of-an-euler-product"
+file := "normalized-logarithmic-moment-of-an-euler-product"
+%%%
+
+设乘法函数 $`f` 的总质量 $`A=\sum_n f(n)` 非零，且 $`f(n)` 和 $`f(n)\log n` 都绝对可和。若每个素数处的质量为 $`a_p`，对数矩为 $`a_pb_p`，则 $`\sum_p b_p=A^{-1}\sum_n f(n)\log n`。证明把两种系数组成 $`f(n)(1+\varepsilon\log n)`，在 $`\varepsilon^2=0` 的代数中取 Euler 乘积。
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_normalized_euler_log_moment}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_euler_log_moment}
 
 # 素数 Euler 因子的对数余项
 %%%

@@ -1,6 +1,5 @@
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicMeans
-import AnalyticNumberTheory.DivisorProblems.WeightedDivisorHyperbola
-import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientAsymptotic
+import AnalyticNumberTheory.DivisorProblems.SmoothedReciprocalTotientConvolution
 
 /-! # Quadratic averages of inverse totients -/
 
@@ -19,38 +18,7 @@ def quadraticReciprocalTotientSum (x : ℝ) : ℝ :=
 each normalized squarefree coefficient. -/
 theorem quadraticReciprocalTotientSum_eq_convolution {x : ℝ} (hx : 0 < x) :
     quadraticReciprocalTotientSum x = ∑' d : ℕ, reciprocalTotientCoefficient d * quadraticHarmonicSum (x/d) := by
-  let F (d m : ℕ) := reciprocalTotientCoefficient d * ((1-(d*m : ℕ)/x)^2/(m : ℝ))
-  have hterm (n : ℕ) (hn : n ∈ Icc 1 ⌊x⌋₊) :
-      (1-(n : ℝ)/x)^2/(n.totient : ℝ) = ∑ p ∈ n.divisorsAntidiagonal, F p.1 p.2 := by
-    have hp : (0 : ℝ) < n := Nat.cast_pos.mpr (mem_Icc.mp hn).1
-    calc
-      _ = (∑ d ∈ n.divisors, reciprocalTotientWeight d) * ((1-(n : ℝ)/x)^2/n) := by
-        rw [sum_reciprocalTotientWeight_divisors]; field_simp
-      _ = ∑ p ∈ n.divisorsAntidiagonal, reciprocalTotientWeight p.1 * ((1-(n : ℝ)/x)^2/n) := by
-        rw [← sum_mul, Nat.sum_divisorsAntidiagonal (fun d _ => reciprocalTotientWeight d)]
-      _ = _ := by
-        apply sum_congr rfl
-        intro p h
-        rw [← (Nat.mem_divisorsAntidiagonal.mp h).1]
-        dsimp only [F, reciprocalTotientCoefficient]
-        push_cast
-        ring
-  rw [quadraticReciprocalTotientSum, sum_congr rfl hterm, sum_divisor_pairs_eq_sum_hyperbola]
-  rw [tsum_eq_sum (s := Icc 1 ⌊x⌋₊)]
-  · apply sum_congr rfl
-    intro d hd
-    rw [quadraticHarmonicSum, Nat.floor_div_natCast, mul_sum]
-    apply sum_congr rfl
-    intro m _
-    dsimp only [F]
-    push_cast
-    rw [div_div_eq_mul_div]
-    ring
-  · intro d hd
-    by_cases h₀ : d = 0
-    · simp [h₀, reciprocalTotientCoefficient]
-    have hl : ⌊x⌋₊ < d := by simp only [mem_Icc, not_and_or, not_le] at hd; omega
-    simp [quadraticHarmonicSum, Nat.floor_div_natCast, Nat.div_eq_of_lt hl]
+  exact sum_weighted_inv_totient_eq_dilates (fun t => (1-t)^2) hx
 
 /-- Quadratic smoothing of 1/φ(n) changes its constant term by −3A/2,
 where A is the mass of the normalized divisor coefficients. -/

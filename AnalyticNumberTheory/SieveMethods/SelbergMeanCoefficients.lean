@@ -70,16 +70,19 @@ theorem selbergMeanCoefficient_local (c : ℝ) {p : ℕ} (hp : p.Prime) :
     rw [selbergMeanCoefficient_prime_power_step c hp,
       selbergWeightCoefficient_prime_pow c hp (by omega),selbergWeightCoefficient_prime_pow c hp (by omega),sub_self]
 
-/-- Absolute convergence at 3/4 controls the first logarithmic moment at 1. -/
-theorem selbergMeanCoefficient_summable {c : ℝ} (hc : 0≤c) (hc' : c≤1) :
-    Summable (fun n : ℕ => |selbergMeanCoefficient c n*(n:ℝ)^(-(3/4):ℝ)|) := by
-  let f (n : ℕ) := selbergMeanCoefficient c n*(n:ℝ)^(-(3/4):ℝ)
+/-- For every exponent strictly above one half and at most one, the Euler
+product of the absolute Möbius-transform coefficients converges. The local
+terms at p and p² are bounded by 4p⁻²ˢ and 3p⁻²ˢ, respectively. -/
+theorem selbergMeanCoefficient_summable_at {c s : ℝ} (hc : 0 ≤ c) (hc' : c ≤ 1)
+    (hs : 1/2 < s) (hs' : s ≤ 1) :
+    Summable (fun n : ℕ => |selbergMeanCoefficient c n*(n : ℝ)^(-s)|) := by
+  let f (n : ℕ) := selbergMeanCoefficient c n*(n:ℝ)^(-s)
   have h₁ : f 1=1 := by simp [f,(selbergMeanCoefficient_multiplicative c).1]
   apply DirichletSeries.summable_of_local_euler_bounds (f:=f) (by simp [f]) h₁
     (fun {_ _} h => by simp only [f,(selbergMeanCoefficient_multiplicative c).2 h,Nat.cast_mul,
       Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _)]; ring)
-    (fun n => 7*(n:ℝ)^(-(3/2):ℝ)) (fun _ => by positivity)
-    ((Real.summable_nat_rpow.mpr (by norm_num : -(3/2:ℝ)< -1)).mul_left 7)
+    (fun n => 7*(n:ℝ)^(-(2*s))) (fun _ => by positivity)
+    ((Real.summable_nat_rpow.mpr (by linarith : -(2*s) < -1)).mul_left 7)
   intro p hp
   have hp' : (2:ℝ)≤p := by exact_mod_cast hp.two_le
   have hpp : (0:ℝ)<p := by positivity
@@ -90,25 +93,30 @@ theorem selbergMeanCoefficient_summable {c : ℝ} (hc : 0≤c) (hc' : c≤1) :
   refine ⟨(hasSum_sum_of_ne_finset_zero hsup).summable,?_⟩
   rw [tsum_eq_sum hsup,Finset.sum_range_succ,Finset.sum_range_succ,Finset.sum_range_succ]
   simp only [pow_zero,h₁,abs_one,pow_one,sum_range_zero,zero_add]
-  have h₁' : f p≤4*(p:ℝ)^(-(3/2):ℝ) := by
+  have h₁' : f p≤4*(p:ℝ)^(-(2*s)) := by
     dsimp [f]; rw [ha]
     calc
-      _ ≤ (4*(p:ℝ)^(-1:ℝ))*(p:ℝ)^(-(3/4):ℝ) := by
+      _ ≤ (4*(p:ℝ)^(-1:ℝ))*(p:ℝ)^(-s) := by
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         rw [Real.rpow_neg_one,← div_eq_mul_inv,div_le_div_iff₀ (by linarith) hpp]
         nlinarith [mul_le_mul_of_nonneg_right hc' hpp.le]
-      _ = 4*(p:ℝ)^(-(7/4):ℝ) := by rw [mul_assoc,← Real.rpow_add hpp]; norm_num
+      _ = 4*(p:ℝ)^(-1-s) := by rw [mul_assoc,← Real.rpow_add hpp]; congr 2 <;> ring
       _ ≤ _ := by
-        exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le (by linarith) (by norm_num)) (by norm_num)
-  have h₂' : |f (p^2)|≤3*(p:ℝ)^(-(3/2):ℝ) := by
-    dsimp [f]; rw [hb,abs_mul,abs_of_nonneg (by positivity : (0:ℝ)≤((p^2:ℕ):ℝ)^(-(3/4):ℝ))]
+        exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le (by linarith) (by linarith)) (by norm_num)
+  have h₂' : |f (p^2)|≤3*(p:ℝ)^(-(2*s)) := by
+    dsimp [f]; rw [hb,abs_mul,abs_of_nonneg (by positivity : (0:ℝ)≤((p^2:ℕ):ℝ)^(-s))]
     rw [neg_div,abs_neg,abs_of_nonneg (div_nonneg (by positivity) (by linarith)),Nat.cast_pow,
       ← Real.rpow_natCast (p:ℝ) 2,← Real.rpow_mul hpp.le]
-    norm_num
+    rw [Nat.cast_ofNat, show (2 : ℝ)*(-s) = -(2*s) by ring]
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     rw [div_le_iff₀ (by linarith)]; linarith
   have hfp : 0≤f p := by dsimp [f]; rw [ha]; exact mul_nonneg (div_nonneg (by linarith) (by linarith)) (by positivity)
   rw [abs_of_nonneg hfp]; linarith
+
+/-- Absolute convergence at 3/4 controls the first logarithmic moment at 1. -/
+theorem selbergMeanCoefficient_summable {c : ℝ} (hc : 0≤c) (hc' : c≤1) :
+    Summable (fun n : ℕ => |selbergMeanCoefficient c n*(n:ℝ)^(-(3/4):ℝ)|) :=
+  selbergMeanCoefficient_summable_at hc hc' (by norm_num) (by norm_num)
 
 /-- The normalized coefficients have an absolutely summable first logarithmic moment. -/
 theorem selbergMeanCoefficient_log_summable {c : ℝ} (hc : 0≤c) (hc' : c≤1) :

@@ -20,6 +20,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.IntegratedDilates
 import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicDilates
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicProfile
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileIntegrals
+import AnalyticNumberTheory.AnalyticTools.Summation.LinearHarmonicProfile
 import VersoManual
 
 open Verso.Genre Manual
@@ -157,6 +158,38 @@ file := "moments-of-the-quadratic-harmonic-kernel"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_deriv_quadraticHarmonicProfile}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_quadraticHarmonicProfile_mass}
+
+# 一次调和平滑在实数端点的余项
+%%%
+tag := "linear-harmonic-profile-at-real-cutoffs"
+file := "linear-harmonic-profile-at-real-cutoffs"
+%%%
+
+记 $`L(y)=\sum_{n\le y}(1-n/y)/n`，则 $`L(y)=H_{\lfloor y\rfloor}-\lfloor y\rfloor/y`。令 $`k_1(y)=y(L(y)-\log y-\gamma+1)`，可得 $`|k_1(y)-1/2|\le 2/y`。一次权在整数端点有折角，其右导数由包含该端点的调和数给出。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.linearHarmonicSum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.linearHarmonicSum_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.linearHarmonicProfile}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.linearHarmonicProfile_eq_quadratic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_linearHarmonicProfile_sub_half}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.linearHarmonicProfile_of_lt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivWithinAt_linearHarmonicProfile_right}
+
+# 任意核质量下的对数主项
+%%%
+tag := "smoothing-with-arbitrary-kernel-mass"
+file := "smoothing-with-arbitrary-kernel-mass"
+%%%
+
+若 $`W(v)=\log v+C+O(v^{-\delta})`，把它同核 $`D` 积分后，主项成为 $`(\log x+C)\int D-\int D(t)\log t\,dt`。核的总质量可以取零，这时对数主项消失。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_smoothed_logarithmic_mean_mass}
 
 # 周期阶梯函数的积分平均
 %%%

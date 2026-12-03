@@ -21,6 +21,8 @@ import AnalyticNumberTheory.DivisorProblems.QuadraticTotientAsymptotic
 import AnalyticNumberTheory.DivisorProblems.LargeModulusTotients
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientPrimeConstant
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientConstantSign
+import AnalyticNumberTheory.DivisorProblems.SmoothedReciprocalTotientConvolution
+import AnalyticNumberTheory.DivisorProblems.LinearTotientProfile
 import VersoManual
 
 open Verso.Genre Manual
@@ -236,6 +238,30 @@ file := "linear-smoothing-of-inverse-totients"
 {docstring AnalyticNumberTheory.DivisorProblems.tendsto_linearReciprocalTotientSum_centered}
 
 {docstring AnalyticNumberTheory.DivisorProblems.linearReciprocalTotient_constant_neg}
+
+# 任意权函数下的调和卷积
+%%%
+tag := "arbitrary-weights-in-inverse-totient-convolutions"
+file := "arbitrary-weights-in-inverse-totient-convolutions"
+%%%
+
+给 $`1/\varphi(n)` 乘上 $`w(n/x)` 后，可按 $`n=dm` 换序。内层对 $`m` 求带权调和和，外层系数为 $`\mu^2(d)/(d\varphi(d))`。这一个恒等式同时适用于一次权和二次权。
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_weighted_inv_totient_eq_dilates}
+
+{docstring AnalyticNumberTheory.DivisorProblems.hasSum_centered_reciprocalTotient_dilates}
+
+# 一次欧拉函数倒数均值的尺度分解
+%%%
+tag := "linear-inverse-totient-dilates"
+file := "linear-inverse-totient-dilates"
+%%%
+
+把一次平滑和记作 $`S_1(x)`。则 $`x[S_1(x)-A\log x-(B-A)]` 恰好等于 $`\sum_d\mu^2(d)k_1(x/d)/\varphi(d)`。每个正实数截点都满足这个等式。
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearReciprocalTotientSum_eq_convolution}
+
+{docstring AnalyticNumberTheory.DivisorProblems.hasSum_dilated_linearTotientProfile}
 
 # 欧拉函数倒数的二次平滑常数
 %%%

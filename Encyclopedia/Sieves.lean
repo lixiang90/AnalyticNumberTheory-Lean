@@ -330,6 +330,26 @@ $$`\sum_{d\le z}\frac{\mu^2(d)}{\varphi(d)(1+d/z)}\ge\log z+0.31.`
 
 {docstring selbergWeightedDenominator_ge_log}
 
+# Selberg 均值系数在半平面上的绝对收敛
+%%%
+tag := "absolute-convergence-of-selberg-mean-coefficients"
+file := "absolute-convergence-of-selberg-mean-coefficients"
+%%%
+
+对 $`0\le c\le1`，系数的素数幂贡献只出现在 $`p,p^2`。当 $`1/2<s\le1` 时，两项的绝对值之和至多为 $`7p^{-2s}`。这给出余项估计所需的全部分数阶矩。
+
+{docstring AnalyticNumberTheory.SieveMethods.selbergMeanCoefficient_summable_at}
+
+# 筛分母误差中小于二分之一的任意指数
+%%%
+tag := "selberg-denominator-all-exponents-below-a-half"
+file := "selberg-denominator-all-exponents-below-a-half"
+%%%
+
+给定 $`0<\delta<1/2`，存在 $`C_\delta` 使所有 $`x>0` 都满足 $`|G(x)-\log x-C_S|\le C_\delta x^{-\delta}`。把上一条目的 $`s` 取作 $`1-\delta`，即可将调和卷积余项逐项求和。
+
+{docstring AnalyticNumberTheory.SieveMethods.abs_selbergDenominator_sub_log_constant_of_lt_half}
+
 # 无限制 Selberg 筛分母的幂次余项
 %%%
 tag := "power-saving-in-the-selberg-denominator"

@@ -7,18 +7,18 @@ open Real Finset MeasureTheory
 
 namespace AnalyticNumberTheory.AnalyticTools.Summation
 
-/-- A normalized kernel transfers a logarithmic summatory law with power saving.
-Its signed logarithmic moment changes the constant, and its absolute δ-moment
-bounds the new remainder. All endpoints are positive real numbers. -/
-theorem abs_smoothed_logarithmic_mean {w : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (w₀ : w 0 = 0)
+/-- A signed kernel of arbitrary mass transfers a logarithmic summatory law.
+The mass multiplies the logarithm and constant, while its logarithmic moment
+supplies a further correction. This includes cutoffs with vanishing mass. -/
+theorem abs_smoothed_logarithmic_mean_mass {w : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (w₀ : w 0 = 0)
     {C K δ : ℝ} (hK : 0 ≤ K)
     (hW : ∀ {v : ℝ}, 0 < v → |(∑ n ∈ Icc 1 ⌊v⌋₊, w n) - log v - C| ≤ K*v^(-δ))
-    {D : ℝ → ℝ} (hD : IntegrableOn D (Set.Ioi 0)) (hMass : (∫ t in Set.Ioi 0, D t) = 1)
+    {D : ℝ → ℝ} (hD : IntegrableOn D (Set.Ioi 0))
     (hL : IntegrableOn (fun t : ℝ => |log t| * |D t|) (Set.Ioi 0))
     (hP : IntegrableOn (fun t : ℝ => t^δ * |D t|) (Set.Ioi 0))
     {x : ℝ} (hx : 0 < x) (hs : Summable (fun n : ℕ => w n * ∫ t in Set.Ioc 0 (x/n), D t)) :
     |(∑' n : ℕ, w n * ∫ t in Set.Ioc 0 (x/n), D t) -
-      (log x + C - ∫ t in Set.Ioi 0, log t * D t)| ≤
+      ((log x + C)*(∫ t in Set.Ioi 0, D t) - ∫ t in Set.Ioi 0, log t * D t)| ≤
         (K*x^(-δ)) * ∫ t in Set.Ioi 0, t^δ * |D t| := by
   let W (n : ℕ) := ∑ d ∈ Icc 1 n, w d
   let V (t : ℝ) := W ⌊x/t⌋₊
@@ -50,12 +50,12 @@ theorem abs_smoothed_logarithmic_mean {w : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) 
       rw [Real.norm_eq_abs, abs_mul])
   let R (t : ℝ) := V t*D t - M*D t + log t*D t
   have hsum : (∫ t in Set.Ioi 0, R t) =
-      (∫ t in Set.Ioi 0, V t*D t) - (M - ∫ t in Set.Ioi 0, log t*D t) := by
+      (∫ t in Set.Ioi 0, V t*D t) - (M*(∫ t in Set.Ioi 0, D t) - ∫ t in Set.Ioi 0, log t*D t) := by
     dsimp only [R]
     rw [integral_add (hVd.sub' (hD.const_mul M)) hLD, integral_sub hVd (hD.const_mul M),
-      integral_const_mul, hMass, mul_one]
+      integral_const_mul]
     ring
-  change |(∫ t in Set.Ioi 0, V t*D t) - (M-_)| ≤ _
+  change |(∫ t in Set.Ioi 0, V t*D t) - (M*_ - _)| ≤ _
   rw [← hsum, ← integral_const_mul]
   have hInt : IntegrableOn R (Set.Ioi 0) := by
     simpa only [IntegrableOn, R, Pi.add_def] using (hVd.sub' (hD.const_mul M)).add hLD
@@ -67,5 +67,21 @@ theorem abs_smoothed_logarithmic_mean {w : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) 
   dsimp only [R]
   rw [Real.norm_eq_abs, show V t*D t - M*D t + log t*D t = (V t-M+log t)*D t by ring, abs_mul]
   exact (mul_le_mul_of_nonneg_right (hR t ht) (abs_nonneg _)).trans_eq (by ring)
+
+/-- A normalized kernel transfers a logarithmic summatory law with power saving.
+Its signed logarithmic moment changes the constant, and its absolute δ-moment
+bounds the new remainder. All endpoints are positive real numbers. -/
+theorem abs_smoothed_logarithmic_mean {w : ℕ → ℝ} (hw : ∀ n, 0 ≤ w n) (w₀ : w 0 = 0)
+    {C K δ : ℝ} (hK : 0 ≤ K)
+    (hW : ∀ {v : ℝ}, 0 < v → |(∑ n ∈ Icc 1 ⌊v⌋₊, w n) - log v - C| ≤ K*v^(-δ))
+    {D : ℝ → ℝ} (hD : IntegrableOn D (Set.Ioi 0)) (hMass : (∫ t in Set.Ioi 0, D t) = 1)
+    (hL : IntegrableOn (fun t : ℝ => |log t| * |D t|) (Set.Ioi 0))
+    (hP : IntegrableOn (fun t : ℝ => t^δ * |D t|) (Set.Ioi 0))
+    {x : ℝ} (hx : 0 < x) (hs : Summable (fun n : ℕ => w n * ∫ t in Set.Ioc 0 (x/n), D t)) :
+    |(∑' n : ℕ, w n * ∫ t in Set.Ioc 0 (x/n), D t) -
+      (log x + C - ∫ t in Set.Ioi 0, log t * D t)| ≤
+        (K*x^(-δ)) * ∫ t in Set.Ioi 0, t^δ * |D t| := by
+  simpa only [hMass, mul_one] using
+    (abs_smoothed_logarithmic_mean_mass hw w₀ hK hW hD hL hP hx hs)
 
 end AnalyticNumberTheory.AnalyticTools.Summation

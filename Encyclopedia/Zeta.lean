@@ -52,6 +52,11 @@ import AnalyticNumberTheory.RiemannZeta.LipschitzDiskContinuation
 import AnalyticNumberTheory.RiemannZeta.HurwitzSubtractedKernel
 import AnalyticNumberTheory.RiemannZeta.HurwitzCriticalMellin
 import AnalyticNumberTheory.RiemannZeta.HurwitzExponentialMellin
+import AnalyticNumberTheory.RiemannZeta.HurwitzPoleApproximants
+import AnalyticNumberTheory.RiemannZeta.StieltjesCutoffs
+import AnalyticNumberTheory.RiemannZeta.GeneralizedStieltjesConstants
+import AnalyticNumberTheory.RiemannZeta.StieltjesSpecialValues
+import AnalyticNumberTheory.RiemannZeta.StieltjesMellin
 import VersoManual
 
 open Verso.Genre Manual
@@ -290,6 +295,84 @@ file := "entire-regular-part-of-hurwitz-zeta"
 {docstring AnalyticNumberTheory.RiemannZeta.hurwitzZetaRegularPart_zero}
 
 {docstring AnalyticNumberTheory.RiemannZeta.tendsto_hurwitzZeta_minus_pole}
+
+# 消去极点的有限 Dirichlet 和
+%%%
+tag := "finite-approximants-to-pole-cancelled-hurwitz-zeta"
+file := "finite-approximants-to-pole-cancelled-hurwitz-zeta"
+%%%
+
+写 $`x=N+a`，用整函数 $`H_N(s)=(s-1)\sum_{n=0}^N(n+a)^{-s}+x^{1-s}` 逼近 $`H(s)=(s-1)\zeta(s,a)` 在极点的全纯补全。若 $`\sigma=\Re s>0`，误差至多为 $`|s-1|(1/2+|s|/(2\sigma))x^{-\sigma}`。因此只要将 $`\sigma` 与零隔开并限制 $`|s|`，有限和连同极点处的值就一致趋于 $`H`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzPoleApproximant}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzPoleCancelled}
+
+{docstring AnalyticNumberTheory.RiemannZeta.differentiable_hurwitzPoleApproximant}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_hurwitzPoleApproximant_sub_le}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendstoUniformlyOn_hurwitzPoleApproximant}
+
+# 对数加权的调和截断和
+%%%
+tag := "logarithmically-weighted-harmonic-cutoffs"
+file := "logarithmically-weighted-harmonic-cutoffs"
+%%%
+
+对非负整数 $`m`，从 $`\sum_{n=0}^N\log^m(n+a)/(n+a)` 减去 $`\log^{m+1}(N+a)/(m+1)`，记所得实数为 $`C_{m,N}(a)`。它精确给出有限逼近函数在一处的导数 $`H_N^{(m+1)}(1)=(m+1)(-1)^m C_{m,N}(a)`。同一阶导数对极限函数则等于正则部分 $`R_a` 的 $`m` 阶导数乘以 $`m+1`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.stieltjesCutoff}
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_hurwitzPoleApproximant_one}
+
+{docstring AnalyticNumberTheory.RiemannZeta.iteratedDeriv_hurwitzPoleCancelled_one}
+
+# 广义 Stieltjes 常数与全局 Laurent 展开
+%%%
+tag := "generalized-stieltjes-constants-and-laurent-expansion"
+file := "generalized-stieltjes-constants-and-laurent-expansion"
+%%%
+
+对 $`0<a\le1`，实截断和 $`C_{m,N}(a)` 在 $`N\to\infty` 时趋于广义 Stieltjes 常数 $`\gamma_m(a)`。局部一致收敛允许逐阶取导数，由此识别 $`R_a^{(m)}(1)=(-1)^m\gamma_m(a)`。正则部分是整函数，因此 $`\zeta(s,a)=1/(s-1)+\sum_{m\ge0}(-1)^m\gamma_m(a)(s-1)^m/m!` 对每个 $`s\ne1` 成立。
+
+{docstring AnalyticNumberTheory.RiemannZeta.generalizedStieltjesConstant}
+
+{docstring AnalyticNumberTheory.RiemannZeta.tendsto_stieltjesCutoff}
+
+{docstring AnalyticNumberTheory.RiemannZeta.ofReal_generalizedStieltjesConstant}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_hurwitzStieltjesExpansion}
+
+{docstring AnalyticNumberTheory.RiemannZeta.hurwitzZeta_laurent_stieltjes}
+
+# Stieltjes 常数的阶乘和及余切反射
+%%%
+tag := "factorial-sum-and-reflection-of-stieltjes-constants"
+file := "factorial-sum-and-reflection-of-stieltjes-constants"
+%%%
+
+在展开式中取 $`s=0`，结合 $`\zeta(0,a)=1/2-a`，得到 $`\sum_{m\ge0}\gamma_m(a)/m!=3/2-a`。对数阶数为零时，移位调和和的余项估计给出 $`\gamma_0(a)=-\psi(a)`，其中 $`\psi=\Gamma'/\Gamma`。特别地，$`\gamma_0(1)` 是 Euler 常数。对 $`0<a<1`，digamma 的反射公式给出 $`\gamma_0(a)-\gamma_0(1-a)=\pi\cot(\pi a)`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hasSum_generalizedStieltjes_div_factorial}
+
+{docstring AnalyticNumberTheory.RiemannZeta.generalizedStieltjesConstant_unshifted_zero}
+
+{docstring AnalyticNumberTheory.RiemannZeta.generalizedStieltjesConstant_zero_eq_neg_digamma}
+
+{docstring AnalyticNumberTheory.RiemannZeta.generalizedStieltjesConstant_zero_reflection}
+
+# Hurwitz 常数项与 digamma 的实积分
+%%%
+tag := "real-integrals-for-the-hurwitz-constant-and-digamma"
+file := "real-integrals-for-the-hurwitz-constant-and-digamma"
+%%%
+
+在指数扣除的 Mellin 公式中取 $`s=1`，得 $`\gamma_0(a)=\int_0^\infty \big(e^{-at}/(1-e^{-t})-e^{-t}/t\big)\,dt`。两项在零附近各有奇性，差却绝对可积。结合 $`\psi(a)=-\gamma_0(a)`，交换两项的次序便得到实 digamma 函数的积分表达式。
+
+{docstring AnalyticNumberTheory.RiemannZeta.generalizedStieltjesConstant_zero_integral}
+
+{docstring AnalyticNumberTheory.RiemannZeta.realDigamma_eq_exponential_integral}
 
 # 格点和的边界值在所有权上的延拓
 %%%

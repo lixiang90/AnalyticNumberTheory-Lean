@@ -22,6 +22,7 @@ import AnalyticNumberTheory.DirichletSeries.PolynomialDerivatives
 import AnalyticNumberTheory.DirichletSeries.EventualLandau
 import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
 import AnalyticNumberTheory.DirichletSeries.BoundarySectors
+import AnalyticNumberTheory.DirichletSeries.IntegerZetaEulerProducts
 import VersoManual
 
 open Verso.Genre Manual
@@ -43,6 +44,22 @@ $$`\zeta(s)=\prod_p(1-p^{-s})^{-1}.`
 对 Euler 乘积作对数求导，素数 $`p` 的局部因子给出 $`(\log p)p^{-s}/(1-p^{-s})`。再展开分母，可以读出每个素数幂的权重 $`\log p`。这正是{ref "prime-counting"}[素数计数]中使用的 von Mangoldt 权重。
 
 {docstring riemannZeta_neg_logDeriv_eq_tsum_primes}
+
+# ζ 函数在整数点的实 Euler 乘积
+%%%
+tag := "real-euler-products-at-integer-arguments"
+file := "real-euler-products-at-integer-arguments"
+%%%
+
+对整数 $`k>1`，绝对收敛的实级数 $`\sum_{n\ge1}n^{-k}` 等于 $`\zeta(k)` 的实部，也等于素数乘积 $`\prod_p(1-p^{-k})^{-1}`。首项即给出下界 $`1`，因此在比较 Euler 乘积时可以用这些值作分母。
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasProd_inv_prime_powers}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_real_zeta_nat}
+
+{docstring AnalyticNumberTheory.DirichletSeries.one_le_real_zeta_nat}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasProd_real_zeta_nat}
 
 # 素数 Euler 因子的对数余项
 %%%

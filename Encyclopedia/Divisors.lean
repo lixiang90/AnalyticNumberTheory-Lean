@@ -7,6 +7,10 @@ import AnalyticNumberTheory.DivisorProblems.ConvolutionMeanRemainder
 import AnalyticNumberTheory.DivisorProblems.DivisorPowerMeans
 import AnalyticNumberTheory.DivisorProblems.DivisorCubeRoot
 import AnalyticNumberTheory.DivisorProblems.ComplementaryDivisorCutoffs
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientConvolution
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientMoments
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientMeans
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientEulerProduct
 import VersoManual
 
 open Verso.Genre Manual
@@ -66,6 +70,78 @@ $$`\left|\sum_{n\le x}(f*g)(n)-DLx\right|\le (E+2B+|D|K)\sqrt x.`
 在双曲线 $`dm=x` 的一侧，把 $`g` 的部分和换成 $`Dx/d`，共付出至多 $`E\sqrt x` 的误差。另一侧只出现两个 $`f` 部分和的差，贡献至多 $`2B\sqrt x`。最后把 $`\sum_{d\le\sqrt x}f(d)/d` 补到 $`L`，得到第三项。
 
 {docstring norm_partialSum_convolution_sub_linear_le}
+
+# 欧拉函数倒数的因子展开
+%%%
+tag := "inverse-totients-as-a-divisor-convolution"
+file := "inverse-totients-as-a-divisor-convolution"
+%%%
+
+令 $`w(d)=\mu(d)^2/\varphi(d)`。比较素数幂处的取值可得 $`n/\varphi(n)=\sum_{d\mid n}w(d)`。对 $`n` 求和并交换因子与互补因子，便将欧拉函数倒数的部分和写为 $`\sum_{d\le N}(w(d)/d)H_{\lfloor N/d\rfloor}`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientWeight}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientWeight_multiplicative}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientWeight_apply}
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_reciprocalTotientWeight_divisors}
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_inv_totient_eq_harmonic_convolution}
+
+# 平方自由因子权的对数矩
+%%%
+tag := "inverse-totient-logarithmic-moment"
+file := "inverse-totient-logarithmic-moment"
+%%%
+
+归一化系数 $`g(d)=w(d)/d` 非负且积性。每个素数仅在一次幂处贡献非常数项，这给出 $`\sum_d g(d)(1+\log d)<\infty`，足以在调和和中逐项取极限。
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientCoefficient}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientWeight_nonneg}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientCoefficient_nonneg}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientCoefficient_mul}
+
+{docstring AnalyticNumberTheory.DivisorProblems.summable_reciprocalTotientCoefficient_log}
+
+{docstring AnalyticNumberTheory.DivisorProblems.summable_reciprocalTotientCoefficient}
+
+# 欧拉函数倒数平均的常数项
+%%%
+tag := "constant-term-in-the-inverse-totient-mean"
+file := "constant-term-in-the-inverse-totient-mean"
+%%%
+
+设 $`A=\sum_d g(d)`，$`B=\sum_d g(d)(\gamma-\log d)`。对实数截点 $`x\to\infty`，有 $`\sum_{n\le x}1/\varphi(n)-A\log x\to B`。同一系数 $`A` 还是 $`n/\varphi(n)` 的算术平均值。
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientMass}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientConstant}
+
+{docstring AnalyticNumberTheory.DivisorProblems.one_le_reciprocalTotientMass}
+
+{docstring AnalyticNumberTheory.DivisorProblems.tendsto_sum_inv_totient_centered_nat}
+
+{docstring AnalyticNumberTheory.DivisorProblems.tendsto_sum_inv_totient_centered}
+
+{docstring AnalyticNumberTheory.DivisorProblems.tendsto_sum_div_totient_div}
+
+# 欧拉函数倒数平均中的 ζ 值之商
+%%%
+tag := "zeta-quotient-for-the-inverse-totient-mean"
+file := "zeta-quotient-for-the-inverse-totient-mean"
+%%%
+
+素数 $`p` 的局部因子是 $`1+1/(p(p-1))`。将其写成 $`(1-p^{-6})/((1-p^{-2})(1-p^{-3}))` 后，绝对收敛的乘积给出主项系数 $`A=\zeta(2)\zeta(3)/\zeta(6)`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientCoefficient_local_factor}
+
+{docstring AnalyticNumberTheory.DivisorProblems.hasProd_reciprocalTotientMass}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientMass_eq_zeta}
 
 # 与给定整数互素的最大因子
 %%%

@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.SieveMethods.SelbergMeanCoefficients
 import AnalyticNumberTheory.DirichletSeries.EulerLogMoment
+import AnalyticNumberTheory.DirichletSeries.IntegerZetaEulerProducts
 import Mathlib.NumberTheory.ZetaValues
 
 /-!
@@ -73,24 +74,10 @@ theorem hasSum_selbergNormalizedCoefficient_log :
   intro p
   exact ⟨by simpa using selbergNormalizedCoefficient_local_mass 0 p.prop,selbergNormalizedCoefficient_local_log p.prop⟩
 
-private theorem zeta_hasProd_pow (k : ℕ) (hk : 0<k) {Z : ℝ}
-    (h : HasSum (fun n : ℕ => 1/(n:ℝ)^k) Z) :
-    HasProd (fun p : Nat.Primes => (1-1/(p.val:ℝ)^k)⁻¹) Z := by
-  let f : ℕ →*₀ ℝ := {
-    toFun := fun n => 1/(n:ℝ)^k
-    map_one' := by simp
-    map_zero' := by simp [Nat.ne_of_gt hk]
-    map_mul' := by intro m n; simp [mul_pow,one_div,mul_comm] }
-  have hf (n : ℕ) : ‖f n‖=1/(n:ℝ)^k := Real.norm_of_nonneg (by change 0≤1/(n:ℝ)^k; positivity)
-  have hs : Summable (fun n => ‖f n‖) := by simpa only [hf] using h.summable
-  have H := EulerProduct.eulerProduct_completely_multiplicative_hasProd hs
-  change HasProd (fun p : Nat.Primes => (1-1/(p.val:ℝ)^k)⁻¹) (∑' n : ℕ,1/(n:ℝ)^k) at H
-  simpa only [h.tsum_eq] using H
-
 /-- The normalized mass of the absolute-weight coefficients equals ζ(2)/ζ(4). -/
 theorem tsum_selbergNormalizedCoefficient_one : (∑' n : ℕ,selbergNormalizedCoefficient 1 n)=15/π^2 := by
-  have h := (zeta_hasProd_pow 2 (by norm_num) hasSum_zeta_two).div₀
-    (zeta_hasProd_pow 4 (by norm_num) hasSum_zeta_four) (by positivity)
+  have h := (DirichletSeries.hasProd_inv_prime_powers 2 (by norm_num) hasSum_zeta_two).div₀
+    (DirichletSeries.hasProd_inv_prime_powers 4 (by norm_num) hasSum_zeta_four) (by positivity)
   have hp (p : Nat.Primes) : (1-1/(p.val:ℝ)^2)⁻¹/(1-1/(p.val:ℝ)^4)⁻¹=1+1/(p.val:ℝ)^2 := by
     have ha : (1:ℝ)<p.val := by exact_mod_cast p.prop.one_lt
     have hne : 1-1/(p.val:ℝ)^2≠0 := by

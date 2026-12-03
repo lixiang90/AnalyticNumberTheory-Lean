@@ -23,6 +23,9 @@ import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientPrimeConstant
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientConstantSign
 import AnalyticNumberTheory.DivisorProblems.SmoothedReciprocalTotientConvolution
 import AnalyticNumberTheory.DivisorProblems.LinearTotientProfile
+import AnalyticNumberTheory.DivisorProblems.LinearTotientProfileCutoff
+import AnalyticNumberTheory.DivisorProblems.LinearTotientScaleEstimate
+import AnalyticNumberTheory.DivisorProblems.LinearTotientAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -302,6 +305,47 @@ file := "secondary-expansion-of-the-quadratic-inverse-totient-sum"
 {docstring AnalyticNumberTheory.DivisorProblems.quadraticTotientSecondaryConstant}
 
 {docstring AnalyticNumberTheory.DivisorProblems.abs_quadraticReciprocalTotientSum_expansion}
+
+# 一次与二次均值之差的截断
+%%%
+tag := "clipping-the-linear-inverse-totient-profile"
+file := "clipping-the-linear-inverse-totient-profile"
+%%%
+
+差核 $`F=2k_1-k_2` 将两个加权均值精确联系起来。将 $`F(x/d)` 改为 $`F(\min(x/d,Y))` 只影响有限项。在 $`x,Y\ge1` 时，这一替换的总误差不超过 $`4A(1+\log x)/Y`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.hasSum_totient_harmonicProfileDifference}
+
+{docstring AnalyticNumberTheory.DivisorProblems.totient_profile_clipping_error}
+
+# 筛分母误差与两个截点
+%%%
+tag := "two-cutoffs-for-the-linear-inverse-totient-mean"
+file := "two-cutoffs-for-the-linear-inverse-totient-mean"
+%%%
+
+设筛分母余项为 $`O(v^{-\delta})`。将积分截在 $`1\le Y\le x` 后，差核的加权总和等于 $`1+O((1+\log x)/Y+x^{-\delta}Y^\delta)`。其中常数 $`1` 来自二次调和核在无穷远处的极限。
+
+{docstring AnalyticNumberTheory.DivisorProblems.totient_profile_two_cutoff}
+
+# 欧拉函数倒数一次加权和的完整渐近展开
+%%%
+tag := "complete-linear-inverse-totient-asymptotic"
+file := "complete-linear-inverse-totient-asymptotic"
+%%%
+
+取 $`\delta=2/5` 与 $`Y=x^{1/3}`，得到对每个实数 $`x\ge1` 都成立的展开
+
+$$`\sum_{n\le x}\frac{1-n/x}{\varphi(n)}
+=A\log x+(B-A)+\frac{\tfrac12\log x+C_1}{x}+O(x^{-5/4}).`
+
+这里 $`C_1=(1+C_2)/2`，$`C_2` 是二次加权和的次项常数。《解析数论基础》第 317 页习题 1(a) 漏列了常数项 $`B-A`。前文的素数级数给出了 $`B<0`，而 $`A>0`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.abs_totient_profile_correction_sub_one}
+
+{docstring AnalyticNumberTheory.DivisorProblems.linearTotientSecondaryConstant}
+
+{docstring AnalyticNumberTheory.DivisorProblems.abs_linearReciprocalTotientSum_expansion}
 
 # 大模数区间上的欧拉函数倒数和
 %%%

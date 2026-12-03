@@ -21,6 +21,10 @@ import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicDilates
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticHarmonicProfile
 import AnalyticNumberTheory.AnalyticTools.Summation.QuadraticProfileIntegrals
 import AnalyticNumberTheory.AnalyticTools.Summation.LinearHarmonicProfile
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileDifference
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileSlopeMoments
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicProfileTruncatedIntegrals
+import AnalyticNumberTheory.AnalyticTools.Summation.TruncatedLogarithmicDilates
 import VersoManual
 
 open Verso.Genre Manual
@@ -190,6 +194,70 @@ file := "smoothing-with-arbitrary-kernel-mass"
 若 $`W(v)=\log v+C+O(v^{-\delta})`，把它同核 $`D` 积分后，主项成为 $`(\log x+C)\int D-\int D(t)\log t\,dt`。核的总质量可以取零，这时对数主项消失。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_smoothed_logarithmic_mean_mass}
+
+# 一次与二次调和平滑核之差
+%%%
+tag := "difference-of-linear-and-quadratic-harmonic-profiles"
+file := "difference-of-linear-and-quadratic-harmonic-profiles"
+%%%
+
+记 $`F(y)=2k_1(y)-k_2(y)`。直接计算得 $`F(y)=y k_2'(y)`，故 $`|F(y)|\le2/y`。它在整数处连续。其右导数 $`D(y)=2(H_{\lfloor y\rfloor}-\log y-\gamma)-k_2'(y)` 在 $`0<y<1` 上等于 $`-\log y-\gamma-1/2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifference_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_harmonicProfileDifference_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifference_of_lt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.continuousOn_harmonicProfileDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifferenceSlope}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivWithinAt_harmonicProfileDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.measurable_harmonicProfileDifferenceSlope}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_harmonicProfileDifferenceSlope_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifferenceSlope_of_lt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_harmonicProfileDifferenceSlope_le_inv}
+
+# 有限截点的 Mellin 矩
+%%%
+tag := "finite-mellin-moments-of-the-harmonic-correction"
+file := "finite-mellin-moments-of-the-harmonic-correction"
+%%%
+
+对每个 $`Y>0`，$`D(t)` 及 $`|\log t|\,|D(t)|` 在 $`(0,Y]` 可积。对每个 $`\delta>0`，由 $`|D(t)|\le4/t` 得到 $`\int_0^Y t^\delta|D(t)|\,dt\le4Y^\delta/\delta`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifferenceSlope_integrable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicProfileDifferenceSlope_power_moment}
+
+# 平滑核之差的两个截断矩
+%%%
+tag := "two-truncated-moments-of-the-harmonic-correction"
+file := "two-truncated-moments-of-the-harmonic-correction"
+%%%
+
+对任意 $`Y>0`，$`\int_0^Y D(t)\,dt=F(Y)` 且 $`\int_0^Y\log t\,D(t)\,dt=(\log Y)F(Y)-k_2(Y)`。第二个恒等式用到 $`F(t)/t=k_2'(t)`，因此积分常数可由原点处的极限确定。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_harmonicProfileDifferenceSlope}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_log_mul_harmonicProfileDifferenceSlope}
+
+# 带积分上限的对数均值转移
+%%%
+tag := "logarithmic-averages-with-a-kernel-cutoff"
+file := "logarithmic-averages-with-a-kernel-cutoff"
+%%%
+
+把每一项的积分上限截为 $`\min(x/n,Y)`。对数主项和误差只涉及 $`(0,Y]` 上的核矩，因此可用于导数在无穷远处缺乏绝对可积性的情形。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_truncated_smoothed_logarithmic_mean}
 
 # 周期阶梯函数的积分平均
 %%%

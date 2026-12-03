@@ -1,3 +1,4 @@
+import AnalyticNumberTheory.AnalyticTools.RealIntegralSign
 import AnalyticNumberTheory.RiemannZeta.HardyDirichletIntegrals
 import AnalyticNumberTheory.RiemannZeta.HardyGammaPhase
 
@@ -101,27 +102,6 @@ theorem integral_hardyZ_dyadic_isBigO :
   norm_num
 
 
-private theorem integral_abs_eq_abs_integral_of_nonvanishing {f : ℝ → ℝ} {a b : ℝ}
-    (hab : a ≤ b) (hf : Continuous f) (hne : ∀ t ∈ Icc a b, f t ≠ 0) :
-    (∫ t in a..b, |f t|) = |∫ t in a..b, f t| := by
-  rcases lt_or_gt_of_ne (hne a ⟨le_rfl,hab⟩) with hneg | hpos
-  · have hn (t : ℝ) (ht : t ∈ Icc a b) : f t ≤ 0 := by
-      by_contra! hp
-      obtain ⟨u,hu,hu0⟩ := intermediate_value_Icc ht.1 hf.continuousOn (show 0 ∈ Icc (f a) (f t) from ⟨hneg.le,hp.le⟩)
-      exact hne u ⟨hu.1,hu.2.trans ht.2⟩ hu0
-    have hsub : (∫ t in a..b, |f t|) = ∫ t in a..b, -f t := intervalIntegral.integral_congr
-      fun t ht => abs_of_nonpos (hn t (by simpa only [uIcc_of_le hab] using ht))
-    rw [hsub, intervalIntegral.integral_neg, abs_of_nonpos]
-    have hnn := intervalIntegral.integral_nonneg (μ := volume) (f := fun t => -f t) hab (fun t ht => neg_nonneg.mpr (hn t ht))
-    rwa [intervalIntegral.integral_neg, neg_nonneg] at hnn
-  · have hp (t : ℝ) (ht : t ∈ Icc a b) : 0 ≤ f t := by
-      by_contra! hn
-      obtain ⟨u,hu,hu0⟩ := intermediate_value_Icc' ht.1 hf.continuousOn (show 0 ∈ Icc (f t) (f a) from ⟨hn.le,hpos.le⟩)
-      exact hne u ⟨hu.1,hu.2.trans ht.2⟩ hu0
-    have hsub : (∫ t in a..b, |f t|) = ∫ t in a..b, f t := intervalIntegral.integral_congr
-      fun t ht => abs_of_nonneg (hp t (by simpa only [uIcc_of_le hab] using ht))
-    rw [hsub, abs_of_nonneg (intervalIntegral.integral_nonneg hab hp)]
-
 /-- Every sufficiently high dyadic interval contains the height of a critical-line zero. -/
 theorem eventually_exists_critical_zero_dyadic :
     ∀ᶠ T : ℝ in atTop, ∃ t ∈ Icc T (2*T), riemannZeta (1/2+(t:ℂ)*I) = 0 := by
@@ -142,7 +122,8 @@ theorem eventually_exists_critical_zero_dyadic :
       congrArg (fun x : ℝ => x*√T) (Real.sq_sqrt (Real.sqrt_nonneg T))]
   by_contra! hno
   have hne : ∀ t ∈ Icc T (2*T), hardyZ t ≠ 0 := fun t ht hh => hno t ht ((hardyZ_eq_zero_iff t).mp hh)
-  have heq := integral_abs_eq_abs_integral_of_nonvanishing (show T≤2*T by linarith) continuous_hardyZ hne
+  have heq := AnalyticNumberTheory.AnalyticTools.integral_abs_eq_abs_integral_of_nonvanishing
+    (show T≤2*T by linarith) continuous_hardyZ.continuousOn hne
   linarith
 
 /-- Hardy's theorem, with positive critical-line zeros at arbitrarily large heights. -/

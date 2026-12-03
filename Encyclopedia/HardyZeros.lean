@@ -2,6 +2,11 @@ import AnalyticNumberTheory.RiemannZeta.HardyTheorem
 import AnalyticNumberTheory.RiemannZeta.HardyCompletedZeta
 import AnalyticNumberTheory.RiemannZeta.HardyGammaAmplitude
 import AnalyticNumberTheory.RiemannZeta.HardyCompletedStrip
+import AnalyticNumberTheory.RiemannZeta.HardyGammaVerticalPhase
+import AnalyticNumberTheory.RiemannZeta.HardyPowerIntegrals
+import AnalyticNumberTheory.RiemannZeta.HardyCompletionMoment
+import AnalyticNumberTheory.AnalyticTools.RealIntegralSign
+import AnalyticNumberTheory.RiemannZeta.HardyContourZeros
 import VersoManual
 
 open Verso.Genre Manual
@@ -79,3 +84,79 @@ file := "eighth-power-bound-for-the-hardy-completion"
 对 $`-1/4\le\sigma\le5/4`、$`t\ge1`，有 $`|f(\sigma+it)|\ll t^{1/8}`。在临界线至 $`9/8` 之间，将 Weyl 插值与 Gamma 振幅相乘。再向右可用 ζ 级数的绝对收敛界，向左则由关于临界线的反射得到同一估计。
 
 {docstring AnalyticNumberTheory.RiemannZeta.norm_hardyCompletedZeta_strip}
+
+# 截断区间上一致的 Hardy 相位估计
+%%%
+tag := "hardy-phase-on-truncated-intervals"
+file := "hardy-phase-on-truncated-intervals"
+%%%
+
+固定 $`T>0`，让上端点 $`b` 在 $`[T,2T]` 中移动。相位 $`\theta(t)-t\log n` 的二阶导数为 $`1/(2t)`，故相应指数积分的模一致地不超过 $`48\sqrt T`。对上端点的一致性使后续分部积分可以引入随高度变化的振幅。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_integral_hardyPhase_sub_log_on_subinterval}
+
+# 不同竖直线上的 Gamma 公共相位
+%%%
+tag := "common-phase-of-the-hardy-gamma-factor"
+file := "common-phase-of-the-hardy-gamma-factor"
+%%%
+
+在每条固定竖线 $`\sigma>0` 上，归一化 Gamma 因子的辐角可写为 $`\theta(t)+\delta_\sigma(t)`，其中 $`\theta(t)=\tfrac{t}{2}\log(t/(2\pi))-\tfrac{t}{2}-\tfrac{\pi}{8}`，而 $`|\delta_\sigma(t)|\ll_\sigma t^{-1}`。与振幅估计相乘，得到复值主项 $`A(\sigma)t^{(\sigma-1)/2}e^{i\theta(t)}`，误差至多为主项模的 $`O_\sigma(t^{-1})` 倍。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hardyGammaFactor_vertical_phase}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_hardyGammaFactor_sub_main}
+
+# 幂权 Hardy 相位与对数频率
+%%%
+tag := "power-weighted-hardy-oscillation"
+file := "power-weighted-hardy-oscillation"
+%%%
+
+给相位因子乘以 $`t^p`，其中 $`p\ge0`。在每个对数频率处，分部积分给出上界 $`48(2T)^p\sqrt T`。当 $`\sigma>1` 时，可以对 $`\zeta(\sigma+it)` 的绝对收敛级数逐项使用此界，得到 $`\int_T^{2T}t^p e^{i\theta(t)}\zeta(\sigma+it)\,dt\ll_{p,\sigma}T^{p+1/2}`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.hardyPowerWave}
+
+{docstring AnalyticNumberTheory.RiemannZeta.continuousAt_hardyPowerWave}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_integral_hardyPowerWave_mode}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_integral_hardyPowerWave_zeta}
+
+# 补全函数的带符号一阶矩
+%%%
+tag := "signed-first-moment-of-the-hardy-completion"
+file := "signed-first-moment-of-the-hardy-completion"
+%%%
+
+将归一化补全函数记为 $`f`。在 $`\sigma=5/4` 上，Gamma 振幅的幂为 $`p=1/8`，相位积分给出 $`|\int_T^{2T}f(5/4+it)\,dt|\ll T^{5/8}`。把积分路径移到临界线时，两条水平边长为 $`3/4`，每条边的贡献为 $`O(T^{1/8})`，因此临界线上的带符号矩仍为 $`O(T^{5/8})`。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_integral_hardyCompletedZeta_right}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_integral_hardyCompletedZeta_critical}
+
+# 无零实值曲线的积分符号
+%%%
+tag := "integrals-of-real-nonvanishing-curves"
+file := "integrals-of-real-nonvanishing-curves"
+%%%
+
+连续实函数在闭区间上处处非零时，由介值定理可知它在整个区间上同号。因此 $`\int_a^b|f(t)|\,dt=|\int_a^b f(t)\,dt|`。同一结论适用于取值于实轴的复曲线，且只要求函数在所讨论的闭区间上连续。
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_abs_eq_abs_integral_of_nonvanishing}
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_norm_eq_norm_integral_of_real_nonvanishing}
+
+# Hardy 定理的双围道证明
+%%%
+tag := "hardy-zeros-by-two-contour-shifts"
+file := "hardy-zeros-by-two-contour-shifts"
+%%%
+
+设临界线在 $`[T,2T]` 上没有零点。补全函数在此区间实值且同号，它的带符号矩界结合 Gamma 因子的下界，给出 $`\int_T^{2T}|\zeta(1/2+it)|\,dt\ll T^{7/8}`。另一方面，直接移动 ζ 的积分路径给出 $`\int_T^{2T}\zeta(1/2+it)\,dt=T+O(T^{1/4})`。当 $`T` 足够大时两式矛盾，故每个这样的二倍区间都有临界线零点，正虚部的临界线零点因而无穷多。
+
+{docstring AnalyticNumberTheory.RiemannZeta.integral_norm_zeta_le_of_zero_free_critical_interval}
+
+{docstring AnalyticNumberTheory.RiemannZeta.eventually_critical_zero_by_completed_contour}
+
+{docstring AnalyticNumberTheory.RiemannZeta.infinite_critical_zeros_by_completed_contour}

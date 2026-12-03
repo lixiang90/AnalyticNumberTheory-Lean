@@ -44,20 +44,27 @@ private theorem continuousOn_phaseSecond {T : ℝ} (hT : 0 < T) :
   continuousOn_const.div (continuousOn_const.mul continuousOn_id) fun t ht =>
     mul_ne_zero (show (2:ℝ) ≠ 0 by norm_num) (hT.trans_le ht.1).ne'
 
-/-- Uniform stationary-phase bound on an arbitrary logarithmic frequency. -/
-theorem norm_integral_hardyPhase_sub_log_le_sqrt (n : ℕ) {T : ℝ} (hT : 0 < T) :
-    ‖∫ t in T..(2*T), Complex.exp (((hardyPhase t-t*Real.log n:ℝ):ℂ)*I)‖ ≤ 16*√T := by
+/-- Uniform stationary-phase bound on every initial subinterval of a dyadic block. -/
+theorem norm_integral_hardyPhase_sub_log_on_subinterval (n : ℕ) {T b : ℝ}
+    (hT : 0 < T) (hb : b ∈ Set.Icc T (2 * T)) :
+    ‖∫ t in T..b, Complex.exp (((hardyPhase t-t*Real.log n:ℝ):ℂ)*I)‖ ≤ 16*√T := by
   have h := vanDerCorput_integral_second_deriv (F' := phaseSlope n) (F'' := fun t => 1/(2*t))
-    (show T ≤ 2*T by linarith) (r := 1/(4*T)) (by positivity)
+    hb.1 (r := 1/(4*T)) (by positivity)
     (fun t ht => phase_hasDerivAt n (hT.trans_le ht.1))
-    (fun t ht => phaseSlope_hasDerivAt n (hT.trans_le ht.1)) (continuousOn_phaseSecond hT)
+    (fun t ht => phaseSlope_hasDerivAt n (hT.trans_le ht.1))
+    ((continuousOn_phaseSecond hT).mono (Set.Icc_subset_Icc_right hb.2))
     (fun t ht => by
       rw [abs_of_nonneg (by have := hT.trans_le ht.1; positivity)]
-      exact one_div_le_one_div_of_le (by have := hT.trans_le ht.1; positivity) (by linarith [ht.2]))
+      exact one_div_le_one_div_of_le (by have := hT.trans_le ht.1; positivity) (by linarith [ht.2, hb.2]))
   apply h.trans_eq
   rw [Real.sqrt_div (by norm_num), Real.sqrt_one, Real.sqrt_mul (by norm_num)]
   rw [show √(4:ℝ) = 2 by rw [show (4:ℝ)=2^2 by norm_num, Real.sqrt_sq (by norm_num : (0:ℝ)≤2)], div_div_eq_mul_div]
   ring
+
+/-- Uniform stationary-phase bound on an arbitrary logarithmic frequency. -/
+theorem norm_integral_hardyPhase_sub_log_le_sqrt (n : ℕ) {T : ℝ} (hT : 0 < T) :
+    ‖∫ t in T..(2*T), Complex.exp (((hardyPhase t-t*Real.log n:ℝ):ℂ)*I)‖ ≤ 16*√T :=
+  norm_integral_hardyPhase_sub_log_on_subinterval n hT ⟨by linarith, le_rfl⟩
 
 /-- Nonstationary frequencies have an integral bounded independently of the height. -/
 theorem norm_integral_hardyPhase_sub_log_le_const {n : ℕ} {T : ℝ} (hT : 0 < T)

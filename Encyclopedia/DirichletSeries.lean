@@ -35,6 +35,7 @@ import AnalyticNumberTheory.DirichletSeries.PolylogMellinParameter
 import AnalyticNumberTheory.DirichletSeries.PolylogHankelParameter
 import AnalyticNumberTheory.DirichletSeries.PolylogSlitPlane
 import AnalyticNumberTheory.AnalyticTools.SeparatedFrequencyIntegral
+import AnalyticNumberTheory.AnalyticTools.WeightedExponentialIntegrals
 import VersoManual
 
 open Verso.Genre Manual
@@ -621,6 +622,18 @@ file := "interval-integrals-with-a-frequency-gap"
 {docstring AnalyticNumberTheory.AnalyticTools.norm_integral_exp_frequency_le}
 
 {docstring AnalyticNumberTheory.AnalyticTools.norm_integral_exponentialSeries_le_of_gap}
+
+# 绝对收敛指数级数的带权积分
+%%%
+tag := "weighted-integrals-of-exponential-series"
+file := "weighted-integrals-of-exponential-series"
+%%%
+
+设 $`\sum_j|c_j|<\infty`，权函数 $`w` 在积分区间上可积。把 $`w(t)\sum_jc_je^{i\omega_jt}` 逐项积分，可将整体估计化为单个频率的问题。若每个带权指数积分的模都至多为 $`H`，则整体积分的模至多为 $`H\sum_j|c_j|`。频率可以重复，区间也可以反向。
+
+{docstring AnalyticNumberTheory.AnalyticTools.hasSum_weighted_exponential_integrals}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_integral_weighted_exponentialSeries_le}
 
 # 移动区间上的系数反演与混合均值
 %%%

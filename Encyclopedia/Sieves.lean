@@ -29,6 +29,10 @@ import AnalyticNumberTheory.SieveMethods.BrunGeometricSupport
 import AnalyticNumberTheory.SieveMethods.BrunLayerRemainder
 import AnalyticNumberTheory.SieveMethods.SieveDimensionWindows
 import AnalyticNumberTheory.SieveMethods.BrunSiftedCounts
+import AnalyticNumberTheory.AnalyticTools.ElementarySymmetricBounds
+import AnalyticNumberTheory.AnalyticTools.FactorialExponentialBound
+import AnalyticNumberTheory.SieveMethods.BrunFactorialRemainder
+import AnalyticNumberTheory.SieveMethods.BrunEvenLayers
 import VersoManual
 
 open Verso.Genre Manual
@@ -142,6 +146,62 @@ file := "euler-product-error-in-bruns-layered-sieve"
 {docstring AnalyticNumberTheory.SieveMethods.brunLayer_remainder_le}
 
 {docstring AnalyticNumberTheory.SieveMethods.brunLayer_geometric_remainder_le}
+
+# 定长素因子选择与初等对称和
+%%%
+tag := "fixed-length-selections-and-elementary-symmetric-sums"
+file := "fixed-length-selections-and-elementary-symmetric-sums"
+%%%
+
+给一列元素赋非负权 $`g_j`，记总质量为 $`S=\sum_j g_j`。从不同位置选出 $`k` 项，权重乘积之和至多为 $`S^k/k!`。展开乘方时，每一组选出的不同位置有 $`k!` 种排列，其余项也非负。Lean 中按列表的位置选取子列，因此原列表允许重复元素，空子列的权重是 $`1`。在筛法中，列表按素数降序排列，每个子列给出一个平方自由除数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.sublistProductSum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.sublistProductSum_eq_sum_if_length}
+
+{docstring AnalyticNumberTheory.AnalyticTools.sublistProductSum_le_pow_div_factorial}
+
+# 筛余项所需的阶乘指数界
+%%%
+tag := "an-exponential-bound-for-factorial-ratios"
+file := "an-exponential-bound-for-factorial-ratios"
+%%%
+
+令 $`a_n=n^n/n!`。相邻两项之比为 $`(1+1/n)^n\le e`，从 $`a_2=2` 起迭代得到 $`a_n\le 2e^{n-2}`。保留起点的常数，可以把 Brun 下筛的偶数阶损失控制在主项以内。
+
+{docstring AnalyticNumberTheory.AnalyticTools.pow_self_div_factorial_succ_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.pow_self_div_factorial_le_two_exp}
+
+# 按首次越界长度估计 Brun 筛余项
+%%%
+tag := "factorial-bounds-for-first-failure-in-bruns-sieve"
+file := "factorial-bounds-for-first-failure-in-bruns-sieve"
+%%%
+
+若某层的容量为 $`k-1`，首次越界时必须在该层选出 $`k` 个素数。记该层的素数密度和为 $`M`，倒欧拉乘积为 $`D`，全体素数的筛乘积为 $`V`。把越界的选择嵌入所有定长选择中，可得这一层的损失至多为 $`VDM^k/k!`。对容量互异的各层求和便给出总余项界。
+
+{docstring AnalyticNumberTheory.SieveMethods.sieveWindowMass}
+
+{docstring AnalyticNumberTheory.SieveMethods.rosser_slice_window_factorial}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_remainder_le_factorials}
+
+{docstring AnalyticNumberTheory.SieveMethods.rosser_slice_le_window_selections}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_remainder_eq_sum_slices}
+
+# 使二维下筛保留正主项的参数
+%%%
+tag := "a-positive-lower-sieve-with-support-below-the-eighth-power"
+file := "a-positive-lower-sieve-with-support-below-the-eighth-power"
+%%%
+
+下筛的各层容量依次为 $`1,3,5,\ldots`，首次越界长度为 $`2n`。若第 $`n` 层的密度和至多为 $`2un`，倒乘积至多为 $`e^{2un}`，各层损失之和除以 $`V` 至多为 $`2u^2e^{2u}/(1-u^2e^{2+2u})`。取 $`u=253/1000`、$`q=777/1000`，这个比值严格小于一，同时筛权支撑指数 $`1+2q/(1-q)` 严格小于八。这两个条件分别控制主项和算术余项。
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_lower_remainder_even_layers}
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_seven_factor_parameters}
 
 # 孪生素数与二元 Goldbach 表示
 %%%

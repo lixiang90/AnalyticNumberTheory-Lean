@@ -25,6 +25,21 @@ private theorem sum_by_layer {ι α : Type*} (I : Finset ι) (k : ι → ℕ) (h
       · exact fun hn => (hn hi).elim
     · exact ih (fun x hx => hL x (by simp [hx]))
 
+/-- The exact decomposition by first excluded layer for distinct
+capacities, before taking any upper bound on its contribution. -/
+theorem brunLayer_remainder_eq_sum_slices {ι : Type*} (I : Finset ι) (w : ι → ℝ) (cap : ι → ℕ)
+    (b : Bool) (hp : ∀ i, if b then Even (cap i) else Odd (cap i)) (hinj : Function.Injective cap)
+    (L : List ℕ) (hI : ∀ i, cap i + 1 ≤ L.length → i ∈ I) (g : ℕ → ℝ) :
+    rosserRemainder g (brunLayerAdmissible w cap) b L =
+      ∑ i∈I, rosserRemainderSlice g (brunLayerAdmissible w cap) b L (cap i+1) := by
+  let E := rosserFirstFailures L b (brunLayerAdmissible w cap)
+  have hfail {e : List ℕ × List ℕ} (he : e∈E) := brunLayer_first_failure hp he
+  refine sum_by_layer I (fun i => cap i + 1) (fun _ _ he => hinj (Nat.succ.inj he))
+    (fun e : List ℕ × List ℕ => (e.1.map g).prod * (e.2.map (fun p => 1-g p)).prod) (fun e => e.1.length) E ?_
+  intro e he
+  obtain ⟨i, hlen, _⟩ := hfail he
+  exact ⟨i, hI i (hlen ▸ (rosserFirstFailures_spec he).1.length_le), hlen⟩
+
 /-- The relative main-term loss is bounded layer by layer. The i-th
 moment parameter may be chosen separately. Only layers whose first
 excluded length can occur in the given finite prime list are needed. -/
@@ -39,12 +54,7 @@ theorem brunLayer_remainder_le {ι : Type*} (I : Finset ι) (w : ι → ℝ) (ca
   let C := brunLayerAdmissible w cap
   let E := rosserFirstFailures L b C
   have hfail {e : List ℕ × List ℕ} (he : e∈E) := brunLayer_first_failure hp he
-  have hsplit : rosserRemainder g C b L = ∑ i∈I, rosserRemainderSlice g C b L (cap i+1) := by
-    refine sum_by_layer I (fun i => cap i + 1) (fun _ _ he => hinj (Nat.succ.inj he))
-      (fun e : List ℕ × List ℕ => (e.1.map g).prod * (e.2.map (fun p => 1-g p)).prod) (fun e => e.1.length) E ?_
-    intro e he
-    obtain ⟨i, hlen, _⟩ := hfail he
-    exact ⟨i, hI i (hlen ▸ (rosserFirstFailures_spec he).1.length_le), hlen⟩
+  have hsplit := brunLayer_remainder_eq_sum_slices I w cap b hp hinj L hI g
   rw [hsplit, Finset.mul_sum]
   refine Finset.sum_le_sum fun i hi => ?_
   have hw (e : List ℕ × List ℕ) (he : e∈E) (hlen : e.1.length = cap i+1) :

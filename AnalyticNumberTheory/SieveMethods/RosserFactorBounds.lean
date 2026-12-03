@@ -165,22 +165,21 @@ private theorem masked_moment (L : List ℕ) (W : ℕ → Prop) (g : ℕ → ℝ
     · have hZ' : sieveWindowFactor (p::L) W g=sieveWindowFactor L W g := by simp [sieveWindowFactor,hw]
       simpa only [hw,ite_false,one_mul,hZ'] using ih ht
 
-/-- The relative contribution of a fixed length k is bounded by a Rankin
-moment on any upper window containing all the selected primes of that length. -/
-theorem rosser_slice_window_bound (L : List ℕ) (hL : L.Pairwise (·>·)) (C : List ℕ → Prop) (b : Bool)
+/-- Separate the Euler factors below the final selected prime from the
+weight of its prefix. This leaves a finite sum of degree-k products
+inside the chosen upper window, before estimating their size. -/
+theorem rosser_slice_le_window_selections (L : List ℕ) (hL : L.Pairwise (·>·)) (C : List ℕ → Prop) (b : Bool)
     (W : ℕ → Prop) (g : ℕ → ℝ) (hg₀ : ∀ p,0≤g p) (hg₁ : ∀ p∈L,g p<1)
-    {k : ℕ} {a D : ℝ} (ha : 0<a) (hD : sieveWindowFactor L W g≤D)
+    {k : ℕ} {D : ℝ} (hD : sieveWindowFactor L W g≤D)
     (hup : ∀ p∈L, ∀ q∈L, p≤q → W p → W q)
     (hwindow : ∀ e∈rosserFirstFailures L b C,e.1.length=k → ∀p∈e.1,W p) :
-    rosserRemainderSlice g C b L k≤
-      (L.map (fun p => 1-g p)).prod*D*exp (a*log D)/a^k := by
+    rosserRemainderSlice g C b L k ≤ (L.map (fun p => 1-g p)).prod*D*
+      ((rosserFirstFailures L b C).map (fun e =>
+        if e.1.length=k ∧ ∀ p∈e.1, W p then (e.1.map g).prod else 0)).sum := by
   let V := (L.map (fun p => 1-g p)).prod
   have hV : 0<V := by
     apply List.prod_pos; intro x hx; obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx
     exact sub_pos.mpr (hg₁ p hp)
-  have hZ : 0<sieveWindowFactor L W g := by
-    apply List.prod_pos; intro x hx; obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx
-    split_ifs <;> first | exact inv_pos.mpr (sub_pos.mpr (hg₁ p hp)) | exact zero_lt_one
   let U (e : List ℕ × List ℕ) := if e.1.length=k ∧ ∀p∈e.1,W p then (e.1.map g).prod else 0
   have hterm (e : List ℕ × List ℕ) (he : e∈rosserFirstFailures L b C) (hsize : e.1.length=k) :
       (e.2.map (fun p => 1-g p)).prod ≤ V*D := by
@@ -215,6 +214,25 @@ theorem rosser_slice_window_bound (L : List ℕ) (hL : L.Pairwise (·>·)) (C : 
       apply mul_le_mul_of_nonneg_left (hterm e he h)
       apply List.prod_nonneg; intro x hx; obtain ⟨p,_,rfl⟩ := List.mem_map.mp hx; exact hg₀ _
     · simp [U,h]
+  exact hs
+
+/-- The relative contribution of a fixed length k is bounded by a Rankin
+moment on any upper window containing all the selected primes of that length. -/
+theorem rosser_slice_window_bound (L : List ℕ) (hL : L.Pairwise (·>·)) (C : List ℕ → Prop) (b : Bool)
+    (W : ℕ → Prop) (g : ℕ → ℝ) (hg₀ : ∀ p,0≤g p) (hg₁ : ∀ p∈L,g p<1)
+    {k : ℕ} {a D : ℝ} (ha : 0<a) (hD : sieveWindowFactor L W g≤D)
+    (hup : ∀ p∈L, ∀ q∈L, p≤q → W p → W q)
+    (hwindow : ∀ e∈rosserFirstFailures L b C,e.1.length=k → ∀p∈e.1,W p) :
+    rosserRemainderSlice g C b L k≤
+      (L.map (fun p => 1-g p)).prod*D*exp (a*log D)/a^k := by
+  let V := (L.map (fun p => 1-g p)).prod
+  have hV : 0<V := by
+    apply List.prod_pos; intro x hx; obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx
+    exact sub_pos.mpr (hg₁ p hp)
+  have hZ : 0<sieveWindowFactor L W g := by
+    apply List.prod_pos; intro x hx; obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hx
+    split_ifs <;> first | exact inv_pos.mpr (sub_pos.mpr (hg₁ p hp)) | exact zero_lt_one
+  have hs := rosser_slice_le_window_selections L hL C b W g hg₀ hg₁ hD hup hwindow
   have hbound := rosser_failure_rankin L C b k W g hg₀ ha
   have hmoment := (masked_moment L W g (fun p hp => ⟨hg₀ _,hg₁ _ hp⟩) ha.le).trans
     (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (Real.log_le_log hZ hD) ha.le))

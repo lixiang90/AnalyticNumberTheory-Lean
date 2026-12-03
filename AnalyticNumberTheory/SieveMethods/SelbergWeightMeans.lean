@@ -49,11 +49,31 @@ private theorem weight_phi {n : ℕ} (hn : Squarefree n) :
   simp only [add_zero,hprod]
   field_simp [show (n:ℝ)≠0 by exact_mod_cast hn.ne_zero]
 
+/-- Denominator of the Selberg estimate with all primes available for sifting. -/
+noncomputable def selbergDenominator (z : ℝ) :=
+  ∑ d∈(Icc 1 ⌊z⌋₊).filter Squarefree,(d.totient:ℝ)⁻¹
+
+/-- The unrestricted sieve denominator is the harmonic convolution of the
+normalized Möbius transform of its weights. -/
+theorem selbergDenominator_eq_harmonic_convolution (x : ℝ) :
+    selbergDenominator x = ∑' d : ℕ, selbergNormalizedCoefficient 0 d * (harmonic (⌊x⌋₊/d) : ℝ) := by
+  symm
+  unfold selbergDenominator
+  change (∑' d : ℕ,(selbergMeanCoefficient 0 d/(d:ℝ))*(harmonic (⌊x⌋₊/d):ℝ))=_
+  rw [← sum_divisor_sum_div_eq_tsum_harmonic,Finset.sum_filter]
+  simp_rw [sum_selbergMeanCoefficient_divisors]
+  apply sum_congr rfl
+  intro d hd
+  split_ifs with h
+  · exact weight_phi h
+  · simp [weight_not_squarefree h]
+
 /-- The second-order constant in the denominator of the one-dimensional Selberg sieve. -/
 noncomputable def selbergDenominatorConstant : ℝ := Real.eulerMascheroniConstant+
   ∑' p : Nat.Primes, Real.log p.val/((p.val:ℝ)*(p.val-1))
 
-private theorem log_limit_value :
+/-- The centered logarithmic moment is Euler's constant plus the prime correction in the sieve denominator. -/
+theorem tsum_selbergNormalizedCoefficient_centered :
     (∑' n : ℕ,selbergNormalizedCoefficient 0 n*(Real.eulerMascheroniConstant-Real.log n))=
       selbergDenominatorConstant := by
   have hm := selbergMeanCoefficient_moments (c:=0) (le_refl _) (by norm_num)
@@ -72,7 +92,7 @@ theorem tendsto_selberg_denominator_centered :
       atTop (𝓝 selbergDenominatorConstant) := by
   have H := tendsto_divisor_harmonic_centered (h:=selbergNormalizedCoefficient 0)
     (by simp [selbergNormalizedCoefficient]) (selbergMeanCoefficient_log_summable (le_refl 0) (by norm_num))
-  rw [log_limit_value] at H
+  rw [tsum_selbergNormalizedCoefficient_centered] at H
   apply H.congr'
   apply Eventually.of_forall
   intro N
@@ -87,14 +107,8 @@ theorem tendsto_selberg_denominator_centered :
   simp_rw [mul_sub]
   rw [hfin.tsum_sub (h₁.mul_right _),tsum_mul_right,tsum_selbergNormalizedCoefficient_zero,one_mul]
   congr 1
-  change (∑' d : ℕ,(selbergMeanCoefficient 0 d/(d:ℝ))*(harmonic (N/d):ℝ))=_
-  rw [← sum_divisor_sum_div_eq_tsum_harmonic,Finset.sum_filter]
-  simp_rw [sum_selbergMeanCoefficient_divisors]
-  apply sum_congr rfl
-  intro d hd
-  split_ifs with h
-  · exact weight_phi h
-  · simp [weight_not_squarefree h]
+  simpa only [selbergDenominator, Nat.floor_natCast] using
+    (selbergDenominator_eq_harmonic_convolution (N : ℝ)).symm
 
 /-- The absolute-weight mass grows as (15/π²)N. -/
 theorem tendsto_selbergWeightMass_div :

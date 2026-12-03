@@ -11,6 +11,8 @@ import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientConvolution
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientMoments
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientMeans
 import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientEulerProduct
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientTailBounds
+import AnalyticNumberTheory.DivisorProblems.ReciprocalTotientAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -142,6 +144,36 @@ file := "zeta-quotient-for-the-inverse-totient-mean"
 {docstring AnalyticNumberTheory.DivisorProblems.hasProd_reciprocalTotientMass}
 
 {docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientMass_eq_zeta}
+
+# 欧拉函数倒数的有限尾和
+%%%
+tag := "uniform-inverse-totient-tail-bounds"
+file := "uniform-inverse-totient-tail-bounds"
+%%%
+
+令 $`A=\zeta(2)\zeta(3)/\zeta(6)`。正系数的因子展开给出 $`\sum_{n\le N}n/\varphi(n)\le AN` 以及 $`\sum_{n\le x}1/\varphi(n)\le A(1+\log x)`。按倍增区间估计还能控制 $`g(d)(1+\log d)` 的任意有限尾和，上界只依赖起点。
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientWeight_le_inv}
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_div_totient_le_mass}
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_inv_totient_le_mass_log}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientCoefficient_log_tail}
+
+# 欧拉函数倒数和的误差项
+%%%
+tag := "error-term-in-the-inverse-totient-mean"
+file := "error-term-in-the-inverse-totient-mean"
+%%%
+
+设 $`B=A\gamma-\sum_dg(d)\log d`。对每个实数 $`x\ge1`，$`\sum_{n\le x}1/\varphi(n)=A\log x+B+O((1+\log x)/x)`。因子 $`d\le x` 的误差由调和和公式控制，更大的因子用绝对收敛的对数尾矩估计。
+
+{docstring AnalyticNumberTheory.DivisorProblems.summable_reciprocalTotientCoefficient_mul_log}
+
+{docstring AnalyticNumberTheory.DivisorProblems.reciprocalTotientConstant_eq_mass_sub_moment}
+
+{docstring AnalyticNumberTheory.DivisorProblems.abs_sum_inv_totient_sub_log_constant}
 
 # 与给定整数互素的最大因子
 %%%

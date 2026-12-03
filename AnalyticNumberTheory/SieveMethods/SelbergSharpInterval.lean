@@ -12,10 +12,6 @@ open Finset Filter Real
 open scoped Topology
 namespace AnalyticNumberTheory.SieveMethods
 
-/-- Denominator of the Selberg estimate with all primes available for sifting. -/
-noncomputable def selbergDenominator (z : ℝ) :=
-  ∑ d∈(Icc 1 ⌊z⌋₊).filter Squarefree,(d.totient:ℝ)⁻¹
-
 /-- Weight mass of the unrestricted sieve with real endpoint. -/
 noncomputable def selbergIntervalWeightMass (z : ℝ) :=
   selbergWeightMass ((Icc 1 ⌊z⌋₊).filter Squarefree)

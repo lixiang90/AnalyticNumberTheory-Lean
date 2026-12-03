@@ -23,6 +23,7 @@ import AnalyticNumberTheory.DirichletSeries.EventualLandau
 import AnalyticNumberTheory.DirichletSeries.OrdinaryAbel
 import AnalyticNumberTheory.DirichletSeries.BoundarySectors
 import AnalyticNumberTheory.DirichletSeries.IntegerZetaEulerProducts
+import AnalyticNumberTheory.DirichletSeries.HarmonicConvolutionRemainders
 import VersoManual
 
 open Verso.Genre Manual
@@ -60,6 +61,20 @@ file := "real-euler-products-at-integer-arguments"
 {docstring AnalyticNumberTheory.DirichletSeries.one_le_real_zeta_nat}
 
 {docstring AnalyticNumberTheory.DirichletSeries.hasProd_real_zeta_nat}
+
+# 调和卷积平均的幂次余项
+%%%
+tag := "power-savings-in-harmonic-divisor-means"
+file := "power-savings-in-harmonic-divisor-means"
+%%%
+
+把主项与常数逐项减去后，剩下的是 $`H_{\lfloor x/d\rfloor}-\log(x/d)-\gamma` 与系数的卷积。取 $`0<\delta\le1`。只要 $`\sum_d|g(d)|d^\delta` 收敛，所有实数截点 $`x>0` 的余项就有同一个 $`O(x^{-\delta})` 上界。
+
+{docstring AnalyticNumberTheory.DirichletSeries.harmonic_remainder_le_rpow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.harmonic_convolution_remainder}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abs_harmonic_convolution_remainder}
 
 # 素数 Euler 因子的对数余项
 %%%

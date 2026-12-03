@@ -23,6 +23,7 @@ import AnalyticNumberTheory.SieveMethods.SiftedCharacterLargeSieve
 import AnalyticNumberTheory.SieveMethods.PrimeHybridSieve
 import AnalyticNumberTheory.SieveMethods.LinearSieveFunctions
 import AnalyticNumberTheory.SieveMethods.RosserSiftedCount
+import AnalyticNumberTheory.SieveMethods.SelbergDenominatorRemainder
 import VersoManual
 
 open Verso.Genre Manual
@@ -328,6 +329,20 @@ $$`\sum_{d\le z}\frac{\mu^2(d)}{\varphi(d)(1+d/z)}\ge\log z+0.31.`
 {docstring selbergDenominator_ge_log_surplus}
 
 {docstring selbergWeightedDenominator_ge_log}
+
+# 无限制 Selberg 筛分母的幂次余项
+%%%
+tag := "power-saving-in-the-selberg-denominator"
+file := "power-saving-in-the-selberg-denominator"
+%%%
+
+只保留平方自由数后，$`\sum_{d\le x}\mu(d)^2/\varphi(d)=\log x+C+O(x^{-1/4})`，其中 $`C=\gamma+\sum_p\log p/(p(p-1))`。筛权的 Möbius 反演在指数 $`3/4` 处绝对收敛，这提供了误差所需的四分之一次矩。
+
+{docstring AnalyticNumberTheory.SieveMethods.selbergDenominator_eq_harmonic_convolution}
+
+{docstring AnalyticNumberTheory.SieveMethods.tsum_selbergNormalizedCoefficient_centered}
+
+{docstring AnalyticNumberTheory.SieveMethods.abs_selbergDenominator_sub_log_constant}
 
 # 长区间上的 Brun–Titchmarsh 系数二
 %%%

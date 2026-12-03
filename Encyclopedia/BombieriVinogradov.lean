@@ -34,6 +34,9 @@ import AnalyticNumberTheory.PrimeDistribution.ContourConductorLogSaving
 import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovByContours
 import AnalyticNumberTheory.PrimeDistribution.MaximalProgressionUnderGRH
 import AnalyticNumberTheory.PrimeDistribution.BombieriVinogradovUnderGRH
+import AnalyticNumberTheory.PrimeDistribution.DilatedProgressionWeights
+import AnalyticNumberTheory.PrimeDistribution.ConcentratedDilationWeights
+import AnalyticNumberTheory.PrimeDistribution.DilationWeightObstruction
 import VersoManual
 
 open Verso.Genre Manual
@@ -328,6 +331,60 @@ file := "bombieri-vinogradov-by-complex-integration"
 {docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_theta_by_contours}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.bombieriVinogradov_maximal_pi_by_contours}
+
+# 伸缩算术级数与单点权
+%%%
+tag := "dilated-prime-progressions-and-point-weights"
+file := "dilated-prime-progressions-and-point-weights"
+%%%
+
+对正整数 $`a`，在 $`an\le y,\ an\equiv l\pmod q` 的项上对 $`\Lambda(n)` 求和。若 $`(a,q)=1` 且 $`ar\equiv l\pmod q`，结果恰为 $`\psi(y/a;q,r)`。将它减去 $`\psi(y/a)/\varphi(q)`，再对伸缩因子加权求和。仅在 $`a=t` 处取值 $`t` 的权函数满足 $`\sum_{a\le u}g(a)\le u`。取 $`y=2t,\ l=2t` 时，唯一有正权的整数是 $`n=2`。只要 $`(t,q)=1,\ q\ge3`，该加权误差便至少是 $`t\log(2)/2`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.dilatedPsi}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.dilatedPsi_eq_psiAP}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.dilatedPsiError}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.weightedDilatedPsiError}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.singleDilationWeight}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.singleDilationWeight_nonneg}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.singleDilationWeight_prefix}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.singleDilationWeight_prefix_log}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.weightedDilatedPsiError_single_double}
+
+# 同一截点上的奇模数下界
+%%%
+tag := "lower-bound-from-odd-moduli"
+file := "lower-bound-from-odd-moduli"
+%%%
+
+令 $`t=2^k`，在每个奇模数上选取 $`l=2t`，在偶模数上选取 $`l=1`。这些类全部既约。对 $`3,5,\ldots,2M+1` 中的每个模数，固定截点 $`y=2t` 已给出 $`t\log(2)/2` 的误差。因此只要 $`D\ge2M+1`，模数至 $`D` 的绝对误差和至少为 $`Mt\log(2)/2`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.doubleDilationClass}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.doubleDilationClass_coprime}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.concentrated_dilation_mean_lower}
+
+# 前缀和受控的权函数仍可产生大误差
+%%%
+tag := "prefix-mass-obstruction-for-dilated-progressions"
+file := "prefix-mass-obstruction-for-dilated-progressions"
+%%%
+
+取 $`x=u^{12},\ u=2^k`，使伸缩截点为 $`t=x^{3/4}=u^9`。在前一估计中令 $`M=u^4=x^{1/3}`。对任意固定实数 $`B`，当 $`k` 足够大时，$`2M+1\le\sqrt x/(\log x)^B`。这给出至少 $`(\log 2)x^{13/12}/2` 的误差和，超过任意固定的 $`Cx`。这里一直使用同一族权函数，$`g_x(a)=a` 当 $`a=\lfloor x^{3/4}\rfloor`，其余处为零。即使在所有 $`x` 上一致要求 $`\sum_{a\le u}g_x(a)\le u`，单靠这一条件也无法推出伸缩算术级数的最大平均定理。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.cube_root_moduli_below_log_level}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.concentrated_dilation_exceeds_linear}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.concentrated_dilation_no_log_saving}
 
 # 既约剩余类上的一次矩
 %%%

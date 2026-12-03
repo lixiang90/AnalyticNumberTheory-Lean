@@ -26,6 +26,9 @@ import AnalyticNumberTheory.DirichletSeries.IntegerZetaEulerProducts
 import AnalyticNumberTheory.DirichletSeries.HarmonicConvolutionRemainders
 import AnalyticNumberTheory.DirichletSeries.EulerLogMoment
 import AnalyticNumberTheory.DirichletSeries.UnitCircleTwists
+import AnalyticNumberTheory.DirichletSeries.Polylogarithm
+import AnalyticNumberTheory.DirichletSeries.PolylogKernel
+import AnalyticNumberTheory.DirichletSeries.PolylogMellin
 import VersoManual
 
 open Verso.Genre Manual
@@ -47,6 +50,74 @@ $$`\zeta(s)=\prod_p(1-p^{-s})^{-1}.`
 对 Euler 乘积作对数求导，素数 $`p` 的局部因子给出 $`(\log p)p^{-s}/(1-p^{-s})`。再展开分母，可以读出每个素数幂的权重 $`\log p`。这正是{ref "prime-counting"}[素数计数]中使用的 von Mangoldt 权重。
 
 {docstring riemannZeta_neg_logDeriv_eq_tsum_primes}
+
+# 多重对数在单位圆盘内的级数
+%%%
+tag := "polylogarithm-series-on-the-open-unit-disk"
+file := "polylogarithm-series-on-the-open-unit-disk"
+%%%
+
+多重对数的幂级数为 $`\operatorname{Li}_s(z)=\sum_{n=1}^{\infty}z^n n^{-s}`。任取 $`0\le r<1` 和实数 $`A`，当 $`|z|\le r` 且 $`\Re s\ge-A` 时，各项都有共同的可求和上界 $`n^k r^n`，其中 $`k` 是任一不小于 $`A` 的非负整数。因此级数绝对一致收敛，对 $`s` 是整函数，对 $`z` 在开单位圆盘全纯。逐项求导得 $`z\partial_z\operatorname{Li}_s(z)=\operatorname{Li}_{s-1}(z)`。权为零和一时分别得到 $`z/(1-z)` 和 $`-\log(1-z)`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogTerm}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogarithm}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylog_uniform_majorant}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_norm_polylogTerm}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendstoUniformlyOn_polylogarithm}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiable_polylogarithm_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiableAt_polylogarithm_argument}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogarithm_weight_sub_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogarithm_zero_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogarithm_one_weight}
+
+# 多重对数的割平面与几何核
+%%%
+tag := "the-slit-plane-and-the-polylogarithm-kernel"
+file := "the-slit-plane-and-the-polylogarithm-kernel"
+%%%
+
+从复平面中割去实射线 $`[1,\infty)`，所得开集包含单位圆盘，可沿线段缩到原点。对割平面上的 $`z`，几何核 $`K(z,t)=ze^{-t}/(1-ze^{-t})` 在积分路径 $`t\ge0` 上全纯于积分变量的邻域。由于 $`1-zu` 在紧区间 $`0\le u\le1` 上与零有正距离，存在 $`C_z` 使 $`|K(z,t)|\le C_z e^{-t}`。所以当 $`\Re s>0` 时，其 Mellin 变换绝对收敛且全纯。
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogSlitPlane}
+
+{docstring AnalyticNumberTheory.DirichletSeries.isOpen_polylogSlitPlane}
+
+{docstring AnalyticNumberTheory.DirichletSeries.mem_polylogSlitPlane_of_norm_lt_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.isPreconnected_polylogSlitPlane}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogMellinKernel}
+
+{docstring AnalyticNumberTheory.DirichletSeries.exists_polylog_denominator_lower_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.exists_polylog_kernel_decay}
+
+{docstring AnalyticNumberTheory.DirichletSeries.differentiableAt_polylogMellinKernel_real}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogMellinKernel_isBigO_atTop}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogMellinKernel_properties}
+
+# 多重对数的 Mellin 积分
+%%%
+tag := "mellin-integral-of-the-polylogarithm"
+file := "mellin-integral-of-the-polylogarithm"
+%%%
+
+对 $`|z|<1` 和 $`\Re s>0`，几何核给出 $`\Gamma(s)\operatorname{Li}_s(z)=\int_0^\infty t^{s-1}ze^{-t}/(1-ze^{-t})\,dt`。对每个 $`t>0`，几何核的指数级数在 $`|z|=1` 时仍绝对收敛。交换积分与求和时，用圆盘内多重对数各项的绝对收敛控制积分之和。
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_polylogMellinKernel}
+
+{docstring AnalyticNumberTheory.DirichletSeries.polylogarithm_mellin}
 
 # 单位圆扭曲级数的两个收敛横标
 %%%

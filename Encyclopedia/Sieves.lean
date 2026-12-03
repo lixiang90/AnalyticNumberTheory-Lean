@@ -27,6 +27,8 @@ import AnalyticNumberTheory.SieveMethods.SelbergDenominatorRemainder
 import AnalyticNumberTheory.SieveMethods.BrunLayerWeights
 import AnalyticNumberTheory.SieveMethods.BrunGeometricSupport
 import AnalyticNumberTheory.SieveMethods.BrunLayerRemainder
+import AnalyticNumberTheory.SieveMethods.SieveDimensionWindows
+import AnalyticNumberTheory.SieveMethods.BrunSiftedCounts
 import VersoManual
 
 open Verso.Genre Manual
@@ -98,6 +100,36 @@ file := "support-of-brun-weights-at-geometric-cutoffs"
 {docstring AnalyticNumberTheory.SieveMethods.brunGeometricCutoff}
 
 {docstring AnalyticNumberTheory.SieveMethods.brunGeometric_divisor_le}
+
+# 筛维数与素数区间的欧拉乘积
+%%%
+tag := "sieve-dimension-and-prime-window-products"
+file := "sieve-dimension-and-prime-window-products"
+%%%
+
+在筛维数 $`\kappa` 的假设下，从 $`z` 向下移到 $`w` 时，区间内的倒欧拉乘积至多为 $`A(\log z/\log w)^\kappa`。若以纵坐标 $`v` 表示对数尺度的变化，即 $`\log w=e^{-v}\log z`，这个上界变为 $`Ae^{\kappa v}`，即使截点低于最小的素数仍然有效。转移定理把有限素数列上的相对余项界用于算术筛资料，只需要筛素数处的局部密度。
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveDimensionBound}
+
+{docstring AnalyticNumberTheory.SieveMethods.sieveWindowFactor_le_exp_of_dimension}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.hasDimensionAt}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.rosserRemainder_le_eulerProd_mul_of_dimension}
+
+# 分层 Brun 筛对有限集合的上下界
+%%%
+tag := "upper-and-lower-brun-bounds-for-sifted-integers"
+file := "upper-and-lower-brun-bounds-for-sifted-integers"
+%%%
+
+设筛集合的近似大小为 $`X`，局部乘积为 $`V(z)`，首层容量为 $`r`，截点对数的公比为 $`0<q<1`。偶容量给出 $`S\le XV(z)(1+E)+R`，奇容量给出 $`S\ge XV(z)(1-E)-R`。这里 $`H=q^{-\kappa}`，只要 $`H^{1+a}<a^2`，便可取 $`E=A^{1+a}H^{1+a}/(a^{r+1}(1-H^{1+a}/a^2))`。算术余项 $`R` 只对 $`d\mid P(z)` 且 $`d\le z^{r+2q/(1-q)}` 的 $`|r_d|` 求和。这样，选取筛参数时可以同时看到主项损失和需要控制的除数范围。
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayerLoss}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunLayer_model_remainder}
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedCount_brun_geometric_bounds}
 
 # 分层 Brun 筛的主项损失
 %%%

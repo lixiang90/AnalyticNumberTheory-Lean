@@ -11,12 +11,6 @@ open Finset Real
 namespace AnalyticNumberTheory.SieveMethods
 open Classical
 
-/-- Sieve-dimension bound for an arithmetic sieve datum at z. -/
-def SieveData.hasDimensionAt (s : SieveData) (z A κ : ℝ) : Prop :=
-  ∀ w : ℝ, 2≤w → w≤z →
-    (∏ p∈(s.prodPrimes z).primeFactors.filter (fun p : ℕ => w≤p), (1-s.density p)⁻¹) ≤
-      A*(log z/log w)^κ
-
 private theorem model_bound {A κ : ℝ} (hA : 1≤A) (hκ : 0≤κ) :
     ∃ u₀ : ℝ, ∀ {u z : ℝ}, u₀≤u → 2≤z → ∀ (s : SieveData) (b : Bool),
       (∀p∈(s.prodPrimes z).primeFactors,(p:ℝ)≤z) → s.hasDimensionAt z A κ →
@@ -25,37 +19,10 @@ private theorem model_bound {A κ : ℝ} (hA : 1≤A) (hκ : 0≤κ) :
   obtain ⟨u₀,h₀⟩ := rosser_fundamental_lemma hA hκ
   refine ⟨u₀,?_⟩
   intro u z hu hz s b hpz hd
-  let L := descPrimeList (s.prodPrimes z)
-  let g := fun p : ℕ => max 0 (s.density p)
-  let C := fun l => rosserTruncationFactor (1+u/3) l<z^u
-  have hp (p : ℕ) (hpL : p∈L) : p.Prime := Nat.prime_of_mem_primeFactors (mem_descPrimeList_iff.mp hpL)
-  have hg (p : ℕ) (hpL : p∈L) : g p=s.density p := max_eq_right (s.density_nonneg_of_prime (hp p hpL))
-  have hprod (f : ℕ → ℝ) : (L.map f).prod=∏ p∈(s.prodPrimes z).primeFactors,f p := by
-    have hL : L.toFinset=(s.prodPrimes z).primeFactors := by ext p; simp [L,mem_descPrimeList_iff]
-    rw [←List.prod_toFinset f (descPrimeList_nodup _),hL]
-  have hV : (L.map (fun p => 1-g p)).prod=s.eulerProd z := by
-    rw [show L.map (fun p => 1-g p)=L.map (fun p => 1-s.density p) from
-      List.map_congr_left (fun p h => by rw [hg p h]),hprod]; rfl
-  have hD : SieveDimensionBound L z g A κ := by
-    intro w hw hwz
-    rw [sieveWindowFactor,show L.map (fun p : ℕ => if w≤(p:ℝ) then (1-g p)⁻¹ else 1)=
-      L.map (fun p : ℕ => if w≤(p:ℝ) then (1-s.density p)⁻¹ else 1) from
-      List.map_congr_left (fun p h => by rw [hg p h]),hprod,←Finset.prod_filter]
-    exact hd w hw hwz
-  have hr : rosserRemainder s.density C b L=rosserRemainder g C b L := by
-    unfold rosserRemainder; congr 1
-    apply List.map_congr_left
-    intro e he
-    obtain ⟨h₁,h₂,_⟩ := rosserFirstFailures_spec he
-    change (e.1.map s.density).prod*(e.2.map (fun p => 1-s.density p)).prod=
-      (e.1.map g).prod*(e.2.map (fun p => 1-g p)).prod
-    rw [show e.1.map g=e.1.map s.density from List.map_congr_left (fun p h => hg p (h₁.subset h)),
-      show e.2.map (fun p => 1-g p)=e.2.map (fun p => 1-s.density p) from
-      List.map_congr_left (fun p h => by rw [hg p (h₂.subset h)])]
-  have h := h₀ hu hz L g b (descPrimeList_pairwise_gt _) hp (fun p h => hpz p (mem_descPrimeList_iff.mp h))
-    (fun _ => le_max_left ..) (fun p h => (hg p h).trans_lt (s.density_lt_one_of_prime (hp p h))) hD
-  rw [hV] at h
-  exact hr.le.trans h
+  let C := fun l => rosserTruncationFactor (1+u/3) l < z^u
+  have h := s.rosserRemainder_le_eulerProd_mul_of_dimension (B := 2*A*exp (-(u/2)*log u)) C b hpz hd
+    (fun L g hs hp hpz' hg hg₁ hdim => (h₀ hu hz L g b hs hp hpz' hg hg₁ hdim).trans_eq (by ring))
+  exact h.trans_eq (by ring)
 
 /-- The upper and lower Rosser model sums approximate the Euler product with
 relative error at most 2 A exp(−u log(u)/2), uniformly over all sieve data. -/

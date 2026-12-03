@@ -22,7 +22,7 @@ A structured, `sorry`-free Lean 4 + Mathlib (`v4.36.0`) library and interactive 
 
 ## Reading the formalization
 
-The encyclopedia introduces the ten themes in Chinese. For example, its Waring article derives
+The encyclopedia introduces the ten themes in Chinese. Its article on sums of a prime and a positive squarefree integer derives the Euler product for the density and an error smaller than any fixed logarithmic power of the main scale. For example, its Waring article derives
 the exact integral for the number of ordered representations by nonnegative powers, and its
 divisor article evaluates the hyperbola identity at a finite cutoff. Each displayed Lean
 declaration links the mathematical statement to the hypotheses used by the library.

@@ -20,6 +20,7 @@ import Encyclopedia.Farey
 import Encyclopedia.Sieves
 import Encyclopedia.Goldbach
 import Encyclopedia.GoldbachExceptionalSet
+import Encyclopedia.PrimeSquarefree
 import Encyclopedia.LatticePoints
 import Encyclopedia.DirichletPolynomials
 import Encyclopedia.Transforms
@@ -118,6 +119,8 @@ tag := "encyclopedia-home"
 {include 0 Encyclopedia.Goldbach}
 
 {include 0 Encyclopedia.GoldbachExceptionalSet}
+
+{include 0 Encyclopedia.PrimeSquarefree}
 
 {include 0 Encyclopedia.Divisors}
 

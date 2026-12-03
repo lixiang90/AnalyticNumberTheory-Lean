@@ -58,6 +58,7 @@ import AnalyticNumberTheory.PrimeDistribution.StrictProgressionEndpoints
 import AnalyticNumberTheory.PrimeDistribution.CharacterReciprocalOrdinates
 import AnalyticNumberTheory.PrimeDistribution.CharacterSumsUnderGRH
 import AnalyticNumberTheory.PrimeDistribution.CenteredCharacterSumsUnderGRH
+import AnalyticNumberTheory.PrimeDistribution.RelativeProgressionPrimeCounts
 import VersoManual
 
 open Verso.Genre Manual
@@ -119,6 +120,18 @@ file := "centered-character-coefficients-under-grh"
 {docstring AnalyticNumberTheory.PrimeDistribution.principal_psi_character_of_rh}
 
 {docstring AnalyticNumberTheory.PrimeDistribution.centered_psi_character_of_grh}
+
+# 用普通素数计数中心化的 Siegel–Walfisz 界
+%%%
+tag := "siegel-walfisz-relative-to-the-prime-count"
+file := "siegel-walfisz-relative-to-the-prime-count"
+%%%
+
+取固定的 $`b\ge0` 和实数 $`a`。对 $`q\le(\log x)^b` 的既约剩余类，$`|\pi(x;q,r)-\pi(x)/\varphi(q)|\ll_{a,b}x/(\log x)^a`。这是把同一 Siegel–Walfisz 估计同时用于模 $`q` 和模一所得的结果。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.piAP_mod_one}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.siegelWalfisz_piAP_sub_primePi}
 
 # 固定同余类的素数计数偏差
 %%%

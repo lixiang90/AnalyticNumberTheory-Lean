@@ -5,6 +5,7 @@ import AnalyticNumberTheory.DirichletLFunctions.DerivativeStrips
 import AnalyticNumberTheory.DirichletLFunctions.VinogradovStrips
 import AnalyticNumberTheory.DirichletLFunctions.WeylBound
 import AnalyticNumberTheory.RiemannZeta.WeylStripInterpolation
+import AnalyticNumberTheory.RiemannZeta.LocalHeightMaximum
 import VersoManual
 
 open Verso.Genre Manual
@@ -46,6 +47,18 @@ $$`|L(1/2+it,\chi)|\ll \sqrt q\,|t|^{1/6}(1+\log |t|).`
 {docstring LFunction_weyl_bound}
 
 {docstring periodicLFunction_weyl_bound}
+
+# 用邻近高度的左侧竖线控制 ζ 值
+%%%
+tag := "zeta-values-in-a-local-height-window"
+file := "zeta-values-in-a-local-height-window"
+%%%
+
+固定 $`0\le a\le\sigma\le3/2` 及 $`|t|\ge10`。在左侧直线 $`\Re s=a` 上存在一点，其纵坐标与 $`t` 之差至多为 $`\sqrt{2\log|t|}`，并且 $`|\zeta(\sigma+it)|\le C(1+|\zeta(a+i(t+v))|)`。常数与两条直线及高度无关。取矩形右边为绝对收敛竖线，左边取模的最大值，再以高斯因子抵消上下边的多项式增长。由此，左侧在 $`|v|\le\log^2|t|` 上的统一估计也传到给定点。
+
+{docstring AnalyticNumberTheory.RiemannZeta.exists_zeta_value_in_sqrt_log_window}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_zeta_le_of_left_log_sq_window}
 
 # 从临界线插值到一线的 Weyl 界
 %%%

@@ -45,6 +45,7 @@ import AnalyticNumberTheory.PrimeDistribution.RegularRieszFormula
 import AnalyticNumberTheory.AnalyticTools.LinearPoleSecondDifference
 import AnalyticNumberTheory.PrimeDistribution.MangoldtZeroDifferences
 import AnalyticNumberTheory.PrimeDistribution.ZeroDifferencesAtPrimes
+import AnalyticNumberTheory.PrimeDistribution.ZeroAbscissaLogDerivative
 import VersoManual
 
 open Verso.Genre Manual
@@ -901,6 +902,18 @@ $$`J_0(x)=\operatorname{Ei}(\log x)
 对 $`x^{1/d}` 作{ref "prime-counting-explicit-formula"}[有限 Möbius 反演]可恢复通常的 $`\pi(x)`。例如 $`J_0(4)=1+1+1/4=9/4`，而 $`J_0(2)=1/2`，所以 $`\pi(4)=9/4-(1/2)(1/2)=2`。当 $`x` 本身是素数时，在反演所得的中点值上再加 $`1/2`。
 
 {docstring primePi_eq_moebius_principalEi_formula}
+
+# 最右零点实部与移线距离
+%%%
+tag := "regular-logarithmic-derivative-beyond-the-zero-abscissa"
+file := "regular-logarithmic-derivative-beyond-the-zero-abscissa"
+%%%
+
+记非平凡零点实部的上确界为 $`\Theta`。去掉极点后，整函数 $`Z_1` 在 $`\Re s>\Theta` 无零点。任选 $`\Theta<c\le2`，整个闭带 $`c\le\Re s\le2` 共用界 $`C(c-\Theta)^{-2}\log(|\Im s|+2)`。因而向左移动积分线时，可以直接看出靠近零点实部上确界要付出的代价。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.riemannZeta₁_ne_zero_of_zetaSupRe_lt}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.norm_logDeriv_riemannZeta₁_right_of_zetaSupRe}
 
 # 素数定理的误差与零点实部
 %%%

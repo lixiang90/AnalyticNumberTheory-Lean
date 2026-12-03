@@ -19,6 +19,7 @@ import AnalyticNumberTheory.RiemannZeta.ReflectedGrowth
 import AnalyticNumberTheory.RiemannZeta.ZeroFreeDiskLog
 import AnalyticNumberTheory.RiemannZeta.ZeroGapsFromDisks
 import AnalyticNumberTheory.RiemannZeta.RegularLogDerivative
+import AnalyticNumberTheory.RiemannZeta.ZeroFreeHalfPlaneDerivative
 import VersoManual
 
 open Verso.Genre Manual
@@ -146,6 +147,18 @@ file := "regular-logarithmic-derivative-of-zeta"
 {docstring AnalyticNumberTheory.RiemannZeta.logDeriv_riemannZeta₁_one}
 
 {docstring AnalyticNumberTheory.RiemannZeta.logDeriv_riemannZeta₁_zero}
+
+# 无零半平面内正则对数导数的高度界
+%%%
+tag := "regular-logarithmic-derivative-in-a-zero-free-half-plane"
+file := "regular-logarithmic-derivative-in-a-zero-free-half-plane"
+%%%
+
+令 $`Z_1(s)=(s-1)\zeta(s)`，并在 $`s=1` 取延拓值。若 $`-2\le\theta\le1` 且 $`Z_1` 在 $`\Re s>\theta` 内无零点，则对 $`\theta<\sigma\le2` 及所有实高度有 $`|Z_1'(\sigma+it)/Z_1(\sigma+it)|\le C\log(|t|+2)/(\sigma-\theta)^2`。在圆心 $`3+it` 处归一化后，半径五的圆盘上有一致多项式界。在半径 $`3-\theta` 的无零圆盘内估计对数导数，两个半径之差给出分母中的平方。
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_riemannZeta₁_on_height_disk}
+
+{docstring AnalyticNumberTheory.RiemannZeta.norm_logDeriv_riemannZeta₁_of_zero_free_half_plane}
 
 # 分离 ζ 对数导数的全部极点
 %%%

@@ -16,6 +16,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleSubdivision
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalPerronIntegral
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCircles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DiskLogInterpolation
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianRectangle
 import VersoManual
 
 open Verso.Genre Manual
@@ -91,6 +92,16 @@ $$`F(z)=\frac{\prod_n(z-i\gamma_n)}{(z+1)^m}.`
 {docstring norm_logDeriv_le_of_inward_modulus}
 
 {docstring norm_poleSum_le_at_boundary_max}
+
+# 用高斯因子把最大模原理局部化
+%%%
+tag := "gaussian-localization-in-a-rectangle"
+file := "gaussian-localization-in-a-rectangle"
+%%%
+
+设矩形宽为 $`b-a`，上下边距中线均为 $`H`。若全纯函数在两条竖边上的模至多为 $`M`，在上下边上允许放宽到 $`Me^{H^2}`，则中线上仍有 $`|f(x+iy)|\le Me^{(b-a)^2}`。证明在待估点 $`s_0=x+iy` 乘上 $`e^{(s-s_0)^2}`。这个因子在上下边提供相同的衰减，所得界与矩形的高度无关。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_on_gaussian_rectangle}
 
 # 在指定高度做竖直带插值
 %%%

@@ -1,5 +1,6 @@
 import AnalyticNumberTheory.DirichletSeries.DoubleLogarithmic
 import AnalyticNumberTheory.DirichletSeries.AlternatingAmplitude
+import AnalyticNumberTheory.DirichletSeries.CoefficientChanges
 
 /-! # Alternating powers at double logarithmic frequencies -/
 
@@ -10,15 +11,6 @@ open AnalyticNumberTheory.AnalyticTools.Summation
 namespace AnalyticNumberTheory.DirichletSeries.DirichletFrequency
 
 variable {a : ℕ → ℂ} {F : DirichletFrequency} {s : ℂ} {p : ℝ}
-
-/-- A constant change of sign preserves ordered convergence. -/
-theorem ConvergesAt.neg (hc : F.ConvergesAt a s) : F.ConvergesAt (-a) s := by
-  refine ⟨-F.sum a s,?_⟩
-  have he : F.partialSum (-a) s = fun n => -F.partialSum a s n := by
-    funext n
-    simp only [partialSum,Pi.neg_apply,neg_mul,Finset.sum_neg_distrib]
-  rw [he]
-  exact hc.tendsto.neg
 
 /-- Alternating coefficients (-1)^m/m^p with m beginning at three. -/
 def alternatingPower (p : ℝ) (n : ℕ) : ℂ :=

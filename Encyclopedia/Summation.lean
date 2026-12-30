@@ -51,6 +51,7 @@ import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerSign
 import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerBounds
 import AnalyticNumberTheory.AnalyticTools.Summation.PowerLogSeries
 import AnalyticNumberTheory.AnalyticTools.Summation.AlternatingRemainder
+import AnalyticNumberTheory.AnalyticTools.Summation.DecreasingWeights
 import VersoManual
 
 open Verso.Genre Manual
@@ -110,6 +111,18 @@ file := "abel-summation-along-a-sequence"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.finite_below_of_tendsto_atTop}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_sequence}
+
+# 递减权对部分和的影响
+%%%
+tag := "partial-sums-with-decreasing-weights"
+file := "partial-sums-with-decreasing-weights"
+%%%
+
+设 $`z_j` 取值于实赋范空间，$`w_j` 非负且单调不增。如果 $`\|\sum_{j<k} z_j\|\le C` 对每个 $`0\le k\le N` 成立，则
+$$`\left\|\sum_{j<N}w_jz_j\right\|\le w_0 C.`
+分部求和把加权和写成各个部分和的非负线性组合。对于 $`N>0`，这些系数为 $`w_j-w_{j+1}` 和最后一项 $`w_{N-1}`，总和正好是 $`w_0`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_sum_range_antitone_weight}
 
 # 从部分和的主项提取加权主项
 %%%

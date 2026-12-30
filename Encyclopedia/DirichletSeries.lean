@@ -58,6 +58,11 @@ import AnalyticNumberTheory.DirichletSeries.LocalAbsoluteConvergence
 import AnalyticNumberTheory.DirichletSeries.PrimeAbscissa
 import AnalyticNumberTheory.DirichletSeries.PrimePowerIndicator
 import AnalyticNumberTheory.DirichletSeries.FiniteProducts
+import AnalyticNumberTheory.DirichletSeries.CoefficientChanges
+import AnalyticNumberTheory.DirichletSeries.FrequencyRayBounds
+import AnalyticNumberTheory.DirichletSeries.FrequencyRayIntegral
+import AnalyticNumberTheory.DirichletSeries.FrequencyInvariance
+import AnalyticNumberTheory.DirichletSeries.OrdinaryCalculus
 import VersoManual
 
 open Verso.Genre Manual
@@ -1489,6 +1494,145 @@ $$`F^{(k)}(s)=\sum_{n\ge0}(-\lambda_n)^k a_n e^{-\lambda_n s}.`
 先对有限部分和求导，再用全纯函数序列的局部一致收敛把导数传到极限。每一阶加权部分和都在原来的开半平面内局部一致收敛。
 
 {docstring DirichletFrequency.tendstoLocallyUniformlyOn_weighted_partialSum}
+
+# 有限项改动与收敛横坐标
+%%%
+tag := "finite-coefficient-changes"
+file := "finite-coefficient-changes"
+%%%
+
+若两列系数从第 $`m` 项起相同，它们在同一点的部分和之差从截点 $`m` 起保持不变。因此逐点的有序收敛性不变，通常收敛横坐标和绝对收敛横坐标也都不变。应用这一事实可以先移去零频率的项，再讨论积分。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.partialSum_sub_const_of_tail_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.congr}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_congr}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_congr}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_neg}
+
+# 水平射线上的指数衰减
+%%%
+tag := "horizontal-ray-decay"
+file := "horizontal-ray-decay"
+%%%
+
+设 $`S_N(s)=\sum_{n<N}a_ne^{-\lambda_n s}`，所有非零系数的频率满足 $`\lambda_n\ge\delta>0`。若 $`\|S_k(s)\|\le C` 对 $`k\le N` 成立，则
+$$`|S_N(s+t)|\le Ce^{-\delta t}\qquad(t\ge0).`
+把 $`e^{-t\max(\delta,\lambda_n)}` 作为递减权代入分部求和。改动的权只作用在零系数上。若级数在 $`s` 有序收敛，就可选取对所有 $`N` 有效的同一个 $`C`，并对极限函数得到相同的界。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.term_add_real}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_partialSum_add_real_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.exists_ray_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.norm_sum_add_real_le}
+
+# 对广义级数沿水平射线逐项积分
+%%%
+tag := "general-horizontal-ray-integral"
+file := "general-horizontal-ray-integral"
+%%%
+
+考虑 $`D(s)=\sum_n a_ne^{-\lambda_n s}`。若 $`\lambda_0=0`，要求 $`a_0=0`。频率严格递增，因此所有非零项的频率与零有正距离。有限和可以逐项积分，单项满足
+$$`\int_0^\infty a_ne^{-\lambda_n(s+t)}\,dt=\frac{a_n}{\lambda_n}e^{-\lambda_n s}\qquad(\lambda_n>0).`
+当起点级数仅有序收敛时，部分和仍有共同可积上界 $`Ce^{-\delta t}`。控制收敛定理遂给出各截断积分的极限。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.divFrequency}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.exists_frequency_gap}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.integral_partialSum_ray}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.integrable_tendsto_integral_ray}
+
+# 积分级数的收敛与定量估计
+%%%
+tag := "integrated-series-bound"
+file := "integrated-series-bound"
+%%%
+
+设常数项为零，且广义 Dirichlet 级数在 $`s` 有序收敛。除以频率后得到的级数在 $`s` 仍收敛，而且
+$$`\lim_{T\to\infty}\int_0^T D(s+t)\,dt
+ =\int_0^\infty D(s+t)\,dt
+ =\sum_{\lambda_n>0}\frac{a_n}{\lambda_n}e^{-\lambda_n s}.`
+如果所有起点部分和的模不超过 $`C`，而非零项的频率都至少为 $`\delta>0`，则这个值的模不超过 $`C/\delta`。这里允许 $`s` 在收敛边界上。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.divFrequency}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.integral_ray}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.tendsto_integral_ray}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.norm_divFrequency_sum_le}
+
+# 微分和积分保持两种收敛横坐标
+%%%
+tag := "frequency-calculus-abscissae"
+file := "frequency-calculus-abscissae"
+%%%
+
+逐项微分把 $`a_n` 换成 $`-\lambda_n a_n`。逆向操作是除以频率并改变符号，至多遗失一个零频率项。逐项微分和积分各自都不会把收敛横坐标向右推，因此
+$$`\sigma_c\big((-\lambda_n)^ka_n\big)=\sigma_c(a)
+ =\sigma_c\big(a_n/\lambda_n\big).`
+在零频率处将商约定为零。取系数的模即可得到绝对收敛横坐标的相同结论。这里讨论的是横坐标，边界线上的收敛性仍可能改变。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_divFrequency}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_mul_frequency}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_frequencyPower}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_divFrequency}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_frequencyPower}
+
+# 普通 Dirichlet 级数的水平积分
+%%%
+tag := "ordinary-horizontal-ray-integral"
+file := "ordinary-horizontal-ray-integral"
+%%%
+
+设 $`D_f(s)=\sum_{n\ge1}f(n)n^{-s}` 在 $`s` 依自然顺序收敛，且 $`f(1)=0`。取频率 $`\log n`，正频率的最小值为 $`\log 2`，因此
+$$`\int_0^\infty D_f(s+t)\,dt=\sum_{n\ge2}\frac{f(n)}{\log n}\,n^{-s}.`
+左边沿水平射线积分，积分绝对收敛。公式适用于整个开收敛半平面，也适用于边界上的每个收敛点。若 $`f(1)\ne0`，应用公式前应先减去常数项。
+
+{docstring AnalyticNumberTheory.DirichletSeries.divLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.div_log}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.integrableOn_ray}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.integral_ray}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.tendsto_integral_ray}
+
+{docstring AnalyticNumberTheory.DirichletSeries.integral_ray_dirichletSum}
+
+# 普通 Dirichlet 级数的各阶导数
+%%%
+tag := "ordinary-iterated-derivatives"
+file := "ordinary-iterated-derivatives"
+%%%
+
+在 $`\Re s>\sigma_c(f)` 内可以任意次逐项微分，有
+$$`D_f^{(k)}(s)=\sum_{n\ge1}(-\log n)^k f(n)n^{-s}.`
+乘以 $`(-\log n)^k` 或在 $`n\ge2` 时除以 $`\log n`，都精确保留通常收敛横坐标与绝对收敛横坐标。这里只要求原级数在起点的实部左侧某处收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.logDerivativeCoeff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.iteratedDeriv_dirichletSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfConvergence_divLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_divLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfConvergence_logDerivativeCoeff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_logDerivativeCoeff}
 
 # 有限 Dirichlet 多项式的各阶导数
 %%%

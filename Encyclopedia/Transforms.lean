@@ -22,6 +22,10 @@ import AnalyticNumberTheory.AnalyticTools.MellinTruncation
 import AnalyticNumberTheory.AnalyticTools.Gamma.MellinInversion
 import AnalyticNumberTheory.AnalyticTools.ComplexLaplaceInversion
 import AnalyticNumberTheory.AnalyticTools.VerticalJumpObstruction
+import AnalyticNumberTheory.AnalyticTools.Summation.FourierCell
+import AnalyticNumberTheory.AnalyticTools.Summation.FourierSamples
+import AnalyticNumberTheory.AnalyticTools.Summation.VariationExtension
+import AnalyticNumberTheory.AnalyticTools.Summation.CenteredFourierSeries
 import VersoManual
 
 open Verso.Genre Manual
@@ -207,6 +211,77 @@ file := "deforming-a-hankel-contour-across-poles"
 {docstring AnalyticNumberTheory.AnalyticTools.hankelLogKernel_rectangle}
 
 {docstring AnalyticNumberTheory.AnalyticTools.hankelMellin_deform_simplePoles}
+
+# 单位频率区间上的积分与采样
+%%%
+tag := "fourier-integral-on-a-unit-cell"
+file := "fourier-integral-on-a-unit-cell"
+%%%
+
+令 $`W(x)=\sin(\pi x)/(\pi x)`，并补上 $`W(0)=1`。它是区间 $`[-1/2,1/2]` 的示性函数的 Fourier 变换。把频率积分平移到这个区间并交换积分次序，可得
+
+$$`\int_{r-1/2}^{r+1/2}\widehat f(\xi)\,d\xi=\widehat{Wf}(r).`
+
+此处只需 $`f\in L^1(\mathbb R)`。频率 $`r` 可以是任意实数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poissonWindow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poissonWindow_ne_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.contDiff_poissonWindow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_fourier_cell}
+
+# 整数频率上的对称截断
+%%%
+tag := "symmetric-fourier-samples"
+file := "symmetric-fourier-samples"
+%%%
+
+以整数 $`-N,\ldots,N` 为中心的单位区间恰好拼成 $`[-N-1/2,N+1/2]`，相邻区间只在端点重叠。相加得到精确等式
+
+$$`\sum_{k=-N}^{N}\widehat{Wf}(k)=\int_{-N-1/2}^{N+1/2}\widehat f(\xi)\,d\xi.`
+
+若 $`f` 在零点附近有界变差，右侧趋于 $`(f(0-)+f(0+))/2`。左侧由此得到一个按正负频率对称取极限的求和公式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_integral_unitCells}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.symmetricFourierSamples}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.symmetricFourierSamples_window}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_symmetricFourierSamples_window}
+
+# 有界变差函数的零延拓
+%%%
+tag := "zero-extension-of-bounded-variation"
+file := "zero-extension-of-bounded-variation"
+%%%
+
+设 $`f` 在 $`[a,b]` 上有界变差。先把实数 $`t` 映到 $`\min(b,\max(a,t))`，得到两端作常值延拓的函数，再乘以区间的示性函数。所得零延拓在整条实轴上有界变差且可积。即使端点处发生跳跃，结论也成立。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_indicator_Icc_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_zeroExtension}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integrable_zeroExtension_of_boundedVariation}
+
+# 单位区间中心的 Dirichlet–Jordan 定理
+%%%
+tag := "dirichlet-jordan-on-a-unit-interval"
+file := "dirichlet-jordan-on-a-unit-interval"
+%%%
+
+在 $`J=[-1/2,1/2]` 上，$`W` 处处非零，且 $`1/W` 有界变差。设 $`f:J\to\mathbb C` 有界变差，对 $`f/W` 作零延拓并应用{ref "symmetric-fourier-samples"}[对称截断公式]。由于 $`W(0)=1`，左右极限均保持不变。因此
+
+$$`\lim_{N\to\infty}\sum_{k=-N}^N\int_J f(t)e^{-2\pi ikt}\,dt
+=\frac{f(0-)+f(0+)}2.`
+
+零点的指定函数值以及两个端点的取值均不影响这个极限。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_inv_poissonWindow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_centered_fourier_series}
 
 # 有限区间上的 Poisson 求和
 %%%

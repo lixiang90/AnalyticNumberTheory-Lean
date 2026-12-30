@@ -54,6 +54,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RapidDecayPropagation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalOrderInversion
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ShiftedZeroCount
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogarithmAtInfinity
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DerivativeQuotients
 import VersoManual
 
 open Verso.Genre Manual
@@ -520,6 +521,20 @@ file := "landau-logarithm-on-zero-free-disk"
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_holomorphic_log_on_ball}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.landau_logDeriv_center_le_of_ne_zero}
+
+# 高阶导数与原函数之商的递推
+%%%
+tag := "higher-derivative-quotients"
+file := "higher-derivative-quotients"
+%%%
+
+设 $`f` 在 $`z` 处解析且 $`f(z)\ne0`。记 $`R_k=f^{(k)}/f`，则商的求导法则给出 $`R_{k+1}=R_k'+R_kR_1`。特别地，
+$$`\frac{f''}{f}=\left(\frac{f'}f\right)'+\left(\frac{f'}f\right)^2.`
+等式只用到该点附近的解析性，无须先选取对数分支。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.deriv_quotient_add_mul_logDeriv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.deriv_logDeriv_add_sq}
 
 # 无零圆盘中对数导数的高阶界
 %%%

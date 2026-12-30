@@ -47,6 +47,7 @@ import AnalyticNumberTheory.PrimeDistribution.MangoldtZeroDifferences
 import AnalyticNumberTheory.PrimeDistribution.ZeroDifferencesAtPrimes
 import AnalyticNumberTheory.PrimeDistribution.ZeroAbscissaLogDerivative
 import AnalyticNumberTheory.PrimeDistribution.ShiftedRegularRiesz
+import AnalyticNumberTheory.PrimeDistribution.GeneralizedMangoldt
 import VersoManual
 
 open Verso.Genre Manual
@@ -183,6 +184,49 @@ $$`\frac{n}{\varphi(n)}\le
 取 $`y=\log(10n)`，大素因子的总贡献便被绝对常数控制。于是对包括 $`n=1` 在内的所有正整数都有 $`n/\varphi(n)\ll\log\log(10n)`。这一估计直接用于{ref "smoothed-rational-prime-bound"}[有理频率的 Gauss 系数]。
 
 {docstring div_totient_le_loglog}
+
+# 对数加权与广义 von Mangoldt 函数
+%%%
+tag := "generalized-von-mangoldt"
+file := "generalized-von-mangoldt"
+%%%
+
+记 $`(Da)(n)=a(n)\log n`。由于 $`\log(uv)=\log u+\log v`，Dirichlet 卷积满足
+$$`D(a*b)=(Da)*b+a*(Db).`
+定义 $`\Lambda_k=\mu*(\log^k)`，其中 $`\log^k` 表示逐项乘方。对 $`n\ge1` 有 $`\sum_{d\mid n}\Lambda_k(d)=(\log n)^k`。零阶给出卷积单位元，一阶给出通常的 $`\Lambda`。
+
+{docstring AnalyticNumberTheory.PrimeDistribution.log_weight_convolution}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt_zero}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt_one}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt_mul_zeta}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.sum_generalizedMangoldt_divisors}
+
+# 广义 von Mangoldt 函数的递推与 Selberg 恒等式
+%%%
+tag := "selberg-convolution-identity"
+file := "selberg-convolution-identity"
+%%%
+
+对 $`\Lambda_k*1=\log^k` 作对数加权，再与 $`\mu` 卷积，得到
+$$`\Lambda_{k+1}(n)=\Lambda_k(n)\log n+(\Lambda_k*\Lambda)(n).`
+由此逐阶推出非负性。除数和中保留 $`d=n` 一项，又有 $`\Lambda_k(n)\le(\log n)^k`。取 $`k=1` 就得到 Selberg 恒等式
+$$`\Lambda(n)\log n+\sum_{d\mid n}\Lambda(d)\Lambda(n/d)=\sum_{d\mid n}\mu(d)\log^2(n/d).`
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt_succ}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt_nonneg}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.generalizedMangoldt_le_log_pow}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.selberg_identity}
+
+{docstring AnalyticNumberTheory.PrimeDistribution.selberg_identity_apply}
 
 # Riemann 素数幂计数与 Möbius 反演
 %%%

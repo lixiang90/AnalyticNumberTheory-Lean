@@ -72,6 +72,8 @@ import AnalyticNumberTheory.DirichletSeries.UniformEulerProducts
 import AnalyticNumberTheory.DirichletSeries.EulerProductTruncation
 import AnalyticNumberTheory.DirichletSeries.ReciprocalEulerProducts
 import AnalyticNumberTheory.DirichletSeries.TwistZeros
+import AnalyticNumberTheory.DirichletSeries.DivisorPowers
+import AnalyticNumberTheory.DirichletSeries.GeneralizedMangoldtSeries
 import VersoManual
 
 open Verso.Genre Manual
@@ -398,6 +400,115 @@ $$`\prod_i D_{f_i}(s_j)=D_h(s_j)`
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_mul_eq_iff_on_seq}
 
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_prod_eq_iff_on_seq}
+
+# 完全乘性级数的整数次幂
+%%%
+tag := "completely-multiplicative-powers"
+file := "completely-multiplicative-powers"
+%%%
+
+设 $`f(1)=1` 且 $`f(ab)=f(a)f(b)` 对所有正整数成立。在 $`D_f` 绝对收敛的每一点，都有
+$$`D_f(s)^k=\sum_{n\ge1}\frac{d_k(n)f(n)}{n^s}.`
+展开乘积后，每个有序分解 $`n=n_1\cdots n_k` 的权都是 $`f(n)`。反过来，若 $`k\ge1`，由 $`d_k(n)\ge1` 可从右边的绝对收敛推出原级数的绝对收敛。零次幂的系数只在 $`1` 处非零，故要单独看待。
+
+{docstring AnalyticNumberTheory.DirichletSeries.convolutionPower_eq_orderedDivisorCount}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_orderedDivisorCount_mul}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_of_orderedDivisorCount_mul}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_orderedDivisorCount_mul_iff}
+
+# ζ 函数与特征 L 函数的正整数次幂
+%%%
+tag := "zeta-character-divisor-powers"
+file := "zeta-character-divisor-powers"
+%%%
+
+令系数分别为常数 $`1` 和模 $`q` 的 Dirichlet 特征 $`\chi`，其中 $`q\ge1`。在 $`\Re s>1` 内，
+$$`\zeta(s)^k=\sum_{n\ge1}\frac{d_k(n)}{n^s},\qquad L(s,\chi)^k=\sum_{n\ge1}\frac{d_k(n)\chi(n)}{n^s}.`
+当 $`k\ge1` 时，这个半平面恰为两个级数的绝对收敛域。第二式同样适用于主特征和非本原特征。
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_orderedDivisorCount}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_card_divisors_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_orderedDivisorCount_character}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_orderedDivisorCount_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_orderedDivisorCount_character_iff}
+
+# Möbius 系数与两种倒数展开
+%%%
+tag := "zeta-character-reciprocals"
+file := "zeta-character-reciprocals"
+%%%
+
+把 $`\sum_{d\mid n}\mu(d)=[n=1]` 乘以 $`\chi(n)`，就得到 $`\mu\chi` 与 $`\chi` 互为卷积逆。因此在 $`\Re s>1` 内，
+$$`\frac1{\zeta(s)}=\sum_{n\ge1}\frac{\mu(n)}{n^s},\qquad\frac1{L(s,\chi)}=\sum_{n\ge1}\frac{\mu(n)\chi(n)}{n^s}.`
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_moebius_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_moebius_eq_inv_riemannZeta}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_moebius_character}
+
+# Euler 函数的 Dirichlet 级数
+%%%
+tag := "totient-dirichlet-series"
+file := "totient-dirichlet-series"
+%%%
+
+恒等式 $`\sum_{d\mid n}\varphi(d)=n` 给出 $`\varphi(n)=\sum_{d\mid n}\mu(d)n/d`。把卷积改写为乘积便得到
+$$`\sum_{n\ge1}\frac{\varphi(n)}{n^s}=\frac{\zeta(s-1)}{\zeta(s)}\qquad(\Re s>2).`
+若原级数在实部 $`2` 处绝对收敛，乘上绝对收敛的 ζ 级数后将得到绝对收敛的 $`\sum n^{1-s}`，与调和级数发散矛盾。
+
+{docstring AnalyticNumberTheory.DirichletSeries.zeta_mul_totientAF_eq_id}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_totient_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_totient_eq}
+
+# 广义 von Mangoldt 级数与 ζ 的高阶导数
+%%%
+tag := "generalized-mangoldt-series"
+file := "generalized-mangoldt-series"
+%%%
+
+在 $`\Re s>1` 内，把 ζ 级数逐项求导 $`k` 次，再乘上 Möbius 级数，得到
+$$`\sum_{n\ge1}\frac{\Lambda_k(n)}{n^s}=(-1)^k\frac{\zeta^{(k)}(s)}{\zeta(s)}.`
+当 $`k=1` 时右边是 $`-\zeta'/\zeta`。若 $`\log n\ge1`，递推式和非负性给出 $`\Lambda_{k+1}(n)\ge\Lambda_k(n)`。逐阶比较可知每个正阶级数都恰在 $`\Re s>1` 绝对收敛。零阶级数恒等于 $`1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.generalizedMangoldt_convolution}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_logPow_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_generalizedMangoldt}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_vonMangoldt_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_vonMangoldt_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_generalizedMangoldt_of_succ}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_generalizedMangoldt_iff}
+
+# Selberg 恒等式的解析推导
+%%%
+tag := "selberg-logarithmic-derivatives"
+file := "selberg-logarithmic-derivatives"
+%%%
+
+在 $`\zeta` 解析且非零的每一点都有
+$$`\left(\frac{\zeta'}{\zeta}\right)'+\left(\frac{\zeta'}{\zeta}\right)^2=\frac{\zeta''}{\zeta}.`
+在 $`\Re s>1` 内，左边第一项对 $`-\sum_n\Lambda(n)n^{-s}` 求导，得到系数 $`\Lambda(n)\log n`。第二项给出卷积 $`\Lambda*\Lambda`，而右边给出 $`\mu*(\log^2)`。由 Dirichlet 级数的唯一性，三组系数满足 Selberg 恒等式。反过来，直接对算术恒等式求和也可恢复这里的级数等式。
+
+{docstring AnalyticNumberTheory.DirichletSeries.zeta_deriv_logDeriv_add_sq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_selberg_identity}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_selberg_logDeriv}
 
 # 素数幂上的绝对和
 %%%

@@ -27,6 +27,7 @@ import AnalyticNumberTheory.DivisorProblems.LinearTotientProfileCutoff
 import AnalyticNumberTheory.DivisorProblems.LinearTotientScaleEstimate
 import AnalyticNumberTheory.DivisorProblems.LinearTotientAsymptotic
 import AnalyticNumberTheory.DivisorProblems.SmoothedTotientConstants
+import AnalyticNumberTheory.DivisorProblems.OrderedFactorizations
 import VersoManual
 
 open Verso.Genre Manual
@@ -397,6 +398,30 @@ file := "largest-coprime-divisor"
 {docstring AnalyticNumberTheory.AnalyticTools.dvd_coprimeDivisorPart_iff}
 
 {docstring AnalyticNumberTheory.AnalyticTools.divisors_coprimeDivisorPart}
+
+# 有序乘积分解与广义除数函数
+%%%
+tag := "ordered-factorizations"
+file := "ordered-factorizations"
+%%%
+
+对正整数 $`n`，记把它写成 $`k` 个正整数之积的有序分解数为 $`d_k(n)`。例如把 $`6` 分成两个因子有 $`(1,6),(2,3),(3,2),(6,1)` 四种方式。若把后 $`k` 个因子的积固定为 $`d`，首个因子就只能是 $`n/d`，因而
+$$`d_{k+1}(n)=\sum_{d\mid n}d_k(d).`
+空积为 $`1`，所以 $`d_0(n)=[n=1]`。在此初值下，上式依次给出 $`d_1(n)=1` 和 $`d_2(n)=\#\{d:d\mid n\}`。对 $`k\ge1`，分解 $`(n,1,\ldots,1)` 表明 $`d_k(n)\ge1`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedFactorizations}
+
+{docstring AnalyticNumberTheory.DivisorProblems.mem_orderedFactorizations}
+
+{docstring AnalyticNumberTheory.DivisorProblems.card_orderedFactorizations_succ}
+
+{docstring AnalyticNumberTheory.DivisorProblems.card_orderedFactorizations}
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_one}
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_two}
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_pos}
 
 # 除数函数的任意整数阶矩
 %%%

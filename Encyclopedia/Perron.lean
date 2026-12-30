@@ -21,6 +21,12 @@ import AnalyticNumberTheory.DirichletSeries.LinearMeanDifferences
 import AnalyticNumberTheory.DirichletSeries.LinearRieszContour
 import AnalyticNumberTheory.DirichletSeries.UnitDifferenceBounds
 import AnalyticNumberTheory.DirichletSeries.UnitDifferenceShift
+import AnalyticNumberTheory.DirichletSeries.ShiftedPerron
+import AnalyticNumberTheory.DirichletSeries.PerronNearest
+import AnalyticNumberTheory.DirichletSeries.PerronWeightedKernel
+import AnalyticNumberTheory.DirichletSeries.PerronBandErrors
+import AnalyticNumberTheory.DirichletSeries.NearestPerron
+import AnalyticNumberTheory.DirichletSeries.PerronEndpoints
 import VersoManual
 
 open Verso.Genre Manual
@@ -399,6 +405,195 @@ file := "sharp-perron-partial-sums"
 对固定 $`x,c`，误差满足 $`|E(T)|\le C/T`。常数由三部分组成：远离 $`x` 的项用绝对收敛控制，靠近 $`x` 的有限项保留各自的 $`|\log(x/n)|`，当 $`n=x` 时直接使用核在 $`1` 处的估计。把 $`F` 取为 $`\log\zeta`，就得到{ref "riemann-counting-mellin"}[Riemann 半权素数幂计数的反演]。
 
 {docstring norm_dirichletContourIntegral_sub_midpointPartialSum_le}
+
+# 复平移与 Dirichlet 权
+%%%
+tag := "perron-complex-shift"
+file := "perron-complex-shift"
+%%%
+
+记 $`A(s)=\sum_{n\ge1}a(n)n^{-s}`，固定 $`s_0=\sigma_0+it_0`。把新系数取作 $`a_0(n)=a(n)n^{-s_0}`，便有
+$$`a_0(n)n^{-s}=a(n)n^{-(s_0+s)},\qquad D_{a_0}(s)=A(s_0+s).`
+由于每一项都相等，两边的绝对收敛性也精确对应。积分线取 $`\Re s=b>0` 时，只需原级数在 $`s_0+b` 绝对收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.term_eq_powMul_neg}
+
+{docstring AnalyticNumberTheory.DirichletSeries.term_shift}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_shift_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_shift}
+
+# 平移 Perron 积分的逐项展开
+%%%
+tag := "shifted-perron-integral"
+file := "shifted-perron-integral"
+%%%
+
+设 $`x,b,T>0`，且 $`A` 在 $`s_0+b` 处绝对收敛。记
+$$`I_T=\frac1{2\pi i}\int_{b-iT}^{b+iT} A(s_0+s)\frac{x^s}{s}\,ds.`
+令 $`K_T(y)` 为只对 $`y^s/s` 作同样积分所得的核。由于积分线上的绝对值级数与虚部无关，可以逐项积分，
+$$`I_T=\sum_{n\ge1}a(n)n^{-s_0}K_T(x/n).`
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronIntegral}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronIntegral_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronIntegral_eq_tsum}
+
+# 跳跃点的反正切公式与半权
+%%%
+tag := "perron-arctangent-at-the-jump"
+file := "perron-arctangent-at-the-jump"
+%%%
+
+当 $`n=x` 时，核中的指数项恒为 $`1`。将 $`1/(b+it)` 的实部和虚部分开，虚部的积分由奇性消去，实部的积分给出
+$$`K_T(1)=\frac1\pi\arctan\frac Tb=\frac12-\frac1\pi\arctan\frac bT.`
+因此 $`|K_T(1)-1/2|\le b/(\pi T)`。这解释了对称积分中整数截点的系数为什么只取一半。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronKernel_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronKernel_one_sub_half_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.midpointPartialSum_nat}
+
+# 平移 Perron 反演与固定截点的余项
+%%%
+tag := "shifted-perron-inversion"
+file := "shifted-perron-inversion"
+%%%
+
+固定正数 $`x,b`，假设 $`A` 在 $`s_0+b` 绝对收敛。当 $`T\to\infty` 时，
+$$`I_T\longrightarrow S^\ast(x,s_0)=\sum_{1\le n<x}\frac{a(n)}{n^{s_0}}+\frac12\sum_{n=x}\frac{a(n)}{n^{s_0}}.`
+若 $`x` 不是整数，第二个和为空。固定这些参数后存在常数 $`C`，使所有 $`T>0` 都满足 $`|I_T-S^\ast|\le C/T`。要让 $`x` 也随高度变化，就需要进一步控制 $`C`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_shiftedPerronIntegral_sub_midpoint_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_shiftedPerronIntegral}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_shiftedPerronIntegral_nonintegral}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_shiftedPerronIntegral_nat}
+
+# 离截点最近的整数与其余整数的间距
+%%%
+tag := "perron-nearest-integer"
+file := "perron-nearest-integer"
+%%%
+
+当 $`x\ge1` 时，取 $`N=\lceil x-1/2\rceil`。于是 $`N-1/2<x\le N+1/2`，恰好在两个整数正中间时取较小者。任何 $`n\ne N` 都有 $`|x-n|\ge1/2`。对 $`x\ge2`，
+$$`\sum_{\substack{1\le n\le2x\\n\ne N}}\frac1{|x-n|}\le20\log x.`
+距离小于 $`1` 的整数至多有两个，其余整数按距离分组后用调和和估计。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronNearest}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronNearest_bounds}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronNearest_nat}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronNearest_half}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronNearest_mem}
+
+{docstring AnalyticNumberTheory.DirichletSeries.half_le_abs_sub_of_ne_perronNearest}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sum_inv_abs_sub_erase_perronNearest}
+
+# 截断高度与距离权的两种估计
+%%%
+tag := "perron-capped-distance-weights"
+file := "perron-capped-distance-weights"
+%%%
+
+对 $`n\ne x`，令 $`w(n)=\min(1,x/(T|x-n|))`。在 $`n=x` 处约定 $`w(n)=0`，跳跃点的误差另由反正切公式处理。去掉最近整数 $`N` 后，一方面每项至多为 $`1`，另一方面可用 $`x/T` 乘距离倒数和。因此当 $`x\ge2` 时，
+$$`\sum_{\substack{1\le n\le2x\\n\ne N}}w(n)\le20x\min\!\left(1,\frac{\log x}{T}\right).`
+若 $`1\le x<2`，其余每项直接有 $`w(n)\le4/T`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronDistanceWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronDistanceWeight_nonneg}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronDistanceWeight_self}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronDistanceWeight_le_of_lt_two}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sum_perronDistanceWeight_erase_le}
+
+# 平移后的近区核与实部
+%%%
+tag := "shifted-perron-kernel-weights"
+file := "shifted-perron-kernel-weights"
+%%%
+
+在 $`x/2\le n\le2x` 且 $`n\ne x` 时，核的截断误差至多为 $`3(x/n)^b w(n)`。乘上第 $`n` 项的模，用恒等式
+$$`n^{-\sigma_0}(x/n)^b=x^{-\sigma_0}(x/n)^{\sigma_0+b}.`
+由于 $`1/2\le x/n\le2`，最后的比值幂至多为 $`2^{|\sigma_0+b|}`，即使平移使 $`\sigma_0+b` 为负数也成立。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronKernel_sub_limit_le_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_mul_perron_rpow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perron_ratio_rpow_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_perron_band_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perron_central_error_le}
+
+# 近区余项与整数跳跃项
+%%%
+tag := "shifted-perron-band-errors"
+file := "shifted-perron-band-errors"
+%%%
+
+记 $`B=\sum_n |a(n)|n^{-\sigma_0-b}`。在 $`1\le x<2` 时，将 $`w(n)\le4/T` 用于最近整数之外的项，得到近区这部分误差至多为 $`12x^b B/T`。这也避免了在 $`x=1` 处使用趋于零的 $`\log x` 控制非零项。
+当 $`x\ge2` 时，可对其余近区系数取统一上界，再代入距离权之和的估计。若 $`x` 是整数，跳跃项的误差可另以 $`b x^b B/T` 控制。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronBandError}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronBandError_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sum_perronBandError_small}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sum_perronBandError_large}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perron_jump_le_mass}
+
+# 带最近系数的显式 Perron 余项
+%%%
+tag := "shifted-perron-nearest-bound"
+file := "shifted-perron-nearest-bound"
+%%%
+
+设 $`x\ge1`，$`b,T>0`，令 $`N=\lceil x-1/2\rceil`。取 $`B\ge\sum_{n\ge1}|a(n)|n^{-\sigma_0-b}` 和 $`A\ge0`，只要求 $`1\le n\le2x,\ n\ne N` 时 $`|a(n)|\le A`。则
+$$`\begin{aligned}|I_T-S^\ast|&\le (13+b)\frac{x^bB}T\\
+&\quad+3\cdot2^{|\sigma_0+b|}x^{-\sigma_0}
+\left(20Ax\min\!\left(1,\frac{\log x}T\right)+|a(N)|w(N)\right).\end{aligned}`
+最近系数为零时最后一项消失。若有单调不减的系数上界 $`H`，可分别用 $`H(2x)` 和 $`H(N)` 控制 $`A` 与 $`|a(N)|`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronErrorBound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerron_nearest_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronErrorBound_mono}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerron_majorant_le}
+
+# 平移截断公式的三种截点
+%%%
+tag := "shifted-perron-endpoints"
+file := "shifted-perron-endpoints"
+%%%
+
+在非整数截点，主项是普通部分和，需要保留最近系数的距离权。在整数截点，主项的最后一项减半，距离项消失。在半整数 $`x=N+1/2` 处，主项恰为前 $`N` 项之和，最近项的权为 $`\min(1,2x/T)`。
+若 $`N\ge1` 且 $`|a(n)|\le A` 对 $`1\le n\le2N+1` 成立，利用 $`\log x\ge1/3`，就可将最近项并入近区余项，把 $`20Ax\min(1,\log x/T)` 改成 $`26Ax\min(1,\log x/T)`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerron_nonintegral_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerron_nat_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronDistanceWeight_half_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerron_half_le}
 
 # 半整数截断与矩形移线
 %%%

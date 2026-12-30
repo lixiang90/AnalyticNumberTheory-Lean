@@ -27,6 +27,8 @@ import AnalyticNumberTheory.DirichletSeries.PerronWeightedKernel
 import AnalyticNumberTheory.DirichletSeries.PerronBandErrors
 import AnalyticNumberTheory.DirichletSeries.NearestPerron
 import AnalyticNumberTheory.DirichletSeries.PerronEndpoints
+import AnalyticNumberTheory.DirichletSeries.ShiftedSmoothing
+import AnalyticNumberTheory.DirichletSeries.MellinTruncation
 import VersoManual
 
 open Verso.Genre Manual
@@ -174,6 +176,115 @@ w_{\mathrm R}(v)=\frac{(1-e^{-v})^k}{k!}.`
 对于普通 Dirichlet 级数，取 $`u=\log x` 和 $`\lambda_n=\log n`，两种权分别变成 $`(\log(x/n))^k/k!` 与 $`(1-n/x)^k/k!`。例如在 $`x=4`、$`k=2` 时，$`n=1` 的两种权分别是 $`(\log 4)^2/2` 和 $`9/32`。
 
 {docstring powerLogWeightedSum_eq_perron}
+
+# 复平移后的 Mellin 积分与绝对收敛
+%%%
+tag := "shifted-mellin-integrability"
+file := "shifted-mellin-integrability"
+%%%
+
+设 $`A(s)=\sum_{n\ge1}a(n)n^{-s}`，$`s_0=\sigma_0+it_0`，$`x>0`。在 $`s=b+it` 上记
+$$`B=\sum_{n\ge1}|a(n)|n^{-\sigma_0-b},\qquad G_K(t)=A(s_0+s)x^sK(s).`
+若 $`B<\infty`，则 $`|G_K(t)|\le Bx^b|K(b+it)|`。因此沿这条直线绝对可积的核，乘上级数和尺度因子后仍绝对可积。这里也包括绝对收敛横坐标所在的直线，只要该线上绝对收敛。
+以下用 $`I(K)=(2\pi)^{-1}\int_{\mathbb R}G_K(t)\,dt` 表示反演积分，参数化时 $`ds=i\,dt` 已消去分母中的 $`i`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedMellinIntegrand}
+
+{docstring AnalyticNumberTheory.DirichletSeries.integrable_shiftedMellinIntegrand}
+
+# 指数平滑与复平移的 Gamma 积分
+%%%
+tag := "shifted-gamma-inversion"
+file := "shifted-gamma-inversion"
+%%%
+
+取 $`b,x>0`，且级数在 $`s_0+b` 绝对收敛。Gamma 函数的 Mellin 反演给出
+$$`\sum_{n\ge1}a(n)n^{-s_0}e^{-n/x}
+=\frac1{2\pi}\int_{\mathbb R}A(s_0+b+it)x^{b+it}\Gamma(b+it)\,dt.`
+每项取 Mellin 变量 $`n/x`。绝对收敛保证可交换求和与积分。结论用 $`\mathrm{HasSum}` 同时给出级数的收敛性与和值。
+
+{docstring AnalyticNumberTheory.DirichletSeries.integrable_shiftedGamma}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_shiftedGamma}
+
+# 复平移的对数幂均值
+%%%
+tag := "shifted-logarithmic-inversion"
+file := "shifted-logarithmic-inversion"
+%%%
+
+设 $`k\ge1` 为整数，$`x,b>0`，且 $`A` 在 $`s_0+b` 绝对收敛。取 $`s=b+it`，则
+$$`\frac1{k!}\sum_{1\le n\le x}a(n)n^{-s_0}\log^k\!\frac xn
+=\frac1{2\pi}\int_{\mathbb R}\frac{A(s_0+s)x^s}{s^{k+1}}\,dt.`
+分母多出的 $`k` 次幂使纵线积分绝对收敛。若 $`x` 是整数，末项权重为零。若 $`0<x<1`，左边为空和，右边也为零。
+
+{docstring AnalyticNumberTheory.DirichletSeries.integrable_shiftedPowerLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shifted_powerLog_perron}
+
+# 归一化 Riesz 均值与复平移
+%%%
+tag := "shifted-normalized-riesz"
+file := "shifted-normalized-riesz"
+%%%
+
+令 $`D_k(s)=\prod_{j=0}^k(s+j)`。对正整数 $`k`，令 $`s=b+it`，$`x,b>0`，并假设 $`A` 在 $`s_0+b` 绝对收敛，则
+$$`\frac1{k!}\sum_{1\le n\le x}a(n)n^{-s_0}\left(1-\frac nx\right)^k
+=\frac1{2\pi}\int_{\mathbb R}\frac{A(s_0+s)x^s}{D_k(s)}\,dt.`
+乘以 $`x^k` 就回到权为 $`(x-n)^k/k!` 的 Riesz 公式。系数侧的换算对 $`k=0` 也成立，纵线绝对可积性的证明则用到了 $`k\ge1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.normalizedRieszSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.mul_normalizedRieszSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.integrable_shiftedRiesz}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shifted_riesz_perron}
+
+# 用核的幂次衰减估计 Mellin 积分尾部
+%%%
+tag := "mellin-power-tail"
+file := "mellin-power-tail"
+%%%
+
+记 $`I_T(K)=(2\pi)^{-1}\int_{-T}^T A(s_0+s)x^sK(s)\,dt`，其中 $`s=b+it`。设整个纵线积分绝对收敛，$`B=\sum_n|a(n)|n^{-\Re s_0-b}<\infty`。若 $`t\ne0` 时 $`|K(s)|\le M/|t|^{k+1}`，则对 $`x,T>0` 和正整数 $`k` 有
+$$`|I(K)-I_T(K)|\le\frac{Bx^bM}{\pi kT^k}.`
+两端各用一次 $`\int_T^\infty t^{-k-1}\,dt=1/(kT^k)`。两段相加抵消了归一化因子中的 $`2`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_mellin_truncation_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_shiftedMellin_truncation_le}
+
+# 指数平滑的任意阶截断误差
+%%%
+tag := "shifted-gamma-height-error"
+file := "shifted-gamma-height-error"
+%%%
+
+设 $`s=b+it`，$`b>0`。反复用 Gamma 递推式可得
+$$`\Gamma(s+k+1)=D_k(s)\Gamma(s),\qquad
+|\Gamma(s)|\le\frac{\Gamma(b+k+1)}{|t|^{k+1}}\quad(t\ne0).`
+这是因为每个 $`|s+j|\ge|t|`，而定义积分给出 $`|\Gamma(s+k+1)|\le\Gamma(b+k+1)`。令 $`B=\sum_n|a(n)|n^{-\Re s_0-b}<\infty`，对任意正整数 $`k`，将指数平滑的反演积分截在 $`\pm T`，误差至多为 $`Bx^b\Gamma(b+k+1)/(\pi kT^k)`。这里 $`k` 可以随估计需要选取。
+
+{docstring AnalyticNumberTheory.DirichletSeries.rieszDenom_mul_Gamma}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_Gamma_le_riesz_power}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedGamma_truncation_le}
+
+# 两种有限平滑和的共同高度误差
+%%%
+tag := "shifted-log-riesz-height-error"
+file := "shifted-log-riesz-height-error"
+%%%
+
+对 $`s=b+it` 有 $`|s^{k+1}|\ge |t|^{k+1}` 和 $`|D_k(s)|\ge |t|^{k+1}`。因此当 $`x,b,T>0`、$`k\ge1` 时，对数幂和归一化 Riesz 反演在高度 $`T` 处都有相同的误差上界
+$$`\frac{x^b}{\pi k T^k}\sum_{n\ge1}|a(n)|n^{-\Re s_0-b}.`
+只需右边的级数收敛。特别地，二阶平滑已将高度误差降到 $`T^{-2}` 量级，截点到最近整数的距离也不再出现。
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPowerLog_truncation_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedRiesz_truncation_le}
 
 # 从一阶 Riesz 均值恢复单个系数
 %%%

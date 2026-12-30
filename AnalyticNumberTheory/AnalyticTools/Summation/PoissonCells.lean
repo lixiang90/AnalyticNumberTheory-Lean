@@ -23,7 +23,8 @@ def poissonPartialSum (f : ℝ → ℂ) (a b : ℝ) (N : ℕ) : ℂ :=
 def centeredCell (f : ℝ → ℂ) (n : ℤ) : ℝ → ℂ :=
   (Icc (-(1/2:ℝ)) (1/2)).indicator (fun t => f (t+n))
 
-private theorem phase_int_translate (t : ℝ) (n k : ℤ) :
+/-- Integer shifts leave the complex exponential of an integer frequency unchanged. -/
+theorem fourierPhase_int_translate (t : ℝ) (n k : ℤ) :
     Complex.exp (((-2*Real.pi*((t+n)*k):ℝ):ℂ)*I) =
       Complex.exp (((-2*Real.pi*(t*k):ℝ):ℂ)*I) := by
   rw [show ((-2*Real.pi*((t+n)*k):ℝ):ℂ)*I = ((-2*Real.pi*(t*k):ℝ):ℂ)*I +
@@ -45,8 +46,27 @@ theorem fourier_centeredCell (f : ℝ → ℂ) (n k : ℤ) :
   dsimp only [centeredCell, g]
   by_cases ht : t ∈ Icc (-(1/2:ℝ)) (1/2)
   · rw [indicator_of_mem ht, indicator_of_mem ht, Real.inner_apply, smul_eq_mul,
-      phase_int_translate]
+      fourierPhase_int_translate]
   · rw [indicator_of_notMem ht, indicator_of_notMem ht, smul_zero]
+
+/-- Translating a BV function moves both one-sided limits to the origin. -/
+theorem tendsto_translate_zero_limits {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
+    {f : ℝ → E} (hv : BoundedVariationOn f univ) (n : ℝ) :
+    Tendsto (fun t => f (t+n)) (𝓝[<] 0) (𝓝 (leftLim f n)) ∧
+    Tendsto (fun t => f (t+n)) (𝓝[>] 0) (𝓝 (rightLim f n)) := by
+  have h : Tendsto (fun t : ℝ => t+n) (𝓝 0) (𝓝 n) := by
+    simpa using (show Continuous (fun t : ℝ => t+n) by fun_prop).tendsto (0:ℝ)
+  have hl : Tendsto (fun t : ℝ => t+n) (𝓝[<] 0) (𝓝[<] n) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨h.mono_left nhdsWithin_le_nhds, ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with t (ht : t < 0)
+    exact show t + n < n by linarith
+  have hr : Tendsto (fun t : ℝ => t+n) (𝓝[>] 0) (𝓝[>] n) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨h.mono_left nhdsWithin_le_nhds, ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+    exact show n < t + n by linarith
+  exact ⟨(hv.tendsto_leftLim n).comp hl, (hv.tendsto_rightLim n).comp hr⟩
 
 /-- The Fourier series attached to one cell recovers the midpoint at its center. -/
 theorem tendsto_centeredCell {f : ℝ → ℂ} (hv : BoundedVariationOn f univ) (n : ℤ) :
@@ -55,26 +75,10 @@ theorem tendsto_centeredCell {f : ℝ → ℂ} (hv : BoundedVariationOn f univ) 
     apply ne_top_of_le_ne_top hv
     exact eVariationOn.comp_le_of_monotoneOn f (fun t : ℝ => t+n)
       (fun _ _ _ _ h => by dsimp; linarith) (fun _ _ => mem_univ _)
-  have h : Tendsto (fun t : ℝ => t+n) (𝓝 0) (𝓝 (n:ℝ)) := by
-    simpa using (show Continuous (fun t : ℝ => t+n) by fun_prop).tendsto (0:ℝ)
-  have hl : Tendsto (fun t : ℝ => t+n) (𝓝[<] 0) (𝓝[<] (n:ℝ)) := by
-    apply tendsto_nhdsWithin_iff.mpr
-    refine ⟨h.mono_left nhdsWithin_le_nhds, ?_⟩
-    filter_upwards [self_mem_nhdsWithin] with t (ht : t < 0)
-    exact show t + (n:ℝ) < n by linarith
-  have hr : Tendsto (fun t : ℝ => t+n) (𝓝[>] 0) (𝓝[>] (n:ℝ)) := by
-    apply tendsto_nhdsWithin_iff.mpr
-    refine ⟨h.mono_left nhdsWithin_le_nhds, ?_⟩
-    filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
-    exact show (n:ℝ) < t + n by linarith
-  obtain ⟨L,hL⟩ := hv.exists_tendsto_left n
-  obtain ⟨R,hR⟩ := hv.exists_tendsto_right n
-  simp only [univ_inter] at hL hR
+  obtain ⟨hL,hR⟩ := tendsto_translate_zero_limits hv n
   have H := tendsto_centered_fourier_series hvar
-  have hl' : leftLim (fun t : ℝ => f (t+n)) 0 = L := leftLim_eq_of_tendsto (hL.comp hl)
-  have hr' : rightLim (fun t : ℝ => f (t+n)) 0 = R := rightLim_eq_of_tendsto (hR.comp hr)
-  rw [hl', hr'] at H
-  rwa [fourierMidpoint, leftLim_eq_of_tendsto hL, rightLim_eq_of_tendsto hR]
+  rw [leftLim_eq_of_tendsto hL, rightLim_eq_of_tendsto hR] at H
+  exact H
 
 /-- Symmetric Poisson summation when the interval is a union of entire unit cells. -/
 theorem poisson_unitCells {f : ℝ → ℂ} (hv : BoundedVariationOn f univ)

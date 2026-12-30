@@ -29,6 +29,14 @@ import AnalyticNumberTheory.AnalyticTools.Summation.CenteredFourierSeries
 import AnalyticNumberTheory.AnalyticTools.Summation.PoissonCells
 import AnalyticNumberTheory.AnalyticTools.Summation.PoissonMidpoints
 import AnalyticNumberTheory.AnalyticTools.Summation.PoissonInterval
+import AnalyticNumberTheory.AnalyticTools.Summation.VariationCells
+import AnalyticNumberTheory.AnalyticTools.Summation.BoundedPeriodization
+import AnalyticNumberTheory.AnalyticTools.Summation.PeriodizedIntegral
+import AnalyticNumberTheory.AnalyticTools.Summation.PeriodizedLimits
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonLine
+import AnalyticNumberTheory.AnalyticTools.Summation.MonotoneTails
+import AnalyticNumberTheory.AnalyticTools.Summation.ImproperTails
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonMonotoneTails
 import VersoManual
 
 open Verso.Genre Manual
@@ -365,6 +373,169 @@ file := "fourier-series-at-the-period-seam"
 对区间 $`[n,n+1]` 取 $`n\in\mathbb Z`。区间内只有两个整数端点，所以 Fourier 级数在接缝处收敛到 $`(f(n+)+f((n+1)-))/2`。例如把 $`f(t)=t` 从 $`[0,1]` 周期延拓，接缝处的 Fourier 值为 $`1/2`。
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_single_period}
+
+# 把总变差分配到整数平移区间
+%%%
+tag := "variation-on-translated-unit-intervals"
+file := "variation-on-translated-unit-intervals"
+%%%
+
+取 $`J_n=[y+n,y+n+1]`，记 $`V_n` 为 $`f` 在 $`J_n` 上的变差。按从左到右的次序拼接有限多个区间中的分割，就有 $`\sum_{n\in S}V_n\le V_{\mathbb R}(f)`。相邻区间可以共用一个端点。若总变差有限，所有 $`V_n` 组成的级数就收敛。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_eVariationOn_ordered}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_eVariationOn_integerCells_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integerCellVariation}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_integerCellVariation_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_integerCellVariation}
+
+# 平移整数格上共同的可和上界
+%%%
+tag := "summable-bound-for-shifted-lattices"
+file := "summable-bound-for-shifted-lattices"
+%%%
+
+设 $`f` 可积且总变差有限。对 $`x\in[y,y+1]` 和任一 $`t\in J_n`，都有 $`|f(x+n)|\le |f(t)|+V_n`。将右边对 $`t` 积分，得到
+
+$$`|f(x+n)|\le \int_{J_n}|f(t)|\,dt+V_n.`
+
+右边与 $`x` 无关，其总和至多为 $`\|f\|_1+V_{\mathbb R}(f)`。因此每个平移整数格上的取值都绝对可和，包括在跳点直接取样的情形。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integerCellBound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_translate_le_integerCellBound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_integerCellBound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_integer_translate}
+
+# 周期化的一致收敛与变差控制
+%%%
+tag := "periodization-and-total-variation"
+file := "periodization-and-total-variation"
+%%%
+
+令 $`P(x)=\sum_{n\in\mathbb Z} f(x+n)`。由{ref "summable-bound-for-shifted-lattices"}[共同的可和上界]，这个级数在任意单位区间上一致收敛，重排下标给出 $`P(x+1)=P(x)`。
+
+每个有限部分和在一个周期内的变差至多为 $`V_{\mathbb R}(f)`。利用总变差对逐点收敛的下半连续性，把相同的上界传给 $`P`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integerPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integerPeriodization_periodic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_integerPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.eVariationOn_finsetSum_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.eVariationOn_integerPeriodization_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_integerPeriodization}
+
+# 在一个周期上还原整轴积分
+%%%
+tag := "integrating-an-integer-periodization"
+file := "integrating-an-integer-periodization"
+%%%
+
+先把实轴按 $`[y+n,y+n+1]` 分段，再把每一段平移回 $`[y,y+1]`。若 $`f` 绝对可积，对其范数作同样的分段可以验证交换求和与积分的条件，从而
+
+$$`\int_y^{y+1}\sum_{n\in\mathbb Z} f(t+n)\,dt=\int_{\mathbb R}f(t)\,dt.`
+
+这一步适用于任意起点 $`y`，对变差没有要求。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_integral_translates}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_integerPeriodization}
+
+# 平移下的整数相位与单侧极限
+%%%
+tag := "integer-phases-and-translated-limits"
+file := "integer-phases-and-translated-limits"
+%%%
+
+对整数 $`k,n` 有 $`e^{-2\pi ik(t+n)}=e^{-2\pi ikt}`。同时，令 $`t` 从左或从右趋于零，$`f(t+n)` 分别趋于 $`f(n-)` 与 $`f(n+)`。前一个恒等式用来计算周期化后的 Fourier 系数，后两个极限用来确定反演值。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierPhase_int_translate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_translate_zero_limits}
+
+# 周期化函数在零点的左右极限
+%%%
+tag := "one-sided-limits-of-periodizations"
+file := "one-sided-limits-of-periodizations"
+%%%
+
+在零点两侧分别使用同一个可和上界，就可以把极限移入级数，得到 $`P(0-)=\sum_n f(n-)` 和 $`P(0+)=\sum_n f(n+)`。因此 $`P` 在零点的 Fourier 中点值等于所有整数处中点值之和。左右两列极限都绝对可和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.leftLim_integerPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.rightLim_integerPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_fourierMidpoint}
+
+# 整条实轴上有界变差函数的 Poisson 求和
+%%%
+tag := "poisson-summation-for-integrable-bv-functions"
+file := "poisson-summation-for-integrable-bv-functions"
+%%%
+
+若复值函数 $`f` 在实轴上绝对可积且总变差有限，则
+
+$$`\sum_{n\in\mathbb Z}\frac{f(n-)+f(n+)}2
+=\lim_{N\to\infty}\sum_{k=-N}^N\widehat f(k).`
+
+左侧绝对收敛，右侧按对称主值取极限。证明时先计算 $`P` 在整数频率上的 Fourier 系数，再对一个周期应用{ref "finite-poisson-for-bounded-variation"}[有限 Poisson 求和]。若 $`f` 在所有整数处连续，左侧可以直接写成 $`\sum_n f(n)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalFourierSample_integerPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_bv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMidpoint_of_continuousAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_bv_of_continuousAt_int}
+
+# 单调尾部与实轴上的总变差
+%%%
+tag := "total-variation-with-monotone-tails"
+file := "total-variation-with-monotone-tails"
+%%%
+
+实值可积函数在右半直线上若单调不减，就不能取得正值。否则从这个点往右，绝对值都有一个正下界。由此可用有限端点的函数值控制整段的变差。左侧同理，递减时可改用 $`-f`。
+
+只要中间的紧区间上有界变差，两端各自单调，拼接三段就得到全实轴上的有界变差性。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_Ici_of_integrable_monotone}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_Iic_of_integrable_monotone}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_of_monotone_tails}
+
+# 两端单调时反常积分的绝对收敛
+%%%
+tag := "absolute-integrability-from-monotone-tails"
+file := "absolute-integrability-from-monotone-tails"
+%%%
+
+若实函数在左、右两端分别单调，则向两侧充分远处移动后，两边各自保持同一个符号。于是每一端的绝对值积分都等于原积分或其相反数。若从负无穷到零、从零到正无穷的两个反常积分分别收敛，加上局部可积性就能推出全实轴上的绝对可积性。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integrable_of_improper_monotone_tails}
+
+# 两端单调的实函数的 Poisson 求和
+%%%
+tag := "poisson-summation-with-monotone-tails"
+file := "poisson-summation-with-monotone-tails"
+%%%
+
+设 $`f` 在每个紧区间上有界变差，在 $`(-\infty,a]` 和 $`[b,\infty)` 上分别单调，且两端的反常积分分别收敛。两端的单调方向可以独立选择。
+
+由{ref "absolute-integrability-from-monotone-tails"}[反常积分的绝对收敛]与{ref "total-variation-with-monotone-tails"}[总变差估计]，即可应用整轴上的 Poisson 公式。定理同时给出了整数处左右极限平均值的绝对可和性。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMidpoint_ofReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_monotone_tails}
 
 # 有限区间上的 Poisson 求和
 %%%

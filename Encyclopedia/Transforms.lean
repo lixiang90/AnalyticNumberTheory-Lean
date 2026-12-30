@@ -26,6 +26,9 @@ import AnalyticNumberTheory.AnalyticTools.Summation.FourierCell
 import AnalyticNumberTheory.AnalyticTools.Summation.FourierSamples
 import AnalyticNumberTheory.AnalyticTools.Summation.VariationExtension
 import AnalyticNumberTheory.AnalyticTools.Summation.CenteredFourierSeries
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonCells
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonMidpoints
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonInterval
 import VersoManual
 
 open Verso.Genre Manual
@@ -282,6 +285,86 @@ $$`\lim_{N\to\infty}\sum_{k=-N}^N\int_J f(t)e^{-2\pi ikt}\,dt
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_inv_poissonWindow}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_centered_fourier_series}
+
+# 从整数平移到多个单位区间
+%%%
+tag := "poisson-summation-over-adjacent-cells"
+file := "poisson-summation-over-adjacent-cells"
+%%%
+
+取 $`e(x)=\exp(2\pi i x)`。在整数频率 $`k` 下把自变量平移整数 $`n`，有 $`e(-k(t+n))=e(-kt)`。所以每个以整数为中心的单位区间都能使用{ref "dirichlet-jordan-on-a-unit-interval"}[中心点收敛定理]。将从 $`A` 到 $`B` 的有限个区间相加，就能在 $`[A-1/2,B+1/2]` 上求和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMidpoint}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalFourierSample}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poissonPartialSum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.centeredCell}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourier_centeredCell}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_centeredCell}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_unitCells}
+
+# Poisson 求和中的端点和跳点
+%%%
+tag := "poisson-endpoint-and-jump-weights"
+file := "poisson-endpoint-and-jump-weights"
+%%%
+
+把 $`[a,b]` 外的函数值补为零，记补零后左右极限的平均值为 $`\bar f(x)`。当 $`a<b` 时，
+
+$$`\bar f(x)=\begin{cases}
+f(a+)/2 & x=a,\\
+(f(x-)+f(x+))/2 & a<x<b,\\
+f(b-)/2 & x=b,\\
+0 & x\notin[a,b].
+\end{cases}`
+
+区间若退化为单点，左右极限都为零。特别地，改变孤立跳点处的函数值不影响公式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalMidpoint}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalMidpoint_left}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalMidpoint_right}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalMidpoint_interior}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalMidpoint_outside}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMidpoint_zeroExtension}
+
+# 有界变差函数的有限 Poisson 求和
+%%%
+tag := "finite-poisson-for-bounded-variation"
+file := "finite-poisson-for-bounded-variation"
+%%%
+
+设 $`a\le b`，复值函数 $`f` 在 $`[a,b]` 上有界变差。采用{ref "poisson-endpoint-and-jump-weights"}[端点和跳点的权重]，有
+
+$$`\sum_{n=\lceil a\rceil}^{\lfloor b\rfloor}\bar f(n)
+=\lim_{N\to\infty}\sum_{k=-N}^N\int_a^b f(t)e^{-2\pi i kt}\,dt.`
+
+对补零后的函数，先把积分区间向两侧扩充至半整数端点，再按单位区间求和。新增的整数在原区间外，贡献为零。这里的频率和按对称主值理解，公式无需绝对收敛假设。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalFourierSample_zeroExtension}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_interval_bv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_integer_interval_bv}
+
+# 一个周期在接缝处的 Fourier 收敛
+%%%
+tag := "fourier-series-at-the-period-seam"
+file := "fourier-series-at-the-period-seam"
+%%%
+
+对区间 $`[n,n+1]` 取 $`n\in\mathbb Z`。区间内只有两个整数端点，所以 Fourier 级数在接缝处收敛到 $`(f(n+)+f((n+1)-))/2`。例如把 $`f(t)=t` 从 $`[0,1]` 周期延拓，接缝处的 Fourier 值为 $`1/2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_single_period}
 
 # 有限区间上的 Poisson 求和
 %%%

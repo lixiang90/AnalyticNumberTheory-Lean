@@ -232,6 +232,9 @@ import AnalyticNumberTheory.AnalyticTools.PeriodicStepLimits
 import AnalyticNumberTheory.AnalyticTools.Summation.EulerMaclaurin
 import AnalyticNumberTheory.AnalyticTools.Summation.EndpointFourier
 import AnalyticNumberTheory.AnalyticTools.Summation.Poisson
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonCells
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonMidpoints
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonInterval
 import AnalyticNumberTheory.AnalyticTools.Summation.FourierCell
 import AnalyticNumberTheory.AnalyticTools.Summation.FourierSamples
 import AnalyticNumberTheory.AnalyticTools.Summation.VariationExtension

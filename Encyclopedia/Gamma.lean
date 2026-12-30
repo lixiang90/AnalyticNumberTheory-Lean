@@ -9,6 +9,11 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.EulerGaussKernel
 import AnalyticNumberTheory.AnalyticTools.Gamma.EulerGaussError
 import AnalyticNumberTheory.AnalyticTools.Gamma.Hankel
 import AnalyticNumberTheory.AnalyticTools.Gamma.HankelIntegral
+import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmSeries
+import AnalyticNumberTheory.AnalyticTools.Gamma.Logarithm
+import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmEuler
+import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmError
+import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmStirling
 import VersoManual
 
 open Verso.Genre Manual
@@ -336,6 +341,172 @@ file := "reciprocal-gamma-special-derivatives"
 {docstring hasDerivAt_invGamma_neg_nat}
 
 {docstring hasDerivAt_invGammaReal_neg_two_mul}
+
+# 复对数 Gamma 函数的分支
+%%%
+tag := "normalized-log-gamma"
+file := "normalized-log-gamma"
+%%%
+
+令 $`D=\mathbb C\setminus(-\infty,0]`。我们在 $`D` 上选取正实轴取实值的分支 $`L(s)=\log\Gamma(s)`。由{ref "reciprocal-gamma-as-a-canonical-product"}[Gamma 倒数的典型乘积]得到定义
+$$`L(s)=-\log s-\gamma s-\sum_{k=1}^{\infty}\left(\log(1+s/k)-s/k\right).`
+
+右侧的每个对数都取主值。如果 $`s` 有非零虚部，那么 $`1+s/k` 也有非零虚部。如果 $`s` 为正实数，则 $`1+s/k>1`。因此每项都避开割线。这种选法保留了沿路径连续变化的虚部，直接对 $`\Gamma(s)` 取主值对数则可能出现跳跃。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaLogTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.mem_slitPlane_one_add_div_nat}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.differentiableOn_reciprocalGammaLogTerm}
+
+# 对数修正项的一致收敛
+%%%
+tag := "log-gamma-normal-convergence"
+file := "log-gamma-normal-convergence"
+%%%
+
+对 $`|s|\le R` 和 $`k\ge 2R`，对数 Taylor 展开的余项满足
+$$`\left|\log(1+s/k)-s/k\right|\le R^2/k^2.`
+扣除线性项使原来相当于调和级数的部分消失。这个尾项估计在整个圆盘上成立。要从一致收敛推出和函数全纯，还需确认每个有限项在所取开集上全纯。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_reciprocalGammaLogTerm_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.summable_reciprocalGammaLogTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendstoUniformlyOn_reciprocalGammaLogTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.differentiableOn_tsum_reciprocalGammaLogTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.differentiableOn_logGamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.analyticOnNhd_logGamma}
+
+# 对数 Gamma 的归一化和导数
+%%%
+tag := "log-gamma-normalization-and-derivative"
+file := "log-gamma-normalization-and-derivative"
+%%%
+
+把{ref "normalized-log-gamma"}[定义级数]取指数，逐项恢复典型乘积，得到 $`e^{L(s)}=\Gamma(s)`。于是
+$$`\Re L(s)=\log|\Gamma(s)|,\qquad L'(s)=\psi(s).`
+
+当 $`x>0` 时，各项都为实数，因而 $`L(x)=\log\Gamma(x)` 是实对数。特别地 $`L(1)=0`，这固定了指数恒等式所允许的加法常数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.exp_logGamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_re}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.hasDerivAt_logGamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_ofReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_one}
+
+# 对数 Gamma 的平移公式
+%%%
+tag := "log-gamma-translation"
+file := "log-gamma-translation"
+%%%
+
+正实轴上的 Gamma 递推式给出 $`L(x+1)=L(x)+\log x`。左右两侧在割平面上都全纯，而实区间 $`(1,\infty)` 在域内有聚点 $`1`。由恒等定理得到
+$$`L(s+1)=L(s)+\log s\qquad(s\in D).`
+这个证明还给出了可用于其他函数的延拓判据，只需在 $`x>1` 的实轴上验证等式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.eqOn_slitPlane_of_eqOn_real_gt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_add_one}
+
+# 以一点为中心的对数 Gamma 级数
+%%%
+tag := "shifted-log-gamma-series"
+file := "shifted-log-gamma-series"
+%%%
+
+把展开中心移到 $`1`，记 $`w=s-1`。在整个割平面上有
+$$`L(s)=-\gamma w-\sum_{k=1}^{\infty}\left(\log(1+w/k)-w/k\right).`
+
+当 $`0<s<1` 时，$`w` 在割线上，不能直接在 $`w` 处使用{ref "log-gamma-translation"}[平移公式]。但此时 $`-1<w<0`，所有 $`1+w/k` 仍为正。先证明右侧在整个 $`D` 上全纯，再从 $`s>1` 延拓，即可补齐这段实区间。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.mem_slitPlane_one_add_div_nat_of_add_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.differentiableOn_shifted_log_series}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_eq_shifted_series}
+
+# 对数 Gamma 的 Euler 极限
+%%%
+tag := "log-gamma-euler-limit"
+file := "log-gamma-euler-limit"
+%%%
+
+设 $`w=s-1`。对每个正整数 $`N` 定义
+$$`L_N(s)=w\log N-\sum_{k=1}^N\log(1+w/k).`
+
+在有限和中逐项减去 $`w/k`，并把补回的部分与 $`w\log N` 合并，便分离出 $`-w(H_N-\log N)`。由 $`H_N-\log N\to\gamma` 和{ref "shifted-log-gamma-series"}[平移后的级数]知 $`L_N(s)\to L(s)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaEuler}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaEuler_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendsto_logGammaEuler}
+
+# 对数 Gamma 的 Euler 近似误差
+%%%
+tag := "log-gamma-euler-error"
+file := "log-gamma-euler-error"
+%%%
+
+若 $`s\in D`，$`|s-1|\le R`，正整数 $`N` 满足 $`N+1\ge 2R`，则
+$$`|L_N(s)-L(s)|\le \frac{R^2+R/2}{N}.`
+
+利用 $`1/k^2\le 1/(k-1)-1/k` 逐项相消，得到级数尾部的界 $`R^2/N`。其余 $`R/(2N)` 来自调和数估计 $`0<H_N-\log N-\gamma<1/(2N)`。两项都无需引入到割线的最小距离。例如 $`R=1` 时，只要 $`N\ge1500` 即可把误差控制在 $`10^{-3}` 以内。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_reciprocalGammaLogTerm_tail_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_logGammaEuler_sub_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendstoUniformlyOn_logGammaEuler}
+
+# 对数 Gamma 的 Stirling 恒等式
+%%%
+tag := "log-gamma-stirling-identity"
+file := "log-gamma-stirling-identity"
+%%%
+
+在割平面上记
+$$`M(s)=(s-\tfrac12)\log s-s+\tfrac12\log(2\pi).`
+取{ref "normalized-log-gamma"}[在正实轴取实值的分支]，则 $`L(s)=M(s)+\Omega(s)`。证明先在正实轴上使用实 Stirling 公式，再分别验证等式两端的全纯性并延拓。因此对虚部的等式也精确成立。
+
+对余项积分反复分部积分，保留每次产生的边界项，得到带周期 Bernoulli 核积分的任意阶等式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaMain}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_eq_stirling}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_stirling_expansion}
+
+# 奇次逆幂截断与首个舍去项
+%%%
+tag := "log-gamma-odd-power-truncation"
+file := "log-gamma-odd-power-truncation"
+%%%
+
+记 $`c_j=B_{2j+2}/((2j+1)(2j+2))`。由于大于一的奇数阶 Bernoulli 数为零，保留 $`m` 个非零修正项得到
+$$`A_m(s)=M(s)+\sum_{j=0}^{m-1}c_j s^{-2j-1}.`
+
+当 $`m=0` 时只有主项。依次加入的前三项是 $`1/(12s)`、$`-1/(360s^3)` 和 $`1/(1260s^5)`。写 $`\varphi=\arg s`，则
+$$`|L(s)-A_m(s)|\le \frac{|c_m|}{|s|^{2m+1}}\left(1+\cos^{-2m-2}(\varphi/2)\right).`
+在固定扇形 $`|\varphi|\le\pi-\delta` 内，括号里的因子只需用 $`m,\delta` 控制。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaApprox}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaApprox_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_eq_approx_sub_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_logGamma_sub_approx_le}
 
 # 各阶 Stirling 展开与扇形余项
 %%%

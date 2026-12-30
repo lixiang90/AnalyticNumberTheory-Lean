@@ -3,6 +3,12 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSectorBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.DigammaBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalSpecialDerivatives
 import AnalyticNumberTheory.AnalyticTools.Gamma.ReflectedStripAsymptotic
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalCanonicalProduct
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalEulerLimit
+import AnalyticNumberTheory.AnalyticTools.Gamma.EulerGaussKernel
+import AnalyticNumberTheory.AnalyticTools.Gamma.EulerGaussError
+import AnalyticNumberTheory.AnalyticTools.Gamma.Hankel
+import AnalyticNumberTheory.AnalyticTools.Gamma.HankelIntegral
 import VersoManual
 
 open Verso.Genre Manual
@@ -28,6 +34,296 @@ $$`|\Gamma(\sigma+it)|\sim\sqrt{2\pi}\,t^{\sigma-1/2}e^{-\pi t/2}.`
 {docstring norm_complex_gamma_vertical_isEquivalent}
 
 {docstring norm_digamma_sub_log_strip_le}
+
+# Euler 积分与 Beta 函数
+%%%
+tag := "gamma-and-beta-integrals"
+file := "gamma-and-beta-integrals"
+%%%
+
+在 $`\Re s>0` 时，
+$$`\Gamma(s)=\int_0^\infty e^{-x}x^{s-1}\,dx.`
+
+靠近原点时可积性由 $`x^{\Re s-1}` 保证，趋向无穷时由指数衰减保证。若 $`\Re u,\Re v>0`，把两个 Gamma 积分相乘，按两个积分变量的和及其比例换元，得到 $`\Gamma(u)\Gamma(v)=\Gamma(u+v)B(u,v)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_eq_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_eq_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_mul_gamma_eq_betaIntegral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_ofReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_pos_of_pos}
+
+# Gamma 的递推与阶乘
+%%%
+tag := "gamma-recurrence-and-factorial"
+file := "gamma-recurrence-and-factorial"
+%%%
+
+分部积分给出 $`\Gamma(s+1)=s\Gamma(s)`。从 $`\Gamma(1)=1` 出发，就有 $`\Gamma(n+1)=n!`。避开非正整数后，将递推式连用 $`n` 次得到
+$$`\frac{\Gamma(s+n)}{\Gamma(s)}=\prod_{k=0}^{n-1}(s+k).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_add_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_nat_eq_factorial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_add_nat_div_gamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_add_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_nat_eq_factorial}
+
+# 非正整数处的极点与留数
+%%%
+tag := "poles-and-residues-of-gamma"
+file := "poles-and-residues-of-gamma"
+%%%
+
+Gamma 函数在避开非正整数的开集上解析且无零点。在 $`s=-n` 有一阶极点，并且
+$$`\lim_{s\to-n}(s+n)\Gamma(s)=\frac{(-1)^n}{n!}.`
+
+Lean 的函数在每个输入上都要有值。mathlib 约定在这些极点处将 Gamma 的函数值设为零。极点性质用去心邻域中的极限和亚纯阶数陈述，不能直接代入极点来判断。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.nonPoleSet}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.analyticOnNhd_gamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_ne_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_eq_zero_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.meromorphic_gamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendsto_add_nat_mul_gamma_nhdsNE}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.meromorphicOrderAt_gamma_neg_nat}
+
+# Gamma 倒数的一级典型乘积
+%%%
+tag := "reciprocal-gamma-as-a-canonical-product"
+file := "reciprocal-gamma-as-a-canonical-product"
+%%%
+
+把每个负整数 $`-n` 作为一次零点，给它选{ref "weierstrass-primary-factors"}[一级初等因子] $`E_1(-s/n)=(1+s/n)e^{-s/n}`。因为 $`\sum_{n\ge1}n^{-2}<\infty`，这些因子的乘积在每个紧集上一致收敛。Gamma 倒数的分解式为
+$$`\frac1{\Gamma(s)}=s e^{\gamma s}\prod_{n=1}^\infty E_1(-s/n).`
+
+原点的零点来自前面的 $`s`，其余零点由{ref "prescribing-zero-multiplicities"}[乘积的重数公式]确定。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.negativePole}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.negativePole_weierstrassData}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.weierstrassFactor_eq_primary}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gamma_eq_canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.analyticOrderAt_canonicalProduct_negativePole}
+
+# Euler 乘积与 Gamma 倒数
+%%%
+tag := "euler-product-for-reciprocal-gamma"
+file := "euler-product-for-reciprocal-gamma"
+%%%
+
+将指数纠正因子与 Euler 常数合并，可得
+$$`\frac1{\Gamma(s)}=s\prod_{k=1}^\infty\left(1+\frac{s}{k}\right)\left(1+\frac1k\right)^{-s}.`
+
+这里的指标遍历所有正整数。截取前 $`n` 项时，后一组幂因子的乘积恰好为 $`(n+1)^{-s}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.eulerFactor}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.multipliable_eulerFactor}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gamma_eq_euler_tprod}
+
+# Euler–Gauss 极限公式的倒数形式
+%%%
+tag := "euler-gauss-limit-for-reciprocal-gamma"
+file := "euler-gauss-limit-for-reciprocal-gamma"
+%%%
+
+整理{ref "euler-product-for-reciprocal-gamma"}[Euler 乘积]的有限部分，得到对所有复数 $`s` 成立的公式
+$$`\frac1{\Gamma(s)}=\lim_{n\to\infty}\frac{s(s+1)\cdots(s+n)}{n!\,(n+1)^s}.`
+
+当 $`s=-m` 时，一旦 $`n\ge m`，分子就含有零因子。倒数的递推关系 $`1/\Gamma(s)=s/\Gamma(s+1)` 同样覆盖原点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.mul_prod_range_eulerFactor}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendsto_eulerGauss_reciprocal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gamma_recurrence}
+
+# Euler–Gauss 近似的多项式核
+%%%
+tag := "polynomial-kernel-for-the-gamma-integral"
+file := "polynomial-kernel-for-the-gamma-integral"
+%%%
+
+设 $`n\ge1`，在 $`0<x\le n` 上取 $`K_n(x)=(1-x/n)^n`，在其余各点取零。对 $`\Re s>0` 有
+$$`G_n(s)=\frac{n^s n!}{s(s+1)\cdots(s+n)}
+=\int_0^\infty K_n(x)x^{s-1}\,dx.`
+
+换元 $`x=nt` 就将右端化为 $`n^s B(s,n+1)`。这样所有近似积分都在同一条半轴上，便于与 Gamma 积分比较。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.eulerGaussKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.GammaSeq_eq_integral_kernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.integrableOn_eulerGaussKernel_cpow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaSeq_tendsto_gamma}
+
+# 指数核与多项式核之间的误差
+%%%
+tag := "error-of-the-euler-gauss-kernel"
+file := "error-of-the-euler-gauss-kernel"
+%%%
+
+对 $`0<x\le n`，一方面 $`(1-x/n)^n\le e^{-x}`，另一方面 $`(1+x/n)^n\le e^x`。将后一个不等式乘以 $`(1-x/n)^n`，再用 Bernoulli 不等式 $`(1-x^2/n^2)^n\ge1-x^2/n`，得到
+$$`0\le e^{-x}-K_n(x)\le \frac{x^2}n e^{-x}.`
+
+当 $`x>n` 时，$`K_n(x)=0` 且 $`x^2/n\ge1`，所以估计覆盖整个正半轴。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.exp_sub_one_sub_div_pow_bounds}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.eulerGaussKernel_error}
+
+# Euler–Gauss 近似在竖带上的一致误差
+%%%
+tag := "uniform-euler-gauss-error-in-vertical-strips"
+file := "uniform-euler-gauss-error-in-vertical-strips"
+%%%
+
+记 $`s=\sigma+it`，其中 $`\sigma>0`。把{ref "error-of-the-euler-gauss-kernel"}[核的误差界]乘以 $`|x^{s-1}|=x^{\sigma-1}` 并积分，得到
+$$`|\Gamma(s)-G_n(s)|\le\frac1n\int_0^\infty e^{-x}x^{\sigma+1}\,dx
+=\frac{\Gamma(\sigma+2)}n.`
+
+上界与 $`t` 无关。连续函数 $`\Gamma(\sigma+2)` 在 $`0<a\le\sigma\le b` 上有界，因此该闭竖带上的收敛是一致的。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_eulerGauss_integrand_sub_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_Gamma_sub_GammaSeq_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendstoUniformlyOn_GammaSeq_vertical}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendstoUniformlyOn_GammaSeq_strip}
+
+# 反射公式与二倍公式
+%%%
+tag := "gamma-reflection-and-duplication"
+file := "gamma-reflection-and-duplication"
+%%%
+
+Euler 反射公式和 Legendre 二倍公式分别是
+$$`\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin\pi s},\qquad
+\Gamma(s)\Gamma(s+1/2)=2^{1-2s}\sqrt\pi\,\Gamma(2s).`
+
+按亚纯恒等式理解这些公式，在两边均有定义处可直接代入。取 $`s=1/2` 代入反射公式，利用正实轴上的正性得到 $`\Gamma(1/2)=\sqrt\pi`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_mul_gamma_one_sub}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_mul_gamma_add_half}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_mul_gamma_one_sub}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_mul_gamma_add_half}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_one_half}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_one_half}
+
+# Gamma 倒数的 Hankel 表示
+%%%
+tag := "hankel-representation-of-reciprocal-gamma"
+file := "hankel-representation-of-reciprocal-gamma"
+%%%
+
+取绕过原点的 Hankel 围道 $`C_r`，其中 $`r>0` 是圆弧半径。沿围道连续选择辐角，令 $`\log1=0`。则
+$$`\frac1{\Gamma(s)}=\frac1{2\pi i}\int_{C_r}e^z z^{-s}\,dz.`
+
+实现中使用对数半径 $`X=\log r`，把被积函数拉回到连续的辐角坐标。在 $`\Re s<1` 时可令半径趋于零，得到 $`\sin(\pi s)\Gamma(1-s)/\pi`。由{ref "gamma-reflection-and-duplication"}[反射公式]这等于 Gamma 的倒数。固定半径时，两边都是 $`s` 的整函数，由恒等定理知等式对整个复平面成立。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaHankel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.differentiable_reciprocalGammaHankel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaHankel_eq_sine_mul_gamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocal_gamma_reflection}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaHankel_eq_inv_of_re_lt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaHankel_eq_inv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaHankel_radius_independent}
+
+# Hankel 围道的方向与两岸相位
+%%%
+tag := "hankel-circle-and-ray-phases"
+file := "hankel-circle-and-ray-phases"
+%%%
+
+沿负实轴下侧从无穷远走到 $`-r`，再按 $`z=re^{i\theta}` 从 $`\theta=-\pi` 转到 $`\pi`，最后沿上侧返回无穷远。记圆弧上的积分为 $`A_r(s)`，并令 $`T_r(s)=\int_r^\infty e^{-t}t^{-s}\,dt`。三段相加便有
+$$`\frac{2\pi i}{\Gamma(s)}=e^{\pi is}T_r(s)+A_r(s)-e^{-\pi is}T_r(s).`
+
+两岸的辐角分别为 $`-\pi` 和 $`\pi`。把定向射线上的两项合并，系数即为 $`2i\sin(\pi s)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaArc}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaRay}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.hankelMellinArc_exp_neg_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.reciprocalGammaHankel_eq_arc_add_ray}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gamma_eq_hankel_integral}
+
+# digamma 函数的部分分式展开
+%%%
+tag := "partial-fractions-of-digamma"
+file := "partial-fractions-of-digamma"
+%%%
+
+在非正整数以外令 $`\psi(s)=\Gamma'(s)/\Gamma(s)`。对{ref "reciprocal-gamma-as-a-canonical-product"}[Gamma 倒数的典型乘积]取对数导数，可得
+$$`\psi(s)=-\gamma-\frac1s+\sum_{n=1}^\infty\left(\frac1n-\frac1{n+s}\right).`
+
+同一项内的两个分式相减后成为 $`s/(n(n+s))`，故这一差分级数绝对收敛。把 $`-1/s` 并入级数，还可写成 $`-\gamma+\sum_{n\ge0}(1/(n+1)-1/(n+s))`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_eq_complex_digamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.summable_digamma_shifted_term}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_eq_neg_eulerMascheroni_sub_inv_add_tsum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_eq_neg_eulerMascheroni_add_tsum}
+
+# digamma 函数的递推和特殊值
+%%%
+tag := "digamma-recurrence-and-special-values"
+file := "digamma-recurrence-and-special-values"
+%%%
+
+由 $`\Gamma(s+1)=s\Gamma(s)` 得到 $`\psi(s+1)=\psi(s)+1/s`。由于 $`\psi(1)=-\gamma`，正整数处的函数值为 $`\psi(n+1)=H_n-\gamma`。在二倍公式中取对数导数还可求得 $`\psi(1/2)=-\gamma-2\log2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_add_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_add_nat}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_one_half}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_nat_add_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_one_sub}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_two_mul}
 
 # Gamma 倒数在零点处的导数
 %%%

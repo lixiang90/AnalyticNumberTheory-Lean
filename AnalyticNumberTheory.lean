@@ -270,6 +270,12 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProducts
 import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProductTaylor
 import AnalyticNumberTheory.AnalyticTools.Gamma.AlternatingProduct
 import AnalyticNumberTheory.AnalyticTools.Gamma.Basic
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalCanonicalProduct
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalEulerLimit
+import AnalyticNumberTheory.AnalyticTools.Gamma.EulerGaussKernel
+import AnalyticNumberTheory.AnalyticTools.Gamma.EulerGaussError
+import AnalyticNumberTheory.AnalyticTools.Gamma.Hankel
+import AnalyticNumberTheory.AnalyticTools.Gamma.HankelIntegral
 import AnalyticNumberTheory.AnalyticTools.Gamma.Stirling
 import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSectorBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.DigammaBounds

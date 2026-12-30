@@ -43,6 +43,12 @@ import AnalyticNumberTheory.SieveMethods.TwoResidueErrors
 import AnalyticNumberTheory.SieveMethods.BrunEighthRoot
 import AnalyticNumberTheory.SieveMethods.RoughFactorPairs
 import AnalyticNumberTheory.SieveMethods.BrunAlmostPrimePairs
+import AnalyticNumberTheory.SieveMethods.PureBrunErrors
+import AnalyticNumberTheory.SieveMethods.PureBrunTruncation
+import AnalyticNumberTheory.SieveMethods.PureBrunPrimeBounds
+import AnalyticNumberTheory.SieveMethods.PureBrunEstimate
+import AnalyticNumberTheory.SieveMethods.PureBrunRange
+import AnalyticNumberTheory.SieveMethods.PureBrunAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -74,6 +80,124 @@ $$`\#\{a\in A:\gcd(a,P)=1\}=\sum_{d\mid P}\mu(d)\,\#A_d.`
 {index}[Selberg 上界筛]同时筛去使 $`n` 或 $`n+2` 有小素因子的剩余类，便可控制孪生素数对的个数。对于 $`x\ge3`，Selberg 筛给出 $`O(x/(\log x)^2)` 的上界。
 
 {docstring selberg_twin_primes_bound}
+
+# 筛余数目、局部密度与算术余项
+%%%
+tag := "sifted-sets-local-densities-and-remainders"
+file := "sifted-sets-local-densities-and-remainders"
+%%%
+
+令 $`P` 为选定素数的乘积，$`S` 为有限集 $`A` 中与 $`P` 互素的元素个数。对于 $`d\mid P`，把 $`A` 中 $`d` 的倍数个数写成 $`X\rho(d)/d+r_d`。其中 $`X` 是总体大小的近似值，$`\rho` 是乘法函数。若模 $`p` 要删去 $`\rho(p)` 个类，则一个整数在这一处留下的比例为 $`1-\rho(p)/p`。各处相乘得到 $`V=\prod_{p\mid P}(1-\rho(p)/p)`，筛法要比较的就是 $`S` 与 $`XV`。
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedCount}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.density}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.rem}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.card_sieveMultiple_eq}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.eulerProd}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.eulerProd_eq_sum_divisors}
+
+# 纯 Brun 筛的奇偶截断
+%%%
+tag := "odd-and-even-truncations-of-bruns-pure-sieve"
+file := "odd-and-even-truncations-of-bruns-pure-sieve"
+%%%
+
+在容斥公式中，保留至多含 $`r` 个不同素因子的除数，给它们赋权 $`\mu(d)`。若某个元素恰好被 $`h>0` 个筛素数整除，它得到的总权重为 $`\sum_{j=0}^r(-1)^j\binom hj=(-1)^r\binom{h-1}r`。与筛积互素的元素总权重为一。因此偶数阶截断给出上界，奇数阶截断给出下界。
+
+{docstring AnalyticNumberTheory.SieveMethods.brunPureWeights}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunPureWeights_even_isUpperSieveWeights}
+
+{docstring AnalyticNumberTheory.SieveMethods.brunPureWeights_odd_isLowerSieveWeights}
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_pure_upper}
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_pure_lower}
+
+# 限制素因子个数后的算术误差
+%%%
+tag := "arithmetic-error-at-a-prime-factor-cutoff"
+file := "arithmetic-error-at-a-prime-factor-cutoff"
+%%%
+
+若每个 $`|r_d|\le\rho(d)`，阶数至多为 $`k` 的算术误差之和不超过 $`(1+\sum_{p\mid P}\rho(p))^k`。证明把平方自由除数换成素数子集。插入一个新素数时，含它的子集只剩 $`k-1` 个位置，不含它的子集仍可选 $`k` 个。这个估计对任意有限集合上的非负权都成立。
+
+{docstring AnalyticNumberTheory.SieveMethods.sum_powerset_prod_card_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.sum_abs_pure_brun_rem_le}
+
+# 相邻阶数与纯筛主项的相对误差
+%%%
+tag := "adjacent-orders-in-the-pure-sieve"
+file := "adjacent-orders-in-the-pure-sieve"
+%%%
+
+设 $`L=\log(1/V)`。同时使用 $`k-1` 阶和 $`k` 阶截断，便可从两侧控制 $`S-XV`。当 $`L\le k+1` 时，指数级数的第 $`k+1` 项至多等于第 $`k` 项，因此两侧主项的绝对误差都至多是 $`|X|L^k/k!`。若再有 $`L\le uk` 且 $`0<u\le1`，相对于 $`|X|V` 的误差因子可以取 $`(ue^{1+u})^k`。
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_pure_abs_sub_le_of_order}
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_pure_relative_error_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_pure_order_bound}
+
+# 从素数估计到筛乘积的对数界
+%%%
+tag := "prime-sums-in-the-pure-brun-sieve"
+file := "prime-sums-in-the-pure-brun-sieve"
+%%%
+
+假设每个筛素数都不超过 $`z`，且 $`\rho(p)\le A`、$`1-\rho(p)/p\ge1/B`。由 Mertens 乘积定理和 $`\gamma<1`，充分大的 $`z` 满足 $`\sum_{p\le z}1/p\le1+\log\log z`。再用 $`-\log(1-t)\le t/(1-t)`，便有 $`\log(1/V)\le AB(1+\log\log z)`。Chebyshev 上界还给出 $`1+\sum_{p\mid P}\rho(p)\le z`，用于控制算术余项。
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_sum_inv_primeFinset_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_one_add_sum_omega_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_log_inv_eulerProd_le}
+
+# 随筛限增长的纯 Brun 筛阶数
+%%%
+tag := "a-growing-order-for-bruns-pure-sieve"
+file := "a-growing-order-for-bruns-pure-sieve"
+%%%
+
+取 $`u>0` 使 $`Q=ue^{1+u}<1`，置 $`T=AB(1+\log\log z)/u`。用整数阶数 $`k=\lfloor T\rfloor+1` 截断，得到
+
+$$`|S-XV|\le |X|VQ^T+z^{1+T}.`
+
+第一项随着截断阶数增加而相对缩小，第二项随之增长。两者的平衡决定了能取多大的筛限。这个不等式对所有满足上述局部界和 $`|r_d|\le\rho(d)` 的筛序列一致成立。
+
+{docstring AnalyticNumberTheory.SieveMethods.pureBrunOrder}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.pureBrunBounds}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_pure_brun_estimate}
+
+# 纯筛中截断阶数的取整损失
+%%%
+tag := "rounding-the-order-in-the-logarithmic-sieve-range"
+file := "rounding-the-order-in-the-logarithmic-sieve-range"
+%%%
+
+当 $`\log z\le a\log X/\log\log X` 时，充分大的 $`X` 满足 $`z^{1+T}\le X^{aAB/u}`。取整增加的一阶可由 $`\log\log X-\log\log z` 的增长抵消。另有 $`V^{-1}\le e^{AB}(\log z)^{AB}`，所以只要 $`aAB/u<1`，算术余项除以 $`XV` 就趋于零。
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_pure_brun_level_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_pure_brun_inv_product_le}
+
+# 纯 Brun 筛的渐近公式
+%%%
+tag := "the-asymptotic-formula-for-bruns-pure-sieve"
+file := "the-asymptotic-formula-for-bruns-pure-sieve"
+%%%
+
+令 $`X,z` 都趋于无穷，筛素数集合和被筛序列都可以变化。固定满足 $`ue^{1+u}<1` 的正数 $`u` 和 $`0<a<u/(AB)`。在 $`\log z\le a\log X/\log\log X` 的范围内，若局部界与算术余项界成立，就有 $`S/(XV)\to1`。例如筛限可以取 $`\exp(a\log X/\log\log X)`。要把筛限推进到 $`X` 的固定正次幂，可以对不同大小的素因子分别限制个数，见{ref "brun-weights-with-nested-prime-cutoffs"}[分层 Brun 筛权]。
+
+{docstring AnalyticNumberTheory.SieveMethods.tendsto_pure_brun_ratio}
 
 # 按大素因子个数分层的 Brun 筛权
 %%%

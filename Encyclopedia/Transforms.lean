@@ -46,6 +46,10 @@ import AnalyticNumberTheory.AnalyticTools.Summation.DerivativeLatticeSum
 import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliFourierWeights
 import AnalyticNumberTheory.AnalyticTools.Summation.FourierCorrectionSum
 import AnalyticNumberTheory.AnalyticTools.Summation.PoissonSecondDerivative
+import AnalyticNumberTheory.AnalyticTools.Summation.OrderedPeriodization
+import AnalyticNumberTheory.AnalyticTools.Summation.UniformIntegralTranslation
+import AnalyticNumberTheory.AnalyticTools.Summation.UniformPeriodization
+import AnalyticNumberTheory.AnalyticTools.Summation.TranslatedPoisson
 import VersoManual
 
 open Verso.Genre Manual
@@ -727,6 +731,136 @@ $$`\sum_{n\in\mathbb Z}f(n)=\sum_{k\in\mathbb Z}\widehat f(k).`
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_samples_of_integrable_second_derivative}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_integrable_second_derivative}
+
+# 用两个截点定义平移格点和
+%%%
+tag := "ordered-sums-of-shifted-lattice-samples"
+file := "ordered-sums-of-shifted-lattice-samples"
+%%%
+
+取两个独立的整数截点，记
+$$`S_{M,N}(x)=\sum_{M<n\le N} f(n+x),\qquad S(x)=\lim_{\substack{M\to-\infty\\N\to+\infty}}S_{M,N}(x).`
+
+在{ref "poisson-summation-with-integrable-second-derivative"}[二阶导数版 Poisson 公式]的条件下，用 $`f(t+x)` 代替 $`f(t)` 时，左右两段反常积分分别增加和减少 $`\int_0^x f(t)\,dt`。这就把无平移时的收敛结论推广到每一个 $`x`。当格点上的取值绝对可和时，$`S(x)` 与无条件和相同。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.latticePartialSum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.orderedPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.ImproperFourierHypotheses.translate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_orderedPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_orderedPeriodization_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.orderedPeriodization_eq_tsum}
+
+# 平移反常积分的一致截断
+%%%
+tag := "uniform-truncation-of-translated-integrals"
+file := "uniform-truncation-of-translated-integrals"
+%%%
+
+假设 $`\int_a^b F(t)\,dt` 在两端分别趋于无穷时收敛。把被积函数换成 $`F(t+x)`，等价于把截点换成 $`a+x,b+x`。对任意紧集 $`K`，只要按 $`K` 的上下界把两个截点向外多移一段，就能对所有 $`x\in K` 同时控制误差。
+
+固定实频率 $`\xi` 后，{ref "fourier-integrals-with-conditional-convergence"}[反常 Fourier 积分]也有相同的结论。换元会多出因子 $`e^{2\pi i\xi x}`，它的模恒为一。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_intervalIntegral_translate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_integral_translate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_improper_translate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_improper_fourier_translate}
+
+# 格点增量的可和上界
+%%%
+tag := "summable-bounds-for-lattice-increments"
+file := "summable-bounds-for-lattice-increments"
+%%%
+
+设 $`g'` 连续且绝对可积。对 $`y\le x\le y+1`，微积分基本定理给出
+$$`|g(n+x)-g(n+y)|\le \int_{n+y}^{n+y+1}|g'(t)|\,dt.`
+
+右侧对 $`n\in\mathbb Z` 求和恰好是 $`\|g'\|_1`。只要已知 $`x=y` 处的格点和收敛，就能用增量级数的一致绝对收敛把它推广到整个单位区间。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_bound_lattice_increments}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_latticePartialSum_of_anchor}
+
+# 导数格点和在紧集上的一致收敛
+%%%
+tag := "local-uniform-convergence-of-derivative-sums"
+file := "local-uniform-convergence-of-derivative-sums"
+%%%
+
+取 $`g=f'`，则{ref "summable-bounds-for-lattice-increments"}[格点增量的估计]只要求 $`f''` 连续且绝对可积。在每个单位区间上再用左端点处导数格点和的收敛性，得到 $`\sum_n f'(n+x)` 局部一致收敛。有限部分和都连续，故极限也连续。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoLocallyUniformly_lattice_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_lattice_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.continuous_orderedPeriodization_derivative}
+
+# 有序周期化的逐项求导
+%%%
+tag := "differentiating-ordered-periodization"
+file := "differentiating-ordered-periodization"
+%%%
+
+对有限部分和逐项求导，再使用导数级数的局部一致收敛和原级数的逐点收敛，就有
+$$`S'(x)=\lim_{\substack{M\to-\infty\\N\to+\infty}}\sum_{M<n\le N} f'(n+x).`
+
+右侧连续，故 $`S\in C^1(\mathbb R)`。令 $`D=S-S_{M,N}`。在单位区间 $`[y,y+1]` 上有 $`|D(x)|\le |D(y)|+\sup |D'|`，由此也得到原级数在任意紧集上的一致收敛。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_latticePartialSum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_orderedPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.contDiff_orderedPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoLocallyUniformly_lattice}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_lattice}
+
+# 平移格点上的 Poisson 求和
+%%%
+tag := "poisson-summation-on-shifted-lattices"
+file := "poisson-summation-on-shifted-lattices"
+%%%
+
+设 $`f\in C^2(\mathbb R)`，$`f''` 绝对可积，$`f` 的左右反常积分分别收敛。令 $`G` 为{ref "fourier-integrals-with-conditional-convergence"}[反常 Fourier 变换]。则
+$$`\lim_{\substack{M\to-\infty\\N\to+\infty}}\sum_{M<n\le N} f(n+x)
+=\sum_{k\in\mathbb Z}e^{2\pi i k x}G(k).`
+
+左端在紧集上一致收敛。由于 $`\sum_k|G(k)|<\infty`，右端在整个实轴上一致且绝对收敛。正号来自换元 $`u=t+x`，即 $`e^{-2\pi i k t}=e^{2\pi i k x}e^{-2\pi i k u}`。若另有 $`f\in L^1`，两端都可以按无条件和理解。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.secondDerivativeTransform_translate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_translated_poisson}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformly_translated_poisson}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.translated_poisson_of_integrable}
+
+# 周期化的 Fourier 系数与整数采样
+%%%
+tag := "fourier-coefficients-of-ordered-periodization"
+file := "fourier-coefficients-of-ordered-periodization"
+%%%
+
+在{ref "poisson-summation-on-shifted-lattices"}[平移格点公式]的右侧，将 $`x` 换成 $`x+1` 后每一项都保持不变。因此 $`S` 及其导数都以 1 为周期。对每个整数 $`k` 有
+$$`\int_0^1 S(x)e^{-2\pi ikx}\,dx=G(k).`
+
+这一等式既可在商群 $`\mathbb R/\mathbb Z` 上使用，也可直接按单位区间上的积分使用。取 $`k=0` 就得到周期平均值与原函数反常积分的关系。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.periodic_orderedPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.periodic_orderedPeriodization_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierCoeff_orderedPeriodization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierCoeffOn_orderedPeriodization}
 
 # 有限区间上的 Poisson 求和
 %%%

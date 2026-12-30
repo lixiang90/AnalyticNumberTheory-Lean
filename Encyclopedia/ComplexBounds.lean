@@ -18,6 +18,13 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCircles
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DiskLogInterpolation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianRectangle
 import AnalyticNumberTheory.AnalyticTools.ComplexPowerIncrements
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.JensenCircleMeans
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RadialCounting
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DiskDivisorCount
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ZeroPoleCounts
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.JensenCounts
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.NormalizedJensen
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.JensenGrowth
 import VersoManual
 
 open Verso.Genre Manual
@@ -45,6 +52,243 @@ file := "complex-bounds"
 若已知内外两个同心圆上的最大模，Hadamard 三圆定理还给出中间圆上的界。正最大模的对数关于半径的对数具有凸性。
 
 {docstring hadamard_three_circles_log_convex}
+
+# 互异零点与计重零点
+%%%
+tag := "distinct-and-counted-zeros"
+file := "distinct-and-counted-zeros"
+%%%
+
+在以 $`c` 为中心、半径为 $`r` 的闭圆盘里，$`Z(r)` 记互异零点的集合，$`n(r)` 记按重数计入的零点总数。若 $`f` 在闭圆盘邻域内全纯且 $`f(c)\ne0`，则零点集有限，而且
+$$`\# Z(r)\le n(r)=\sum_{\rho\in Z(r)}\operatorname{ord}_{\rho} f.`
+例如 $`(z-1)^2(z+1)` 在闭单位圆盘里有两个不同零点，计重后为三个。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroSet}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroSet_finite}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_eq_sum_analyticOrderNatAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ncard_zeroSet_le_zeroCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_mono}
+
+# 对数距离的圆周平均
+%%%
+tag := "circle-mean-of-log-distance"
+file := "circle-mean-of-log-distance"
+%%%
+
+点 $`a` 关于圆周的对数距离满足
+$$`\frac1{2\pi}\int_0^{2\pi}\log|c+Re^{i\theta}-a|\,d\theta
+=\log\max\{R,|c-a|\}.`
+当 $`a` 在圆盘外时，这就是圆心处的值。当 $`a` 在盘内或圆周上时，右端等于 $`\log R`。边界情形的对数奇点仍可积，与 $`(2/\pi)\int_0^{\pi/2}\log(\sin t)\,dt=-\log 2` 有关。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_log_distance}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.mean_log_sin_half_period}
+
+# 单个半径的对数权
+%%%
+tag := "radial-log-kernel"
+file := "radial-log-kernel"
+%%%
+
+距圆心 $`d>0` 的点在 $`t\ge d` 时进入闭圆盘。对 $`0<d\le R`，把它的计数贡献乘以 $`1/t` 后积分，得到
+$$`\int_0^R \mathbf 1_{\{d\le t\}}\frac{dt}{t}=\log(R/d).`
+位于外圆周的点贡献为零。圆心处的点会在全部正半径上被计入，必须单独处理。这里把 $`d=0` 的核定义为零，留待中心项补回。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.radialLogKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integrableOn_radialLogKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integral_radialLogKernel}
+
+# 加权计数函数的径向积分
+%%%
+tag := "integrating-weighted-radial-counts"
+file := "integrating-weighted-radial-counts"
+%%%
+
+给定有限个半径 $`0\le d_i\le R` 和实权 $`w_i`，令 $`N(t)=\sum_{d_i\le t}w_i`。把每个点的{ref "radial-log-kernel"}[对数权]相加可得
+$$`\int_0^R\frac{N(t)-N(0)}{t}\,dt=\sum_{d_i>0}w_i\log(R/d_i).`
+减去 $`N(0)` 后，被积函数在靠近零的一小段区间内恒为零。多个点可以有相同半径，权也可以为负。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.radialCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.radialCount_sub_div_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.radialCount_integral}
+
+# 用外圆盘的除子计算所有内圆盘
+%%%
+tag := "disk-divisor-radial-counts"
+file := "disk-divisor-radial-counts"
+%%%
+
+把 $`f` 在外圆盘内的零点与极点放在同一个有限集合里。记 $`\nu_z` 为带符号的阶数，取满足 $`w(0)=0` 的权函数，定义
+$$`N_w(t)=\sum_{|z-c|\le t} w(\nu_z).`
+亚纯函数的阶数由局部行为确定，缩小圆盘只会改变哪些点被计入。因此一个固定的有限集合就能计算所有 $`0\le t\le R` 的计数，继而应用{ref "integrating-weighted-radial-counts"}[加权积分公式]。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.diskDivisorSupport}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.mem_diskDivisorSupport}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_mem_of_mem_diskDivisorSupport}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.weightedDivisorCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.weightedDivisorCount_eq_radialCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.weightedDivisorCount_integral}
+
+# 零点、极点和带符号计数
+%%%
+tag := "signed-zero-and-pole-counts"
+file := "signed-zero-and-pole-counts"
+%%%
+
+若 $`\nu_z` 为除子在 $`z` 处的值，则 $`\max(\nu_z,0)` 是零点重数，$`\max(-\nu_z,0)` 是极点重数。分别求和得 $`n(t),m(t)`。取倒数使除子变号，因此极点数可以复用倒数的零点计数。
+$$`n(t)-m(t)=\sum_{|z-c|\le t}\nu_z.`
+当 $`f` 在闭圆盘上全纯时，$`m(t)=0`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.poleCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.weightedDivisorCount_eq_sum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.weightedDivisorCount_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_eq_weighted}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.poleCount_eq_weighted}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_sub_poleCount}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.poleCount_eq_zero_of_analytic}
+
+# 零点数和极点数的对数积分
+%%%
+tag := "log-integrals-of-zero-and-pole-counts"
+file := "log-integrals-of-zero-and-pole-counts"
+%%%
+
+零点和极点的对数权可以分别计算。例如，记 $`\nu_z^+=\max(\nu_z,0)`，则
+$$`\int_0^R\frac{n(t)-n(0)}t\,dt
+=\sum_{0<|z-c|\le R}\nu_z^+\log\frac{R}{|z-c|}.`
+把 $`n` 换成 $`m`、把 $`\nu_z^+` 换成 $`\max(-\nu_z,0)` 就得到极点公式。若圆心是解析的非零点，两个初始计数都为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.poleCount_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_sub_poleCount_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_poleCount_zero}
+
+# 亚纯函数的 Jensen 公式
+%%%
+tag := "meromorphic-jensen-formula"
+file := "meromorphic-jensen-formula"
+%%%
+
+在圆心 $`c` 附近写 $`f(z)=(z-c)^q g(z)`，其中 $`g(c)\ne0`。令 $`J(R)` 为外圆周上 $`\log|f|` 的平均值。则
+$$`J(R)=\log|g(c)|+q\log R+\sum_{0<|z-c|\le R}\nu_z\log\frac{R}{|z-c|}.`
+左侧允许圆周上有孤立的零点或极点。右侧圆心项既包含阶数，也包含 Laurent 展开的首个非零系数。全纯且 $`f(c)\ne0` 时，$`q=0` 且 $`g(c)=f(c)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_meromorphic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_integral}
+
+# Jensen 公式的径向计数形式
+%%%
+tag := "radial-jensen-formula"
+file := "radial-jensen-formula"
+%%%
+
+把{ref "meromorphic-jensen-formula"}[亚纯 Jensen 公式]中的带符号对数和写成积分，得到
+$$`J(R)=\log|g(c)|+q\log R+\int_0^R\frac{n(t)-m(t)-q}{t}\,dt,`
+其中 $`q=n(0)-m(0)`。若 $`f(z)=(z-c)^3`，那么 $`q=3`，积分恒为零，全部增长都来自 $`3\log R`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_radial_meromorphic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_radial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_radial_analytic}
+
+# 归一化 Jensen 公式的角积分与径向积分
+%%%
+tag := "normalized-jensen-angular-radial"
+file := "normalized-jensen-angular-radial"
+%%%
+
+设 $`f` 在闭圆盘邻域内亚纯，在圆心处解析且 $`f(c)\ne0`。对 $`f(z)/f(c)` 应用 Jensen 公式，圆心常数消失，得到
+$$`\frac1{2\pi}\int_0^{2\pi}\log\left|\frac{f(c+Re^{i\theta})}{f(c)}\right|\,d\theta
+=\int_0^R\frac{n(t)-m(t)}{t}\,dt.`
+证明直接对整个商应用公式。这样即使圆周穿过零点，也无需在该点拆分对数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.weightedDivisorCount_const_smul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_ratio}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_ratio_radial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_angular_eq_radial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_ratio_analytic}
+
+# Jensen 公式中零点和极点的贡献
+%%%
+tag := "jensen-zero-and-pole-contributions"
+file := "jensen-zero-and-pole-contributions"
+%%%
+
+在{ref "normalized-jensen-angular-radial"}[归一化公式]中，一个 $`h` 重零点 $`a` 贡献 $`h\log(R/|a-c|)`，一个 $`k` 阶极点 $`b` 贡献 $`-k\log(R/|b-c|)`。例如 $`f(z)=(z-1)^2/(z+2)`，取 $`c=0,R=4`，平均值为 $`2\log 4-\log 2=\log 8`。无极点时，归一化的平均值必非负。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_formula_zero_sub_pole_sum}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_normalized_nonneg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.jensen_annulus}
+
+# 对数模均值的斜率与零点数
+%%%
+tag := "jensen-log-mean-slopes"
+file := "jensen-log-mean-slopes"
+%%%
+
+设 $`f` 在闭圆盘邻域内全纯，$`f(c)\ne0`。两次使用{ref "radial-jensen-formula"}[径向公式]并相减，得到 $`J(R)-J(r)=\int_r^R n(t)\,dt/t`。零点数随半径单调不减，因此
+$$`n(r)\le\frac{J(R)-J(r)}{\log(R/r)}\le n(R)\qquad(0<r<R).`
+取三个递增半径，前一段斜率至多为中间圆盘的零点数，后一段斜率至少是这个数。这给出了对数模均值关于对数半径的凸性。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.logModulusMean}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integrableOn_zeroCount_div}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.logModulusMean_sub_bounds}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.logModulusMean_slope_bounds}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.logModulusMean_slope_mono}
+
+# Jensen 零点估计与半径减半
+%%%
+tag := "jensen-zero-count-and-half-radius"
+file := "jensen-zero-count-and-half-radius"
+%%%
+
+若 $`f` 全纯、$`f(c)\ne0`，外圆上 $`|f|\le M`，则由每个内盘零点至少贡献 $`\log(R/r)` 得到
+$$`n(r)\le\frac{\log(M/|f(c)|)}{\log(R/r)}.`
+当 $`r=R/2` 时，分母化成 $`\log 2`。下列开圆盘版本只要求内部全纯和统一模长上界，证明可先在较小的闭圆盘上应用估计，再令外半径增大到 $`R`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_le_log_div_log}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_half_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_le_of_ball}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_half_le_of_ball}
 
 # 相邻正实截点的复幂差
 %%%

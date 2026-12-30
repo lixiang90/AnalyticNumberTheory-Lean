@@ -80,6 +80,8 @@ import AnalyticNumberTheory.DirichletSeries.PowerFreeSeries
 import AnalyticNumberTheory.DirichletSeries.DirichletBeta
 import AnalyticNumberTheory.DirichletSeries.MeanObstruction
 import AnalyticNumberTheory.DirichletSeries.TwoSquaresSeries
+import AnalyticNumberTheory.DirichletSeries.OrderedEulerPowers
+import AnalyticNumberTheory.DirichletSeries.QuotientEulerFactors
 import VersoManual
 
 open Verso.Genre Manual
@@ -1099,6 +1101,74 @@ $$`\sigma_a(g)<\sigma_a(f)
 {docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.strict_drop_iff_exists_zero}
 
 {docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.abscissa_eq_iff_zero_free_twist}
+
+# ζ 与特征 L 函数幂的二项式因子
+%%%
+tag := "binomial-euler-factors"
+file := "binomial-euler-factors"
+%%%
+
+对 $`|z|<1` 及 $`k\ge1`，局部生成函数为
+$$`\sum_{m\ge0}d_k(p^m)z^m=\sum_{m\ge0}\binom{k+m-1}m z^m=(1-z)^{-k}.`
+对完全乘性函数 $`f`，在 $`D_f(s)` 绝对收敛的每一点，$`z=f(p)p^{-s}` 都落在单位圆盘内。把各素数的局部级数相乘，便得到 $`D_f(s)^k`。取 $`f=1` 和 $`f=\chi`，分别得到 $`\zeta(s)^k` 和 $`L(s,\chi)^k` 的二项式展开。
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_orderedDivisorCount_prime_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.orderedDivisorCount_eulerProduct}
+
+{docstring AnalyticNumberTheory.DirichletSeries.zeta_pow_binomial_eulerProduct}
+
+{docstring AnalyticNumberTheory.DirichletSeries.character_pow_binomial_eulerProduct}
+
+# 无高次幂因子整数的有限几何因子
+%%%
+tag := "power-free-euler-factors"
+file := "power-free-euler-factors"
+%%%
+
+对 $`k\ge1`，无非平凡 $`k` 次幂因子的条件只允许每个素因子的指数取 $`0,\ldots,k-1`。在 $`\Re s>1` 内，
+$$`\sum_{n\ge1}\frac{q_k(n)}{n^s}=\frac{\zeta(s)}{\zeta(ks)}=\prod_p\bigl(1+p^{-s}+\cdots+p^{-(k-1)s}\bigr).`
+每个因子来自 $`(1-z^k)/(1-z)`，其中 $`z=p^{-s}`。例如 $`k=2` 得 $`\sum_n\mu(n)^2n^{-s}=\prod_p(1+p^{-s})`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.zeta_div_zeta_mul_eulerProduct}
+
+{docstring AnalyticNumberTheory.DirichletSeries.powerFreeIndicator_eulerProduct}
+
+{docstring AnalyticNumberTheory.DirichletSeries.moebius_sq_eulerProduct}
+
+# Euler 函数的素数幂生成函数
+%%%
+tag := "totient-euler-factors"
+file := "totient-euler-factors"
+%%%
+
+由 $`\varphi(p^{m+1})=p^m(p-1)`，当 $`|pz|<1` 时，
+$$`\sum_{m\ge0}\varphi(p^m)z^m=1+\frac{(p-1)z}{1-pz}=\frac{1-z}{1-pz}.`
+令 $`z=p^{-s}`，在 $`\Re s>2` 内逐素数相乘，得到
+$$`\sum_{n\ge1}\frac{\varphi(n)}{n^s}=\prod_p\frac{1-p^{-s}}{1-p^{1-s}}=\frac{\zeta(s-1)}{\zeta(s)}.`
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_totient_prime_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSum_totient_local}
+
+{docstring AnalyticNumberTheory.DirichletSeries.totient_eulerProduct}
+
+# Liouville 函数与无平方因子整数的互逆乘积
+%%%
+tag := "liouville-euler-factors"
+file := "liouville-euler-factors"
+%%%
+
+设 $`\Omega(n)` 表示按重数计算的素因子个数。Liouville 函数 $`\lambda(n)=(-1)^{\Omega(n)}` 在 $`p^m` 处取值 $`(-1)^m`，所以局部几何级数之和为 $`1/(1+p^{-s})`。它与无平方因子整数的局部级数互为倒数。在 $`\Re s>1` 内，
+$$`\sum_{n\ge1}\frac{\lambda(n)}{n^s}=\prod_p(1+p^{-s})^{-1}=\frac{\zeta(2s)}{\zeta(s)}.`
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_liouville_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_liouville_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.liouville_eulerProduct_tprod}
+
+{docstring AnalyticNumberTheory.DirichletSeries.liouville_eulerProduct_hasProd}
 
 # 单个 Euler 因子的零点列
 %%%

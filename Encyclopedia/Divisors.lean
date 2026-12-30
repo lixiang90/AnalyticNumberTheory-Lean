@@ -29,6 +29,7 @@ import AnalyticNumberTheory.DivisorProblems.LinearTotientAsymptotic
 import AnalyticNumberTheory.DivisorProblems.SmoothedTotientConstants
 import AnalyticNumberTheory.DivisorProblems.OrderedFactorizations
 import AnalyticNumberTheory.DivisorProblems.PowerFree
+import AnalyticNumberTheory.DivisorProblems.OrderedDivisorFactors
 import VersoManual
 
 open Verso.Genre Manual
@@ -465,6 +466,26 @@ $$`\sum_{d^k\mid n}\mu(d)=\sum_{d\mid b_k(n)}\mu(d)=[b_k(n)=1]=q_k(n).`
 {docstring AnalyticNumberTheory.DivisorProblems.sum_moebius_divisors_floorRoot}
 
 {docstring AnalyticNumberTheory.DivisorProblems.sum_moebius_pow_dvd}
+
+# 广义除数函数的素因子公式
+%%%
+tag := "ordered-divisor-prime-factors"
+file := "ordered-divisor-prime-factors"
+%%%
+
+若 $`n=\prod_p p^{e_p}`，把 $`n` 分解成 $`k` 个有序因子，就要对每个素数 $`p` 独立地把 $`e_p` 分成 $`k` 个非负整数之和。因此，对 $`k\ge1`，
+$$`d_k(p^m)=\binom{k+m-1}{m},\qquad d_k(n)=\prod_{p\mid n}\binom{k+e_p-1}{e_p}.`
+在素数幂上，除数和递推化为 $`d_{k+1}(p^m)=\sum_{j=0}^m d_k(p^j)`，恰与二项式系数的逐行求和相符。取 $`k=2` 得 $`d(n)=\prod_{p\mid n}(e_p+1)`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.isMultiplicative_orderedDivisorCount}
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_prime_pow}
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_succ_prime_pow}
+
+{docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_eq_prod_choose}
+
+{docstring AnalyticNumberTheory.DivisorProblems.card_divisors_eq_prod_factorization}
 
 # 除数函数的任意整数阶矩
 %%%

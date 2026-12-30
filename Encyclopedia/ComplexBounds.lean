@@ -53,6 +53,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.SignedOrderConvexity
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RapidDecayPropagation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalOrderInversion
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ShiftedZeroCount
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogarithmAtInfinity
 import VersoManual
 
 open Verso.Genre Manual
@@ -491,6 +492,22 @@ $$`|F^{(k)}(r)|=\frac{2k!}{(1-r)^{k+1}},\qquad k\ge1.`
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.caratheodoryDiskExample_spec}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_caratheodoryDiskExample}
+
+# 用正实轴上的极限确定对数分支
+%%%
+tag := "logarithm-normalization-at-infinity"
+file := "logarithm-normalization-at-infinity"
+%%%
+
+设连通开集 $`U` 包含正实轴的一段尾部，$`F` 在 $`U` 全纯。若连续函数 $`G` 满足
+$$`e^{G(z)}=F(z),\qquad \lim_{x\to+\infty}G(x)=0,`
+则这个分支在 $`U` 上唯一。事实上，当 $`x` 充分大时，$`|\Im G(x)|<\pi`，所以 $`G(x)` 必等于 $`F(x)` 的主值对数。两个满足归一化条件的分支由此在同一点相等，继而在整个连通域相等。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eventually_eq_principal_log}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eqOn_logarithms_of_tendsto_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eqOn_logarithms_halfPlane}
 
 # 无零圆盘中的归一化对数
 %%%

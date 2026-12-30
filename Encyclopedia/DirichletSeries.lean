@@ -63,6 +63,11 @@ import AnalyticNumberTheory.DirichletSeries.FrequencyRayBounds
 import AnalyticNumberTheory.DirichletSeries.FrequencyRayIntegral
 import AnalyticNumberTheory.DirichletSeries.FrequencyInvariance
 import AnalyticNumberTheory.DirichletSeries.OrdinaryCalculus
+import AnalyticNumberTheory.DirichletSeries.PrimePowerConvergence
+import AnalyticNumberTheory.DirichletSeries.GeometricEulerFactors
+import AnalyticNumberTheory.DirichletSeries.EulerLogarithm
+import AnalyticNumberTheory.DirichletSeries.NormalizedEulerLog
+import AnalyticNumberTheory.DirichletSeries.EulerLogConvergence
 import VersoManual
 
 open Verso.Genre Manual
@@ -390,6 +395,61 @@ $$`\prod_i D_{f_i}(s_j)=D_h(s_j)`
 
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_prod_eq_iff_on_seq}
 
+# 素数幂上的绝对和
+%%%
+tag := "prime-power-mass"
+file := "prime-power-mass"
+%%%
+
+固定 $`s=\sigma+it`，对每个素数 $`p` 记
+$$`B_p(s)=\sum_{k\ge1}|f(p^k)|p^{-k\sigma}.`
+这里去掉了每个 Euler 因子中重复出现的常数项。不同的二元组 $`(p,k)` 给出不同的正素数幂，因此只要原级数绝对收敛，每个局部级数都绝对收敛，且 $`\sum_p B_p(s)<\infty`。这一方向无需乘性。
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerMass}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_primePowerTerms}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_primePowerMass}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_localTerms}
+
+# 乘性函数的素数幂判别
+%%%
+tag := "prime-powers-test-for-multiplicative-series"
+file := "prime-powers-test-for-multiplicative-series"
+%%%
+
+若 $`f` 乘性，检查绝对收敛只需检查素数幂上的项，有
+$$`\sum_{n\ge1}|f(n)|n^{-\sigma}<\infty
+ \quad\Longleftrightarrow\quad\sum_p\sum_{k\ge1}|f(p^k)|p^{-k\sigma}<\infty.`
+证明充分性时，对只含给定有限个素因子的整数求和。其绝对和是 $`\prod_p(1+B_p)` 的一个有限部分积，至多为 $`\exp(\sum_p B_p)`。增大素数集合就能覆盖任意有限截断。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_coprime_mul}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_of_primePowerTerms}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_iff_primePowerTerms}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_iff_localTerms_and_primePowerMass}
+
+# 完全乘性函数的素数项判别
+%%%
+tag := "geometric-factors-prime-test"
+file := "geometric-factors-prime-test"
+%%%
+
+设 $`f` 完全乘性，在固定点 $`s` 令 $`u_p=|f(p)p^{-s}|`。原级数在此绝对收敛的充要条件为
+$$`\sum_p u_p<\infty,\qquad u_p<1\ \text{对每个素数 }p.`
+严格不等式保证 $`B_p=u_p/(1-u_p)`。若素数项可和，则除有限个素数外 $`u_p\le1/2`，相应的 $`B_p` 至多为 $`2u_p`，可以应用素数幂判别。
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_primeTerms}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.term_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.primePowerMass_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.summable_iff_primeTerms_and_local}
+
 # Möbius 扭曲与绝对收敛
 %%%
 tag := "moebius-twist-convergence"
@@ -517,6 +577,114 @@ $$`\sigma_a(\mu f)=-\infty<0=\sigma_a(f).`
 {docstring AnalyticNumberTheory.DirichletSeries.summable_primePowerIndicator_iff}
 
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_primePowerIndicator}
+
+# Euler 对数的素数幂系数
+%%%
+tag := "euler-logarithm-coefficients"
+file := "euler-logarithm-coefficients"
+%%%
+
+记 $`\Lambda` 为 von Mangoldt 函数。取系数 $`b(1)=0`，对 $`n\ge2` 取 $`b(n)=f(n)\Lambda(n)/\log n`。它只在素数幂处可能非零，且
+$$`b(p^k)=\frac{f(p^k)}{k}\qquad(k\ge1).`
+因此 $`|b(n)|\le |f(n)|`。在 $`D_f(s)` 绝对收敛的每一点，级数 $`G(s)=\sum_{n\ge2} b(n)n^{-s}` 也绝对收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.mangoldtTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.eulerLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.divLog_mangoldtTwist_prime_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_divLog_mangoldtTwist_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_eulerLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_eulerLog_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_mangoldtTwist_le}
+
+# 由局部对数选取 Euler 乘积的对数
+%%%
+tag := "normalized-euler-logarithm"
+file := "normalized-euler-logarithm"
+%%%
+
+对于完全乘性函数 $`f`，在绝对收敛处有
+$$`G(s)=-\sum_p\log(1-f(p)p^{-s}),\qquad e^{G(s)}=D_f(s).`
+每个局部因子中的对数取主值。得到的 $`G` 在绝对收敛开半平面上全纯。如果这个半平面非空，则当 $`\Re s\to+\infty` 时，$`G(s)\to0`，而且这一极限对 $`\Im s` 一致成立。
+
+{docstring AnalyticNumberTheory.DirichletSeries.analyticOnNhd_eulerLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.eulerLog_eq_prime_sum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.exp_eulerLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.exists_re_ge_norm_eulerLog_lt}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_eulerLog_atTop}
+
+# 归一化对数与主值对数
+%%%
+tag := "euler-logarithm-branch-uniqueness"
+file := "euler-logarithm-branch-uniqueness"
+%%%
+
+当 $`\Re s` 充分大时，Euler 对数 $`G(s)` 的模小于 $`\pi`，所以 $`G(s)=\operatorname{Log}D_f(s)`。继续向左时，取遍绝对收敛开半平面的连续分支由实轴上的条件 $`G(x)\to0` 唯一确定。即使 $`D_f(s)` 的值越过主值对数的割线，该分支仍满足 $`G'(s)=D_f'(s)/D_f(s)`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.exists_eulerLog_eq_log}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.eulerLog_unique}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.hasDerivAt_eulerLog}
+
+# 对数导数的水平积分
+%%%
+tag := "horizontal-integral-of-logarithmic-derivative"
+file := "horizontal-integral-of-logarithmic-derivative"
+%%%
+
+在完全乘性级数的绝对收敛开半平面内，记 $`F=D_f`。由卷积恒等式得到
+$$`-\frac{F'(s)}{F(s)}=\sum_{n\ge2}f(n)\Lambda(n)n^{-s}.`
+右侧的常数项为零，沿水平射线逐项积分时，每一项除以 $`\log n`。因此
+$$`\int_0^\infty -\frac{F'(s+t)}{F(s+t)}\,dt=G(s).`
+这个积分绝对收敛，积分方向与右端趋于零的归一化条件共同确定符号。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.mangoldtTwist_eq_neg_logDeriv}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.integral_neg_logDeriv}
+
+# von Mangoldt 权保持绝对收敛横坐标
+%%%
+tag := "mangoldt-twist-abscissa"
+file := "mangoldt-twist-abscissa"
+%%%
+
+设 $`f` 为乘性函数。对每个正素数幂，$`\Lambda(p^k)=\log p\ge\log 2`。因此 $`D_{\Lambda f}` 的绝对收敛可以控制 $`D_f` 在所有素数幂上的绝对和，从而控制整个级数。
+
+反过来，$`\Lambda(n)\le\log n`，且乘以对数权保持绝对收敛横坐标。因此 $`\sigma_a(\Lambda f)=\sigma_a(f)`。这一步对一般乘性函数已经成立。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_le_mangoldtTwist_prime_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_of_mangoldtTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_mangoldtTwist}
+
+# Euler 对数在边界上的绝对收敛判别
+%%%
+tag := "euler-logarithm-absolute-convergence"
+file := "euler-logarithm-absolute-convergence"
+%%%
+
+若 $`f` 完全乘性，则在每一点，原级数与 Euler 对数的 Dirichlet 级数同时绝对收敛或同时不绝对收敛。这一结论比绝对收敛横坐标相同更强。
+
+写 $`u_p=|f(p)p^{-s}|`。Euler 对数在 $`p^k` 处的项取模得到 $`u_p^k/k`。若这个级数绝对收敛，取 $`k=1` 得到 $`\sum_p u_p<\infty`，固定 $`p` 则得到 $`u_p<1`，因为当 $`u_p\ge1` 时局部和至少与调和级数一样大。于是素数项判别给出原级数绝对收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.norm_term_eulerLog_prime_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.norm_term_prime_lt_one_of_eulerLog}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.summable_eulerLog_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.abscissaOfAbsConv_eulerLog}
 
 # 单个 Euler 因子的零点列
 %%%

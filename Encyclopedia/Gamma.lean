@@ -14,6 +14,9 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.Logarithm
 import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmEuler
 import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmError
 import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmStirling
+import AnalyticNumberTheory.AnalyticTools.Gamma.StripPhase
+import AnalyticNumberTheory.AnalyticTools.Gamma.StripLogarithm
+import AnalyticNumberTheory.AnalyticTools.Gamma.StripAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -551,6 +554,146 @@ $$`I_{j,q}(s)=\int_0^\infty\frac{b_j(u)}{(s+u)^q}\,du
 {docstring stirlingBernoulliIntegral_step}
 
 {docstring norm_stirlingBernoulliIntegral_le}
+
+# 复数辐角与高度的符号
+%%%
+tag := "argument-at-both-ends-of-a-strip"
+file := "argument-at-both-ends-of-a-strip"
+%%%
+
+设 $`s=\sigma+it`，$`t\ne0`。无论 $`\sigma` 正负，都可从虚轴开始量角，得到
+$$`\arg s=\frac{t}{|t|}\frac{\pi}{2}-\arctan\frac{\sigma}{t},\qquad
+\log|s|-\log|t|=\frac12\log(1+\sigma^2/t^2).`
+这样写无需在 $`\sigma=0` 处分情况。固定 $`a\le\sigma\le b` 后，两式右端的修正项分别是 $`O(1/|t|)` 和 $`O(1/t^2)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.arg_add_mul_I_of_ne_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.log_norm_add_mul_I_sub_log_abs}
+
+# Gamma 函数的连续相位
+%%%
+tag := "gamma-continuous-phase"
+file := "gamma-continuous-phase"
+%%%
+
+用{ref "normalized-log-gamma"}[归一化的对数]定义连续相位 $`\Im L(\sigma+it)`，取主项
+$$`\Phi(\sigma,t)=t\log|t|-t+(\sigma-\tfrac12)\frac{\pi t}{2|t|}.`
+
+令 $`M=\max(|a|,|b|)`。在 $`a\le\sigma\le b`、$`|t|\ge1` 时，
+$$`|\Im L(\sigma+it)-\Phi(\sigma,t)|\le
+\frac{(M+1/2)M+M^2/2+(4M^2+5)/12}{|t|}.`
+分子中三项依次来自反正切、对数和 Stirling 余项。特别地，在 $`\sigma=1/2` 上，两个方向的常数相位都消失。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaStripPhase}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_im_sub_phase}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaStripPhaseConst}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.abs_logGamma_im_sub_phase_le}
+
+# 竖直带中的 Gamma 振幅
+%%%
+tag := "gamma-strip-amplitude"
+file := "gamma-strip-amplitude"
+%%%
+
+从 $`\Re L(s)=\log|\Gamma(s)|` 出发，取振幅主项
+$$`A(\sigma,t)=\sqrt{2\pi}\,e^{-\pi|t|/2}|t|^{\sigma-1/2}.`
+当 $`t\ne0` 时 $`A>0`。在固定竖直带内且 $`|t|\ge1` 时，$`\Re L(s)-\log A(\sigma,t)` 由仅依赖带宽和位置的常数乘 $`1/|t|` 控制。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaStripAmplitude}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaStripAmplitude_pos}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.log_gammaStripAmplitude}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.abs_logGamma_re_sub_log_amplitude_le}
+
+# 复对数 Gamma 的竖带渐近式
+%%%
+tag := "complex-log-gamma-in-vertical-strips"
+file := "complex-log-gamma-in-vertical-strips"
+%%%
+
+将{ref "gamma-strip-amplitude"}[振幅]和{ref "gamma-continuous-phase"}[连续相位]合为 $`W=\log A+i\Phi`。对 $`a\le\sigma\le b`、$`|t|\ge1`，存在显式的 $`C=C(a,b)>0` 使
+$$`|L(\sigma+it)-W(\sigma,t)|\le C/|t|.`
+对 $`W` 取指数得到 $`G=Ae^{i\Phi}`。振荡因子的模为一，因此 $`|G|=A`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaStripMain}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaStripConst}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaStripConst_pos}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_logGamma_sub_strip_main_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaStripMain}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.exp_logGammaStripMain}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_gammaStripMain}
+
+# 保留振荡因子的复 Stirling 公式
+%%%
+tag := "complex-stirling-in-vertical-strips"
+file := "complex-stirling-in-vertical-strips"
+%%%
+
+设 $`G(\sigma,t)=A(\sigma,t)e^{i\Phi(\sigma,t)}`。用{ref "complex-log-gamma-in-vertical-strips"}[对数误差] $`z=L-W` 分别表示两个商，得到
+$$`\frac{\Gamma(\sigma+it)}{G(\sigma,t)}=e^z,\qquad
+\frac{G(\sigma,t)}{\Gamma(\sigma+it)}=e^{-z}.`
+
+在 $`a\le\sigma\le b`、$`|t|\ge1` 时，两个商与 $`1` 的距离都不超过 $`(e^C+1)C/|t|`。由此得到 $`|t|\to\infty` 时对 $`\sigma` 的一致收敛。这里在 Lean 中使用 `cobounded ℝ`，即只要求估计在某个有界区间外成立，从而同时处理正负两个方向。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.gammaStripRelativeConst}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_Gamma_div_strip_main_sub_one_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_strip_main_div_Gamma_sub_one_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendstoUniformlyOn_Gamma_div_strip_main}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendstoUniformlyOn_strip_main_div_Gamma}
+
+# 竖直带中 Gamma 模长的双边界
+%%%
+tag := "gamma-modulus-in-vertical-strips"
+file := "gamma-modulus-in-vertical-strips"
+%%%
+
+取绝对值消去振荡因子后，得到
+$$`|\Gamma(\sigma+it)|=\sqrt{2\pi}\,e^{-\pi|t|/2}|t|^{\sigma-1/2}(1+O_{a,b}(|t|^{-1})).`
+用指数形式保留误差可在 $`|t|\ge1` 的整个范围内得到严格为正的下界。例如在固定竖线上比较两个不同高度，指数衰减决定主要尺度，幂因子则依赖实部。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_stirlingRemainder_strip_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingStripErrorConst}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_complex_gamma_strip_log_error_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_complex_gamma_strip_asymptotic_explicit}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_complex_gamma_strip_bounds}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_complex_gamma_strip_tendsto_one}
+
+# Gamma 倒数在竖直带中的增长
+%%%
+tag := "reciprocal-gamma-in-vertical-strips"
+file := "reciprocal-gamma-in-vertical-strips"
+%%%
+
+倒数的主项有指数增长。若 $`a\le\sigma\le b`，当 $`|t|\to\infty` 时一致地有
+$$`\frac{1}{|\Gamma(\sigma+it)|}=
+\frac{e^{\pi|t|/2}}{\sqrt{2\pi}}\,|t|^{1/2-\sigma}
+\left(1+O_{a,b}(|t|^{-1})\right).`
+
+由 $`\big||u|-1\big|\le |u-1|`，取 $`u=G/\Gamma` 即可直接使用{ref "complex-stirling-in-vertical-strips"}[复数相对误差界]。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gammaStripAmplitude}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.abs_inv_norm_Gamma_div_sub_one_le}
 
 # 反射 Gamma 因子的统一渐近式
 %%%

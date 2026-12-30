@@ -270,6 +270,9 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProducts
 import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProductTaylor
 import AnalyticNumberTheory.AnalyticTools.Gamma.AlternatingProduct
 import AnalyticNumberTheory.AnalyticTools.Gamma.Basic
+import AnalyticNumberTheory.AnalyticTools.Gamma.StripPhase
+import AnalyticNumberTheory.AnalyticTools.Gamma.StripLogarithm
+import AnalyticNumberTheory.AnalyticTools.Gamma.StripAsymptotic
 import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmSeries
 import AnalyticNumberTheory.AnalyticTools.Gamma.Logarithm
 import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmEuler

@@ -97,6 +97,14 @@ theorem LSeries_convolution_eq {f g : ℕ → ℂ} {s : ℂ} (hf : LSeriesSummab
     (hg : LSeriesSummable g s) : LSeries (f ⍟ g) s = LSeries f s * LSeries g s :=
   LSeries_convolution' hf hg
 
+/-- The convolution unit has an absolutely convergent Dirichlet series everywhere. -/
+theorem LSeriesSummable_one (s : ℂ) :
+    LSeriesSummable ↗(1 : ArithmeticFunction ℂ) s := by
+  rw [ArithmeticFunction.one_eq_delta]
+  refine summable_of_ne_finset_zero (s := {1}) fun n hn => ?_
+  rw [Finset.mem_singleton] at hn
+  simp [LSeries.term_delta,hn]
+
 /-- The L-series of a power `f ^ k` in the Dirichlet ring converges absolutely at `s` whenever
 `LSeriesSummable ↗f s`. -/
 theorem LSeriesSummable_pow {f : ArithmeticFunction ℂ} {s : ℂ} (hf : LSeriesSummable ↗f s)
@@ -104,11 +112,7 @@ theorem LSeriesSummable_pow {f : ArithmeticFunction ℂ} {s : ℂ} (hf : LSeries
   induction k with
   | zero =>
     rw [pow_zero]
-    change LSeriesSummable ↗(1 : ArithmeticFunction ℂ) s
-    rw [ArithmeticFunction.one_eq_delta]
-    refine summable_of_ne_finset_zero (s := {1}) fun n hn ↦ ?_
-    rw [Finset.mem_singleton] at hn
-    simp [LSeries.term_delta, hn]
+    exact LSeriesSummable_one s
   | succ k ih =>
     rw [pow_succ]
     exact ArithmeticFunction.LSeriesSummable_mul ih hf

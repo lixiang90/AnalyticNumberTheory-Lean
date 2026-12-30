@@ -57,6 +57,7 @@ import AnalyticNumberTheory.DirichletSeries.MoebiusInverse
 import AnalyticNumberTheory.DirichletSeries.LocalAbsoluteConvergence
 import AnalyticNumberTheory.DirichletSeries.PrimeAbscissa
 import AnalyticNumberTheory.DirichletSeries.PrimePowerIndicator
+import AnalyticNumberTheory.DirichletSeries.FiniteProducts
 import VersoManual
 
 open Verso.Genre Manual
@@ -318,6 +319,71 @@ $$`R_p(s)=-\log(1-z_p)-z_p.`
 对有限个素数，线性项与余项相加后取指数，就精确恢复各 Euler 因子的乘积。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exp_primeSum_add_logRemainder}
+
+# Dirichlet 卷积与有限乘积
+%%%
+tag := "finite-dirichlet-products"
+file := "finite-dirichlet-products"
+%%%
+
+将算术函数相乘时使用 Dirichlet 卷积 $`(f*g)(n)=\sum_{d\mid n} f(d)g(n/d)`。若各个级数 $`D_{f_i}(s)` 在同一点绝对收敛，则卷积的级数在该点也绝对收敛，且
+$$`D_{f_1*\cdots*f_k}(s)=\prod_{i=1}^k D_{f_i}(s).`
+两个因子的证明把绝对收敛的双重和按 $`mn` 重新分组，再对有限指标集归纳。空乘积的系数是卷积单位元 $`\delta_1`，其级数恒等于 $`1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_convolution_eq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_prod}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_prod}
+
+# 卷积幂与卷积逆
+%%%
+tag := "dirichlet-convolution-powers-and-inverses"
+file := "dirichlet-convolution-powers-and-inverses"
+%%%
+
+把同一算术函数 $`f` 卷积 $`k` 次，得到 $`f^{*k}`。在 $`D_f` 绝对收敛处，有 $`D_{f^{*k}}(s)=D_f(s)^k`。取 $`k=0` 时两边都等于 $`1`。
+
+若 $`f*g=\delta_1`，且两个级数在 $`s` 处都绝对收敛，则 $`D_f(s)D_g(s)=1`，所以 $`D_f(s)` 非零，倒数就是 $`D_g(s)`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_eq_inv_of_mul_eq_one}
+
+# 从级数乘积恢复系数卷积
+%%%
+tag := "dirichlet-product-converse"
+file := "dirichlet-product-converse"
+%%%
+
+设 $`D_{f_1},\ldots,D_{f_k},D_h` 在 $`\Re s>\sigma_0` 都绝对收敛。则
+$$`\left(\forall\,\Re s>\sigma_0,\quad \prod_{i=1}^kD_{f_i}(s)=D_h(s)\right)
+ \quad\Longleftrightarrow\quad f_1*\cdots*f_k=h.`
+从左往右，先用有限乘积公式把左边写成一个级数，再用系数唯一性。由于算术函数在 $`0` 处按约定取零，正整数处的系数就完全确定了它。反向只用到各因子的绝对收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_mul_eq_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_prod_eq_iff}
+
+# 沿采样点列识别卷积
+%%%
+tag := "dirichlet-product-sampling"
+file := "dirichlet-product-sampling"
+%%%
+
+给定复数列 $`s_j`，仅要求 $`\Re s_j\to+\infty`。若各因子的级数与 $`D_h` 在充分大的 $`j` 处都绝对收敛，则
+$$`\prod_i D_{f_i}(s_j)=D_h(s_j)`
+对充分大的 $`j` 成立，就已能推出 $`\mathop{*}_i f_i=h`。例如可以只在 $`s_j=2^j+ij` 上采样。证明依次提取最小的尚未确定的正整数指标，其后各项由绝对收敛控制。
+
+{docstring AnalyticNumberTheory.DirichletSeries.arithmeticFunction_eq_iff_on_seq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_mul_eq_iff_on_seq}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_prod_eq_iff_on_seq}
 
 # Möbius 扭曲与绝对收敛
 %%%

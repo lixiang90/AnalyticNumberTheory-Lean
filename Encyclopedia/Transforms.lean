@@ -50,6 +50,8 @@ import AnalyticNumberTheory.AnalyticTools.Summation.OrderedPeriodization
 import AnalyticNumberTheory.AnalyticTools.Summation.UniformIntegralTranslation
 import AnalyticNumberTheory.AnalyticTools.Summation.UniformPeriodization
 import AnalyticNumberTheory.AnalyticTools.Summation.TranslatedPoisson
+import AnalyticNumberTheory.AnalyticTools.Summation.AffinePoisson
+import AnalyticNumberTheory.AnalyticTools.Summation.ScaledImproperPoisson
 import VersoManual
 
 open Verso.Genre Manual
@@ -861,6 +863,71 @@ $$`\int_0^1 S(x)e^{-2\pi ikx}\,dx=G(k).`
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierCoeff_orderedPeriodization}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierCoeffOn_orderedPeriodization}
+
+# 等距格点上的左右极限
+%%%
+tag := "midpoint-samples-on-affine-lattices"
+file := "midpoint-samples-on-affine-lattices"
+%%%
+
+令 $`a>0`，$`b\in\mathbb R`。仿射映射 $`t\mapsto at+b` 严格递增，所以它保持左右极限的方向，也保持有界变差性。写
+$$`f_*(x)=\frac{f(x-)+f(x+)}2.`
+
+当 $`f` 在实轴上绝对可积且有界变差时，$`\sum_{n\in\mathbb Z}|f_*(an+b)|<\infty`。这个结论允许格点落在跳点上。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.boundedVariationOn_affine}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMidpoint_affine}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_fourierMidpoint_affine}
+
+# 有界变差函数的格距与对偶格距
+%%%
+tag := "reciprocal-spacing-poisson-for-bv-functions"
+file := "reciprocal-spacing-poisson-for-bv-functions"
+%%%
+
+对 $`t\mapsto f(at+b)` 应用{ref "poisson-summation-for-integrable-bv-functions"}[整轴上的有界变差版 Poisson 公式]。当 $`a>0` 时，换元给出
+$$`\sum_{n\in\mathbb Z}f_*(an+b)=\lim_{N\to\infty}\frac1a\sum_{k=-N}^N e^{2\pi i b k/a}\widehat f(k/a).`
+
+若格点都是连续点，就能用 $`f` 代替 $`f_*`。取 $`b=0`，记 $`\beta=1/a`，把两边乘以 $`\sqrt a` 得到对称的形式
+$$`\sqrt a\sum_n f_*(an)=\sqrt\beta\lim_{N\to\infty}\sum_{k=-N}^N\widehat f(\beta k).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_bv_affine}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_bv_reciprocal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_bv_affine_of_continuousAt}
+
+# 反常 Fourier 变换的伸缩公式
+%%%
+tag := "scaling-the-improper-fourier-transform"
+file := "scaling-the-improper-fourier-transform"
+%%%
+
+若 $`f` 满足{ref "fourier-integrals-with-conditional-convergence"}[反常 Fourier 积分的条件]，且 $`a>0`，则 $`F(t)=f(at)` 也满足相同的条件。两段反常积分各自除以 $`a`，二阶导数变为 $`a^2f''(at)`。因此对所有实频率都有 $`G_F(\xi)=a^{-1}G_f(\xi/a)`，包括零频率。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.ImproperFourierHypotheses.scale}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.secondDerivativeTransform_scale}
+
+# 二阶导数条件下任意格距的 Poisson 公式
+%%%
+tag := "affine-poisson-with-integrable-second-derivative"
+file := "affine-poisson-with-integrable-second-derivative"
+%%%
+
+将{ref "poisson-summation-on-shifted-lattices"}[平移格点公式]用在 $`F(t)=f(at)` 和平移量 $`b/a` 上。由伸缩公式得到
+$$`\lim_{\substack{M\to-\infty\\N\to+\infty}}\sum_{M<n\le N}f(an+b)
+=\frac1a\sum_{k\in\mathbb Z} e^{2\pi i k b/a}G_f(k/a).`
+
+固定格距 $`a>0`，左侧关于 $`b` 在紧集上一致收敛，右侧绝对收敛。与{ref "reciprocal-spacing-poisson-for-bv-functions"}[有界变差情形]对照时，须留意两种公式各自在哪一侧保留截点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_affine_improper_poisson}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendstoUniformlyOn_affine_improper_poisson}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_affine_second_derivative}
 
 # 有限区间上的 Poisson 求和
 %%%

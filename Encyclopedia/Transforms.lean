@@ -14,6 +14,14 @@ import AnalyticNumberTheory.AnalyticTools.LipschitzTaylor
 import AnalyticNumberTheory.AnalyticTools.MellinHankelIntegral
 import AnalyticNumberTheory.AnalyticTools.GeometricKernelIntegral
 import AnalyticNumberTheory.AnalyticTools.LogarithmicCutoffIntegral
+import AnalyticNumberTheory.AnalyticTools.FourierPlancherel
+import AnalyticNumberTheory.AnalyticTools.AbsoluteFourierInversion
+import AnalyticNumberTheory.AnalyticTools.ComplexFourierInversion
+import AnalyticNumberTheory.AnalyticTools.AbsoluteVerticalInversion
+import AnalyticNumberTheory.AnalyticTools.MellinTruncation
+import AnalyticNumberTheory.AnalyticTools.Gamma.MellinInversion
+import AnalyticNumberTheory.AnalyticTools.ComplexLaplaceInversion
+import AnalyticNumberTheory.AnalyticTools.VerticalJumpObstruction
 import VersoManual
 
 open Verso.Genre Manual
@@ -33,6 +41,56 @@ file := "fourier-mellin"
 {index}[Mellin 变换]Mellin 变换的核为 $`t^{s-1}`，它适合处理伸缩。对 $`t>0` 展开 $`1/(e^t-1)=\sum_{n\ge1}e^{-nt}`，在积分中作代换 $`u=nt`，每一项贡献 $`n^{-s}\Gamma(s)`。当 $`\operatorname{Re}(s)>1` 时，可以交换求和与积分，于是得到 $`\Gamma(s)\zeta(s)`。
 
 {docstring mellin_inv_exp_sub_one_eq_gamma_mul_zeta}
+
+# 可积函数的 Fourier 变换
+%%%
+tag := "fourier-integrals-of-integrable-functions"
+file := "fourier-integrals-of-integrable-functions"
+%%%
+
+采用 $`\widehat f(\xi)=\int_{\mathbb R}f(x)e^{-2\pi i x\xi}\,dx`。对于 $`f\in L^1(\mathbb R)`，取绝对值得到 $`|\widehat f(\xi)|\le\|f\|_1`。当频率变化时，由控制收敛得连续性。{index}[Riemann–Lebesgue 引理]还说明 $`|\xi|\to\infty` 时 $`\widehat f(\xi)\to0`。
+
+若 $`g` 也绝对可积，二重积分的绝对值积分等于 $`\|f\|_1\|g\|_1`。交换积分次序便有 $`\int\widehat f\,g=\int f\,\widehat g`。这里两边都是普通乘积。
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_integral_properties}
+
+{docstring AnalyticNumberTheory.AnalyticTools.integral_fourier_mul_eq}
+
+# Parseval 恒等式与 Plancherel 公式
+%%%
+tag := "parseval-and-plancherel-for-fourier-integrals"
+file := "parseval-and-plancherel-for-fourier-integrals"
+%%%
+
+{index}[Plancherel 公式]对 $`f\in L^1\cap L^2`，积分给出了每一点的变换值，Hilbert 空间中的等距变换则给出一个几乎处处相等的函数类。把两种变换分别与光滑紧支撑函数配对，利用交换积分次序，便可证明积分给出的函数属于这个等价类。
+
+若 $`f,g\in L^1\cap L^2`，保内积性给出 $`\int f\overline g=\int\widehat f\,\overline{\widehat g}`。与普通乘积的换序公式相比，这里第二个因子要取共轭。取 $`g=f` 便有 $`\int |f|^2=\int|\widehat f|^2`，两边无须再乘 $`2\pi`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_toLp_ae_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.memLp_fourier_two}
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_parseval}
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_plancherel}
+
+# 绝对反演与跳跃的限制
+%%%
+tag := "absolute-fourier-inversion-and-jumps"
+file := "absolute-fourier-inversion-and-jumps"
+%%%
+
+若 $`f` 与 $`\widehat f` 都绝对可积，逆变换给出一个连续函数，且几乎处处等于 $`f`。因此 $`f` 可以在单个点上取别的值。若某点的左极限存在，它必须等于这个连续函数在该点的值，因为任意小的左侧开区间内总能找到二者相等的点。右侧同理。
+
+于是，只要某处有两个不同的有限单侧极限，$`\widehat f` 就不绝对可积。这个判别法只用到了单侧极限，适用范围比局部有界变差更广。
+
+{docstring AnalyticNumberTheory.AnalyticTools.continuous_inverse_fourier}
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_inverse_ae_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_inverse_eq_of_tendsto}
+
+{docstring AnalyticNumberTheory.AnalyticTools.not_integrable_fourier_of_jump}
 
 # 整数格上平移高斯核的互反公式
 %%%
@@ -396,3 +454,117 @@ $$`\lim_{T\to\infty}\frac1{2\pi}\int_{-T}^{T}x^{-\sigma-it}F(\sigma+it)\,dt
 {docstring truncatedMellinInverse_eq_fourier}
 
 例如对 $`f(t)=\mathbf 1_{(1,2)}(t)`，有 $`F(s)=(2^s-1)/s`，其中 $`F(0)=\log 2`。在两端点 $`x=1,2`，截断反演的极限都是 $`1/2`，在 $`1<x<2` 时为一。
+
+# 复值函数的 Dirichlet–Jordan 反演
+%%%
+tag := "complex-dirichlet-jordan-inversion"
+file := "complex-dirichlet-jordan-inversion"
+%%%
+
+对称截断逆积分在每个有限截点都保持复线性。把实部、虚部分别代入实值反演定理，再将极限相加，就得到复值函数的反演。若 $`f` 绝对可积且只在 $`x` 附近有界变差，对称截断的极限仍是 $`(f(x-)+f(x+))/2`。
+
+例如 $`f(t)=i\mathbf 1_{(0,1)}(t)`，在两个端点都会得到 $`i/2`。若另有 $`\widehat f\in L^1`，还可以直接对整条实轴积分，此时已有的单侧极限相等。
+
+{docstring AnalyticNumberTheory.AnalyticTools.truncatedFourierInverse_smul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.truncatedFourierInverse_re_im}
+
+{docstring AnalyticNumberTheory.AnalyticTools.complex_fourier_jordan_inversion}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_truncatedFourierInverse}
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_inverse_eq_midpoint}
+
+# 竖线反演中的权重与绝对收敛
+%%%
+tag := "weights-in-vertical-inversion"
+file := "weights-in-vertical-inversion"
+%%%
+
+写 $`s=\sigma+it`。沿固定竖线，Mellin 反演的权重满足 $`|x^{-s}|=x^{-\sigma}`，其中 $`x>0`。Bromwich 反演的权重满足 $`|e^{sx}|=e^{\sigma x}`。这两项都与高度 $`t` 无关。因此若 $`t\mapsto F(\sigma+it)` 绝对可积，积分上下限 $`-T,T` 就可以分别趋于 $`-\infty,+\infty`。
+
+有时只知道原变换在 $`\sigma` 处绝对收敛。这保证带权的原函数可积，尚不能保证变换沿竖线可积。局部反演还会用到指数权重在紧区间上有界变差的性质。
+
+{docstring AnalyticNumberTheory.AnalyticTools.boundedVariationOn_exp_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_truncatedMellinInverse}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_truncatedBromwich}
+
+# Mellin 变换的对数坐标与频率
+%%%
+tag := "mellin-logarithmic-coordinates-and-frequency"
+file := "mellin-logarithmic-coordinates-and-frequency"
+%%%
+
+设 $`g_\sigma(u)=e^{-\sigma u}f(e^{-u})`。把 $`x=e^{-u}` 代入 Mellin 积分，则 $`\widehat g_\sigma(\xi)=\mathcal M f(\sigma+2\pi i\xi)`。所以高度 $`T` 对应的 Fourier 截点为 $`T/(2\pi)`。这一换算同时解释了竖线反演式里的因子 $`1/(2\pi)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.fourier_mellinLogPullback}
+
+# 对数坐标下的单侧极限
+%%%
+tag := "one-sided-limits-under-mellin-inversion"
+file := "one-sided-limits-under-mellin-inversion"
+%%%
+
+映射 $`u\mapsto e^{-u}` 严格递减。记 $`u_0=-\log x`，那么 $`g_\sigma(u_0-)=x^\sigma f(x+)`，$`g_\sigma(u_0+)=x^\sigma f(x-)`。这两式对复值函数也成立。把截断 Fourier 反演用于 $`g_\sigma`，再乘 $`x^{-\sigma}`，恢复的正是 $`f` 两侧极限的平均值。若竖线上绝对可积，还能把截断极限写成完整的逆 Mellin 积分。
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellinLogPullback_tendsto_sides}
+
+{docstring AnalyticNumberTheory.AnalyticTools.complex_mellin_jordan_inversion}
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellinInv_eq_midpoint}
+
+# 用 Gamma 函数反演指数函数
+%%%
+tag := "recovering-the-exponential-from-gamma"
+file := "recovering-the-exponential-from-gamma"
+%%%
+
+对 $`f(x)=e^{-x}`，Mellin 变换正是 $`\Gamma(s)`。每一条 $`\sigma>0` 的竖线上，$`\Gamma(\sigma+it)` 对 $`t` 绝对可积。由反演公式，对任意 $`x>0` 都有 $`e^{-x}=(2\pi)^{-1}\int_{\mathbb R}\Gamma(\sigma+it)x^{-\sigma-it}\,dt`。这条恒等式可将指数衰减的权重改写成便于移动积分路径的形式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellin_exp_neg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.verticalIntegrable_Gamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.mellinInv_Gamma}
+
+# 单边 Laplace 反演在原点的半权
+%%%
+tag := "the-half-weight-at-the-laplace-endpoint"
+file := "the-half-weight-at-the-laplace-endpoint"
+%%%
+
+把复值函数 $`f` 乘以 $`e^{-\sigma t}`，再在 $`t\le0` 上补零。这个操作保持紧区间上的有界变差性质，原点允许发生跳跃。对它作对称 Fourier 反演后，乘回 $`e^{\sigma x}`，就得到 Bromwich 截断积分的极限。
+
+在 $`x>0` 处，两侧都来自原函数，所得为 $`(f(x-)+f(x+))/2`。在原点，左侧来自补上的零，所以所得为 $`f(0+)/2`。这里仅要求 $`f` 在某个 $`[0,b]` 上有界变差，并且带权后在正半轴上绝对可积。
+
+{docstring AnalyticNumberTheory.AnalyticTools.boundedVariationOn_laplaceDamped}
+
+{docstring AnalyticNumberTheory.AnalyticTools.tendsto_laplaceDamped_of_pos}
+
+{docstring AnalyticNumberTheory.AnalyticTools.truncatedBromwich_tendsto_damped_midpoint}
+
+{docstring AnalyticNumberTheory.AnalyticTools.complex_laplace_jordan_inversion}
+
+{docstring AnalyticNumberTheory.AnalyticTools.complex_laplace_jordan_inversion_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.bromwichIntegral_eq_midpoint}
+
+{docstring AnalyticNumberTheory.AnalyticTools.bromwichIntegral_eq_half_rightLim}
+
+# 跳跃为何妨碍竖线上的绝对收敛
+%%%
+tag := "jumps-and-absolute-integrability-on-vertical-lines"
+file := "jumps-and-absolute-integrability-on-vertical-lines"
+%%%
+
+若正半轴上有一个真正的跳点，乘上处处非零的指数权重后，两侧极限仍然不同。Mellin 变换改用对数坐标后，左右顺序虽颠倒，跳跃仍存在。由 Fourier 变换的跳跃判别，这两种变换沿任何原积分绝对收敛的竖线，都不可能再对高度绝对可积。
+
+单边 Laplace 变换还有端点限制。即使函数在正半轴处处连续，只要 $`f(0+)\ne0`，补零就会产生跳跃。例如常函数 $`1` 的变换为 $`1/s`，在 $`\sigma>0` 时原积分绝对收敛，而 $`\int_{\mathbb R}|\sigma+it|^{-1}\,dt` 发散。要在原点得到半权，必须保留截断取极限的含义。
+
+{docstring AnalyticNumberTheory.AnalyticTools.not_integrable_mellin_of_jump}
+
+{docstring AnalyticNumberTheory.AnalyticTools.not_integrable_laplace_of_jump}
+
+{docstring AnalyticNumberTheory.AnalyticTools.not_integrable_laplace_of_right_limit_ne_zero}

@@ -45,6 +45,16 @@ theorem integrable_mellinLogPullback {f : ℝ → ℂ} {σ : ℝ} (hf : MellinCo
   change (Real.exp (σ*(-u)) : ℂ) * f (Real.exp (-u)) = Real.exp (-σ*u) • f (Real.exp (-u))
   rw [Complex.real_smul, mul_neg, neg_mul]
 
+/-- On a vertical line the Mellin transform is the Fourier transform of
+the logarithmic pullback at angular frequency 2πξ. -/
+theorem fourier_mellinLogPullback (f : ℝ → ℂ) (σ ξ : ℝ) :
+    𝓕 (mellinLogPullback σ f) ξ = mellin f ((σ:ℂ)+((2*Real.pi*ξ:ℝ):ℂ)*I) := by
+  have hc : 0 < 2*Real.pi := by positivity
+  rw [mellin_eq_fourier]
+  simp only [Complex.add_re,Complex.ofReal_re,Complex.mul_I_re,Complex.ofReal_im,neg_zero,
+    add_zero,Complex.add_im,Complex.mul_I_im,zero_add,mul_div_cancel_left₀ _ hc.ne']
+  rfl
+
 private lemma mellin_phase {x : ℝ} (hx : 0 < x) (σ t : ℝ) :
     (x : ℂ) ^ (-((σ : ℂ) + t*I)) =
       (Real.exp (-σ*Real.log x) : ℂ) * Complex.exp (((t*(-Real.log x) : ℝ) : ℂ)*I) := by
@@ -64,9 +74,8 @@ theorem truncatedMellinInverse_eq_fourier (f : ℝ → ℂ) (σ : ℝ) {x : ℝ}
   let G (ξ : ℝ) := Complex.exp (((c * ((-Real.log x)*ξ) : ℝ) : ℂ)*I) * 𝓕 (mellinLogPullback σ f) ξ
   have hc : 0 < c := by dsimp [c]; positivity
   have hF (t : ℝ) : mellin f ((σ : ℂ)+t*I) = 𝓕 (mellinLogPullback σ f) (t/c) := by
-    change _ = 𝓕 (fun u : ℝ => Real.exp (-σ*u) • f (Real.exp (-u))) (t/(2*Real.pi))
-    rw [mellin_eq_fourier]
-    simp only [show ((σ : ℂ)+t*I).re = σ by simp, show ((σ : ℂ)+t*I).im = t by simp]
+    rw [fourier_mellinLogPullback]
+    rw [show 2*Real.pi * (t/c) = t by change c * (t/c) = t; field_simp]
   have ht (t : ℝ) : (x : ℂ) ^ (-((σ : ℂ) + t*I)) * mellin f ((σ : ℂ) + t*I) =
       (Real.exp (-σ*Real.log x) : ℂ) * G (t/c) := by
     rw [mellin_phase hx, hF]

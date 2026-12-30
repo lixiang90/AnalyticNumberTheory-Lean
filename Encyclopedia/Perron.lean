@@ -29,6 +29,10 @@ import AnalyticNumberTheory.DirichletSeries.NearestPerron
 import AnalyticNumberTheory.DirichletSeries.PerronEndpoints
 import AnalyticNumberTheory.DirichletSeries.ShiftedSmoothing
 import AnalyticNumberTheory.DirichletSeries.MellinTruncation
+import AnalyticNumberTheory.DirichletSeries.PerronResidueKernel
+import AnalyticNumberTheory.DirichletSeries.PerronResidueShift
+import AnalyticNumberTheory.DirichletSeries.PerronSideBounds
+import AnalyticNumberTheory.DirichletSeries.PerronResidueError
 import VersoManual
 
 open Verso.Genre Manual
@@ -705,6 +709,156 @@ file := "shifted-perron-endpoints"
 {docstring AnalyticNumberTheory.DirichletSeries.perronDistanceWeight_half_le}
 
 {docstring AnalyticNumberTheory.DirichletSeries.shiftedPerron_half_le}
+
+# Perron 移线中的被积函数
+%%%
+tag := "perron-meromorphic-integrand"
+file := "perron-meromorphic-integrand"
+%%%
+
+令 $`F(s)` 是 $`A(s_0+s)` 关于积分变量 $`s` 的延拓。对 $`x>0`，移线时要考察整个被积函数
+$$`G_x(s)=F(s)\frac{x^s}{s}.`
+因 $`x^s=\exp(s\log x)` 是无零点整函数，$`G_x` 保持亚纯性。在原点以外，正则点仍正则，极点阶数不变。原点处的 $`1/s` 需要单独考虑。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronIntegrand}
+
+{docstring AnalyticNumberTheory.DirichletSeries.meromorphicAt_perronIntegrand}
+
+{docstring AnalyticNumberTheory.DirichletSeries.analyticAt_perronIntegrand}
+
+# 移线跨过原点时的留数
+%%%
+tag := "perron-residue-zero"
+file := "perron-residue-zero"
+%%%
+
+若 $`F` 在原点解析，将 Perron 积分从正实部移到负实部时，原点贡献 $`F(0)`。对平移级数，这个值是延拓后的 $`A(s_0)`。
+若 $`F(s)=g(s)/s^k`，$`g` 在零点附近解析，原点留数是 $`g(s)x^s` 的 $`k` 次 Taylor 系数。特别地，若 $`k=1`，则
+$$`\operatorname{Res}_{0}G_x=g'(0)+g(0)\log x.`
+
+{docstring AnalyticNumberTheory.DirichletSeries.residueAt_perron_zero}
+
+{docstring AnalyticNumberTheory.DirichletSeries.residueAt_perron_zero_pole}
+
+{docstring AnalyticNumberTheory.DirichletSeries.residueAt_perron_zero_simple}
+
+# 非零极点对 Perron 主项的贡献
+%%%
+tag := "perron-residue-poles"
+file := "perron-residue-poles"
+%%%
+
+在 $`p\ne0` 处，$`F` 的简单极点若有留数 $`r`，则被积函数的留数是 $`rx^p/p`。若 $`F(s)=g(s)/(s-p)^{k+1}`，只需计算 $`g(s)x^s/s` 在 $`p` 的 $`k` 次 Taylor 系数。
+二阶极点给出
+$$`\operatorname{Res}_{p}G_x
+=\frac{x^p}{p}\left(g'(p)+g(p)\left(\log x-\frac1p\right)\right).`
+这里 $`-1/p` 来自对 Perron 分母求导。例如取 $`p=1`、$`g(1)=1` 时主项为 $`x\log x+(g'(1)-1)x`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.residueAt_perron_simple}
+
+{docstring AnalyticNumberTheory.DirichletSeries.residueAt_perron_pole}
+
+{docstring AnalyticNumberTheory.DirichletSeries.residueAt_perron_double}
+
+# 有限矩形的三个有向边积分
+%%%
+tag := "perron-oriented-sides"
+file := "perron-oriented-sides"
+%%%
+
+取 $`\ell<b` 和 $`T>0`。把右侧向上的积分移至左侧后，其余三边按下边向左、左边向上、上边向右的方向相接。若两条水平边都按从左到右参数化，则
+$$`R_2=\frac{1}{2\pi i}\left(
+i\int_{-T}^T G_x(\ell+it)\,dt+
+\int_\ell^b G_x(u+iT)\,du-\int_\ell^b G_x(u-iT)\,du\right).`
+因此右边积分等于正向闭路积分除以 $`2\pi i`，再加上 $`R_2`。这一步只需延拓与原级数在有限右边界上相等。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronSideIntegral}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronIntegral_eq_of_rectangle}
+
+# 亚纯延拓与 Perron 留数和
+%%%
+tag := "perron-meromorphic-shift"
+file := "perron-meromorphic-shift"
+%%%
+
+设 $`F(s)=A(s_0+s)` 在右边界上成立，$`F` 延拓为闭矩形 $`[\ell,b]\times[-T,T]` 上的亚纯函数，且四条边均正则。若 $`\ell\ne0<b`，右线 Perron 积分满足
+$$`I_T=\sum_{p\in R^\circ}\operatorname{Res}_{p}G_x+R_2.`
+求和只需取内部有限个奇点。可以用显式列表给出例外点，此时若跨过原点应将原点列入。也可以由{ref "compact-meromorphic-singularities"}[紧集上奇点的有限性]自动取得求和集合。
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronIntegral_eq_residues}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronResidueSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.shiftedPerronIntegral_meromorphic}
+
+# 左边界位于原点任一侧时的三边估计
+%%%
+tag := "perron-side-kernel-estimate"
+file := "perron-side-kernel-estimate"
+%%%
+
+左边界上若 $`|G(\ell+it)|\le V_0/\sqrt{\ell^2+t^2}`，两条水平边上若 $`|G(u\pm iT)|\le H_0/T`，则相应的三边积分满足
+$$`|R_2|\le\frac{\sqrt 2}{\pi}V_0\log\!\left(1+\frac T{|\ell|}\right)
++\frac{b-\ell}{\pi T}H_0.`
+这里 $`\ell\ne0`。将矩形水平平移 $`|\ell|-\ell`，同时反向平移被积函数的自变量，三个积分都不变。这样可以统一使用正实部左边界的估计，也无需假设内部正则。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronSideIntegral_translate}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronSideIntegral_le}
+
+# 从延拓函数的边界上界估计移线误差
+%%%
+tag := "perron-continuation-edge-cost"
+file := "perron-continuation-edge-cost"
+%%%
+
+当 $`x\ge1` 时，若左边上 $`|F|\le V`，上下两边上 $`|F|\le H`，则
+$$`|R_2|\le
+\frac{\sqrt2}{\pi}Vx^\ell\log\!\left(1+\frac T{|\ell|}\right)
++\frac{b-\ell}{\pi T}Hx^b.`
+在左边上保留 $`x^\ell`，在水平边上用 $`x^u\le x^b` 以及 $`|u\pm iT|\ge T`。两类边的增长估计可以分别选取。
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronSideBound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronSideIntegral_of_bounds}
+
+# 和函数的留数主项与两个余项
+%%%
+tag := "perron-residue-decomposition"
+file := "perron-residue-decomposition"
+%%%
+
+设 $`A` 在 $`s_0+b` 绝对收敛。令 $`S^\ast(x)` 是 $`a(n)n^{-s_0}` 在 $`n\le x` 上的部分和，末项恰逢截点时取半权。记 $`R_1=S^\ast(x)-I_T`。若 $`F` 满足矩形移线的条件，则
+$$`S^\ast(x)=\sum_{p}\operatorname{Res}_{p}G_x+R_1+R_2.`
+第一项余量 $`R_1` 来自右线截断，可直接使用{ref "shifted-perron-nearest-bound"}[带最近系数的显式余项]。第二项余量 $`R_2` 来自移线，只依赖延拓函数的边界值。
+
+{docstring AnalyticNumberTheory.DirichletSeries.PerronContinuationOn}
+
+{docstring AnalyticNumberTheory.DirichletSeries.perronTruncationError}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_perronTruncationError_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.PerronContinuationOn.midpoint_eq}
+
+# 用留数和逼近任意截点与半整数截点的和函数
+%%%
+tag := "perron-residue-error"
+file := "perron-residue-error"
+%%%
+
+一般地，若某个和 $`S` 与右线积分相差至多 $`E`，则 $`S` 与留数和之差至多为 $`E` 加上{ref "perron-continuation-edge-cost"}[三边积分上界]。任意截点可取带半权的部分和。
+若 $`x=N+1/2`、$`N\ge1`，则恰好得到前 $`N` 项。设 $`|a(n)|\le A` 对 $`1\le n\le2N+1` 成立，且 $`B\ge\sum_n |a(n)|n^{-\sigma_0-b}`，可取
+$$`E=(13+b)\frac{x^bB}{T}
++78\cdot 2^{|\sigma_0+b|}A x^{1-\sigma_0}
+\min\left(1,\frac{\log x}{T}\right).`
+取 $`s_0=0` 即为通常的算术函数求和。
+
+{docstring AnalyticNumberTheory.DirichletSeries.PerronContinuationOn.norm_sub_residues_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.PerronContinuationOn.midpoint_sub_residues_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.PerronContinuationOn.partialSum_sub_residues_le}
 
 # 半整数截断与矩形移线
 %%%

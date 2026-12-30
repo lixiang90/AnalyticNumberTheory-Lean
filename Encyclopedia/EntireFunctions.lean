@@ -14,6 +14,13 @@ import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CosineOrder
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.FiniteZeroOrder
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.FiniteZeroConsequences
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CosineSquareRoot
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.ZeroCountGrowth
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.ZeroEnumeration
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CanonicalGenus
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CriticalType
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.GenusShift
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.MinimalHadamard
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.HadamardType
 import VersoManual
 
 open Verso.Genre Manual
@@ -536,6 +543,254 @@ $$`2\operatorname{ord}(F)=\operatorname{ord}(\cos)=1.`
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_cosSquareRoot}
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.infinite_zeros_cosSquareRoot}
+
+# 从有限型控制闭盘零点数
+%%%
+tag := "finite-type-zero-count"
+file := "finite-type-zero-count"
+%%%
+
+记 $`n_f(c,r)` 为闭圆盘内按重数计的零点数。设非零整函数 $`f` 在非负指数 $`\rho` 处为有限型。固定一个非零值点 $`d`，把{ref "shifted-jensen-zero-count"}[换中心计数界]的半径取为
+$$`s=(1+|c-d|+|d|)r,\qquad R=2s.`
+
+当 $`r\ge1` 时，外圆上的点都满足 $`1\le |z|\le3s`。代入有限型估计并利用分母 $`\log2`，得到 $`n_f(c,r)\le K r^\rho`。常数可以依赖于函数和固定的圆心。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.zeroCount_le_of_exp_bound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireFiniteType.zeroCount_le}
+
+# 有限阶整函数的零点计数指数
+%%%
+tag := "finite-order-zero-count"
+file := "finite-order-zero-count"
+%%%
+
+若只知整函数的阶不超过 $`\rho`，对任意 $`\varepsilon>0` 都有 $`\rho+\varepsilon` 处的有限型估计。于是
+$$`n_f(c,r)\ll_{f,c,\varepsilon}r^{\rho+\varepsilon}\qquad(r\ge1).`
+
+可以直接取 $`\rho` 为实际阶。若要去掉 $`\varepsilon`，前一条估计给出了一个充分条件。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe.zeroCount_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.HasFiniteOrder.zeroCount_le}
+
+# 复数序列的收敛指数
+%%%
+tag := "convergence-exponent-of-a-sequence"
+file := "convergence-exponent-of-a-sequence"
+%%%
+
+{index}[收敛指数]给定非零复数序列 $`a_n`。若存在 $`s>0` 使 $`\sum_n|a_n|^{-s}` 收敛，称序列有有限收敛指数，记所有可用指数的下确界为 $`\beta`。收敛首先迫使 $`|a_n|\to\infty`，所以对更大的指数可以直接比较尾项。
+
+每个 $`s>\beta` 都给出收敛级数。临界值 $`s=\beta` 要单独判断。使用实数值的收敛指数时应先验证有限性，以免与没有任何可用指数的情形混淆。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.HasFiniteConvergenceExponent}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_nonneg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.tendsto_norm_atTop_of_summable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_norm_rpow_neg_of_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_norm_rpow_neg_of_convergenceExponent_lt}
+
+# 非零零点的收敛指数不超过阶
+%%%
+tag := "zero-exponent-versus-order"
+file := "zero-exponent-versus-order"
+%%%
+
+将非零零点按重数列成序列 $`a_n`，即每个非零复数出现的次数等于该点的解析阶。每个有界圆盘内只允许有限多个下标。若原点的零点重数为 $`m`，先从 $`f` 中除掉 $`z^m`，并在原点作可去延拓。新函数的阶不增，非零零点的重数保持不变。
+
+用半径 $`2^j` 将零点分组，配合零点计数界，便得到对所有 $`s>\rho` 都有 $`\sum_n|a_n|^{-s}<\infty`，所以 $`\beta\le\rho`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.summable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.finiteExponent}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.exponent_le_order}
+
+# 典型乘积的最小亏格
+%%%
+tag := "least-canonical-genus"
+file := "least-canonical-genus"
+%%%
+
+{index}[典型乘积的亏格]对收敛指数有限的非零序列，取满足
+$$`\sum_n |a_n|^{-(p+1)}<\infty`
+的最小非负整数 $`p`。这就是构造典型乘积时所需的最小亏格。
+
+因为 $`p+1` 可用，所以 $`\beta\le p+1`。若有 $`\beta<p`，则 $`p>0` 且 $`p` 本身就是可用指数，亏格还能降低一级，矛盾。因此 $`p\le\beta\le p+1`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_canonicalGenus}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_le_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_mem_genus_Icc}
+
+# 收敛指数为整数时怎样选亏格
+%%%
+tag := "genus-at-integral-exponent"
+file := "genus-at-integral-exponent"
+%%%
+
+当 $`\beta=0` 时亏格为零。若 $`\beta` 不是整数，则 $`p=\lfloor\beta\rfloor`。唯一需要检验临界级数的是 $`\beta=k+1` 为正整数的情形。
+
+* 若 $`\sum |a_n|^{-\beta}` 收敛，已经可以取 $`p=k`。
+* 若该级数发散，必须取 $`p=k+1`。
+
+因此直接用 $`\lfloor\beta\rfloor` 虽能保证乘积收敛，却可能多加一项指数修正。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_eq_floor_of_lt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_eq_floor_of_nonintegral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_eq_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_at_integer}
+
+# 固定亏格的典型乘积
+%%%
+tag := "fixed-genus-canonical-product"
+file := "fixed-genus-canonical-product"
+%%%
+
+对每个零点都使用同一初等因子 $`E_p`，得到
+$$`G_p(z)=\prod_n E_p(z/a_n).`
+
+当 $`p+1` 次逆幂级数收敛时，乘积在每个圆盘内局部一致收敛，定义整函数，且 $`G_p(0)=1`。它的零点恰好是序列中的点。把初等因子的指数界相乘，可以进一步控制乘积的增长。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_at_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasProdLocallyUniformlyOn_canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.differentiable_canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_eq_zero_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.norm_canonicalProduct_le_exp}
+
+# 最小亏格典型乘积的精确阶
+%%%
+tag := "minimal-product-exact-order"
+file := "minimal-product-exact-order"
+%%%
+
+给定非零序列和有限收敛指数 $`\beta`，由逆幂级数收敛可知每个圆盘中只有有限多个下标。取最小亏格 $`p` 构造典型乘积 $`G_p`。乘积的模界给出阶不超过 $`\beta`。反过来，乘积保留所有零点和重数，所以它的阶不能低于这些零点的收敛指数。故
+$$`\operatorname{ord}(G_p)=\beta.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.finite_norm_le_of_convergenceExponent}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_canonicalProduct_minimal}
+
+# 临界级数收敛与典型乘积的型
+%%%
+tag := "canonical-product-critical-type"
+file := "canonical-product-critical-type"
+%%%
+
+对无限序列，若临界级数 $`\sum_n|a_n|^{-\beta}` 收敛，就必有 $`\beta>0`，因为指数为零时各项均为一。此时可直接在指数 $`\beta` 处应用乘积估计，得到
+$$`|G_p(z)|\le\exp(C |z|^\beta).`
+
+因此若最小亏格的典型乘积在实际阶处不满足有限型界，临界级数一定发散。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_pos_of_summable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireFiniteType_canonicalProduct_of_summable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.not_summable_of_not_finiteType_canonicalProduct}
+
+# 提高一级亏格时的指数修正
+%%%
+tag := "canonical-genus-one-step"
+file := "canonical-genus-one-step"
+%%%
+
+设亏格 $`p` 已可用，令 $`k=p+1`。初等因子满足 $`E_{p+1}(w)=E_p(w)e^{w^k/k}`。因为 $`\sum|a_n|^{-k}` 收敛，所有新增的指数项可以绝对求和。令
+$$`c_k=\frac1k\sum_n a_n^{-k},`
+则 $`G_{p+1}(z)=G_p(z)e^{c_k z^k}`。式中没有除以 $`G_p`，所以在零点上同样有效。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.genusShiftCoeff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.weierstrassPrimaryFactor_succ}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasSum_genusShift}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_succ}
+
+# 任意两种亏格之间的修正多项式
+%%%
+tag := "canonical-genus-correction"
+file := "canonical-genus-correction"
+%%%
+
+若 $`p\le q` 且亏格 $`p` 已满足收敛条件，从 $`p` 逐级增加到 $`q`，便得
+$$`G_q(z)=G_p(z)\exp\!\left(\sum_{k=p+1}^{q}c_kz^k\right).`
+
+修正多项式的次数至多为 $`q`。当 $`q=p` 时和为空，这个公式仍成立。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.genusShiftPolynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.natDegree_genusShiftPolynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_change_genus}
+
+# 最小亏格形式的 Hadamard 分解
+%%%
+tag := "minimal-genus-hadamard"
+file := "minimal-genus-hadamard"
+%%%
+
+设非零整函数的阶为 $`\rho<\infty`，原点重数为 $`m`。把其余的零点按重数列成序列，设收敛指数为 $`\beta`，最小亏格为 $`p`。先用同一亏格 $`q=\lfloor\rho\rfloor` 分解。由 $`p\le\beta\le\rho` 可知 $`p\le q`。将两种亏格间的修正多项式并入原来的指数，得到
+$$`f(z)=z^m e^{Q(z)}G_p(z),\qquad\deg Q\le\lfloor\rho\rfloor.`
+
+典型乘积的阶为 $`\beta`。乘积的增长上界与次数上界合起来给出精确关系 $`\rho=\max(\deg Q,\beta)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.minimal_factorization}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.order_eq_max}
+
+# 零点序列何时决定整函数的阶
+%%%
+tag := "order-realized-by-zero-exponent"
+file := "order-realized-by-zero-exponent"
+%%%
+
+在最小亏格分解中，$`\deg Q` 是整数。若函数的阶 $`\rho` 不是整数，等式 $`\rho=\max(\deg Q,\beta)` 迫使 $`\beta=\rho`。
+
+若 $`\beta<\rho`，则 $`\rho=\deg Q` 是正整数。此时乘上指数多项式提高了增长阶，同时保留了典型乘积的非零零点和全部重数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.exponent_eq_order_of_nonintegral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.degree_eq_order_of_lt}
+
+# 从整函数的型推出临界级数发散
+%%%
+tag := "hadamard-type-critical-divergence"
+file := "hadamard-type-critical-divergence"
+%%%
+
+设 $`\rho>0`。若非零零点满足 $`\sum_n|a_n|^{-\rho}<\infty`，则整函数在 $`\rho` 处为有限型。事实上，$`\beta<\rho` 时可直接提高典型乘积的指数，$`\beta=\rho` 时使用临界级数收敛。原点的幂因子与指数多项式也都有相应的有限型界。
+
+取逆否命题可知，若在实际阶处不存在有限型界，必同时有 $`\beta=\rho` 和 $`\sum_n |a_n|^{-\beta}=\infty`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.finiteType_of_summable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.finiteType_of_lt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.of_not_finiteType}
 
 # 有限乘积的零点重数
 %%%

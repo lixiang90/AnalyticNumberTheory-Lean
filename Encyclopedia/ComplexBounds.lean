@@ -52,6 +52,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.FiniteStripOrder
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.SignedOrderConvexity
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RapidDecayPropagation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalOrderInversion
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ShiftedZeroCount
 import VersoManual
 
 open Verso.Genre Manual
@@ -517,6 +518,22 @@ $$`\left|\left(\frac{f'}{f}\right)^{(m)}(w)\right|
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_logDeriv_le_of_ne_zero}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.landau_logDeriv_le_of_ne_zero_improved}
+
+# 允许圆心为零点的 Jensen 计数界
+%%%
+tag := "shifted-jensen-zero-count"
+file := "shifted-jensen-zero-count"
+%%%
+
+若 $`f(c)=0`，可以另选 $`d` 使 $`f(d)\ne0`。取 $`s\ge r+|c-d|`，则以 $`c` 为中心、半径为 $`r` 的闭盘包含在以 $`d` 为中心、半径为 $`s` 的闭盘中。按重数计零点时，包含关系仍然给出计数的不等式。
+
+若 $`R>s>0` 且外圆 $`|z-d|=R` 上有 $`|f(z)|\le M`，则
+$$`n_f(c,r)\le \frac{\log M-\log|f(d)|}{\log(R/s)}.`
+这样就把需要计数的圆盘和 Jensen 公式使用的中心分开了。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_le_of_closedBall_subset}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.shifted_zeroCount_le}
 
 # 相邻正实截点的复幂差
 %%%

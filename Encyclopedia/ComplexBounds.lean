@@ -33,6 +33,12 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ReflectedCauchyKernel
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryInterior
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryDerivatives
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryExtremal
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.StripEquality
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeLinesEquality
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.AnnulusEquality
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCirclesWeights
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CircleMaxEquality
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCirclesEquality
 import VersoManual
 
 open Verso.Genre Manual
@@ -603,6 +609,181 @@ $$`K(\sigma,\beta,u)\ge \frac1{\sqrt5}K(v,\beta,u)\qquad(0\le\beta\le1).`
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedPoleKernel_eq_re_inv}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.stechkin_reflected_kernel_le}
+
+# 竖线上的模上确界
+%%%
+tag := "line-supremum-norm"
+file := "line-supremum-norm"
+%%%
+
+在直线 $`\Re s=\sigma` 上记 $`L(\sigma)=\sup_{t\in\mathbb R}|f(\sigma+it)|`。竖线无界，所以上确界未必能取到。用 $`L(\sigma)` 控制每一点时，Lean 的实数上确界还要求先验证这一列模值有上界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.lineSupNorm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.lineSupNorm_eq_sSupNormIm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.lineSupNorm_nonneg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.lineSupNorm_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_lineSupNorm}
+
+# Hadamard 三线定理
+%%%
+tag := "hadamard-three-lines"
+file := "hadamard-three-lines"
+%%%
+
+{index}[Hadamard 三线定理]设 $`f` 在闭带 $`a\le\Re s\le b` 上连续有界，在内部全纯。若左、右边界分别有模界 $`P,Q`，则令 $`\theta=(\sigma-a)/(b-a)` 可得
+$$`|f(\sigma+it)|\le P^{1-\theta}Q^\theta.`
+
+右边与 $`t` 无关。对整条竖线取上确界，再选取左右边界的最小上界，就得到 $`L` 的几何插值不等式。在 $`L` 为正的区间上，$`\log L` 是凸函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_lines}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_lines_lineSupNorm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_lines_log_convex}
+
+# 内点达到指数型上界
+%%%
+tag := "strip-exponential-contact"
+file := "strip-exponential-contact"
+%%%
+
+若复值全纯函数在开带中满足 $`|f(s)|\le C e^{\alpha\Re s}`，可考察 $`g(s)=f(s)e^{-\alpha s}`。任一内点取等就使 $`|g|` 在那里达到最大值 $`C`。开带是凸集，因而连通，最大模原理给出 $`g\equiv A`。若 $`f` 在闭带上连续，等式 $`f(s)=Ae^{\alpha s}` 还延伸到两条边界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.convex_verticalStripOpen}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eq_exp_of_strip_contact}
+
+# 三线定理何时取等
+%%%
+tag := "hadamard-three-lines-equality"
+file := "hadamard-three-lines-equality"
+%%%
+
+取 $`P,Q>0`，将通过 $`(a,\log P)` 和 $`(b,\log Q)` 的直线写成 $`\log C+\alpha\sigma`。于是
+$$`\alpha=\frac{\log Q-\log P}{b-a},\qquad C=Pe^{-\alpha a}.`
+
+在三线定理的假设下，只要有一个内点达到几何插值上界，就有 $`f(s)=Ae^{\alpha s}` 且 $`|A|=C`。反过来，这样的函数处处取等。这里要求在一个具体点上取等，仅知一条竖线上的上确界等于该界并不能直接套用。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamardSlope}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamardScale}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_interpolation_eq_exp}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_lines_eq_iff}
+
+# 圆周最大模与三圆不等式
+%%%
+tag := "hadamard-three-circles"
+file := "hadamard-three-circles"
+%%%
+
+{index}[Hadamard 三圆定理]记 $`M(r)=\max_{|z-c|=r}|f(z)|`。设 $`0<r_1<r_2`，$`f` 在两圆之间全纯且在闭圆环上连续。令 $`z=c+e^s`，则半径 $`r` 的圆周对应直线 $`\Re s=\log r`。对 $`f(c+e^s)` 使用三线定理，得
+$$`M(r)\le M(r_1)^{1-\theta}M(r_2)^\theta,\qquad
+\theta=\frac{\log(r/r_1)}{\log(r_2/r_1)}.`
+
+知道两个边界的任意模界时，也可以先写出环内逐点估计，再取圆周最大值。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleMax}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleMax_nonneg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_circleMax}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleMax_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_pointwise}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_bound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_rpow}
+
+# 绕圆一周与指数的整数性
+%%%
+tag := "strip-period-integer-slope"
+file := "strip-period-integer-slope"
+%%%
+
+在对数坐标 $`s` 中，函数 $`Ae^{\alpha s}` 对任意实数 $`\alpha` 都有模 $`|A|e^{\alpha\Re s}`。若它来自圆环上的单值函数，$`s` 与 $`s+2\pi i` 对应同一点。只要 $`A\ne0`，在这一对点的函数值相等便推出 $`e^{2\pi i\alpha}=1`，从而 $`\alpha\in\mathbb Z`。
+
+例如，$`e^{s/2}` 在带内处处达到相应的界，绕原点一周却变号，不能给出整个圆环上的单值平方根。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.integer_slope_of_exp_period}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eq_zpow_exp_of_periodic_strip_contact}
+
+# 圆环内一点达到径向幂界
+%%%
+tag := "annulus-radial-power-contact"
+file := "annulus-radial-power-contact"
+%%%
+
+设开圆环中有 $`|f(z)|\le C|z-c|^\alpha`，并且在某个内点取等。将函数提升到竖带，应用指数型上界的等号条件与周期性，再取 $`s=\log(z-c)` 回到圆环，便得 $`f(z)=A(z-c)^n`，其中 $`|A|=C`。当 $`C>0` 时，$`n=\alpha`。
+
+对正的边界模界 $`P,Q`，取 $`\alpha=(\log Q-\log P)/\log(r_2/r_1)` 即得三圆定理的逐点等号条件。取对数只用来给每个点选一个原像，证明不要求在整个圆环上连续选取对数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eq_zpow_of_annulus_contact}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_pointwise_eq}
+
+# 三圆公式的权重与乘幂形式
+%%%
+tag := "three-circles-power-weights"
+file := "three-circles-power-weights"
+%%%
+
+严格位于两圆之间时，插值权重 $`\theta,1-\theta` 都为正。把两边同时提升到正实幂 $`\log(r_2/r_1)`，取等条件化为
+$$`M(r)^{\log(r_2/r_1)}
+=M(r_1)^{\log(r_2/r)}M(r_2)^{\log(r/r_1)}.`
+
+这种写法也适用于某个最大模为零的情况。代入 $`M(r)=Cr^n` 可直接验证等式，其中 $`C\ge0`，$`n` 可取负整数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.three_circles_weight_mem_Ioo}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.three_circles_weights_eq_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.mul_zpow_three_circles_eq}
+
+# 最大模的取得与边界消失
+%%%
+tag := "circle-maximum-attainment"
+file := "circle-maximum-attainment"
+%%%
+
+圆周紧致，连续函数的模必在某一点取得最大值。若内圆或外圆上的最大模为零，任一中间半径对应的权重都严格为正，三圆不等式迫使全部内点处的模为零。利用闭圆环上的连续性，另一条边界上也恒为零。
+
+对 $`f(z)=A(z-c)^n`，同一圆周上处处有 $`|f(z)|=|A|r^n`。这一计算给出三圆等号条件的逆向证明。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_norm_eq_circleMax}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.continuousOn_sphere_of_annulus}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleMax_eq_of_eq_zpow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eq_zero_on_annulus_of_circleMax_eq_zero}
+
+# 三圆定理的等号条件与严格不等式
+%%%
+tag := "hadamard-three-circles-equality"
+file := "hadamard-three-circles-equality"
+%%%
+
+{index}[三圆定理的等号条件]设 $`f` 在闭圆环 $`r_1\le |z-c|\le r_2` 上连续，在内部全纯，并且 $`0<r_1<r<r_2`。半径 $`r` 处三圆不等式取等，当且仅当整个闭圆环上
+$$`f(z)=A(z-c)^n,\qquad A\in\mathbb C,\quad n\in\mathbb Z.`
+
+当两条边界的最大模都为正时，在中间圆周上选取最大模点，逐点等号条件就确定了 $`n`。若一个边界最大模为零，可取 $`A=0`。因此一个中间半径取等便使所有中间半径同时取等，其余函数在每个中间半径处都满足严格不等式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_eq_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_rpow_eq_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hadamard_three_circles_strict}
 
 # 从两条圆周控制整个中间圆盘
 %%%

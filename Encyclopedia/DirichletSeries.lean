@@ -53,6 +53,10 @@ import AnalyticNumberTheory.DirichletSeries.AlternatingAmplitude
 import AnalyticNumberTheory.DirichletSeries.DoubleLogarithmic
 import AnalyticNumberTheory.DirichletSeries.DoubleLogAlternating
 import AnalyticNumberTheory.DirichletSeries.FactorialAbscissae
+import AnalyticNumberTheory.DirichletSeries.MoebiusInverse
+import AnalyticNumberTheory.DirichletSeries.LocalAbsoluteConvergence
+import AnalyticNumberTheory.DirichletSeries.PrimeAbscissa
+import AnalyticNumberTheory.DirichletSeries.PrimePowerIndicator
 import VersoManual
 
 open Verso.Genre Manual
@@ -314,6 +318,134 @@ $$`R_p(s)=-\log(1-z_p)-z_p.`
 对有限个素数，线性项与余项相加后取指数，就精确恢复各 Euler 因子的乘积。
 
 {docstring AnalyticNumberTheory.DirichletLFunctions.exp_primeSum_add_logRemainder}
+
+# Möbius 扭曲与绝对收敛
+%%%
+tag := "moebius-twist-convergence"
+file := "moebius-twist-convergence"
+%%%
+
+给定复系数 $`f(n)`，记 $`g(n)=\mu(n)f(n)`。这个逐点乘积把含有平方因子的项全部删去，其余各项的模保持不变。因此在 $`D_f(s)=\sum_{n\ge1} f(n)n^{-s}` 绝对收敛的每一点，$`D_g(s)` 也绝对收敛，并且
+$$`\sigma_a(g)\le \sigma_a(f).`
+这个比较对任意系数成立。即使加上完全乘性，两个横坐标也可能不同。
+
+{docstring AnalyticNumberTheory.DirichletSeries.moebiusTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_moebiusTwist_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_moebiusTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_moebiusTwist_le}
+
+# 完全乘性与 Dirichlet 级数的倒数
+%%%
+tag := "completely-multiplicative-reciprocal"
+file := "completely-multiplicative-reciprocal"
+%%%
+
+设 $`f` 完全乘性，$`f(1)=1`，并令 $`g=\mu f`。对正整数 $`n`，卷积的每一项都能提出同一个 $`f(n)`，于是
+$$`(g*f)(n)=f(n)\sum_{d\mid n}\mu(d)=\mathbf 1_{\{n=1\}}.`
+只要 $`D_f(s)` 绝对收敛，$`D_g(s)` 就能与它相乘，乘积等于 $`1`。特别地，$`D_f(s)\ne0`，且
+$$`\frac1{D_f(s)}=\sum_{n\ge1}\frac{\mu(n)f(n)}{n^s}.`
+这个论证也适用于恰好绝对收敛的边界点。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.moebiusTwist_convolution}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.LSeries_mul_moebiusTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.LSeries_moebiusTwist}
+
+# 从无平方因子的项恢复绝对收敛
+%%%
+tag := "squarefree-and-local-convergence"
+file := "squarefree-and-local-convergence"
+%%%
+
+设 $`f` 完全乘性，$`g=\mu f`，固定 $`s` 并写 $`u_p=|f(p)p^{-s}|`。有逐点判别
+$$`D_f(s)\ \text{绝对收敛}\quad\Longleftrightarrow\quad D_g(s)\ \text{绝对收敛}\ \text{且对每个素数 }p,\ u_p<1.`
+必要性来自每个素数幂子级数 $`\sum_{j\ge0}u_p^j`。反过来，$`D_g(s)` 的绝对收敛保证 $`\sum_p u_p<\infty`。除有限个素数外，$`u_p\le 1/2`，于是 $`u_p/(1-u_p)\le 2u_p`。其余有限个几何级数由逐个素数的严格不等式控制。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_moebiusTwist_prime}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.norm_term_prime_lt_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.summable_of_moebiusTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.summable_iff_moebiusTwist_and_local}
+
+# 素数幂对绝对收敛横坐标的贡献
+%%%
+tag := "prime-power-abscissa"
+file := "prime-power-abscissa"
+%%%
+
+对 $`f(p)\ne0` 的素数，几何级数 $`\sum_{j\ge0}|f(p)p^{-s}|^j` 的收敛条件是 $`\Re s>\log|f(p)|/\log p`。令
+$$`b(f)=\sup_{p:\, f(p)\ne0}\frac{\log|f(p)|}{\log p},`
+其中只取素数，空集的上确界为 $`-\infty`。逐点判别给出完全乘性函数的精确公式
+$$`\sigma_a(f)=\max\{\sigma_a(\mu f),b(f)\}.`
+因此，Möbius 扭曲保持绝对收敛横坐标的充要条件是 $`b(f)\le\sigma_a(\mu f)`。当 $`\Re s=b(f)` 时，上确界未必取到，判断每个局部因子是否收敛仍应逐一检查严格不等式。
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerAbscissa}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_prime_lt_one_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.le_primePowerAbscissa}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_term_prime_lt_one_of_primePowerAbscissa_lt}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.primePowerAbscissa_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.abscissaOfAbsConv_eq_max}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.abscissaOfAbsConv_moebiusTwist_eq_iff}
+
+# 单个素数的幂与两项 Dirichlet 多项式
+%%%
+tag := "prime-power-indicator"
+file := "prime-power-indicator"
+%%%
+
+固定素数 $`p`，令 $`f(n)` 为集合 $`\{1,p,p^2,\ldots\}` 的示性函数。正整数的乘积为 $`p` 的幂，当且仅当两个因子都是 $`p` 的幂，所以 $`f` 完全乘性。由于 $`\mu(p^k)=0` 对所有 $`k\ge2` 成立，扭曲后得到
+$$`D_{\mu f}(s)=1-p^{-s}.`
+这是在整个复平面绝对收敛的 Dirichlet 多项式。
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerIndicator_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.mul_eq_prime_pow_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.isCompletelyMultiplicative_primePowerIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.moebiusTwist_primePowerIndicator_eq_zero}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_moebiusTwist_primePowerIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_moebiusTwist_primePowerIndicator}
+
+# Möbius 扭曲严格降低横坐标的反例
+%%%
+tag := "moebius-abscissa-counterexample"
+file := "moebius-abscissa-counterexample"
+%%%
+
+取任意素数 $`p` 的非负整数次幂的示性函数 $`f`。原级数是几何级数
+$$`D_f(s)=\sum_{k\ge0}p^{-ks}=\frac1{1-p^{-s}}\qquad(\Re s>0).`
+当 $`\Re s\le0` 时，沿素数幂的项不趋于零。另一方面，$`D_{\mu f}(s)=1-p^{-s}` 处处收敛。由此
+$$`\sigma_a(\mu f)=-\infty<0=\sigma_a(f).`
+这里 $`f` 取值仅为 $`0` 或 $`1`。在 $`s=0` 处，扭曲后的多项式等于零，也能直接看出为何倒数公式需要原级数的收敛条件。
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerAbscissa_primePowerIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_moebiusTwist_primePowerIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfAbsConv_primePowerIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.moebiusTwist_strict_drop}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_primePowerIndicator_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_primePowerIndicator}
 
 # 单个 Euler 因子的零点列
 %%%

@@ -38,6 +38,10 @@ import AnalyticNumberTheory.AnalyticTools.SeparatedFrequencyIntegral
 import AnalyticNumberTheory.AnalyticTools.WeightedExponentialIntegrals
 import AnalyticNumberTheory.DirichletSeries.SignedOrderComparison
 import AnalyticNumberTheory.DirichletSeries.SignedOrderExamples
+import AnalyticNumberTheory.DirichletSeries.FrequencyRemainder
+import AnalyticNumberTheory.DirichletSeries.AbelMellin
+import AnalyticNumberTheory.DirichletSeries.ExponentialRegion
+import AnalyticNumberTheory.DirichletSeries.OrdinaryRegion
 import VersoManual
 
 open Verso.Genre Manual
@@ -409,6 +413,141 @@ $$`\sum_{x<n\le y}a_n n^{-s}
 {docstring dirichletPartialSum_sub_eq_coeffPartialSum_integral}
 
 取 $`x=1`、$`y=2`，即使 $`a_1\ne0`，左边也只留下 $`a_2 2^{-s}`。右边积分区间内部的 $`B(t)=a_1`，其贡献与边界项中含 $`a_1` 的部分恰好抵消。
+
+# 部分和的指数界与尾积分可积性
+%%%
+tag := "weighted-summatory-integrability"
+file := "weighted-summatory-integrability"
+%%%
+
+令 $`A(u)=\sum_{\lambda_n\le u}a_ne^{-s_0\lambda_n}`，假定 $`|A(u)|\le Ce^{\alpha u}`。位移 $`z` 满足 $`d=\Re z-\alpha>0` 时，$`|A(u)e^{-zu}|` 由 $`Ce^{-du}` 控制。因此从任意 $`v\ge\lambda_0` 开始的积分都绝对收敛。这允许在任意实截点拆开积分。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.integrable_summatory_weight}
+
+# 用一个基点的部分和确定收敛半平面
+%%%
+tag := "growth-line-half-plane"
+file := "growth-line-half-plane"
+%%%
+
+若 $`|A(u)|\le Ce^{\alpha u}`，则每个满足 $`\Re z>\alpha` 的位移都给出有序收敛，且
+
+$$`F(s_0+z)=z\int_{\lambda_0}^\infty A(u)e^{-zu}\,du.`
+
+于是收敛横坐标至多为 $`\Re s_0+\alpha`，在这条直线的右方和函数全纯。若 $`\alpha<0`，还可代入 $`z=0`，得到 $`F(s_0)=0`，这也与部分和趋于零一致。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.convergesAt_of_summatory_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.sum_eq_laplace_summatory}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_le_of_summatory_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.analyticOnNhd_sum_of_summatory_bound}
+
+# 广义 Dirichlet 级数的精确截断余项
+%%%
+tag := "frequency-laplace-tail"
+file := "frequency-laplace-tail"
+%%%
+
+在截点 $`v\ge\lambda_0` 保留所有 $`\lambda_n\le v` 的项。将有限 Abel 公式从全积分中减去，得到
+
+$$`F(s_0+z)-\sum_{\lambda_n\le v} a_ne^{-(s_0+z)\lambda_n}
+=z\int_v^\infty A(u)e^{-zu}\,du-A(v)e^{-zv}.`
+
+下端点项前是负号。即使 $`v` 恰为某一频率，也可按同一公式计算。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.sum_sub_summatory_eq_laplace_tail}
+
+# 从频率积分到普通级数的 Mellin 积分
+%%%
+tag := "abel-logarithmic-change"
+file := "abel-logarithmic-change"
+%%%
+
+普通级数取 $`\lambda_n=\log(n+1)`。记 $`B(x)=\sum_{1\le n\le x}a_nn^{-s_0}`，则 $`A(\log x)=B(x)`。换元 $`u=\log x` 把 $`e^{-zu}du` 变为 $`x^{-z-1}dx`。
+
+若对 $`x\ge1` 有 $`|B(x)|\le Cx^\alpha`，则 $`\Re z>\alpha` 时变换后的积分也绝对收敛。这一步适用于所有正的积分下端点处的换元，增长估计则从 $`1` 开始使用。
+
+{docstring AnalyticNumberTheory.DirichletSeries.logarithmic_summatory_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.integral_logarithmic_summatory_eq_mellin}
+
+{docstring AnalyticNumberTheory.DirichletSeries.integrableOn_dirichletPartialSum_mellin}
+
+# 普通 Dirichlet 级数的无穷 Abel 公式
+%%%
+tag := "ordinary-infinite-abel"
+file := "ordinary-infinite-abel"
+%%%
+
+在部分和幂次估计 $`|B(x)|\le Cx^\alpha` 下，若 $`\Re z>\alpha`，则
+
+$$`\sum_{n\ge1}\frac{a_n}{n^{s_0+z}}
+=z\int_1^\infty B(x)x^{-z-1}\,dx.`
+
+令 $`s_0=0`，就只需要未加权的系数部分和。若已知级数在 $`s_0` 收敛，部分和有界，取 $`\alpha=0` 即得右侧开半平面内的表示。左端采用自然顺序的部分和极限，因而也适用于条件收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_dirichletPartialSum_mellin}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletSum_eq_mellin_partialSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletSum_eq_mellin_coeffPartialSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.sum_eq_mellin_right}
+
+# 普通 Dirichlet 级数的实截点余项
+%%%
+tag := "ordinary-mellin-tail"
+file := "ordinary-mellin-tail"
+%%%
+
+对任意实数 $`x\ge1`，第一个遗漏的指标为 $`\lfloor x\rfloor+1`。记 $`d=\Re z-\alpha>0`，则余项及其估计为
+
+$$`R(x)=z\int_x^\infty B(y)y^{-z-1}\,dy-B(x)x^{-z},\qquad
+|R(x)|\le C\left(1+\frac{|z|}{d}\right)x^{-d}.`
+
+右端使用实际截点 $`x`。当位移靠近增长界线，估计中的 $`1/d` 记录了尾积分的增长。
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletSum_sub_partialSum_eq_mellin_tail}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_dirichletPartialSum_sub_sum_le_of_power_bound}
+
+# 向右按指数加宽的一致收敛区域
+%%%
+tag := "dirichlet-exponential-region"
+file := "dirichlet-exponential-region"
+%%%
+
+写 $`s-s_0=x+iy`，$`d=x-\alpha`。在 $`d\ge\delta>0` 且 $`|y|\le K|x|e^{Hx}` 的区域上，取 $`K,H\ge0`，有
+
+$$`|s-s_0|\le (1+|\alpha|/\delta)(1+Ke^{H\alpha})d e^{Hd}.`
+
+将这个界代入截断估计，频率高度 $`u>H` 时的指数衰减至少达到 $`e^{-\delta(u-H)}`。因而按项数和按实数高度截断都得到整个区域上的一致收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.exponentialRegion}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_sub_le_of_mem_exponentialRegion}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.tendstoUniformlyOn_exponentialRegion}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.tendstoUniformlyOn_summatory_exponentialRegion}
+
+# 从部分和幂次界推出区域一致收敛
+%%%
+tag := "ordinary-uniform-growth-region"
+file := "ordinary-uniform-growth-region"
+%%%
+
+若在 $`s_0` 处的部分和为 $`O(x^\alpha)`，普通级数的收敛横坐标至多为 $`\Re s_0+\alpha`。在向右按指数加宽的区域中，只要与这条直线保持正距离，就有一致收敛。
+
+若只给出基点处的收敛性，便可用有界性取 $`\alpha=0`。再取 $`H=0`，得到与顶点保持正距离的直边扇形情形。
+
+{docstring AnalyticNumberTheory.DirichletSeries.abscissaOfConvergence_le_of_power_bound}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendstoUniformlyOn_dirichletPartialSum_exponentialRegion}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.tendstoUniformlyOn_exponentialRegion}
 
 # Cahen 公式与收敛横坐标
 %%%

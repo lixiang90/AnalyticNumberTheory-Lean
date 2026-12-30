@@ -22,7 +22,10 @@ private lemma norm_weight_le {s₀ z : ℂ} {C α u : ℝ}
       mul_le_mul_of_nonneg_right h (Real.exp_pos _).le
     _ = _ := by rw [mul_assoc, ← Real.exp_add]; congr 2; ring
 
-private lemma integrable_summatory_weight {s₀ z : ℂ} {C α : ℝ}
+/-- Under an exponential bound for the partial sums, the weighted summatory
+function is absolutely integrable on every tail starting at or beyond the
+first frequency. This also applies when the growth exponent is negative. -/
+theorem integrable_summatory_weight {s₀ z : ℂ} {C α : ℝ}
     (h : ∀ u, F 0 ≤ u → ‖F.summatory a s₀ u‖ ≤ C * Real.exp (α*u))
     (hz : α < z.re) {v : ℝ} (hv : F 0 ≤ v) :
     IntegrableOn (fun u : ℝ => F.summatory a s₀ u * Complex.exp (-z*u)) (Ioi v) := by

@@ -25,6 +25,8 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingRealBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.FactorialBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.VerticalDecay
 import AnalyticNumberTheory.AnalyticTools.Gamma.VerticalOrder
+import AnalyticNumberTheory.AnalyticTools.Gamma.ReciprocalOrder
+import AnalyticNumberTheory.AnalyticTools.Gamma.SineProduct
 import VersoManual
 
 open Verso.Genre Manual
@@ -139,6 +141,58 @@ $$`\frac1{\Gamma(s)}=s e^{\gamma s}\prod_{n=1}^\infty E_1(-s/n).`
 
 {docstring AnalyticNumberTheory.AnalyticTools.Gamma.analyticOrderAt_canonicalProduct_negativePole}
 
+# 负整数零点列的收敛指数与亏格
+%%%
+tag := "negative-integer-genus"
+file := "negative-integer-genus"
+%%%
+
+Gamma 函数的非零极点为 $`-1,-2,-3,\ldots`。它们的模长正好是正整数，逆幂级数在 $`\sigma>1` 时收敛，在 $`\sigma=1` 时发散。因而收敛指数和最小亏格都为 $`1`。
+
+最小亏格典型乘积的阶等于收敛指数。再乘上 $`ze^{\gamma z}`，得到 $`1/\Gamma(z)` 的一阶增长上界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_negativePole}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.summable_negativePole_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.convergenceExponent_negativePole}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.canonicalGenus_negativePole}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.exactOrder_negativePole_product}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.entireOrderLe_inv_gamma}
+
+# 负半整数上 Gamma 倒数的增长
+%%%
+tag := "reciprocal-gamma-half-integer-growth"
+file := "reciprocal-gamma-half-integer-growth"
+%%%
+
+令 $`u_n=|1/\Gamma(1/2-n)|`。递推公式给出 $`u_{n+1}=(n+1/2)u_n`，且 $`u_0>0`。对任意固定的实数 $`C`，归一化后相邻两项的比为 $`(n+1/2)e^{-C}`。从某项起，这个比值至少等于 $`2`，故
+
+$$`\lim_{n\to\infty}\frac{|1/\Gamma(1/2-n)|}{e^{Cn}}=+\infty.`
+
+沿负半整数取值避开了 Gamma 倒数的所有实零点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_inv_gamma_half_sub_succ}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.tendsto_norm_inv_gamma_half_sub_div_exp}
+
+# Gamma 倒数是一阶无限型整函数
+%%%
+tag := "reciprocal-gamma-exact-order"
+file := "reciprocal-gamma-exact-order"
+%%%
+
+典型乘积给出阶的上界 $`1`。若函数在指数 $`1` 处为有限型，则单位圆外有 $`|1/\Gamma(z)|\le e^{C|z|}`，这与负半整数上的增长极限矛盾。
+
+阶严格小于 $`1` 的整函数必在指数 $`1` 处为有限型。因此 $`1/\Gamma` 的精确阶为 $`1`，并且属于无限型。这里衡量的是整个复平面上的增长。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.not_entireFiniteType_inv_gamma_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.exactOrder_inv_gamma}
+
 # Euler 乘积与 Gamma 倒数
 %%%
 tag := "euler-product-for-reciprocal-gamma"
@@ -251,6 +305,40 @@ $$`\Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin\pi s},\qquad
 {docstring AnalyticNumberTheory.AnalyticTools.Gamma.gamma_one_half}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_gamma_one_half}
+
+# 由 Gamma 反射公式配对典型乘积
+%%%
+tag := "sine-product-by-reflection"
+file := "sine-product-by-reflection"
+%%%
+
+记负整数上的一级典型乘积为 $`G(z)`。递推公式给出 $`1/\Gamma(1+z)=e^{\gamma z}G(z)`。在原点直接代入可得两边同为 $`1`。
+
+将这个恒等式用于 $`-z`，再与 $`1/\Gamma(z)` 的分解相乘，指数因子恰好抵消。由反射公式得到
+
+$$`\sin(\pi z)=\pi zG(z)G(-z).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gamma_add_one_eq_canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.sin_pi_mul_eq_canonicalProduct_pair}
+
+# 正弦的二次因子乘积及其收敛
+%%%
+tag := "sine-quadratic-convergence"
+file := "sine-quadratic-convergence"
+%%%
+
+负整数上的两个典型乘积逐项配对，得到 $`\prod_{m\ge1}(1-z^2/m^2)`。收敛性用有限子集上的乘积极限表述，包含某个因子为零的情形。在原点，二次因子乘积本身取值 $`1`。
+
+将变量换为 $`z/\pi` 得到 $`\sin z=z\prod_{m\ge1}(1-z^2/(m^2\pi^2))`。这条路线与整函数专题中由 Hadamard 分解得到的结果一致。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.hasProd_sine_quadratic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.sin_pi_mul_eq_tprod}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.multipliable_sine_quadratic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.sin_eq_mul_tprod}
 
 # Gamma 倒数的 Hankel 表示
 %%%

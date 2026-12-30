@@ -21,6 +21,13 @@ import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CriticalType
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.GenusShift
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.MinimalHadamard
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.HadamardType
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.SequenceExponent
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.LogarithmicExponent
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.SineOrder
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.SineZeros
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.SymmetricProduct
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.OddFactorization
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.SineFactorization
 import VersoManual
 
 open Verso.Genre Manual
@@ -444,6 +451,26 @@ $$`|\cos(ir)|=\cosh r=\tfrac12(e^r+e^{-r})\ge \tfrac12 e^r.`
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_cos}
 
+# 正弦函数的阶与单零点
+%%%
+tag := "sine-order-simple-zeros"
+file := "sine-order-simple-zeros"
+%%%
+
+余弦作实平移可得正弦。平移保持虚部不变，故 $`|\sin z|\le e^{|\Im z|}`，一阶有限型的上界随即成立。反过来，求导不增加整函数的阶，且 $`(\sin z)'=\cos z` 的阶为 $`1`，故正弦的阶也为 $`1`。
+
+正弦在 $`k\pi` 处为零，此时余弦为 $`\pm1`。这给出了包括原点在内每个零点的解析重数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.norm_sin_le_exp_abs_im}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireFiniteType_sin}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_sin}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.analyticOrderAt_sin_of_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.analyticOrderAt_sin}
+
 # 按重数列出有限个零点
 %%%
 tag := "finite-zero-polynomial"
@@ -598,6 +625,57 @@ file := "convergence-exponent-of-a-sequence"
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_norm_rpow_neg_of_convergenceExponent_lt}
 
+# 由幂增长和几何增长求收敛指数
+%%%
+tag := "power-geometric-exponents"
+file := "power-geometric-exponents"
+%%%
+
+求收敛指数 $`\beta`，只需在分界点两侧分别证明收敛与发散。临界点本身是否收敛，不影响这个下确界。
+
+若 $`|a_n|=(n+1)^r` 且 $`r>0`，则 $`\sum |a_n|^{-\sigma}` 是一个 $`p` 级数，收敛条件为 $`r\sigma>1`，所以 $`\beta=1/r`。若 $`|a_n|=r^n` 且 $`r>1`，则每个 $`\sigma>0` 都给出收敛的几何级数，故 $`\beta=0`。两种计算均允许各项有任意辐角。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_eq_of_threshold}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_norm_rpow_neg_iff_of_power}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_of_power}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_norm_rpow_neg_of_geometric}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_of_geometric}
+
+# 幂与对数相乘的级数判别
+%%%
+tag := "power-logarithm-series-test"
+file := "power-logarithm-series-test"
+%%%
+
+{index}[柯西凝聚判别法]对任意实数 $`p,q`，判别式为
+
+$$`\sum_{n\ge 2}\frac{1}{n^p(\log n)^q}<\infty
+\quad\Longleftrightarrow\quad p>1\ \text{或}\ (p=1\ \text{且}\ q>1).`
+
+当 $`p\ne 1` 时，任意固定次幂的对数都比 $`n^\varepsilon` 增长慢。临界点 $`p=1` 处，若 $`q\ge 0`，凝聚到 $`n=2^k` 后得到 $`(k\log 2)^{-q}`，恰在 $`q>1` 时收敛。若 $`q<0`，尾项至少与调和级数一样大。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_power_log_iff}
+
+# 对数修正与无穷收敛指数
+%%%
+tag := "logarithmic-exponent-examples"
+file := "logarithmic-exponent-examples"
+%%%
+
+从 $`m=n+2` 开始编号，避开 $`\log 1=0`。对 $`|a_n|=m^r(\log m)^s`，只要 $`r>0`，收敛指数仍是 $`1/r`。恰在临界指数处，对数项决定敛散性，条件是 $`s>r`。
+
+若只剩 $`(\log m)^s`，任意正的逆幂级数都发散。形式化中用“不具有有限收敛指数”表示 $`\beta=+\infty`，避免对空集取实数下确界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_norm_rpow_neg_iff_of_power_log}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_of_power_log}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.not_hasFiniteConvergenceExponent_of_log}
+
 # 非零零点的收敛指数不超过阶
 %%%
 tag := "zero-exponent-versus-order"
@@ -659,6 +737,42 @@ file := "genus-at-integral-exponent"
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_at_integer}
 
+# 同为收敛指数一的两种亏格
+%%%
+tag := "logarithmic-genus-example"
+file := "logarithmic-genus-example"
+%%%
+
+对 $`m=n+2`，考虑 $`|a_n|=m(\log m)^s`。这些序列的收敛指数全为 $`1`，因而只需判断是否能用亏格零。所需的临界级数正是 $`\sum 1/(m(\log m)^s)`。
+
+取 $`s=2`，临界级数收敛，亏格为 $`0`。取 $`s=0` 或 $`s=1`，临界级数发散，必须升到亏格 $`1`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_eq_zero_iff_of_log_weight}
+
+# 正弦的非零零点序列
+%%%
+tag := "sine-zero-enumeration"
+file := "sine-zero-enumeration"
+%%%
+
+依次列出 $`\pi,-\pi,2\pi,-2\pi,\ldots`。每个非零的整数倍恰好出现一次，与解析重数相符。给定半径内只出现有限项，原点留给分解式的首因子 $`z`。
+
+将逆幂级数按奇偶下标拆开，两份都是 $`\pi^{-\sigma}\sum_{m\ge1}m^{-\sigma}`。收敛指数为 $`1`，临界级数发散，所以逐点取初等因子时最小亏格为 $`1`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.sineZero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.sineZero_pair}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.sineZero_injective}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.summable_sineZero_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.sineZero_enumerates}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.convergenceExponent_sineZero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalGenus_sineZero}
+
 # 固定亏格的典型乘积
 %%%
 tag := "fixed-genus-canonical-product"
@@ -681,6 +795,40 @@ $$`G_p(z)=\prod_n E_p(z/a_n).`
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_eq_zero_iff}
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.norm_canonicalProduct_le_exp}
+
+# 相反的初等因子怎样配对
+%%%
+tag := "opposite-primary-factors"
+file := "opposite-primary-factors"
+%%%
+
+两个指数修正项相加时，奇次项抵消。偶次项 $`k=2j` 留下 $`2z^{2j}/(2j)=(z^2)^j/j`，于是
+
+$$`E_p(z)E_p(-z)=E_{\lfloor p/2\rfloor}(z^2).`
+
+对亏格 $`1`，右端退化为 $`1-z^2`。配对解释了为什么正弦乘积中的每个二次因子可以省去指数修正。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.weierstrassPrimaryFactor_mul_neg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasProd_paired_canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_mul_neg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasProd_quadraticFactors}
+
+# 交替列出对称零点的典型乘积
+%%%
+tag := "canonical-product-opposite-pairs"
+file := "canonical-product-opposite-pairs"
+%%%
+
+若 $`a_{2n+1}=-a_{2n}`，把偶下标和奇下标拆为两个收敛的典型乘积，再逐对相乘。这样整列零点对应的乘积就等于在 $`z^2` 处计算、以 $`a_{2n}^2` 为零点的低亏格乘积。
+
+这个等式同时给出偶性。证明先对两个子列分别验证可乘性，所以在某个因子恰好为零的位置也成立。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_of_opposite_pairs}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.canonicalProduct_even_of_opposite_pairs}
 
 # 最小亏格典型乘积的精确阶
 %%%
@@ -791,6 +939,52 @@ file := "hadamard-type-critical-divergence"
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.finiteType_of_lt}
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.of_not_finiteType}
+
+# 由奇性确定 Hadamard 分解中的指数因子
+%%%
+tag := "odd-hadamard-normalization"
+file := "odd-hadamard-normalization"
+%%%
+
+设 $`f` 是阶不超过 $`1` 的奇整函数，在原点有单零点。若非零零点的最小亏格乘积 $`g` 为偶函数，Hadamard 分解先给出
+
+$$`f(z)=z e^{az+b}g(z),\qquad g(0)=1.`
+
+在原点求导得到 $`e^b=f'(0)`。再由奇性得到 $`e^{az+b}g(z)=e^{-az+b}g(z)`。两边在原点的导数相等，含 $`g'(0)` 的项消去，剩下 $`2ae^b=0`，所以 $`a=0`。这个论证无需为常数 $`f'(0)` 选取对数分支。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.odd_linear_exponential_factor}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.odd_factorization}
+
+# 一阶奇整函数的二次乘积
+%%%
+tag := "odd-entire-quadratic-product"
+file := "odd-entire-quadratic-product"
+%%%
+
+设非零零点按相反数依次配对，计入重数。阶不超过 $`1` 时，最小亏格只能是 $`0` 或 $`1`。对这两种亏格，配对后都得到亏格为零的因子。若 $`f` 为奇整函数且 $`f'(0)\ne0`，则
+
+$$`f(z)=zf'(0)\prod_{n\ge0}\left(1-\frac{z^2}{a_{2n}^2}\right).`
+
+首因子记录原点的单零点。每一对相反零点只贡献一个二次因子。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EnumeratesNonzeroZeros.odd_quadratic_product}
+
+# 由 Hadamard 分解推出正弦乘积
+%%%
+tag := "sine-product-by-hadamard"
+file := "sine-product-by-hadamard"
+%%%
+
+正弦是奇函数，阶为 $`1`，且 $`\sin'(0)=1`。将非零零点依次排成 $`m\pi,-m\pi`，指数因子由归一化条件确定为 $`1`。因此
+
+$$`\sin z=z\prod_{m=1}^{\infty}\left(1-\frac{z^2}{m^2\pi^2}\right).`
+
+形式化给出配对前和配对后的两个等式。推导全程保留首因子 $`z`，原点和其他整数倍的 $`\pi` 都包含在结论内。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.sin_eq_mul_canonicalProduct}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.sin_eq_tprod_of_hadamard}
 
 # 有限乘积的零点重数
 %%%

@@ -48,6 +48,11 @@ import AnalyticNumberTheory.DirichletSeries.Kronecker
 import AnalyticNumberTheory.DirichletSeries.OrdinaryKronecker
 import AnalyticNumberTheory.DirichletSeries.ShiftedLogarithmic
 import AnalyticNumberTheory.DirichletSeries.HurwitzConvergence
+import AnalyticNumberTheory.DirichletSeries.DensitySharpness
+import AnalyticNumberTheory.DirichletSeries.AlternatingAmplitude
+import AnalyticNumberTheory.DirichletSeries.DoubleLogarithmic
+import AnalyticNumberTheory.DirichletSeries.DoubleLogAlternating
+import AnalyticNumberTheory.DirichletSeries.FactorialAbscissae
 import VersoManual
 
 open Verso.Genre Manual
@@ -854,6 +859,175 @@ $$`D=\limsup_{n\to\infty}\frac{\log(n+1)}{\lambda_n}.`
 {docstring DirichletFrequency.logarithmic_exponentDensity}
 
 {docstring DirichletFrequency.positiveIntegers_absoluteAbscissa_eq}
+
+# 模长为一的系数与频率密度
+%%%
+tag := "unit-coefficient-density"
+file := "unit-coefficient-density"
+%%%
+
+若 $`|a_n|=1`，绝对值部分和恰为 $`n+1`。对它应用 Cahen 公式，得到
+
+$$`\sigma_a=\limsup_{n\to\infty}\frac{\log(n+1)}{\lambda_n}.`
+
+若 $`\Re s\le0`，每项的模至少为 $`1`，从而级数发散。若系数部分和有界，则 Abel 求和给出 $`\Re s>0` 时的收敛性。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_eq_exponentDensity_of_norm_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.re_pos_of_norm_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.convergesAt_iff_re_pos_of_bounded_unit}
+
+# 对任意频率达到横坐标差的上界
+%%%
+tag := "sharp-abscissa-density-gap"
+file := "sharp-abscissa-density-gap"
+%%%
+
+给定任意频率列，取 $`a_n=(-1)^n`。它的部分和只在 $`0` 和 $`1` 之间变化。因此有序收敛的精确条件是 $`\Re s>0`，绝对收敛横坐标则等于频率的上指数密度。
+
+这说明给定频率列后，两个横坐标之差的密度上界可以达到。对普通级数的对数频率，两个横坐标分别为 $`0,1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternating_convergesAt_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternating_abscissae}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternating_logarithmic_abscissae}
+
+# 用交错余项控制收敛横坐标
+%%%
+tag := "alternating-amplitude-abscissa"
+file := "alternating-amplitude-abscissa"
+%%%
+
+取 $`a_n=(-1)^nw_n`，其中实数列 $`w_n` 单调下降到零。在原点，前 $`N` 项之后的余项模长至多为 $`w_N`。若最终有 $`w_N\le Ce^{r\lambda_N}`，用余项形式的 Cahen 公式得到 $`\sigma_c\le r`。
+
+若对于任意实数 $`r`，最终都有 $`w_N\le e^{r\lambda_N}`，则 $`\sigma_c=-\infty`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_alternatingWeight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingWeight_remainder}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_alternatingWeight_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_alternatingWeight_eq_bot}
+
+# 双对数频率的绝对收敛判别
+%%%
+tag := "double-logarithmic-frequencies"
+file := "double-logarithmic-frequencies"
+%%%
+
+令 $`m=n+3`，采用 $`\lambda_n=\log\log m`。从 $`3` 开始，所有频率都为正。若 $`|a_n|=m^{-p}`，则在 $`s=\sigma+it` 处的绝对值级数为
+
+$$`\sum_{m\ge3}m^{-p}(\log m)^{-\sigma}.`
+
+当 $`p>1` 时处处绝对收敛，$`p<1` 时处处不绝对收敛。若 $`p=1`，则恰在 $`\sigma>1` 时绝对收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.exp_doubleLogarithmic}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic_absConvergesAt_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic_absoluteAbscissa_eq_top}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic_absoluteAbscissa_eq_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic_absoluteAbscissa_eq_bot}
+
+# 双对数频率的无穷密度
+%%%
+tag := "double-log-infinite-density"
+file := "double-log-infinite-density"
+%%%
+
+给双对数频率配上常系数 $`1`。幂与对数级数判别表明绝对收敛横坐标是 $`+\infty`，因此这列频率的上指数密度为 $`+\infty`。
+
+换成交错符号，模长保持不变，而系数部分和有界。于是 $`\sigma_c=0` 且 $`\sigma_a=+\infty`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic_exponentDensity}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.doubleLogarithmic_alternating_abscissae}
+
+# 交错幂系数的处处有序收敛
+%%%
+tag := "alternating-double-log-entire"
+file := "alternating-double-log-entire"
+%%%
+
+对 $`m=n+3`，取系数 $`(-1)^mm^{-p}` 与频率 $`\log\log m`。若 $`p>0`，则对每个固定的 $`r\in\mathbb R`，充分大的 $`m` 都有
+
+$$`m^{-p}\le(\log m)^r=e^{r\lambda_n}.`
+
+交错余项估计因而给出 $`\sigma_c=-\infty`。从下标 $`n` 换到 $`m=n+3` 只使交错符号整体变号，不影响有序收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.neg}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_alternatingPower}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.eventually_power_le_exp_doubleLogarithmic}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_abscissa}
+
+# 两个相反的无穷收敛横坐标
+%%%
+tag := "opposite-infinite-abscissae"
+file := "opposite-infinite-abscissae"
+%%%
+
+若 $`0<p<1`，双对数频率与交错幂系数组成的级数在整个复平面上按序收敛，但处处不绝对收敛。取 $`p=1/2`，得到一个具体例子
+
+$$`\sum_{m\ge3}\frac{(-1)^m}{\sqrt m\,(\log m)^s},\qquad
+\sigma_c=-\infty,\quad \sigma_a=+\infty.`
+
+当 $`p=1` 时有序横坐标不变，绝对横坐标降到 $`1`。当 $`p>1` 时两者都为 $`-\infty`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_abscissae_of_lt_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_half_abscissae}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_one_abscissae}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_abscissae_of_one_lt}
+
+# 双对数频率下振幅不衰减的情形
+%%%
+tag := "double-log-growing-amplitudes"
+file := "double-log-growing-amplitudes"
+%%%
+
+系数为 $`(-1)^m m^{-p}` 时，$`p=0` 对应常振幅交错符号，有序收敛横坐标等于零。
+
+若 $`p<0`，则任何固定次的对数衰减都抵不过振幅的幂次增长。对每个复数 $`s`，项的模最终至少为 $`1`，因此两个横坐标都是 $`+\infty`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_zero_abscissae}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_not_convergesAt_of_neg}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.alternatingPower_abscissae_of_neg}
+
+# 阶乘与倒阶乘的收敛横坐标
+%%%
+tag := "factorial-abscissae"
+file := "factorial-abscissae"
+%%%
+
+设两列系数满足 $`a_nb_n=1` 对充分大的 $`n` 成立。若同一频率下相应级数分别在 $`s` 和 $`-s` 收敛，则两个通项都趋于零，而它们的乘积最终为 $`1`，矛盾。
+
+普通级数中，$`n^{-\sigma}/n!\le (e^{|\sigma|})^n/n!`，故倒阶乘系数给出处处绝对收敛的级数。由上述乘积判别，阶乘系数给出处处发散的级数。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.not_reciprocal_neg}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.logarithmic_absConvergesAt_inv_factorial}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.reciprocal_factorial_abscissae}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.factorial_abscissae}
 
 # 从实轴上的函数值恢复系数
 %%%

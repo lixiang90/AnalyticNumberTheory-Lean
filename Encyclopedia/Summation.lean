@@ -49,6 +49,8 @@ import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliPolynomials
 import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliFourier
 import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerSign
 import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerBounds
+import AnalyticNumberTheory.AnalyticTools.Summation.PowerLogSeries
+import AnalyticNumberTheory.AnalyticTools.Summation.AlternatingRemainder
 import VersoManual
 
 open Verso.Genre Manual
@@ -162,6 +164,34 @@ file := "differentiably-weighted-dirichlet-cutoffs"
 {docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.summatory_abel_weight}
 
 {docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_summatory_weight_sub_integral}
+
+# 对数幂的比较与级数敛散性
+%%%
+tag := "logarithmic-power-comparison"
+file := "logarithmic-power-comparison"
+%%%
+
+给定实数 $`q` 和任意 $`r>0`，充分大的 $`n` 满足 $`(\log n)^q\le n^r`。这个比较可吸收任意固定次的对数损失，直到幂次恰好等于临界值。
+
+在 $`\sum_{n\ge2}n^{-p}(\log n)^{-q}` 中，若 $`p>1` 则收敛，若 $`p<1` 则发散。等号处的判据为 $`q>1`。同一个定理可用于求零点序列的收敛指数，也可用于求 Dirichlet 级数的绝对收敛横坐标。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.eventually_log_power_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_power_log_iff}
+
+# 条件收敛交错级数的首个遗漏项估计
+%%%
+tag := "alternating-first-omitted-term"
+file := "alternating-first-omitted-term"
+%%%
+
+设实数列 $`w_n` 单调不增，趋于零。记 $`S_N=\sum_{k<N}(-1)^kw_k`。偶数项部分和从下方逼近极限 $`L`，奇数项部分和从上方逼近它，故
+
+$$`|L-S_N|\le |S_{N+1}-S_N|=w_N.`
+
+这里直接构造有序部分和的极限和误差界，允许 $`\sum w_n` 发散。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.exists_alternating_limit_with_error}
 
 # 锯齿函数与周期 Bernoulli 函数
 %%%

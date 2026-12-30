@@ -33,6 +33,10 @@ import AnalyticNumberTheory.AnalyticTools.ElementarySymmetricBounds
 import AnalyticNumberTheory.AnalyticTools.FactorialExponentialBound
 import AnalyticNumberTheory.SieveMethods.BrunFactorialRemainder
 import AnalyticNumberTheory.SieveMethods.BrunEvenLayers
+import AnalyticNumberTheory.SieveMethods.BinarySieveProduct
+import AnalyticNumberTheory.AnalyticTools.GeometricRescaling
+import AnalyticNumberTheory.SieveMethods.BinarySieveWindows
+import AnalyticNumberTheory.SieveMethods.TwoResidueWindowBounds
 import VersoManual
 
 open Verso.Genre Manual
@@ -202,6 +206,62 @@ file := "a-positive-lower-sieve-with-support-below-the-eighth-power"
 {docstring AnalyticNumberTheory.SieveMethods.brun_lower_remainder_even_layers}
 
 {docstring AnalyticNumberTheory.SieveMethods.brun_seven_factor_parameters}
+
+# 两个剩余类的筛乘积与孪生素数常数
+%%%
+tag := "the-two-residue-product-and-the-twin-prime-constant"
+file := "the-two-residue-product-and-the-twin-prime-constant"
+%%%
+
+在奇素数处删去两个剩余类，在 $`2` 处删去一个，所得有限乘积记为 $`P(z)`。把每个局部因子除以 $`(1-1/p)^2`，在 $`2` 处得到 $`2`，在奇素数处得到 $`1-1/(p-1)^2`。后者的乘积趋于孪生素数常数 $`C_2`。结合 Mertens 第三定理，即得 $`(\log z)^2P(z)\to 2e^{-2\gamma}C_2>0`。同一分解也给出实际有限截点的精确恒等式。
+
+{docstring AnalyticNumberTheory.SieveMethods.tendsto_primeFinset_prod_of_hasProd}
+
+{docstring AnalyticNumberTheory.SieveMethods.binarySieveProduct}
+
+{docstring AnalyticNumberTheory.SieveMethods.twinSieveData_eulerProd}
+
+{docstring AnalyticNumberTheory.SieveMethods.binarySieveProduct_pos}
+
+{docstring AnalyticNumberTheory.SieveMethods.binarySieveProduct_le_one}
+
+{docstring AnalyticNumberTheory.SieveMethods.binarySieveProduct_factorization}
+
+{docstring AnalyticNumberTheory.SieveMethods.tendsto_log_sq_mul_binarySieveProduct}
+
+# 几何缩放下的一致估计
+%%%
+tag := "uniform-comparison-under-geometric-rescaling"
+file := "uniform-comparison-under-geometric-rescaling"
+%%%
+
+设 $`A(t),B(t)\to c>0`，且 $`B` 在非负半轴上有上界。对任意 $`q>0`、$`b>1`，充分大的 $`t` 同时满足所有 $`n\ge1` 的不等式 $`B(tq^n)\le A(t)b^n`。证明先用 $`b^n` 的增长控制所有大指标，再对剩下的有限多个指标逐一取极限。这样使用筛乘积的渐近式时，指标数可以随截点增长。
+
+{docstring AnalyticNumberTheory.AnalyticTools.eventually_geometric_rescalings_le}
+
+# 二维筛乘积在几何截点间的比值
+%%%
+tag := "euler-product-ratios-at-bruns-geometric-cutoffs"
+file := "euler-product-ratios-at-bruns-geometric-cutoffs"
+%%%
+
+令 $`w_i=\exp(q^{i+1}\log z)`。当 $`e^{-u}<q<1` 时，对充分大的 $`z` 及所有 $`i\ge0`，有 $`P(w_i/2)/P(z)\le e^{2u(i+1)}`。证明在变量 $`t=\log z` 上比较 $`t^2P(e^t)` 和 $`t^2P(e^t/2)`，两者具有同一个正极限。左端截点取半，使得恰好等于 $`w_i` 的素数也计入上界。
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_binarySieveProduct_windows}
+
+# 局部筛密度的和与乘积
+%%%
+tag := "uniform-mass-and-product-bounds-for-two-residue-sieves"
+file := "uniform-mass-and-product-bounds-for-two-residue-sieves"
+%%%
+
+若每个筛素数的密度 $`g(p)` 不超过双剩余类模型的密度，那么任一闭区间 $`[w,z]` 内的倒筛乘积都不超过 $`P(w/2)/P(z)`。由 $`e^{g(p)}\le(1-g(p))^{-1}`，同一区间内的密度和至多为倒乘积的对数。因此，充分大的 $`z` 同时给出各层所需的两个界 $`e^{2u(i+1)}` 和 $`2u(i+1)`。筛素数可以只是 $`z` 以内素数的一部分。
+
+{docstring AnalyticNumberTheory.SieveMethods.exp_sieveWindowMass_le_factor}
+
+{docstring AnalyticNumberTheory.SieveMethods.sieveWindowFactor_le_binarySieveProduct_quotient}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_two_residue_layer_bounds}
 
 # 孪生素数与二元 Goldbach 表示
 %%%

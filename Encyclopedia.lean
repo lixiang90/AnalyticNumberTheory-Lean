@@ -25,6 +25,7 @@ import Encyclopedia.PrimeSquarefree
 import Encyclopedia.LatticePoints
 import Encyclopedia.DirichletPolynomials
 import Encyclopedia.Transforms
+import Encyclopedia.InfiniteProducts
 import Encyclopedia.Gamma
 import Encyclopedia.ExponentialIntegrals
 import Encyclopedia.ComplexBounds
@@ -64,6 +65,8 @@ tag := "encyclopedia-home"
 {include 0 Encyclopedia.Transforms}
 
 {include 0 Encyclopedia.Summation}
+
+{include 0 Encyclopedia.InfiniteProducts}
 
 {include 0 Encyclopedia.Gamma}
 

@@ -15,7 +15,7 @@ tag := "gamma-stirling"
 file := "gamma-stirling"
 %%%
 
-{index}[Gamma 函数]从 $`\Re s>0` 上的积分 $`\Gamma(s)=\int_0^\infty e^{-u}u^{s-1}\,du` 出发，分部积分得出递推式 $`\Gamma(s+1)=s\Gamma(s)`。倒数的 Weierstrass 乘积把这个递推关系与极点的位置联系起来：零点位于 $`0,-1,-2,\ldots`，每个零点都是单零点。
+{index}[Gamma 函数]从 $`\Re s>0` 上的积分 $`\Gamma(s)=\int_0^\infty e^{-u}u^{s-1}\,du` 出发，分部积分得出递推式 $`\Gamma(s+1)=s\Gamma(s)`。{ref "analyticity-and-zeros-of-infinite-products"}[解析函数乘积的零点判别]可用于 Gamma 倒数的 Weierstrass 乘积。倒数的零点位于 $`0,-1,-2,\ldots`，每个零点都是单零点。
 
 {docstring inv_gamma_eq_weierstrass_tprod}
 

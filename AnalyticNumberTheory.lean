@@ -266,6 +266,9 @@ import AnalyticNumberTheory.ExponentialSums.FiniteIntervalPoisson
 import AnalyticNumberTheory.AnalyticTools.Summation.ReciprocalWindow
 import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicTailMoment
 import AnalyticNumberTheory.AnalyticTools.Gamma.InfiniteProducts
+import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProducts
+import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProductTaylor
+import AnalyticNumberTheory.AnalyticTools.Gamma.AlternatingProduct
 import AnalyticNumberTheory.AnalyticTools.Gamma.Basic
 import AnalyticNumberTheory.AnalyticTools.Gamma.Stirling
 import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSectorBounds

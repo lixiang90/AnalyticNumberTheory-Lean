@@ -28,6 +28,7 @@ import AnalyticNumberTheory.DivisorProblems.LinearTotientScaleEstimate
 import AnalyticNumberTheory.DivisorProblems.LinearTotientAsymptotic
 import AnalyticNumberTheory.DivisorProblems.SmoothedTotientConstants
 import AnalyticNumberTheory.DivisorProblems.OrderedFactorizations
+import AnalyticNumberTheory.DivisorProblems.PowerFree
 import VersoManual
 
 open Verso.Genre Manual
@@ -422,6 +423,48 @@ $$`d_{k+1}(n)=\sum_{d\mid n}d_k(d).`
 {docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_two}
 
 {docstring AnalyticNumberTheory.DivisorProblems.orderedDivisorCount_pos}
+
+# 无高次幂因子的整数
+%%%
+tag := "power-free-integers"
+file := "power-free-integers"
+%%%
+
+设 $`k\ge1`。若对每个满足 $`d^k\mid n` 的正整数 $`d` 都有 $`d=1`，就称正整数 $`n` 无非平凡的 $`k` 次幂因子，记其示性函数为 $`q_k(n)`。同一个整数在指数增大后仍有这一性质。
+当 $`k=1` 时仅有 $`q_1(1)=1`，其余值为零。当 $`k=2` 时恰为无平方因子的条件，故 $`q_2(n)=\mu(n)^2`。
+
+{docstring AnalyticNumberTheory.DivisorProblems.IsPowerFree}
+
+{docstring AnalyticNumberTheory.DivisorProblems.isPowerFree_two_iff}
+
+{docstring AnalyticNumberTheory.DivisorProblems.IsPowerFree.mono}
+
+{docstring AnalyticNumberTheory.DivisorProblems.powerFreeIndicator}
+
+{docstring AnalyticNumberTheory.DivisorProblems.powerFreeIndicator_eq_one}
+
+{docstring AnalyticNumberTheory.DivisorProblems.powerFreeIndicator_one}
+
+{docstring AnalyticNumberTheory.DivisorProblems.powerFreeIndicator_two}
+
+# 从幂次整除到 Möbius 求和
+%%%
+tag := "power-divisor-moebius-sum"
+file := "power-divisor-moebius-sum"
+%%%
+
+将 $`n` 的每个素因子指数除以 $`k` 并向下取整，记
+$$`b_k(n)=\prod_{p\mid n}p^{\lfloor v_p(n)/k\rfloor}.`
+逐素数比较指数得到 $`d^k\mid n\iff d\mid b_k(n)`。例如 $`72=2^3\cdot3^2`，因而 $`b_2(72)=6`，平方因子的底数是 $`1,2,3,6`。由 Möbius 求和公式，
+$$`\sum_{d^k\mid n}\mu(d)=\sum_{d\mid b_k(n)}\mu(d)=[b_k(n)=1]=q_k(n).`
+
+{docstring AnalyticNumberTheory.DivisorProblems.isPowerFree_iff_floorRoot_eq_one}
+
+{docstring AnalyticNumberTheory.DivisorProblems.divisors_filter_pow_dvd}
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_moebius_divisors_floorRoot}
+
+{docstring AnalyticNumberTheory.DivisorProblems.sum_moebius_pow_dvd}
 
 # 除数函数的任意整数阶矩
 %%%

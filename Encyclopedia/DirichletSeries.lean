@@ -74,6 +74,9 @@ import AnalyticNumberTheory.DirichletSeries.ReciprocalEulerProducts
 import AnalyticNumberTheory.DirichletSeries.TwistZeros
 import AnalyticNumberTheory.DirichletSeries.DivisorPowers
 import AnalyticNumberTheory.DirichletSeries.GeneralizedMangoldtSeries
+import AnalyticNumberTheory.DirichletSeries.PowerDilation
+import AnalyticNumberTheory.DirichletSeries.PrimeDivisorSums
+import AnalyticNumberTheory.DirichletSeries.PowerFreeSeries
 import VersoManual
 
 open Verso.Genre Manual
@@ -509,6 +512,99 @@ $$`\left(\frac{\zeta'}{\zeta}\right)'+\left(\frac{\zeta'}{\zeta}\right)^2=\frac{
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_selberg_identity}
 
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_selberg_logDeriv}
+
+# Dirichlet 级数的正整数倍换元
+%%%
+tag := "dirichlet-power-dilation"
+file := "dirichlet-power-dilation"
+%%%
+
+对 $`k\ge1`，把第 $`m` 项的系数移到 $`m^k` 处，其余位置补零，得到序列 $`T_k f`。由 $`(m^k)^{-s}=m^{-ks}` 以及正整数上 $`m\mapsto m^k` 的单射性，
+$$`D_{T_k f}(s)=D_f(ks).`
+左边在 $`s` 处绝对收敛当且仅当右边在 $`ks` 处绝对收敛。取 $`k=2` 恰好恢复用自然数平方根定义的系数。
+
+{docstring AnalyticNumberTheory.DirichletSeries.powDilate}
+
+{docstring AnalyticNumberTheory.DirichletSeries.powDilate_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.powDilate_two}
+
+{docstring AnalyticNumberTheory.DirichletSeries.term_powDilate_pow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_powDilate_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_powDilate}
+
+# 除数和与幂次因子和的生成级数
+%%%
+tag := "dirichlet-power-divisor-sums"
+file := "dirichlet-power-divisor-sums"
+%%%
+
+与常数列 $`1` 卷积把系数 $`f(n)` 变为 $`\sum_{d\mid n}f(d)`。如果先将系数移到 $`k` 次幂处，便得到
+$$`\sum_{n\ge1}\frac1{n^s}\sum_{m^k\mid n}f(m)=\zeta(s)D_f(ks).`
+这里要求 $`\Re s>1` 且 $`D_f` 在 $`ks` 处绝对收敛。换序时固定 $`m`，再写出全部倍数 $`n=m^k j`，对 $`j` 求和就产生 ζ 因子。
+
+{docstring AnalyticNumberTheory.DirichletSeries.convolution_one_eq_divisorSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_divisorSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sum_divisors_powDilate}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_powerDivisorSum}
+
+# 素数子级数的绝对收敛判别
+%%%
+tag := "prime-supported-dirichlet-series"
+file := "prime-supported-dirichlet-series"
+%%%
+
+若对每个素数 $`p` 有 $`|f(p)|\ge1`，则 $`D_f(s)` 的绝对收敛必然推出 $`\Re s>1`。只须在绝对值级数中保留素数项，它们的和至少是 $`\sum_p p^{-\Re s}`。
+把权函数 $`f` 在合数和 $`1` 处的值改成零，便可把普通 Dirichlet 级数与按素数求和的记号互换。特别地，素数 ζ 级数 $`P(s)=\sum_p p^{-s}` 的绝对收敛域恰是 $`\Re s>1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.one_lt_re_of_summable_of_one_le_norm_prime}
+
+{docstring AnalyticNumberTheory.DirichletSeries.primeRestriction}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_primeRestriction_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_primeRestriction}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_prime_cpow_iff}
+
+# 不同素因子个数的 Dirichlet 级数
+%%%
+tag := "distinct-prime-factors-series"
+file := "distinct-prime-factors-series"
+%%%
+
+对每个正整数 $`n`，在它的素因子上求和，每个素数只取一次。若 $`\Re s>1` 且带权素数级数绝对收敛，就有
+$$`\sum_{n\ge1}\frac{\sum_{p\mid n}f(p)}{n^s}=\zeta(s)\sum_p\frac{f(p)}{p^s}.`
+取 $`f(p)=1` 得 $`\sum_n\omega(n)n^{-s}=\zeta(s)P(s)`。例如 $`\omega(12)=2`，右边的乘积中只有 $`2\cdot6` 和 $`3\cdot4` 两个分解贡献这一项。
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_sum_primeFactors}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_omega}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_omega_iff}
+
+# 无高次幂因子整数的 ζ 函数商
+%%%
+tag := "power-free-zeta-quotient"
+file := "power-free-zeta-quotient"
+%%%
+
+在幂次因子和中取 $`f=\mu`，利用 $`D_\mu(ks)=1/\zeta(ks)`，得到
+$$`\sum_{n\ge1}\frac{q_k(n)}{n^s}=\frac{\zeta(s)}{\zeta(ks)}\qquad(k\ge1,\ \Re s>1).`
+当 $`k\ge2`，每个素数都满足 $`q_k(p)=1`，故绝对收敛域恰为上面的半平面。特别地，$`\sum_n\mu(n)^2n^{-s}=\zeta(s)/\zeta(2s)`。当 $`k=1`，原级数只有一项，在整个复平面上恒等于 $`1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_powerFreeIndicator_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_powerFreeIndicator}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_powerFreeIndicator_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_moebius_sq}
 
 # 素数幂上的绝对和
 %%%

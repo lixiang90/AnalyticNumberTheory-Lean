@@ -42,6 +42,12 @@ import AnalyticNumberTheory.DirichletSeries.FrequencyRemainder
 import AnalyticNumberTheory.DirichletSeries.AbelMellin
 import AnalyticNumberTheory.DirichletSeries.ExponentialRegion
 import AnalyticNumberTheory.DirichletSeries.OrdinaryRegion
+import AnalyticNumberTheory.DirichletSeries.AbscissaCriteria
+import AnalyticNumberTheory.DirichletSeries.AbsoluteHalfPlane
+import AnalyticNumberTheory.DirichletSeries.Kronecker
+import AnalyticNumberTheory.DirichletSeries.OrdinaryKronecker
+import AnalyticNumberTheory.DirichletSeries.ShiftedLogarithmic
+import AnalyticNumberTheory.DirichletSeries.HurwitzConvergence
 import VersoManual
 
 open Verso.Genre Manual
@@ -549,6 +555,56 @@ file := "ordinary-uniform-growth-region"
 
 {docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.tendstoUniformlyOn_exponentialRegion}
 
+# 向左平移时的区间估计
+%%%
+tag := "left-shift-window-estimate"
+file := "left-shift-window-estimate"
+%%%
+
+记 $`A_s(t)=\sum_{\lambda_n\le t}a_ne^{-s\lambda_n}`。如果在 $`[u,v]` 上有 $`|A_s(t)-L|\le M`，则对 $`r=\Re z>0`，有
+
+$$`|A_{s-z}(v)-A_{s-z}(u)|\le M(2+|z|/r)e^{rv}.`
+
+对权重 $`e^{zt}` 作 Abel 求和，常数 $`L` 的贡献抵消。两个端点贡献至多 $`2Me^{rv}`，导数的积分贡献至多 $`M|z|e^{rv}/r`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_summatory_sub_le_of_close_to_const}
+
+# 广义 Dirichlet 级数的 Kronecker 必要条件
+%%%
+tag := "dirichlet-kronecker-condition"
+file := "dirichlet-kronecker-condition"
+%%%
+
+{index}[Kronecker 引理]若级数在 $`s` 收敛，给定 $`\Re z=r>0`，则
+
+$$`e^{-rv}|A_{s-z}(v)|\longrightarrow 0.`
+
+先取足够大的 $`u`，使 $`A_s(t)` 在 $`t\ge u` 时任意接近它的极限。区间估计控制 $`(u,v]` 的贡献，固定前缀除以 $`e^{rv}` 后趋于零。
+
+若 $`\Re s>0`，可取 $`z=s` 和 $`v=\lambda_n`。于是系数部分和必须为 $`o(e^{\lambda_n\Re s})`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.tendsto_summatory_div_exp}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.tendsto_partialSum_div_exp}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.ConvergesAt.tendsto_coeff_sum_div_exp}
+
+# 普通 Dirichlet 级数的必要增长界
+%%%
+tag := "ordinary-kronecker-condition"
+file := "ordinary-kronecker-condition"
+%%%
+
+级数在 $`s` 收敛，取 $`\Re s_0<\Re s`。对数频率下令 $`v=\log x`，便得到
+
+$$`\sum_{1\le n\le x}a_n n^{-s_0}=o(x^{\Re s-\Re s_0}).`
+
+当 $`\Re s>0` 时，令 $`s_0=0`，可以直接用系数部分和排除候选收敛点。例如系数部分和有非零线性主项时，实部等于 $`1` 的点都不可能收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.tendsto_partialSum_div_rpow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletConvergesAt.tendsto_coeffPartialSum_div_rpow}
+
 # Cahen 公式与收敛横坐标
 %%%
 tag := "cahen-convergence-abscissa"
@@ -625,6 +681,68 @@ $$`\sigma_a=\limsup_{n\to\infty}\frac{\log U_n}{\lambda_n},
 
 {docstring DirichletFrequency.superexponential_abscissae}
 
+# 收敛横坐标的分界判别
+%%%
+tag := "abscissa-cut-criteria"
+file := "abscissa-cut-criteria"
+%%%
+
+给定扩充实数 $`b`，要证明有序收敛横坐标为 $`b`，可只考察实轴。在每个 $`\sigma>b` 证明收敛，在每个 $`\sigma<b` 证明发散，这两个条件合起来既充分又必要。绝对收敛横坐标也有同样的判别。
+
+分界判别不对 $`\sigma=b` 作要求。若要确定边界上每一点的行为，还需额外估计。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_eq_iff_threshold}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_eq_iff_threshold}
+
+# 收敛横坐标的两个无穷端点
+%%%
+tag := "infinite-abscissa-endpoints"
+file := "infinite-abscissa-endpoints"
+%%%
+
+有序收敛横坐标等于 $`-\infty`，等价于在每个复数点按自然顺序收敛。它等于 $`+\infty`，等价于没有一个复数点给出收敛的有序部分和。
+
+把收敛换为绝对收敛，就得到绝对收敛横坐标的两个端点。判断其中一种收敛的端点时，另一种收敛可能有不同的横坐标。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_eq_bot_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.abscissa_eq_top_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_eq_bot_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.absoluteAbscissa_eq_top_iff}
+
+# 从绝对收敛点得到闭半平面上的一致收敛
+%%%
+tag := "absolute-uniform-closed-half-plane"
+file := "absolute-uniform-closed-half-plane"
+%%%
+
+若级数在 $`s_0` 绝对收敛，则对所有 $`\Re s\ge\Re s_0`，由 $`\lambda_n\ge0` 得
+
+$$`|a_ne^{-\lambda_ns}|\le |a_ne^{-\lambda_ns_0}|.`
+
+右边的级数收敛。因此在整个闭半平面上，范数级数与原级数都一致收敛。这里包含经过 $`s_0` 的直线，虚部无需限制。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_term_le_of_re_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.AbsConvergesAt.hasSumUniformlyOn_norm}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.AbsConvergesAt.hasSumUniformlyOn}
+
+# 闭半平面上两种截断的一致极限
+%%%
+tag := "absolute-uniform-cutoffs"
+file := "absolute-uniform-cutoffs"
+%%%
+
+有限子集上的一致求和可沿前 $`N` 项的集合取极限。若改为保留所有 $`\lambda_n\le u` 的项，所取项数随 $`u` 趋于无穷，同一个一致估计仍然适用。这两种截断在闭半平面上有相同的和函数。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.AbsConvergesAt.tendstoUniformlyOn_partialSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.AbsConvergesAt.tendstoUniformlyOn_summatory}
+
 # 逐项趋零与系数取模后的收敛横坐标
 %%%
 tag := "ordinary-coefficient-norms"
@@ -638,6 +756,78 @@ file := "ordinary-coefficient-norms"
 记 $`\sigma_a(a)` 为绝对收敛横坐标，$`\sigma_c(a)` 为普通收敛横坐标。由于非负实项的有界部分和必收敛，在实轴上对系数逐项取模可得 $`\sigma_a(a)=\sigma_c(|a|)`。这里允许横坐标取两个无穷值。
 
 {docstring abscissaOfAbsConv_eq_abscissaOfConvergence_norm}
+
+# Hurwitz 级数的非负频率
+%%%
+tag := "shifted-logarithmic-frequency"
+file := "shifted-logarithmic-frequency"
+%%%
+
+{index}[Hurwitz ζ 函数]对 $`a>0`，采用 $`\lambda_n=\log(n+a)-\log a`。首频率为零，频率严格递增并趋于无穷。即使 $`0<a<1` 时 $`\log a<0`，也能保留首项。
+
+由 $`e^{-s\lambda_n}=a^s(n+a)^{-s}`，每个截断和只多出一个与 $`n` 无关的非零因子。因此任意系数下两种写法的有序收敛点完全相同。取 $`a=1`，频率还原为 $`\log(n+1)`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_term}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_partialSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_convergesAt_iff}
+
+# Hurwitz 与 Riemann 级数的两个横坐标
+%%%
+tag := "hurwitz-riemann-abscissae"
+file := "hurwitz-riemann-abscissae"
+%%%
+
+当 $`a>0` 时，$`|(n+a)^{-s}|=(n+a)^{-\Re s}`，绝对收敛恰等价于 $`\Re s>1`。由于系数非负，实轴上的有序收敛与绝对收敛一致。因此有序收敛横坐标和绝对收敛横坐标同为 $`1`。
+
+这也给出常系数 $`1` 的普通 Dirichlet 级数，即 Riemann ζ 级数的两个横坐标。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.summable_hurwitz_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_absConvergesAt_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_abscissae}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.riemannZeta_abscissae}
+
+# Hurwitz 级数在整条收敛边界上发散
+%%%
+tag := "hurwitz-boundary-divergence"
+file := "hurwitz-boundary-divergence"
+%%%
+
+若在 $`\Re s=1` 的某个点有序收敛，Kronecker 必要条件会要求归一化的系数部分和趋于零。但对 $`\lambda_n=\log((n+a)/a)`，直接计算得到
+
+$$`\frac{n+1}{e^{\lambda_n}}=\frac{a(n+1)}{n+a}\longrightarrow a>0.`
+
+这个矛盾与虚部无关。因此每个 $`a>0` 对应的 Hurwitz 级数都在整条边界上发散。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.tendsto_shiftedLogarithmic_count_div_exp}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_not_convergesAt_boundary}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_convergesAt_one_iff}
+
+# 从有序部分和到 Hurwitz ζ 函数
+%%%
+tag := "hurwitz-series-domain"
+file := "hurwitz-series-domain"
+%%%
+
+恢复原来的权重后，$`\sum_{n\ge0}(n+a)^{-s}` 按自然顺序收敛当且仅当 $`\Re s>1`。取 $`a=1` 得到从正整数开始求和的 Riemann ζ 级数。
+
+当 $`0<a\le1` 且 $`\Re s>1` 时，频率归一化后的和等于 $`a^s\zeta(s,a)`。这个参数区间对应 Mathlib 的圆群参数约定。级数在边界发散与函数可否解析延拓是两个不同的问题。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.hurwitz_partialSums_converge_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.riemannZeta_dirichletConvergesAt_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.shiftedLogarithmic_sum_eq_hurwitzZeta}
 
 # 指数的密度与绝对收敛
 %%%

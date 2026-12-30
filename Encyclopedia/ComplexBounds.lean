@@ -55,6 +55,10 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalOrderInversion
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ShiftedZeroCount
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogarithmAtInfinity
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.DerivativeQuotients
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LocalResidue
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ResidueCalculus
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RectangleResidues
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.MeromorphicRectangle
 import VersoManual
 
 open Verso.Genre Manual
@@ -1244,6 +1248,141 @@ file := "horizontal-logarithmic-mean"
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.continuous_integral_horizontalLogKernel}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.continuousAt_horizontalLogMean}
+
+# 小圆积分定义的留数
+%%%
+tag := "local-circle-residue"
+file := "local-circle-residue"
+%%%
+
+在孤立奇点 $`p` 附近取逆时针方向的小圆，定义
+$$`\operatorname{Res}_{p}f=\lim_{R\downarrow0}\frac{1}{2\pi i}
+\int_{|z-p|=R}f(z)\,dz.`
+两个函数只要在某个去心邻域内相同，留数就相同。特别地，函数在 $`p` 处指定的值不参与计算。若 $`f` 在 $`p` 亚纯，充分小的每个正半径都给出同一个积分值，因而无需通过近似取极限来求留数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_congr}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eventually_circleIntegral_eq_residueAt}
+
+# 高阶极点的局部导数公式
+%%%
+tag := "higher-pole-residue"
+file := "higher-pole-residue"
+%%%
+
+若在 $`p` 的某去心邻域内有 $`f(z)=g(z)/(z-p)^{k+1}+h(z)`，其中 $`g,h` 在 $`p` 解析，则
+$$`\operatorname{Res}_{p}f=\frac{g^{(k)}(p)}{k!}.`
+这直接来自高阶 Cauchy 积分公式及解析余项的闭路积分为零。分母次数只需给出极点阶数的上界。例如对 $`e^z/z^3` 取 $`k=2`，可得原点留数 $`1/2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eventually_circleIntegral_principalPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_of_principalPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_of_div_pow}
+
+# 亚纯函数的局部分子与可去奇点
+%%%
+tag := "meromorphic-pole-numerator"
+file := "meromorphic-pole-numerator"
+%%%
+
+若 $`f` 在 $`p` 处亚纯，可选 $`k\ge0` 和在 $`p` 解析的 $`g`，使 $`f(z)=g(z)/(z-p)^{k+1}` 在去心邻域中成立。允许 $`g(p)=0`，因此该表示也适用于正则点。
+若 $`f(z)=r/(z-p)+h(z)`，则留数恰为 $`r`。可去奇点的留数为零。其逆命题不成立，例如 $`1/z^2` 在原点的留数为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_poleNumerator}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasSimplePrincipalPartAt.residueAt_eq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_eq_zero_of_analytic}
+
+# 留数的线性运算
+%%%
+tag := "residue-linearity"
+file := "residue-linearity"
+%%%
+
+对在同一点 $`p` 亚纯的 $`f,g`，可以取一个共同的充分小圆周，在其上逐项积分。这给出
+$$`\operatorname{Res}_p(af+bg)=a\operatorname{Res}_p f+b\operatorname{Res}_p g.`
+即使相加使最高阶的极点项消去，等式仍然成立。特别地，减去局部主部后留数为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.eventually_circleIntegrable_of_meromorphicAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_add}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_const_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_sub}
+
+# 从全局围道中逐点减去主部
+%%%
+tag := "rectangular-principal-parts"
+file := "rectangular-principal-parts"
+%%%
+
+设矩形内部的例外点组成有限集 $`Z`。对每个 $`p\in Z`，选一个在 $`p` 以外全纯的函数 $`L_p`，使 $`f-L_p` 在 $`p` 附近可以解析延拓。若 $`f` 在闭矩形除 $`Z` 外的各点全纯，就有
+$$`\int_{\partial R} f(z)\,dz=\sum_{p\in Z}\int_{\partial R}L_p(z)\,dz.`
+证明在每个奇点补上 $`f-\sum_p L_p` 的可去值，然后对正则部分使用 Cauchy 定理。每个主部只需在对应奇点附近与原函数匹配。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_eq_sum_principalParts}
+
+# 任意阶极点的矩形留数定理
+%%%
+tag := "meromorphic-rectangle-residues"
+file := "meromorphic-rectangle-residues"
+%%%
+
+对局部分子 $`g` 在 $`p` 展开到 $`k` 阶。将 Taylor 多项式记为 $`P`，则 $`(g-P)/(z-p)^{k+1}` 可解析延拓到 $`p`。这样得到的 $`P(z)/(z-p)^{k+1}` 可在整个矩形边界上积分，即使原分子的展开只在很小的圆盘内有效。
+若闭矩形中仅有有限个内部亚纯奇点，按正向积分可得
+$$`\int_{\partial R} f(z)\,dz=2\pi i\sum_{p\in Z}\operatorname{Res}_p f.`
+各点的极点阶数可以互不相同，给定的 $`Z` 也允许包含可去奇点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_entire_principalPart}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_eq_sum_residueAt}
+
+# 闭矩形中奇点集的有限性
+%%%
+tag := "compact-meromorphic-singularities"
+file := "compact-meromorphic-singularities"
+%%%
+
+亚纯函数的非解析点局部孤立。若 $`f` 在紧集 $`K` 的每一点亚纯，这些非解析点在 $`K` 中只能有有限个。这里保留了因函数赋值而产生的可去奇点，它们在求和中贡献零。
+据此，只要给出闭矩形上的亚纯性和边界上每一点的解析性，留数公式就能使用由 $`f` 与矩形确定的有限集，无需再列举极点或指定极点阶数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.compactSingularities}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.mem_compactSingularities}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_meromorphic}
+
+# 对数导数的留数与带符号的重数
+%%%
+tag := "signed-logarithmic-residue"
+file := "signed-logarithmic-residue"
+%%%
+
+设 $`f(z)=(z-p)^m u(z)`，其中 $`m\in\mathbb Z`，$`u` 在 $`p` 解析且 $`u(p)\ne0`。对数求导得到
+$$`\frac{f'(z)}{f(z)}=\frac{m}{z-p}+\frac{u'(z)}{u(z)}.`
+所以零点贡献正重数，极点贡献负重数，正则非零点贡献零。这里有限的整数阶假设排除了局部恒为零的情形。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hasSimplePrincipalPartAt_meromorphic_logDeriv}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.residueAt_logDeriv}
+
+# 亚纯函数的加权辐角原理
+%%%
+tag := "signed-weighted-argument"
+file := "signed-weighted-argument"
+%%%
+
+设 $`R` 为闭矩形，$`f` 在其上亚纯且在边界解析、非零。将内部零点和极点列在 $`Z` 中，记相应的带符号阶数为 $`m_p`。对在闭矩形各点解析的权函数 $`g`，有
+$$`\frac1{2\pi i}\int_{\partial R}g(z)\frac{f'(z)}{f(z)}\,dz
+=\sum_{p\in Z}m_p g(p).`
+令 $`g=1` 得到按重数计算的零点总数减去极点总数。取 $`g(z)=z` 则得到位置的一阶加权和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rectangleBoundary_signed_argument}
 
 # 矩形上的加权辐角原理
 %%%

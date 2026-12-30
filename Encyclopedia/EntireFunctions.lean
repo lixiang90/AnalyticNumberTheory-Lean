@@ -6,6 +6,14 @@ import AnalyticNumberTheory.AnalyticTools.EntireFunctions.WeierstrassMultiplicit
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireZeroFamily
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.WeierstrassFactorization
 import AnalyticNumberTheory.AnalyticTools.EntireFunctions.WeierstrassLogDerivative
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.FiniteType
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.PolynomialGrowth
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.ExponentialOrder
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.PowerSubstitution
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CosineOrder
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.FiniteZeroOrder
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.FiniteZeroConsequences
+import AnalyticNumberTheory.AnalyticTools.EntireFunctions.CosineSquareRoot
 import VersoManual
 
 open Verso.Genre Manual
@@ -251,6 +259,283 @@ file := "hadamard-factorization-for-finite-order"
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hadamard_factorization}
 
 {docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hadamard_factorization_genus_zero}
+
+# 整函数的阶与增长上界
+%%%
+tag := "entire-function-order"
+file := "entire-function-order"
+%%%
+
+{index}[整函数的阶]设 $`f` 为整函数。若对每个 $`\varepsilon>0`，都有常数 $`C_\varepsilon` 使
+$$`|f(z)|\le C_\varepsilon \exp\bigl(|z|^{\rho+\varepsilon}\bigr),`
+则称 $`f` 的阶不超过 $`\rho`。存在这样的非负实数 $`\rho` 时，称 $`f` 为有限阶整函数，所有这类非负 $`\rho` 的下确界是它的阶。
+
+库中的 $`\operatorname{exactOrder}` 取实数值。使用它讨论实际的增长阶时要先建立有限阶条件。对无限阶函数，可直接证明不存在有限的阶上界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.HasFiniteOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe.norm_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_of_eventually_exp}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_of_exp_rpow_le}
+
+# 有限阶整函数的最小阶上界
+%%%
+tag := "entire-exact-order-bound"
+file := "entire-exact-order-bound"
+%%%
+
+最小的阶上界依然是阶上界。给定 $`\varepsilon>0`，设下确界为 $`\rho`，先找一个小于 $`\rho+\varepsilon/2` 的已知上界，再把剩余的指数差值用在增长估计中。于是可在指数 $`\rho+\varepsilon` 处得到所需的界。
+
+最小性和单调性合在一起，便把“增长阶不超过 $`u`”和“实际的阶小于等于 $`u`”相互转换。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe.mono}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe.hasFiniteOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_nonneg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_exactOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_iff_exactOrder_le}
+
+# 指定指数处的有限型
+%%%
+tag := "finite-type-at-an-exponent"
+file := "finite-type-at-an-exponent"
+%%%
+
+{index}[整函数的有限型]在 $`|z|\ge1` 上直接要求
+$$`|f(z)|\le \exp(C|z|^\rho),\qquad C\ge0.`
+若成立，称 $`f` 在指数 $`\rho` 处为有限型。由于 $`|z|\ge1`，提高指数不会破坏该界。两个因子在同一指数处均为有限型时，乘积只需将指数内的两个常数相加。
+
+当 $`\rho=0` 时，此条件已经要求函数在单位圆盘外有界。一个非常数多项式虽是零阶，却不能满足这个界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireFiniteType}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireFiniteType.mono}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireFiniteType.mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireFiniteType.entireOrderLe}
+
+# 把任意小的指数损失放进有限型估计
+%%%
+tag := "finite-type-and-order"
+file := "finite-type-and-order"
+%%%
+
+非负的 $`\rho` 是阶上界，当且仅当对每一个 $`\varepsilon>0` 都有
+$$`|f(z)|\le\exp\bigl(C_\varepsilon|z|^{\rho+\varepsilon}\bigr)\qquad(|z|\ge1).`
+
+如果 $`u` 是严格低于实际阶的非负实数，那么给定任意 $`C\ge0`，总能找到 $`|z|\ge1` 使 $`|f(z)|>\exp(C|z|^u)`。这两条结论都没有假定函数在实际阶处是有限型。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe.finiteType_of_lt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_iff_finiteType_add}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exists_exp_rpow_lt_norm_of_lt_order}
+
+# 多项式与指数多项式的型
+%%%
+tag := "polynomial-exponential-growth"
+file := "polynomial-exponential-growth"
+%%%
+
+对 $`P(z)=\sum_{j=0}^d a_jz^j` 和 $`|z|\ge1`，逐项估计得到 $`|P(z)|\le(\sum |a_j|)|z|^d`。由 $`\log r\le r^\varepsilon/\varepsilon` 可知每个多项式都在任意正指数处为有限型，因而阶为零。
+
+对多项式 $`Q`，利用 $`|e^{Q(z)}|=e^{\Re Q(z)}` 可知 $`P e^Q` 的阶至多为 $`\deg Q`。若 $`\deg Q>0`，该次数处就有有限型估计。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.polynomial_norm_le_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireFiniteType_polynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_polynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_polynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireFiniteType_exp_polynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_polynomial_mul_exp}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireFiniteType_polynomial_mul_exp}
+
+# 用大圆上的实部上界识别多项式
+%%%
+tag := "polynomial-criterion-on-large-circles"
+file := "polynomial-criterion-on-large-circles"
+%%%
+
+设 $`g` 为整函数，在一列半径趋向无穷的圆周上满足 $`\Re g(z)\le C r^\alpha`。若 $`0\le\alpha<p+1`，那么 $`g` 是次数至多为 $`p` 的多项式。
+
+先将圆周实部上界传入闭圆盘。随后用实部上界控制高阶导数，导数阶数 $`p+1` 大于增长指数，所以半径趋于无穷时上界趋于零。由此可知 $`g^{(p+1)}` 恒为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.re_le_on_closedBall_of_sphere}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exists_polynomial_of_iteratedDeriv_eq_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exists_polynomial_of_re_le_rpow}
+
+# 整函数的指数何时为有限阶
+%%%
+tag := "finite-order-exponential-criterion"
+file := "finite-order-exponential-criterion"
+%%%
+
+若 $`e^g` 的阶不超过 $`\rho`，可在 $`\rho` 与 $`\lfloor\rho\rfloor+1` 之间选取 $`\alpha`。由有限型估计有 $`\Re g(z)\le C |z|^\alpha`。实部判别给出 $`g` 是次数至多为 $`\lfloor\rho\rfloor` 的多项式。
+
+因此对于整函数 $`g`，$`e^g` 有限阶当且仅当 $`g` 为多项式，此时 $`e^g` 的阶正好是 $`g` 的次数。特别地，$`e^z` 的阶为一，故它本身不是多项式，$`e^{e^z}` 的阶为无穷大。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exists_polynomial_of_exp_order}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_exp_polynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasFiniteOrder_exp_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.not_hasFiniteOrder_exp_exp}
+
+# 幂代换怎样改变整函数的阶
+%%%
+tag := "entire-order-power-substitution"
+file := "entire-order-power-substitution"
+%%%
+
+若 $`n` 是正整数，$`g(z)=f(z^n)`，则
+$$`\operatorname{ord}(g)=n\operatorname{ord}(f).`
+
+正向估计用 $`|z^n|=|z|^n`，并将指数损失除以 $`n`。反向估计对每个点 $`w` 任选 $`z` 使 $`z^n=w` 即可。这里预先假设 $`f` 是整函数，选根只用于模长估计。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.EntireOrderLe.comp_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_of_comp_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_comp_pow}
+
+# 从虚轴上的增长确定余弦的阶
+%%%
+tag := "exact-order-cosine"
+file := "exact-order-cosine"
+%%%
+
+由余弦的指数表示得到 $`|\cos z|\le e^{|\Im z|}`。沿虚轴又有
+$$`|\cos(ir)|=\cosh r=\tfrac12(e^r+e^{-r})\ge \tfrac12 e^r.`
+
+若余弦的阶低于一，取 $`r=|z|`，则 $`|e^z|\le e^{|z|}\le 2|\cos(i|z|)|` 迫使指数函数的阶也低于一。故余弦的阶恰好为一。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.norm_cos_le_exp_abs_im}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireFiniteType_cos}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exp_le_two_mul_norm_cos_mul_I}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_cos}
+
+# 按重数列出有限个零点
+%%%
+tag := "finite-zero-polynomial"
+file := "finite-zero-polynomial"
+%%%
+
+若有限阶整函数的零点集合有限，先把原点的重数记为 $`m`，再把其余各零点按重数排成列表 $`a_1,\ldots,a_N`。构造
+$$`P(z)=z^m\prod_{j=1}^N(1-z/a_j).`
+
+列表保留重复项，这样每一个线性因子只贡献一次重数。不妨把空列表的乘积取为一，便能同时处理无零点的整函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exists_nonzero_zero_list}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.zeroPolynomial}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.eval_zeroPolynomial}
+
+# 有限零点下的两种规范化
+%%%
+tag := "finite-hadamard-normalizations"
+file := "finite-hadamard-normalizations"
+%%%
+
+给定去掉原点后按重数列出的全部零点，有限乘积可以直接使用因子 $`1-z/a_j`，也可以使用带有指数修正的 Weierstrass 初等因子。两种写法的差别是指数中加上一个多项式。
+
+当已知阶上界 $`\rho<p+1` 时，两种分解的指数多项式都可取为次数至多 $`p`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hadamard_factorization_of_finite_zeros}
+
+# 有限零点时指数的次数等于阶
+%%%
+tag := "exact-degree-finite-zero-factorization"
+file := "exact-degree-finite-zero-factorization"
+%%%
+
+在有限零点时，取没有指数修正的线性因子，将 Hadamard 分解写成 $`f=P e^Q`。若实际阶为 $`\rho`，分解给出 $`\deg Q\le\lfloor\rho\rfloor`。另一方面，由多项式与指数多项式的增长界有 $`\rho\le\deg Q`。因此
+$$`\rho=\deg Q.`
+
+这一表述直接用零点集合有限作为假设，并给出含重数的零点列表、多项式和逐点乘积等式。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.factorization_exactOrder_of_finite_zeros}
+
+# 用阶和型判别无穷多个零点
+%%%
+tag := "infinite-zeros-by-order-and-type"
+file := "infinite-zeros-by-order-and-type"
+%%%
+
+若有限阶整函数只有有限个零点，指数中的多项式次数就是它的阶。因此零阶时指数因子是常数，函数本身是多项式。若阶不是整数，则必有无穷多个互异零点。
+
+当阶是正整数时，仍可检查是否为有限型。若 $`\rho` 为实际阶且不存在常数 $`C` 使 $`|f(z)|\le e^{C|z|^\rho}` 对所有 $`|z|\ge1` 成立，那么 $`f` 也必有无穷多个互异零点。这里正阶的假设很重要，零阶多项式本身就可能无界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exists_polynomial_mul_exp_of_finite_zeros}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.polynomial_of_order_zero_finite_zeros}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.infinite_zeros_of_nonintegral_order}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.finiteType_of_finite_zeros}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.infinite_zeros_of_not_finiteType}
+
+# 用幂级数定义平方根的余弦
+%%%
+tag := "entire-cosine-of-square-root"
+file := "entire-cosine-of-square-root"
+%%%
+
+直接从幂级数出发定义
+$$`F(z)=\sum_{n=0}^{\infty}\frac{(-1)^n z^n}{(2n)!}.`
+
+代入 $`z=w^2` 就得到 $`F(w^2)=\cos w`。两种平方根给出同一个值，因而 $`F(z)` 可以写成 $`\cos\sqrt z`。在任意有界圆盘上，各项由半径处的绝对值级数控制，故 $`F` 在复平面上处处全纯。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.cosSquareRoot}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasSum_cosSquareRoot_sq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.cosSquareRoot_sq}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.hasSum_cosSquareRoot}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.differentiable_cosSquareRoot}
+
+# 一个阶为二分之一的整函数
+%%%
+tag := "cosine-square-root-half-order"
+file := "cosine-square-root-half-order"
+%%%
+
+由 $`F(z^2)=\cos z` 和余弦的阶为一，先用幂代换的反向估计得到 $`F` 的阶不超过 $`1/2`，再应用精确阶的代换公式得到
+$$`2\operatorname{ord}(F)=\operatorname{ord}(\cos)=1.`
+
+因为 $`1/2` 不是整数，有限零点判别立即说明 $`F` 有无穷多个互异零点。这个推论只用到了增长阶。
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.entireOrderLe_cosSquareRoot}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.exactOrder_cosSquareRoot}
+
+{docstring AnalyticNumberTheory.AnalyticTools.EntireFunctions.infinite_zeros_cosSquareRoot}
 
 # 有限乘积的零点重数
 %%%

@@ -270,6 +270,12 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProducts
 import AnalyticNumberTheory.AnalyticTools.Gamma.OrderedProductTaylor
 import AnalyticNumberTheory.AnalyticTools.Gamma.AlternatingProduct
 import AnalyticNumberTheory.AnalyticTools.Gamma.Basic
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingDifference
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingDifferenceSign
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingComparison
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSharpBounds
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingRealBounds
+import AnalyticNumberTheory.AnalyticTools.Gamma.FactorialBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.StripPhase
 import AnalyticNumberTheory.AnalyticTools.Gamma.StripLogarithm
 import AnalyticNumberTheory.AnalyticTools.Gamma.StripAsymptotic

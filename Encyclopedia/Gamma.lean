@@ -17,6 +17,12 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.LogarithmStirling
 import AnalyticNumberTheory.AnalyticTools.Gamma.StripPhase
 import AnalyticNumberTheory.AnalyticTools.Gamma.StripLogarithm
 import AnalyticNumberTheory.AnalyticTools.Gamma.StripAsymptotic
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingDifference
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingDifferenceSign
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingComparison
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSharpBounds
+import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingRealBounds
+import AnalyticNumberTheory.AnalyticTools.Gamma.FactorialBounds
 import VersoManual
 
 open Verso.Genre Manual
@@ -554,6 +560,166 @@ $$`I_{j,q}(s)=\int_0^\infty\frac{b_j(u)}{(s+u)^q}\,du
 {docstring stirlingBernoulliIntegral_step}
 
 {docstring norm_stirlingBernoulliIntegral_le}
+
+# 把首个舍去项并入 Bernoulli 积分
+%%%
+tag := "stirling-difference-integral"
+file := "stirling-difference-integral"
+%%%
+
+设 $`b_j(u)=B_j(\{u\})/j!`。为同时处理对数 Gamma 及其导数，分别指定核的阶数 $`j` 和正整数 $`p`，记
+$$`D_{j,p}(s)=\int_0^\infty\frac{b_j(0)-b_j(u)}{(u+s)^{p+1}}\,du.`
+在割平面上，常数项的积分等于 $`b_j(0)/(ps^p)`。把这项从积分中分离出来，便可在两种余项表示间转换。合并后，偶阶核差有固定符号，可以避免分别估计两项造成的损失。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.integral_inv_shift_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.integrableOn_stirlingDifference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifference_eq}
+
+# 偶阶 Bernoulli 积分的两步递推
+%%%
+tag := "even-bernoulli-remainder-recurrence"
+file := "even-bernoulli-remainder-recurrence"
+%%%
+
+对正整数 $`m,p`，从 $`b_{2m}(u)` 出发连续分部积分两次。由于 $`b_{2m+1}(0)=0`，第一次的边界项消失，第二次给出
+$$`\int_0^\infty\frac{b_{2m}(u)}{(u+s)^{p+1}}\,du
+=-(p+1)(p+2)D_{2m+2,p+2}(s).`
+这里 $`m\ge1` 很重要，一阶 Bernoulli 核在整数处的值是 $`-1/2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.even_stirlingBernoulliIntegral_eq_difference}
+
+# 正实轴上的 Bernoulli 余项符号
+%%%
+tag := "stirling-remainder-strict-sign"
+file := "stirling-remainder-strict-sign"
+%%%
+
+固定 $`x>0`。当 $`m\ge1` 时，$`(-1)^{m+1}(b_{2m}(0)-b_{2m}(u))\ge0`。只保留第一段 $`0\le u\le1`，并以 $`(1+x)^{p+1}` 替换分母。由一个周期内 $`b_{2m}` 的积分为零得到
+$$`(-1)^{m+1}D_{2m,p}(x)\ge\frac{|b_{2m}(0)|}{(1+x)^{p+1}}>0.`
+这一步解释了为什么截断余项不会恰好为零。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifferenceReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifference_ofReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.integrableOn_stirlingDifferenceReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifferenceReal_lower}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifferenceReal_sign}
+
+# 用相邻两阶包围积分余项
+%%%
+tag := "stirling-remainder-between-orders"
+file := "stirling-remainder-between-orders"
+%%%
+
+由{ref "even-bernoulli-remainder-recurrence"}[两步递推]得到
+$$`D_{2m,p}(x)=\frac{b_{2m}(0)}{px^p}+(p+1)(p+2)D_{2m+2,p+2}(x).`
+等式左侧与第一项同号，而最后一项带相反的严格符号。因此
+$$`0<|D_{2m,p}(x)|<\frac{|b_{2m}(0)|}{px^p}.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifferenceReal_step}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.abs_stirlingDifferenceReal_lt}
+
+# 用正实轴积分控制复余项
+%%%
+tag := "stirling-real-axis-comparison"
+file := "stirling-real-axis-comparison"
+%%%
+
+写 $`s=\rho e^{i\varphi}`，其中 $`|\varphi|<\pi`。对 $`u\ge0` 有 $`|u+s|\ge(u+\rho)\cos(\varphi/2)`。由于偶阶核差在积分区间上不变号，取绝对值后可以和正实数 $`\rho` 处的积分比较，
+$$`|D_{2m,p}(s)|\le \frac{|D_{2m,p}(\rho)|}{\cos^{p+1}(\varphi/2)}
+<\frac{|b_{2m}(0)|}{p\rho^p\cos^{p+1}(\varphi/2)}.`
+最后一步使用{ref "stirling-remainder-between-orders"}[实轴上的严格上界]。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_stirlingDifference_le_real}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_stirlingDifference_lt}
+
+# 对数 Gamma 和 digamma 的精确截断误差
+%%%
+tag := "exact-stirling-truncation-errors"
+file := "exact-stirling-truncation-errors"
+%%%
+
+记 $`A_m(s)` 为{ref "log-gamma-odd-power-truncation"}[保留前 m 个奇次逆幂的近似]，令
+$$`P_m(s)=\log s-\frac1{2s}-\sum_{j=0}^{m-1}\frac{B_{2j+2}}{(2j+2)s^{2j+2}}.`
+两种余项由同一个核给出，
+$$`L(s)-A_m(s)=(2m+1)!\,D_{2m+2,2m+1}(s),`
+$$`\psi(s)-P_m(s)=-(2m+2)!\,D_{2m+2,2m+2}(s).`
+导数使分母次数增加一，还带来负号。这些等式包括 $`m=0` 的空和情形。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGamma_sub_approx_eq_difference}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digammaApprox}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_sub_approx_eq_difference}
+
+# Stirling 展开的严格扇形误差界
+%%%
+tag := "strict-stirling-sector-bounds"
+file := "strict-stirling-sector-bounds"
+%%%
+
+令 $`c_m=B_{2m+2}/((2m+1)(2m+2))`，$`q=\cos(\arg s/2)`。应用{ref "stirling-real-axis-comparison"}[实轴比较]可得
+$$`|L(s)-A_m(s)|<\frac{|c_m|}{|s|^{2m+1}q^{2m+2}},\qquad
+|\psi(s)-P_m(s)|<\frac{(2m+1)|c_m|}{|s|^{2m+2}q^{2m+3}}.`
+与分开估计常数和周期项得到的 $`1+q^{-k}` 相比，角度因子改进为 $`q^{-k}`。对正实数 $`s`，它恰好等于一。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_logGamma_sub_approx_lt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.norm_digamma_sub_approx_lt}
+
+# 正实轴上的首个舍去项法则
+%%%
+tag := "stirling-first-omitted-term-rule"
+file := "stirling-first-omitted-term-rule"
+%%%
+
+对所有 $`x>0` 和非负整数 $`m`，存在 $`0<\theta<1` 使
+$$`\log\Gamma(x)-A_m(x)=\theta\,\frac{c_m}{x^{2m+1}}.`
+因此真值严格位于相邻两次截断之间。对 $`\psi(x)` 也成立相同的法则，首个舍去项改为 $`-(2m+1)c_m/x^{2m+2}`。两个比例系数可以不同。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingDifferenceReal_eq_fraction}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.realLogGammaApprox}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logGammaApprox_ofReal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.real_logGamma_sub_approx_eq_fraction}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.digamma_sub_approx_eq_fraction}
+
+# 阶乘对数的严格 Stirling 双边界
+%%%
+tag := "strict-log-factorial-bounds"
+file := "strict-log-factorial-bounds"
+%%%
+
+设 $`N\ge1` 为整数，记 $`F(N)=(N+\tfrac12)\log N-N+\tfrac12\log(2\pi)`。由 $`N!=N\Gamma(N)`，阶乘对数与 $`F(N)` 的差就是实轴上 $`N` 处的 Stirling 余项。故存在 $`0<\theta<1` 使
+$$`\log(N!)=F(N)+\frac{\theta}{12N}.`
+再使用下一阶系数 $`-1/360`，便把区间宽度缩短到 $`1/(360N^3)`，
+$$`F(N)+\frac1{12N}-\frac1{360N^3}<\log(N!)<F(N)+\frac1{12N}.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingCoefficient_first_two}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.logFactorialMain}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.log_factorial_sub_main}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingRemainderReal_between}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.stirlingRemainderReal_cubic_lower}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.log_factorial_eq_stirling_fraction}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Gamma.log_factorial_between}
 
 # 复数辐角与高度的符号
 %%%

@@ -77,6 +77,9 @@ import AnalyticNumberTheory.DirichletSeries.GeneralizedMangoldtSeries
 import AnalyticNumberTheory.DirichletSeries.PowerDilation
 import AnalyticNumberTheory.DirichletSeries.PrimeDivisorSums
 import AnalyticNumberTheory.DirichletSeries.PowerFreeSeries
+import AnalyticNumberTheory.DirichletSeries.DirichletBeta
+import AnalyticNumberTheory.DirichletSeries.MeanObstruction
+import AnalyticNumberTheory.DirichletSeries.TwoSquaresSeries
 import VersoManual
 
 open Verso.Genre Manual
@@ -605,6 +608,83 @@ $$`\sum_{n\ge1}\frac{q_k(n)}{n^s}=\frac{\zeta(s)}{\zeta(ks)}\qquad(k\ge1,\ \Re s
 {docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_powerFreeIndicator_iff}
 
 {docstring AnalyticNumberTheory.DirichletSeries.LSeries_moebius_sq}
+
+# 模四特征与 Dirichlet β 函数
+%%%
+tag := "dirichlet-beta-character"
+file := "dirichlet-beta-character"
+%%%
+
+模 $`4` 的非主特征 $`\chi_4` 在偶数上取零，在奇数 $`2m+1` 上取 $`(-1)^m`。定义 $`\beta(s)=L(s,\chi_4)`，并记其前 $`N` 个奇数项之和为
+$$`B_N(s)=\sum_{0\le m<N}\frac{(-1)^m}{(2m+1)^s}.`
+截到正整数 $`M` 的特征级数精确等于 $`B_{\lfloor(M+1)/2\rfloor}(s)`。因此从特征级数转到交错展开时，只要删掉偶数位置的零项。
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaCharacter}
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaCharacter_apply}
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaCharacter_even}
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaCharacter_odd}
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaCharacter_ne_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletBeta}
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaPartialSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletPartialSum_beta_even}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletPartialSum_beta}
+
+# β 函数交错级数的两个收敛域
+%%%
+tag := "dirichlet-beta-convergence"
+file := "dirichlet-beta-convergence"
+%%%
+
+由于 $`\chi_4` 是非主特征，它的部分和有界，故
+$$`\beta(s)=1-\frac1{3^s}+\frac1{5^s}-\frac1{7^s}+\cdots\qquad(\Re s>0).`
+当 $`\Re s\le0` 时奇数项的模不趋于零。取绝对值后，得到奇数上的 $`p` 级数，恰在 $`\Re s>1` 收敛。这就把条件收敛的范围确定为 $`0<\Re s\le1`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_betaPartialSum}
+
+{docstring AnalyticNumberTheory.DirichletSeries.betaPartialSum_converges_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_beta_iff}
+
+# 系数的非零平均值排除边界收敛
+%%%
+tag := "nonzero-mean-convergence"
+file := "nonzero-mean-convergence"
+%%%
+
+设 $`A(x)=\sum_{1\le n\le x}a(n)`，且 $`|A(x)|/x^\alpha` 趋于非零常数，其中 $`\alpha>0`。若 $`D_a` 在 $`\Re s=\alpha` 上某一点按序收敛，Kronecker 引理会给出 $`A(x)=o(x^\alpha)`，矛盾。更靠左的点也不可能收敛，因为收敛会传到右侧开半平面。
+特别地，若 $`A(x)/x\to c\ne0`，则每个收敛点都必须满足 $`\Re s>1`。这里允许复系数，也允许条件收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.lt_re_of_tendsto_norm_coeffPartialSum_div_rpow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.one_lt_re_of_tendsto_coeffPartialSum_div}
+
+# 两平方和表示数的 Dirichlet 级数
+%%%
+tag := "two-squares-dirichlet-series"
+file := "two-squares-dirichlet-series"
+%%%
+
+记 $`r_2(n)` 为 $`x^2+y^2=n` 的有序整数解数，计入符号。例如 $`r_2(5)=8`，而 $`r_2(1)=4`。Jacobi 公式给出 $`r_2(n)=4\sum_{d\mid n}\chi_4(d)`。在 $`\Re s>1` 内可把这个除数和变为乘积，
+$$`\sum_{n\ge1}\frac{r_2(n)}{n^s}=4\zeta(s)\beta(s).`
+把前 $`\lfloor X\rfloor` 个系数相加，得到半径 $`\sqrt X` 的闭圆盘内除原点以外的格点数。由 Gauss 圆问题的初等估计，该和为 $`\pi X+O(\sqrt X)`，平均值趋于 $`\pi`。这就排除了 $`\Re s\le1` 上的所有按序收敛点。
+
+{docstring AnalyticNumberTheory.DirichletSeries.repTwoSquares_eq_four_mul_sum_betaCharacter}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_repTwoSquares}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendsto_repTwoSquares_mean}
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletConvergesAt_repTwoSquares_iff}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeriesSummable_repTwoSquares_iff}
 
 # 素数幂上的绝对和
 %%%

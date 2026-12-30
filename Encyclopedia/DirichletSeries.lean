@@ -68,6 +68,10 @@ import AnalyticNumberTheory.DirichletSeries.GeometricEulerFactors
 import AnalyticNumberTheory.DirichletSeries.EulerLogarithm
 import AnalyticNumberTheory.DirichletSeries.NormalizedEulerLog
 import AnalyticNumberTheory.DirichletSeries.EulerLogConvergence
+import AnalyticNumberTheory.DirichletSeries.UniformEulerProducts
+import AnalyticNumberTheory.DirichletSeries.EulerProductTruncation
+import AnalyticNumberTheory.DirichletSeries.ReciprocalEulerProducts
+import AnalyticNumberTheory.DirichletSeries.TwistZeros
 import VersoManual
 
 open Verso.Genre Manual
@@ -685,6 +689,129 @@ file := "euler-logarithm-absolute-convergence"
 {docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.summable_eulerLog_iff}
 
 {docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.abscissaOfAbsConv_eulerLog}
+
+# 局部 Euler 级数与一致控制
+%%%
+tag := "uniform-local-euler-series"
+file := "uniform-local-euler-series"
+%%%
+
+对素数 $`p` 定义局部级数
+$$`E_p(s)=\sum_{k\ge0}\frac{f(p^k)}{p^{ks}}.`
+若 $`D_f` 在 $`s_0` 绝对收敛，局部级数就在整个闭半平面 $`\Re s\ge\Re s_0` 一致收敛。若再有 $`f(1)=1`，则
+$$`|E_p(s)-1|\le B_p(s_0)=\sum_{k\ge1}|f(p^k)|p^{-k\Re s_0}.`
+右侧关于素数可和，所以 $`\sum_p|E_p(s)-1|` 在这个半平面上一致收敛。
+
+{docstring AnalyticNumberTheory.DirichletSeries.localEulerSeries}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSumUniformlyOn_localEulerSeries}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_localEulerSeries_sub_one_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.summable_norm_localEulerSeries_sub_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasSumUniformlyOn_norm_localEulerSeries}
+
+# 一般 Euler 乘积的一致收敛与零点
+%%%
+tag := "uniform-euler-products-and-zeros"
+file := "uniform-euler-products-and-zeros"
+%%%
+
+若 $`f` 乘性，且级数在 $`s_0` 绝对收敛，则
+$$`D_f(s)=\prod_p E_p(s)\qquad(\Re s\ge\Re s_0),`
+乘积在所示闭半平面上一致收敛，取有限素数集合的次序可以任意选择。由于各因子与 $`1` 的偏差绝对可和，乘积趋于零当且仅当某个因子本身为零。因此，当仅有乘性时，还要逐一排除局部零点，才能推出 $`D_f(s)\ne0`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasProdUniformlyOn_localEulerSeries}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_eq_zero_iff_localEulerSeries}
+
+{docstring AnalyticNumberTheory.DirichletSeries.LSeries_ne_zero_iff_localEulerSeries}
+
+# 有限 Euler 乘积的光滑数展开
+%%%
+tag := "finite-euler-product-smooth-sum"
+file := "finite-euler-product-smooth-sum"
+%%%
+
+对乘性函数 $`f`，在绝对收敛点截断素数集合，保留每个局部因子中的所有幂次。由唯一分解，
+$$`P_N(s)=\prod_{p\le N}E_p(s)=
+ \sum_{\substack{m\ge1\\ p\mid m\,\Rightarrow\,p\le N}} f(m)m^{-s}.`
+这里右侧的限制只涉及素因子。比如 $`N=3` 时，$`12` 和 $`27` 的项都在乘积中，而 $`5` 的项不在。
+
+{docstring AnalyticNumberTheory.DirichletSeries.eulerProductThrough}
+
+{docstring AnalyticNumberTheory.DirichletSeries.term_mul_of_isMultiplicative}
+
+{docstring AnalyticNumberTheory.DirichletSeries.eulerProductThrough_eq_smoothSum}
+
+# 两个截断误差共用一个尾和
+%%%
+tag := "euler-product-truncation-errors"
+file := "euler-product-truncation-errors"
+%%%
+
+记 $`S_N(s)=\sum_{n\le N}f(n)n^{-s}`。超过 $`N` 的项可以分为两组。所有素因子都不超过 $`N` 的项组成 $`P_N-S_N`，其余的项组成 $`D_f-P_N`，因此
+$$`|D_f(s)-P_N(s)|+|P_N(s)-S_N(s)|\le
+ \sum_{n>N}|f(n)|n^{-\Re s}.`
+若级数在 $`s_0` 绝对收敛，右侧可以用 $`\Re s_0` 处的尾和一致控制 $`\Re s\ge\Re s_0` 上的两个误差。
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_eulerProductThrough_errors_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.norm_eulerProductThrough_errors_le_of_re_le}
+
+{docstring AnalyticNumberTheory.DirichletSeries.tendstoUniformlyOn_eulerProductThrough}
+
+# 完全乘性与互为倒数的局部因子
+%%%
+tag := "reciprocal-local-euler-series"
+file := "reciprocal-local-euler-series"
+%%%
+
+若 $`f` 完全乘性，令 $`g=\mu f`。由互素时的乘法公式知 $`g` 乘性。它在 $`p^k` 处的系数对所有 $`k\ge2` 都为零，所以对任意 $`s` 都有
+$$`E_{g,p}(s)=1-f(p)p^{-s}.`
+原级数绝对收敛时，$`|f(p)p^{-s}|<1`，此时 $`E_{f,p}(s)=(1-f(p)p^{-s})^{-1}`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.moebiusTwist_mul_of_coprime}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.localEulerSeries_moebiusTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.localEulerSeries_eq_inv}
+
+# Euler 乘积与倒数乘积的一致收敛
+%%%
+tag := "uniform-reciprocal-euler-products"
+file := "uniform-reciprocal-euler-products"
+%%%
+
+设 $`f` 完全乘性。以原级数的任一绝对收敛点 $`s_0` 为界，在 $`\Re s\ge\Re s_0` 上下列两个乘积都一致收敛，
+$$`D_f(s)=\prod_p(1-f(p)p^{-s})^{-1},\qquad
+ \frac1{D_f(s)}=\prod_p(1-f(p)p^{-s}).`
+第二个乘积还可以在 $`D_{\mu f}` 自己的绝对收敛半平面内考虑。它在那里表示扭曲后的级数，可能出现零点。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.hasProdUniformlyOn_eulerProduct}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.hasProdUniformlyOn_moebiusTwist}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.hasProdUniformlyOn_reciprocal}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.moebiusTwist_eq_zero_iff}
+
+# 扭曲级数的零点与横坐标的严格下降
+%%%
+tag := "twist-zeros-and-abscissa-drop"
+file := "twist-zeros-and-abscissa-drop"
+%%%
+
+设 $`f` 完全乘性，$`g=\mu f`。两个绝对收敛横坐标之间的严格不等式有如下解析判别，
+$$`\sigma_a(g)<\sigma_a(f)
+ \quad\Longleftrightarrow\quad
+ \exists s,\ \Re s>\sigma_a(g),\ D_g(s)=0.`
+若横坐标下降，就存在一个素数 $`p` 使 $`\log|f(p)|/\log p>\sigma_a(g)`。取 $`s=\operatorname{Log}f(p)/\log p`，相应的局部因子正好为零。反过来，原级数若在这样的零点绝对收敛，将与 $`D_g(s)D_f(s)=1` 矛盾。
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.strict_drop_iff_exists_zero}
+
+{docstring AnalyticNumberTheory.DirichletSeries.IsCompletelyMultiplicative.abscissa_eq_iff_zero_free_twist}
 
 # 单个 Euler 因子的零点列
 %%%

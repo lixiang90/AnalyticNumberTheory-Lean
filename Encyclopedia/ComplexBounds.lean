@@ -8,6 +8,7 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HorizontalLogMean
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.Jensen
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.BorelCaratheodory
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HadamardThreeCircles
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.PhragmenLindelof
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.GaussianStripInterpolation
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalSimpleResidues
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.TwoRealPoles
@@ -39,6 +40,12 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.AnnulusEquality
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCirclesWeights
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CircleMaxEquality
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ThreeCirclesEquality
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripGaussian
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripInterpolation
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripFamilies
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripBoundaryExample
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripHeightPowers
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HighStripInterpolation
 import VersoManual
 
 open Verso.Genre Manual
@@ -589,6 +596,185 @@ $`|f(a+iv)|\le D[Q(|v|+2)]^\alpha`，在右边界假设 $`|f(b+iv)|\le D`，其�
 $`|f(s)|\le 2e^{(b-a)^2}D[Q(|\Im s|+2)]^{\alpha(b-\Re s)/(b-a)}`，其常数对 $`Q` 和 $`\alpha` 都统一。
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_le_conductor_height_interpolation}
+
+# 半带域上的 Phragmén–Lindelöf 原理
+%%%
+tag := "phragmen-lindelof-half-strip"
+file := "phragmen-lindelof-half-strip"
+%%%
+
+{index}[Phragmén–Lindelöf 原理]设 $`a<b`，在 $`a\le\Re z\le b,\ \Im z\ge T` 上考虑连续且内部全纯的函数。边界有左、右两条射线和一条底边。若三条边上都有 $`|f|\le M`，并且开半带中有
+$$`|f(z)|\le A\exp(B\exp(c\Im z)),\qquad c<\frac{\pi}{b-a},`
+则整个闭半带上都有 $`|f|\le M`。反射 $`z\mapsto -z` 将下半带的同一问题化为上半带的问题。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.upperHalfStripOpen}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.upperHalfStripClosed}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.closure_upperHalfStripOpen}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_upper_half_strip}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_lower_half_strip}
+
+# 从两条竖边插值增长指数
+%%%
+tag := "affine-strip-exponent"
+file := "affine-strip-exponent"
+%%%
+
+若两条竖边上给出的增长指数为 $`\alpha,\beta`，内部竖线 $`\Re z=x` 上的插值指数为
+$$`k(x)=\alpha\frac{b-x}{b-a}+\beta\frac{x-a}{b-a}.`
+
+当 $`a\le x\le b` 时，它介于两端指数之间，因而 $`|k(x)|\le K=\max(|\alpha|,|\beta|)`。若高度从零开始，可以用 $`(t+2)^{k(x)}` 估计增长，负指数也不会在底边产生奇点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.linearInterp}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.linearInterp_left}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.linearInterp_right}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.linearInterp_symm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.linearInterp_between}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.abs_linearInterp_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_upper_half_strip_poly}
+
+# 半带插值的高斯权
+%%%
+tag := "half-strip-gaussian-weight"
+file := "half-strip-gaussian-weight"
+%%%
+
+固定 $`s=x+it`，令 $`Q>0`，将实仿射函数 $`k` 延伸为复仿射函数。取整函数
+$$`W_s(z)=\exp\bigl((z-s)^2-k(z)\log(Qt)\bigr).`
+
+它在 $`z=s` 处恰好消去待证幂因子。在另一点 $`z=u+iv`，模的对数为 $`(u-x)^2-(v-t)^2-k(u)\log(Qt)`。负平方项可以吸收边界高度变化引起的损失。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripGaussian}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.differentiable_halfStripGaussian}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_halfStripGaussian}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_halfStripGaussian_self}
+
+# 控制不同高度的幂因子
+%%%
+tag := "gaussian-height-loss"
+file := "gaussian-height-loss"
+%%%
+
+对 $`t,v\ge1` 有 $`|\log(Qv)-\log(Qt)|\le|v-t|`。当 $`x,u\in[a,b]` 时，取 $`d=|v-t|`，有
+$$`\log\bigl(|W_s(u+iv)|(Qv)^{k(u)}\bigr)
+\le (b-a)^2-d^2+Kd\le (b-a)^2+K^2/4.`
+
+在半带内部，只需对每个固定的 $`Q,s` 证明权函数有界。上式则用于边界，常数与 $`Q,s` 都无关。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.abs_log_scaled_height_sub_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_halfStripGaussian_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_halfStripGaussian_mul_rpow_le}
+
+# 带尺度参数的显式半带估计
+%%%
+tag := "scaled-half-strip-interpolation"
+file := "scaled-half-strip-interpolation"
+%%%
+
+设 $`T\ge1`，在两条竖边和底边上都有 $`|f(x+it)|\le D(Qt)^{k(x)}`。将半带最大模原理用于 $`W_s f`，再在中心 $`s` 处消去权，得
+$$`|f(x+it)|\le D e^{(b-a)^2+K^2/4}(Qt)^{k(x)}.`
+
+内部的增长假设可用单个 $`A e^{Bt}` 作上界。若只知道对每个 $`\varepsilon>0` 有 $`M(\varepsilon)e^{\varepsilon Qt}` 型界，固定一个正的 $`\varepsilon` 就足够。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasHalfStripBoundaryBound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasHalfStripBoundaryBound.of_edges}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_upper_half_strip_scaled}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_half_strip_of_exp}
+
+# 函数族的统一估计与底边条件
+%%%
+tag := "half-strip-family-bottom-criterion"
+file := "half-strip-family-bottom-criterion"
+%%%
+
+{index}[半带上的函数族]设每个 $`f_q` 在上半带内部全纯，在闭半带上连续，并分别满足 $`|f_q(x+it)|\le A_q e^{B_q t}`。允许 $`A_q,B_q` 随指标变化。若两条竖边有统一的 $`D(Q_q t)^\alpha` 和 $`D(Q_q t)^\beta` 型界，则要使整个半带上的插值常数统一，充要条件是
+$$`\sup_{q,\ a\le x\le b}
+\frac{|f_q(x+iT)|}{(Q_qT)^{k(x)}}<\infty.`
+
+必要性由限制到底边得到，充分性由显式估计得到。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_half_strip_family}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.half_strip_family_bound_iff_bottom}
+
+# 两条竖边的统一界为何不够
+%%%
+tag := "half-strip-family-counterexample"
+file := "half-strip-family-counterexample"
+%%%
+
+在 $`-2\le\Re s\le2,\ \Im s\ge1` 上取 $`f_n(s)=(2/s)^n`，令 $`Q_n=2^n`。两侧竖边上 $`|s|\ge2`，故 $`|f_n(s)|\le1`。对 $`t=\Im s\ge1` 和每个 $`\varepsilon>0`，还有
+$$`|f_n(s)|\le Q_n\le \varepsilon^{-1}e^{\varepsilon Q_n t}.`
+
+若仅凭这两项就能统一插值，两端指数取零将给出全半带的常数界。但底边中点有 $`|f_n(i)|=2^n`，随 $`n` 无界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripExample}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripExample_regular}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripExample_side}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripExample_growth}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripExample_bottom}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.halfStripExample_not_bounded}
+
+# 上下半带的精确高度幂
+%%%
+tag := "half-strip-height-powers"
+file := "half-strip-height-powers"
+%%%
+
+对单个函数，连续函数 $`|f(x+iT)|/T^{k(x)}` 在紧区间 $`[a,b]` 上有界。因此 $`T\ge1` 时，若上半带中至多指数增长，左右竖边上分别有 $`t^\alpha,t^\beta` 型界，便在整个上半带得到 $`|f(x+it)|\le C t^{k(x)}`。
+
+反射后两端指数对调。于是 $`t\le-T` 时同样可以直接使用 $`(-t)^{k(x)}`。两侧指数都可以是负数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_half_strip_bottom_bound}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_upper_half_strip_rpow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_lower_half_strip_rpow}
+
+# 避开低处极点的双向插值
+%%%
+tag := "high-strip-interpolation"
+file := "high-strip-interpolation"
+%%%
+
+设 $`a\le x\le b,\ |t|\ge T\ge1`。只在这两个分离的半带上假设连续、内部全纯，并在内部有一个共同的粗略幂界 $`A|t|^\gamma`。若两条竖边的高处分别有 $`|t|^\alpha, |t|^\beta` 型界，则
+$$`|f(x+it)|\le C |t|^{k(x)}\quad (|t|\ge T).`
+
+上、下半带可以各自估计，再取两个常数的较大者。中间矩形里允许出现极点。提高截断高度或缩窄带宽可将已有的正则性和粗界限制到更小的区域。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.highStripOpen}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.highStripClosed}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.highStripOpen_mono}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.highStripClosed_mono}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rpow_le_exp_abs_mul_height}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_high_strip}
 
 # Stechkin 的反射极点不等式
 %%%

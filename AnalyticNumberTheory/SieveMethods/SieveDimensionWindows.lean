@@ -57,6 +57,28 @@ def SieveData.hasDimensionAt (s : SieveData) (z A κ : ℝ) : Prop :=
     (∏ p∈(s.prodPrimes z).primeFactors.filter (fun p : ℕ => w≤p), (1-s.density p)⁻¹) ≤
       A*(log z/log w)^κ
 
+/-- Multiplying along the descending prime list is the same as
+multiplying over the finite set of prime divisors. -/
+theorem prod_map_descPrimeList {M : Type*} [CommMonoid M] (P : ℕ) (f : ℕ → M) :
+    ((descPrimeList P).map f).prod = ∏ p∈P.primeFactors,f p := by
+  have hL : (descPrimeList P).toFinset = P.primeFactors := by ext p; simp [mem_descPrimeList_iff]
+  rw [←List.prod_toFinset f (descPrimeList_nodup _),hL]
+
+/-- The first-failure remainder depends only on density values on the
+input list, even when a density is defined on all natural numbers. -/
+theorem rosserRemainder_congr {g f : ℕ → ℝ} (C : List ℕ → Prop) (b : Bool) (L : List ℕ)
+    (h : ∀ p∈L, g p=f p) : rosserRemainder g C b L=rosserRemainder f C b L := by
+  unfold rosserRemainder
+  congr 1
+  apply List.map_congr_left
+  intro e he
+  obtain ⟨h₁,h₂,_⟩ := rosserFirstFailures_spec he
+  change (e.1.map g).prod*(e.2.map (fun p => 1-g p)).prod =
+    (e.1.map f).prod*(e.2.map (fun p => 1-f p)).prod
+  rw [show e.1.map g=e.1.map f from List.map_congr_left (fun p hp => h p (h₁.subset hp)),
+    show e.2.map (fun p => 1-g p)=e.2.map (fun p => 1-f p) from
+      List.map_congr_left (fun p hp => by rw [h p (h₂.subset hp)])]
+
 /-- A relative bound proved for finite prime lists with a dimension
 hypothesis gives the same relative bound for the density of a sieve datum. -/
 theorem SieveData.rosserRemainder_le_eulerProd_mul_of_dimension (s : SieveData) {z A κ B : ℝ}
@@ -70,9 +92,7 @@ theorem SieveData.rosserRemainder_le_eulerProd_mul_of_dimension (s : SieveData) 
   let g := fun p : ℕ => max 0 (s.density p)
   have hp (p : ℕ) (hpL : p∈L) : p.Prime := Nat.prime_of_mem_primeFactors (mem_descPrimeList_iff.mp hpL)
   have hg (p : ℕ) (hpL : p∈L) : g p=s.density p := max_eq_right (s.density_nonneg_of_prime (hp p hpL))
-  have hprod (f : ℕ → ℝ) : (L.map f).prod=∏ p∈(s.prodPrimes z).primeFactors,f p := by
-    have hL : L.toFinset=(s.prodPrimes z).primeFactors := by ext p; simp [L,mem_descPrimeList_iff]
-    rw [←List.prod_toFinset f (descPrimeList_nodup _),hL]
+  have hprod := prod_map_descPrimeList (M := ℝ) (s.prodPrimes z)
   have hV : (L.map (fun p => 1-g p)).prod=s.eulerProd z := by
     rw [show L.map (fun p => 1-g p)=L.map (fun p => 1-s.density p) from
       List.map_congr_left (fun p h => by rw [hg p h]),hprod]; rfl
@@ -82,16 +102,7 @@ theorem SieveData.rosserRemainder_le_eulerProd_mul_of_dimension (s : SieveData) 
       L.map (fun p : ℕ => if w≤(p:ℝ) then (1-s.density p)⁻¹ else 1) from
       List.map_congr_left (fun p h => by rw [hg p h]),hprod,←Finset.prod_filter]
     exact hd w hw hwz
-  have hr : rosserRemainder s.density C b L=rosserRemainder g C b L := by
-    unfold rosserRemainder; congr 1
-    apply List.map_congr_left
-    intro e he
-    obtain ⟨h₁,h₂,_⟩ := rosserFirstFailures_spec he
-    change (e.1.map s.density).prod*(e.2.map (fun p => 1-s.density p)).prod=
-      (e.1.map g).prod*(e.2.map (fun p => 1-g p)).prod
-    rw [show e.1.map g=e.1.map s.density from List.map_congr_left (fun p h => hg p (h₁.subset h)),
-      show e.2.map (fun p => 1-g p)=e.2.map (fun p => 1-s.density p) from
-      List.map_congr_left (fun p h => by rw [hg p (h₂.subset h)])]
+  have hr := rosserRemainder_congr C b L (fun p hpL => (hg p hpL).symm)
   have h := H L g (descPrimeList_pairwise_gt _) hp (fun p h => hpz p (mem_descPrimeList_iff.mp h))
     (fun _ => le_max_left ..) (fun p h => (hg p h).trans_lt (s.density_lt_one_of_prime (hp p h))) hD
   rw [hV] at h

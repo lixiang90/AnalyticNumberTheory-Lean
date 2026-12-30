@@ -62,6 +62,35 @@ private theorem brun_level_error (s : SieveData) {z q : ℝ} (hz : 1 ≤ z) (hq 
   · rw [brunLayerWeight, if_neg hcap, abs_zero, zero_mul]
     split_ifs <;> positivity
 
+/-- An upper bound E for the relative first-failure error gives a lower
+bound for the arithmetic sifted count at the geometric divisor level. -/
+theorem siftedCount_brun_lower_of_remainder (s : SieveData) {z q E : ℝ} (hz : 1 ≤ z)
+    (hX : 0 ≤ s.X) (hq : 0 ≤ q) (hq₁ : q < 1)
+    (hpz : ∀ p∈(s.prodPrimes z).primeFactors, (p : ℝ) ≤ z) {r : ℕ} (hr : Odd r)
+    (hmodel : rosserRemainder s.density
+      (brunLayerAdmissible (brunGeometricCutoff z q) (fun i : ℕ => r+2*i)) false
+      (descPrimeList (s.prodPrimes z)) ≤ s.eulerProd z*E) :
+    s.X*s.eulerProd z*(1-E) -
+      (∑ d∈(s.prodPrimes z).divisors.filter (fun d : ℕ => (d:ℝ) ≤ z^((r:ℝ)+2*q/(1-q))), |s.rem d|) ≤
+      (siftedCount s.A s.prodPrimes z : ℝ) := by
+  let w := brunGeometricCutoff z q
+  let cap (i : ℕ) := r+2*i
+  let C := brunLayerAdmissible w cap
+  let W := brunLayerWeight w cap
+  let L := descPrimeList (s.prodPrimes z)
+  have herr := brun_level_error s hz hq hq₁ hpz r
+  have hpar (i : ℕ) : Odd (cap i) := hr.add_even ⟨i,by omega⟩
+  have hmain : (∑ d∈(s.prodPrimes z).divisors, W d * s.density d) =
+      s.eulerProd z - rosserRemainder s.density C false L := by
+    dsimp only [W]; rw [brunLayerWeight_eq_rosserMinus w hpar]
+    simpa [C,L,sub_eq_add_neg] using rosser_main_term_eq s z C false
+  have h := sieve_lower_le_siftedCount s z ((brunLayerWeight_isLower w hpar).on _)
+  change s.X * (∑ d∈(s.prodPrimes z).divisors, W d * s.density d) - _ ≤ _ at h
+  rw [hmain] at h
+  apply le_trans _ h
+  apply le_trans _ (sub_le_sub (mul_le_mul_of_nonneg_left (sub_le_sub_left hmodel _) hX) herr)
+  exact le_of_eq (by ring)
+
 /-- Brun's upper and lower sieve at a power level. The parity of the initial
 capacity chooses the sign. The loss is independent of z and the arithmetic
 remainder is supported at d ≤ z^(r+2q/(1−q)). -/
@@ -96,16 +125,7 @@ theorem siftedCount_brun_geometric_bounds (s : SieveData) {z A κ q a : ℝ} (hz
     apply (add_le_add (mul_le_mul_of_nonneg_left (add_le_add_right (hmodel true (by simpa using hr)) _) hX) herr).trans_eq
     ring
   · intro hr
-    have hpar (i : ℕ) : Odd (cap i) := hr.add_even ⟨i,by omega⟩
-    have hmain : (∑ d∈(s.prodPrimes z).divisors, W d * s.density d) =
-        s.eulerProd z - rosserRemainder s.density C false L := by
-      dsimp only [W]; rw [brunLayerWeight_eq_rosserMinus w hpar]
-      simpa [C,L,sub_eq_add_neg] using rosser_main_term_eq s z C false
-    have h := sieve_lower_le_siftedCount s z ((brunLayerWeight_isLower w hpar).on _)
-    change s.X * (∑ d∈(s.prodPrimes z).divisors, W d * s.density d) - _ ≤ _ at h
-    rw [hmain] at h
-    apply le_trans _ h
-    apply le_trans _ (sub_le_sub (mul_le_mul_of_nonneg_left (sub_le_sub_left (hmodel false (by simpa using hr)) _) hX) herr)
-    exact le_of_eq (by ring)
+    exact siftedCount_brun_lower_of_remainder s (by linarith) hX hq.le hq₁ hpz hr
+      (hmodel false (by simpa using hr))
 
 end AnalyticNumberTheory.SieveMethods

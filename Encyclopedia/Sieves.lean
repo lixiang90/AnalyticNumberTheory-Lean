@@ -37,6 +37,12 @@ import AnalyticNumberTheory.SieveMethods.BinarySieveProduct
 import AnalyticNumberTheory.AnalyticTools.GeometricRescaling
 import AnalyticNumberTheory.SieveMethods.BinarySieveWindows
 import AnalyticNumberTheory.SieveMethods.TwoResidueWindowBounds
+import AnalyticNumberTheory.SieveMethods.TwoResidueLowerSieve
+import AnalyticNumberTheory.SieveMethods.GoldbachBrunData
+import AnalyticNumberTheory.SieveMethods.TwoResidueErrors
+import AnalyticNumberTheory.SieveMethods.BrunEighthRoot
+import AnalyticNumberTheory.SieveMethods.RoughFactorPairs
+import AnalyticNumberTheory.SieveMethods.BrunAlmostPrimePairs
 import VersoManual
 
 open Verso.Genre Manual
@@ -262,6 +268,100 @@ file := "uniform-mass-and-product-bounds-for-two-residue-sieves"
 {docstring AnalyticNumberTheory.SieveMethods.sieveWindowFactor_le_binarySieveProduct_quotient}
 
 {docstring AnalyticNumberTheory.SieveMethods.eventually_two_residue_layer_bounds}
+
+# 每个奇素数至多筛去两类的下界
+%%%
+tag := "bruns-lower-bound-for-two-residue-sieves"
+file := "bruns-lower-bound-for-two-residue-sieves"
+%%%
+
+设 $`S` 是筛余集合的大小，$`X` 是序列的近似大小。若奇素数处至多删去两个剩余类，在 $`2` 处至多删去一个，且所用素数不超过 $`z`，则存在绝对常数 $`c>0` 和 $`0<\beta<8`，使得充分大的 $`z` 满足
+
+$$`S\ \ge\ \frac{cX}{(\log z)^2}-\sum_{\substack{d\mid P\\d\le z^\beta}} |r_d|.`
+
+这里 $`P` 是筛素数的乘积。先用局部密度控制首次越界的各层，再用双剩余类乘积给出统一的主项下界。常数和 $`z` 的起始值都可独立于被筛序列选取，因而也适用于随目标偶数变化的剩余类。
+
+{docstring AnalyticNumberTheory.SieveMethods.binarySieveProduct_le_eulerProd}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_brun_lower_two_residues}
+
+{docstring AnalyticNumberTheory.SieveMethods.exists_brun_lower_two_residues}
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedCount_brun_lower_of_remainder}
+
+{docstring AnalyticNumberTheory.SieveMethods.prod_map_descPrimeList}
+
+{docstring AnalyticNumberTheory.SieveMethods.rosserRemainder_congr}
+
+# 偶数分拆的局部根数与同余误差
+%%%
+tag := "local-roots-for-the-even-sum-sieve"
+file := "local-roots-for-the-even-sum-sieve"
+%%%
+
+对给定偶数 $`2N`，在 $`1\le n\le N` 上筛 $`n(2N-n)`。模素数 $`p` 的两个根是 $`0` 和 $`2N`，恰在 $`p\mid 2N` 时重合。由中国剩余定理，模平方自由数 $`d` 的根数是各素数处根数的乘积。每个根类在区间内的计数与 $`N/d` 相差至多一，故 $`|r_d|\le 2^{\omega(d)}`。这里 $`\omega(d)` 计不同的素因子。
+
+{docstring AnalyticNumberTheory.SieveMethods.goldbachOmega_le_twinOmega_prime}
+
+{docstring AnalyticNumberTheory.SieveMethods.goldbachBrunData}
+
+{docstring AnalyticNumberTheory.SieveMethods.abs_goldbachBrunData_rem_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.abs_goldbachBrunData_rem_le_two_pow}
+
+# 双剩余类筛的余项总和
+%%%
+tag := "summing-the-errors-of-two-residue-sieves"
+file := "summing-the-errors-of-two-residue-sieves"
+%%%
+
+对正整数 $`d`，平方自由除数共有 $`2^{\omega(d)}` 个，至多为全部正除数的个数 $`\tau(d)`。若筛余项满足 $`|r_d|\le 2^{\omega(d)}`，将求和范围扩大到 $`1\le d\le Y`，再用除数函数的初等平均值界，就得到 $`\sum_{d\mid P,\,d\le Y}|r_d|\le Y(1+\log Y)`。
+
+{docstring AnalyticNumberTheory.SieveMethods.two_pow_primeFactors_card_le_divisors_card}
+
+{docstring AnalyticNumberTheory.SieveMethods.sum_abs_two_residue_rem_le}
+
+# 在八次方根处截断 Brun 筛
+%%%
+tag := "bruns-lower-sieve-at-the-eighth-root"
+file := "bruns-lower-sieve-at-the-eighth-root"
+%%%
+
+取 $`z=(2N)^{1/8}`、$`Y=z^\beta`。因为 $`\beta<8`，所以 $`Y(1+\log Y)+1=o(z^8/(\log z)^2)`。于是对近似大小为 $`N`、每个平方自由模数的误差至多为 $`2^{\omega(d)}` 的双剩余类筛，筛余数目至少为 $`1+cN/(\log(2N))^2`。保留的一个单位供后面扣除 $`n=1`。
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_brun_level_error_small}
+
+{docstring AnalyticNumberTheory.SieveMethods.exists_brun_eighth_root_lower}
+
+# 从没有小素因子的乘积到几乎素数对
+%%%
+tag := "counting-prime-factors-in-a-sifted-pair"
+file := "counting-prime-factors-in-a-sifted-pair"
+%%%
+
+如果正整数 $`m<z^k` 的每个素因子都大于 $`z`，那么它的素因子总数严格小于 $`k`。这里按重数计算，例如 $`12=2^2\cdot3` 计三个。对筛余乘积 $`nF(n)` 的两个因子分别使用这一结论即可。一个乘积即使有多个原像，也只会让符合条件的 $`n` 更多，因而下界不需要乘积映射单射。
+
+{docstring AnalyticNumberTheory.SieveMethods.primeFactorsList_length_lt_of_coprime_primeProd}
+
+{docstring AnalyticNumberTheory.SieveMethods.almostPrimePairStarts}
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedCount_le_almostPrimePairStarts_add_one}
+
+# 七素因子分拆与相差二的几乎素数对
+%%%
+tag := "seven-prime-factors-in-even-sums-and-gap-two-pairs"
+file := "seven-prime-factors-in-even-sums-and-gap-two-pairs"
+%%%
+
+每个充分大的偶数都能写成 $`a+b`，其中 $`a,b\ge2`，两者各自至多含七个素因子，重数计入。相差二且满足同样条件的整数对也有无穷多组。
+
+更精确地说，存在同一个常数 $`c>0`，对所有充分大的 $`N`，在 $`2\le n\le N` 中，使 $`n,2N-n` 都符合条件的选择至少有 $`cN/(\log(2N))^2` 个。对 $`n,n+2` 也有这个下界。证明在 $`(2N)^{1/8}` 处筛去小素因子。每个分量都严格小于 $`2N`，八个剩下的素因子相乘就会超过这个上限。
+
+{docstring AnalyticNumberTheory.SieveMethods.brun_seven_factor_pair_counts}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_even_sum_two_seven_factor_numbers}
+
+{docstring AnalyticNumberTheory.SieveMethods.infinite_seven_factor_pairs_gap_two}
 
 # 孪生素数与二元 Goldbach 表示
 %%%

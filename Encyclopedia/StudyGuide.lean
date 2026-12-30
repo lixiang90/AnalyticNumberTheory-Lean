@@ -10,7 +10,7 @@ file := "study-guide"
 
 若想了解素数定理，先看 Dirichlet 级数如何编码素数幂，再看怎样把 ζ 的零点变成计数误差。若关心一个整数有多少种加法表示，可以直接从指数和与圆法读起。以下十条路线按要解决的问题编排。
 
-* *变换与求和。* 用{ref "fourier-mellin"}[Fourier、Mellin 与 Laplace 反演]在函数及其变换之间来回，再用{ref "abel-summation"}[Abel、Euler–Maclaurin 与 Poisson 求和]处理离散截点。移线时会遇到{ref "gamma-stirling"}[Gamma 函数的 Stirling 估计]和{ref "exponential-integrals"}[指数积分的边界值]。控制复平面上的增长可从{ref "complex-bounds"}[最大模与凸性原理]进入{ref "entire-functions"}[有限阶整函数的典型乘积]。
+* *变换与求和。* 从{ref "abel-summation"}[Abel 与 Euler–Maclaurin 求和]学习如何处理离散截点。掌握{ref "fourier-mellin"}[Fourier、Mellin 与 Laplace 反演]后，可以比较 Poisson 求和的三种情形，分别是{ref "finite-poisson-for-bounded-variation"}[有限区间的跳点与端点]、{ref "poisson-summation-for-integrable-bv-functions"}[整轴上的有界变差函数]和{ref "poisson-summation-with-integrable-second-derivative"}[二阶导数绝对可积的函数]。移线时会遇到{ref "gamma-stirling"}[Gamma 函数的 Stirling 估计]和{ref "exponential-integrals"}[指数积分的边界值]。控制复平面上的增长可从{ref "complex-bounds"}[最大模与凸性原理]进入{ref "entire-functions"}[有限阶整函数的典型乘积]。
 
 * *Dirichlet 级数。* 从{ref "euler-products"}[收敛半平面、系数与 Euler 乘积]进入{ref "perron-inversion"}[Perron 反演]，可以看到为什么整数截点需要单独处理，也可以用平滑核提取加权部分和。
 

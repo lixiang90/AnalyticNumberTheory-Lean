@@ -37,6 +37,15 @@ import AnalyticNumberTheory.AnalyticTools.Summation.PoissonLine
 import AnalyticNumberTheory.AnalyticTools.Summation.MonotoneTails
 import AnalyticNumberTheory.AnalyticTools.Summation.ImproperTails
 import AnalyticNumberTheory.AnalyticTools.Summation.PoissonMonotoneTails
+import AnalyticNumberTheory.AnalyticTools.Summation.IntegralTaylor
+import AnalyticNumberTheory.AnalyticTools.Summation.ImproperDerivativeDecay
+import AnalyticNumberTheory.AnalyticTools.Summation.FourierSecondDerivative
+import AnalyticNumberTheory.AnalyticTools.Summation.ImproperFourier
+import AnalyticNumberTheory.AnalyticTools.Summation.ImproperEulerSummation
+import AnalyticNumberTheory.AnalyticTools.Summation.DerivativeLatticeSum
+import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliFourierWeights
+import AnalyticNumberTheory.AnalyticTools.Summation.FourierCorrectionSum
+import AnalyticNumberTheory.AnalyticTools.Summation.PoissonSecondDerivative
 import VersoManual
 
 open Verso.Genre Manual
@@ -536,6 +545,188 @@ file := "poisson-summation-with-monotone-tails"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMidpoint_ofReal}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_monotone_tails}
+
+# 从相邻积分恢复函数值和导数
+%%%
+tag := "recovering-values-from-adjacent-integrals"
+file := "recovering-values-from-adjacent-integrals"
+%%%
+
+记 $`g=f'`、$`h=f''`。两次分部积分给出
+
+$$`\int_x^y f(t)\,dt=(y-x)f(x)+\tfrac12(y-x)^2g(x)+\tfrac12\int_x^y(y-t)^2h(t)\,dt.`
+
+这是有向积分的恒等式，可以分别取 $`y=x+1` 和 $`y=x-1`。扣除余项后，两个结果相减得到 $`2f(x)`，相加得到 $`g(x)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integralTaylorRemainder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_taylor_linear}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_integralTaylorRemainder_le}
+
+# 二阶导数可积时函数及其导数的衰减
+%%%
+tag := "decay-from-improper-integrals"
+file := "decay-from-improper-integrals"
+%%%
+
+设 $`f` 二次连续可微，$`f''` 绝对可积，并且 $`\int_0^\infty f` 收敛。令 $`x\to+\infty`，从 $`x` 到 $`x\pm1` 的积分都趋于零。相应的 Taylor 余项由这两个单位区间上的 $`|f''|` 积分控制，同样趋于零。因此 $`f(x)` 与 $`f'(x)` 都趋于零。
+
+负半轴有独立的结论。整个论证适用于复值函数，允许原函数的反常积分只条件收敛。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_zero_of_improper_second_derivative_atTop}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_zero_of_improper_second_derivative_atBot}
+
+# Fourier 积分的两次分部积分
+%%%
+tag := "two-integrations-by-parts-for-fourier-integrals"
+file := "two-integrations-by-parts-for-fourier-integrals"
+%%%
+
+令 $`z=2\pi i\xi`，$`w_\xi(t)=e^{-zt}`。由于 $`w_\xi'=-zw_\xi`，对 $`\xi\ne0` 有
+
+$$`z^2\int_a^b w_\xi f
+=\int_a^b w_\xi f''-\left[w_\xi f'\right]_a^b-z\left[w_\xi f\right]_a^b.`
+
+先在有限区间上保留两个边界项，待证得 $`f` 与 $`f'` 在两端的衰减后再取极限。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierMultiplier}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.fourierWave}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_fourierWave}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_fourierWave_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integrable_fourierWave_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_fourierWave_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_fourierWave_twice}
+
+# 原函数仅条件可积时的 Fourier 变换
+%%%
+tag := "fourier-integrals-with-conditional-convergence"
+file := "fourier-integrals-with-conditional-convergence"
+%%%
+
+设 $`f''` 连续且绝对可积，$`L=\int_{-\infty}^0 f` 与 $`R=\int_0^\infty f` 分别收敛。令 $`a\to-\infty`、$`b\to+\infty`，可得
+
+$$`\lim\int_a^b f(t)e^{-2\pi i \xi t}\,dt=
+\begin{cases}L+R & \xi=0,\\
+\widehat{f''}(\xi)/(2\pi i\xi)^2 & \xi\ne0.
+\end{cases}`
+
+下文把右边记作 $`G(\xi)`。零频率单独计算。若 $`f` 绝对可积，$`G` 与通常的 Fourier 变换相等。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.ImproperFourierHypotheses}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.secondDerivativeTransform}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_improper_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_improper_fourier}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.secondDerivativeTransform_eq_fourier}
+
+# 从 Euler 公式得到双向整数和
+%%%
+tag := "two-sided-lattice-sums-from-euler-summation"
+file := "two-sided-lattice-sums-from-euler-summation"
+%%%
+
+对 $`M<n\le N` 使用二阶 Euler–Maclaurin 公式。若 $`f` 满足{ref "fourier-integrals-with-conditional-convergence"}[反常 Fourier 积分的条件]，让两端独立趋向无穷，边界项全部消失。剩下的公式是
+
+$$`\lim_{\substack{M\to-\infty\\N\to+\infty}}\sum_{M<n\le N}f(n)
+=L+R-\int_{\mathbb R} b_2(t)f''(t)\,dt.`
+
+最后的积分绝对收敛，因为 $`|b_2|\le1/12`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integrable_bernoulliKernel_two_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_integer_second_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_integerSum_of_improper_second_derivative}
+
+# 一阶导数在整数格上的有序求和
+%%%
+tag := "ordered-lattice-sum-of-the-derivative"
+file := "ordered-lattice-sum-of-the-derivative"
+%%%
+
+对 $`g=f'` 使用一阶 Euler 公式。其中 $`\int_M^N g=f(N)-f(M)`，在两端趋于无穷时消失，端点处的导数项也趋于零。由此得到 $`\lim\sum_{M<n\le N}f'(n)=\int_{\mathbb R}(\{t\}-1/2)f''(t)\,dt`。右侧积分由 $`\|f''\|_1/2` 控制。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integrable_sawtooth_mul_complex}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_derivative_integerSum}
+
+# 二阶 Bernoulli 核的双向 Fourier 展开
+%%%
+tag := "bilateral-fourier-series-of-the-quadratic-kernel"
+file := "bilateral-fourier-series-of-the-quadratic-kernel"
+%%%
+
+取 $`c_0=0`，并对 $`k\ne0` 取 $`c_k=1/(2\pi ik)^2`。按照 Fourier 积分采用的负号约定，
+
+$$`-b_2(t)=\sum_{k\in\mathbb Z}c_ke^{-2\pi ikt}.`
+
+这个级数绝对收敛。将正负频率配对，就得到实余弦展开。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.inverseSquareMultiplier}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_inverseSquareMultiplier}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_inverseSquareMultiplier_wave}
+
+# 把 Euler 余项写成 Fourier 采样和
+%%%
+tag := "fourier-samples-of-the-euler-remainder"
+file := "fourier-samples-of-the-euler-remainder"
+%%%
+
+在二阶核的双向 Fourier 展开中逐项乘以 $`h=f''` 并积分。由于 $`\|h\|_1\sum_k |c_k|<\infty`，求和和积分可以交换，从而
+
+$$`-\int_{\mathbb R} b_2(t)h(t)\,dt=\sum_{k\in\mathbb Z}c_k\widehat h(k).`
+
+再加上零频率对应的 $`L+R`，就得到 $`G` 在整数格上的绝对收敛和。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_inverseSquareMultiplier_fourier}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_secondDerivativeTransform}
+
+# 二阶导数绝对可积的 Poisson 求和
+%%%
+tag := "poisson-summation-with-integrable-second-derivative"
+file := "poisson-summation-with-integrable-second-derivative"
+%%%
+
+设 $`f` 二次连续可微，$`f''` 绝对可积，$`f` 在两端的反常积分分别收敛。将{ref "two-sided-lattice-sums-from-euler-summation"}[整数和的 Euler 公式]与{ref "fourier-samples-of-the-euler-remainder"}[余项的 Fourier 展开]合并，得到
+
+$$`\lim_{\substack{M\to-\infty\\N\to+\infty}}\sum_{M<n\le N}f(n)
+=\sum_{k\in\mathbb Z}G(k).`
+
+左边允许两端以不同速度趋于无穷，右边绝对收敛。这个版本不要求函数在尾部单调。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_second_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_two_cutoffs}
+
+# 两侧都绝对收敛的 Poisson 公式
+%%%
+tag := "absolute-convergence-on-both-poisson-lattices"
+file := "absolute-convergence-on-both-poisson-lattices"
+%%%
+
+若进一步有 $`f\in L^1(\mathbb R)`，则 $`\sum_n |f(n)|` 和 $`\sum_n |f'(n)|` 都收敛。证明对相邻的两个单位区间应用{ref "recovering-values-from-adjacent-integrals"}[积分型 Taylor 公式]，然后对积分和余项的绝对值求和。此时可直接写成
+
+$$`\sum_{n\in\mathbb Z}f(n)=\sum_{k\in\mathbb Z}\widehat f(k).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.improperFourierHypotheses_of_integrable}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.summable_samples_of_integrable_second_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.poisson_summation_integrable_second_derivative}
 
 # 有限区间上的 Poisson 求和
 %%%

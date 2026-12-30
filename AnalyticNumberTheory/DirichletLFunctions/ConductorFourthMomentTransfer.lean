@@ -1,6 +1,6 @@
 import AnalyticNumberTheory.DirichletLFunctions.PrimitiveConductorSums
 import AnalyticNumberTheory.DirichletLFunctions.ConductorEulerWeights
-import AnalyticNumberTheory.DirichletLFunctions.FunctionalEquation
+import AnalyticNumberTheory.DirichletLFunctions.OmittedEulerFactors
 
 /-!
 # Transferring fourth moments from primitive conductors
@@ -13,26 +13,6 @@ noncomputable section
 open Real Complex Set Finset MeasureTheory
 open scoped Classical Interval
 namespace AnalyticNumberTheory.DirichletLFunctions
-
-/-- The L-function of the primitive character inducing χ. -/
-def inducingLFunction {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) : ℂ→ℂ :=
-  haveI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
-  χ.primitiveCharacter.LFunction
-
-theorem inducingLFunction_changeLevel {q d : ℕ} [NeZero q] [NeZero d] (hd : d∣q)
-    {ψ : DirichletCharacter ℂ d} (hψ : ψ.IsPrimitive) :
-    inducingLFunction (ψ.changeLevel hd)=ψ.LFunction := by
-  let χ := ψ.changeLevel hd
-  have hc : χ.conductor=d := conductor_changeLevel_of_isPrimitive hd hψ
-  letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
-  have hψ' : χ.primitiveCharacter.changeLevel (dvd_of_eq hc)=ψ := by
-    apply DirichletCharacter.changeLevel_injective hd
-    rw [←DirichletCharacter.changeLevel_trans,χ.changeLevel_primitiveCharacter]
-  have tr {l m : ℕ} [NeZero l] [NeZero m] (hm : l=m) (α : DirichletCharacter ℂ l) :
-      (α.changeLevel (dvd_of_eq hm)).LFunction=α.LFunction := by
-    subst m;rw [DirichletCharacter.changeLevel_self]
-  change χ.primitiveCharacter.LFunction=ψ.LFunction
-  rw [←tr hc χ.primitiveCharacter,hψ']
 
 /-- The cost of passing to a multiple of the primitive conductor on the
 half-plane of real part at least a quarter. -/
@@ -93,7 +73,7 @@ theorem family_fourth_of_primitive_bounds : ∃ C : ℝ,0<C ∧
   · rw [sum_by_primitive_conductor]
     apply (sum_le_sum (g:=fun d : q.divisors=>(d.val.totient:ℝ)*B) (fun d _=>?_)).trans_eq
     · rw [Finset.sum_attach q.divisors (fun n=>(n.totient:ℝ)*B),←sum_mul];congr 1;exact_mod_cast Nat.sum_totient q
-    · letI : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.property).ne'⟩
+    · let : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.property).ne'⟩
       have he (ψ : DirichletCharacter ℂ d.val) (hp : ψ.IsPrimitive) :
           (∫t in a..b,‖inducingLFunction (ψ.changeLevel (Nat.dvd_of_mem_divisors d.property)) (z t)‖^4)=
           ∫t in a..b,‖ψ.LFunction (z t)‖^4 := by rw [inducingLFunction_changeLevel _ hp]
@@ -101,7 +81,7 @@ theorem family_fourth_of_primitive_bounds : ∃ C : ℝ,0<C ∧
   · rw [sum_by_primitive_conductor]
     apply (sum_le_sum (g:=fun d : q.divisors=>(d.val.totient:ℝ)*W d.val*B) (fun d _=>?_)).trans
     · rw [Finset.sum_attach q.divisors (fun n=>(n.totient:ℝ)*W n*B),←sum_mul];exact mul_le_mul_of_nonneg_right (H q) hB
-    · letI : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.property).ne'⟩
+    · let : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.property).ne'⟩
       let hd := Nat.dvd_of_mem_divisors d.property
       let S := (univ:Finset (DirichletCharacter ℂ d.val)).filter (fun ψ=>ψ.IsPrimitive)
       have hh (ψ : DirichletCharacter ℂ d.val) : (∫t in a..b,‖(ψ.changeLevel hd).LFunction (z t)‖^4)≤

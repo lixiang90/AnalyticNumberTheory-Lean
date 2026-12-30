@@ -82,6 +82,7 @@ import AnalyticNumberTheory.DirichletSeries.MeanObstruction
 import AnalyticNumberTheory.DirichletSeries.TwoSquaresSeries
 import AnalyticNumberTheory.DirichletSeries.OrderedEulerPowers
 import AnalyticNumberTheory.DirichletSeries.QuotientEulerFactors
+import AnalyticNumberTheory.DirichletSeries.EulerInversion
 import VersoManual
 
 open Verso.Genre Manual
@@ -1169,6 +1170,58 @@ $$`\sum_{n\ge1}\frac{\lambda(n)}{n^s}=\prod_p(1+p^{-s})^{-1}=\frac{\zeta(2s)}{\z
 {docstring AnalyticNumberTheory.DirichletSeries.liouville_eulerProduct_tprod}
 
 {docstring AnalyticNumberTheory.DirichletSeries.liouville_eulerProduct_hasProd}
+
+# 从素数幂生成函数恢复卷积
+%%%
+tag := "recover-convolution-from-euler-factors"
+file := "recover-convolution-from-euler-factors"
+%%%
+
+对乘性函数 $`a` 和素数 $`p`，记 $`A_p(z)=\sum_{m\ge0}a(p^m)z^m`。另两个函数 $`b,c` 的生成函数相应记作 $`B_p,C_p`。假设三个 Dirichlet 级数在同一右半平面绝对收敛，并且在这个半平面上对每个素数都满足
+$$`A_p(p^{-s})B_p(p^{-s})=C_p(p^{-s}).`
+对素数取乘积就得到 $`D_a(s)D_b(s)=D_c(s)`。由 Dirichlet 级数乘法和系数唯一性，必有 $`a*b=c`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerSeries}
+
+{docstring AnalyticNumberTheory.DirichletSeries.convolution_of_primePowerSeries}
+
+# Möbius 除数和的 Euler 乘积证明
+%%%
+tag := "moebius-inversion-from-euler-products"
+file := "moebius-inversion-from-euler-products"
+%%%
+
+设 $`\mathbf 1` 为正整数上的常数列 $`1`，$`\delta_1` 为卷积单位元。由 $`\mu(p)=-1` 及 $`\mu(p^m)=0`（$`m\ge2`），三者的局部生成函数为
+$$`M_p(z)=1-z,\quad U_p(z)=\frac1{1-z},\quad E_p(z)=1.`
+在 $`\Re s>1` 内取 $`z=p^{-s}`，由 $`M_pU_p=E_p` 恢复 $`\mu*\mathbf 1=\delta_1`。于是
+$$`\sum_{d\mid n}\mu(d)=[n=1].`
+这里的绝对收敛直接由系数的模至多为 $`1` 得出，证明无须预先使用 $`D_\mu=1/\zeta`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerSeries_one}
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerSeries_zeta}
+
+{docstring AnalyticNumberTheory.DirichletSeries.primePowerSeries_moebius}
+
+{docstring AnalyticNumberTheory.DirichletSeries.moebius_inversion_via_euler_products}
+
+{docstring AnalyticNumberTheory.DirichletSeries.sum_moebius_divisors_via_euler_products}
+
+# 特征与倒数的 Euler 乘积
+%%%
+tag := "character-and-reciprocal-products"
+file := "character-and-reciprocal-products"
+%%%
+
+在 $`\Re s>1` 内有
+$$`L(s,\chi)=\prod_p(1-\chi(p)p^{-s})^{-1},\qquad\frac1{L(s,\chi)}=\prod_p(1-\chi(p)p^{-s}).`
+当 $`\chi` 是模 $`1` 的特征时，第二个乘积变为 $`\prod_p(1-p^{-s})=1/\zeta(s)`。各式均可按任意有限素数集逐步扩大来取极限。
+
+{docstring AnalyticNumberTheory.DirichletSeries.dirichletLSeries_eulerProduct_hasProd}
+
+{docstring AnalyticNumberTheory.DirichletSeries.inv_dirichletLSeries_eulerProduct_hasProd}
+
+{docstring AnalyticNumberTheory.DirichletSeries.inv_riemannZeta_eulerProduct_hasProd}
 
 # 单个 Euler 因子的零点列
 %%%

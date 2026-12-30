@@ -98,6 +98,7 @@ import AnalyticNumberTheory.DirichletLFunctions.LogDerivativeAtOrigin
 import AnalyticNumberTheory.DirichletLFunctions.OriginConstantZeroWindow
 import AnalyticNumberTheory.DirichletLFunctions.HalfIntegerLogDerivative
 import AnalyticNumberTheory.DirichletLFunctions.GeneralizedRiemannHypothesis
+import AnalyticNumberTheory.DirichletLFunctions.OmittedEulerFactors
 import VersoManual
 
 open Verso.Genre Manual
@@ -190,6 +191,60 @@ file := "character-convergence-abscissae"
 每个特征的绝对收敛横坐标都是一。主特征的系数为零或一，取模保持系数，所以其普通收敛横坐标也是一。非主特征的普通收敛横坐标为零。
 
 {docstring abscissaOfConvergence_character}
+
+# 主特征与删去的 ζ 因子
+%%%
+tag := "principal-character-omitted-factors"
+file := "principal-character-omitted-factors"
+%%%
+
+模 $`q` 的主特征 $`\chi_0` 在与 $`q` 互素的整数上取值 $`1`，其余取零。在 $`\Re s>1` 内，
+$$`L(s,\chi_0)=\prod_{p\nmid q}(1-p^{-s})^{-1}=\zeta(s)\prod_{p\mid q}(1-p^{-s}).`
+右端有限修正后的等式在 $`s\ne1` 时仍成立。例如 $`q=12` 时只要乘上 $`(1-2^{-s})(1-3^{-s})`，每个素因子恰好出现一次。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principalChar}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principalChar_apply_nat}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.principal_eulerProduct_away}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_one_eq_mul_riemannZeta}
+
+# 诱导特征在模数以外的 Euler 乘积
+%%%
+tag := "induced-character-euler-product"
+file := "induced-character-euler-product"
+%%%
+
+设 $`\chi` 是模 $`q` 的特征，$`\chi^\ast` 是诱导它的本原特征。当 $`p\nmid q` 时，两者在 $`p` 处取值相等。当 $`p\mid q` 时，$`\chi(p)=0`，其 Euler 因子等于 $`1`。因此在 $`\Re s>1` 内，
+$$`L(s,\chi)=\prod_{p\nmid q}(1-\chi^\ast(p)p^{-s})^{-1}.`
+取倒数后，可以在同一个素数集合上直接相乘线性因子。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.character_prime_by_level}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_eulerProduct_away}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.inv_LFunction_eulerProduct_away}
+
+# 从导子到模数的有限修正
+%%%
+tag := "inducing-lfunction-finite-correction"
+file := "inducing-lfunction-finite-correction"
+%%%
+
+记 $`d` 为 $`\chi` 的导子，则 $`d\mid q`。在 $`L(s,\chi^\ast)` 的乘积中，整除 $`d` 的素数所给的因子已等于 $`1`。于是
+$$`L(s,\chi)=L(s,\chi^\ast)\prod_{\substack{p\mid q\\p\nmid d}}(1-\chi^\ast(p)p^{-s}).`
+例如从模 $`4` 的非主特征升到模 $`12`，新增的素数只有 $`3`，修正因子为 $`1+3^{-s}`。这个有限乘积公式经解析延拓后仍然成立，只需排除主特征的极点 $`s=1`。
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.inducingLFunction}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.inducingLFunction_changeLevel}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_changeLevel_eq}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_eq_primitive_mul_level_factors}
+
+{docstring AnalyticNumberTheory.DirichletLFunctions.LFunction_eq_primitive_mul_new_primes}
 
 # 不完全特征和的周期平均与零处的 L 值
 %%%

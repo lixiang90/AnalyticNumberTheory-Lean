@@ -25,6 +25,14 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ZeroPoleCounts
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.JensenCounts
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.NormalizedJensen
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.JensenGrowth
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodorySharpness
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CauchyMeanCoefficients
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryCoefficients
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.InteriorCauchyKernel
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.ReflectedCauchyKernel
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryInterior
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryDerivatives
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.CaratheodoryExtremal
 import VersoManual
 
 open Verso.Genre Manual
@@ -289,6 +297,207 @@ $$`n(r)\le\frac{\log(M/|f(c)|)}{\log(R/r)}.`
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_le_of_ball}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.zeroCount_half_le_of_ball}
+
+# Borel–Carathéodory 的函数差估计
+%%%
+tag := "borel-caratheodory-difference"
+file := "borel-caratheodory-difference"
+%%%
+
+设 $`f` 在 $`|z-c|<R` 内全纯，且 $`\Re f\le M`。对 $`|z-c|\le r<R`，有
+$$`|f(z)-f(c)|\le\frac{2r}{R-r}(M-\Re f(c)).`
+这里的自然尺度是实部从中心值到上界之间的差。若该差为零，右端对每个小圆盘都为零，因而 $`f` 是常函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.borel_caratheodory_sub}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.borel_caratheodory_sub_on_closedBall}
+
+# 从实部上界到模长上界
+%%%
+tag := "borel-caratheodory-modulus"
+file := "borel-caratheodory-modulus"
+%%%
+
+对{ref "borel-caratheodory-difference"}[函数差估计]使用三角不等式，再用 $`-\Re f(c)\le|f(c)|`，得到
+$$`|f(z)|\le\frac{2r}{R-r}M+\frac{R+r}{R-r}|f(c)|,\qquad |z-c|\le r<R.`
+证明中先控制整个非负量 $`M-\Re f(c)`，因此 $`M` 为负也可以使用这个结论。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.borel_caratheodory_modulus}
+
+# 用圆周平均提取 Taylor 系数
+%%%
+tag := "cauchy-taylor-coefficient-means"
+file := "cauchy-taylor-coefficient-means"
+%%%
+
+记 $`\langle h\rangle_R` 为 $`h` 在 $`|z-c|=R` 上关于角度的平均值。若 $`f` 在圆内全纯、在闭圆盘上连续，则
+$$`\frac{f^{(k)}(c)}{k!}=\left\langle\frac{f(z)}{(z-c)^k}\right\rangle_R.`
+对 $`k\ge1`，将分子换成 $`\overline{f(z)}`，平均值为零。理由是圆周上 $`\overline{z-c}=R^2/(z-c)`，可把共轭后的平均化为在圆心消失的全纯函数的平均。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_div_sub_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleIntegrable_div_sub_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.continuousOn_sphere_of_diffContOnCl}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_conj_div_sub_pow}
+
+# 仅由边界实部恢复正阶系数
+%%%
+tag := "taylor-coefficients-from-real-parts"
+file := "taylor-coefficients-from-real-parts"
+%%%
+
+对任意实常数 $`M` 和正整数 $`k`，把 $`2\Re f=f+\bar f` 代入{ref "cauchy-taylor-coefficient-means"}[圆周平均公式]，得到
+$$`\frac{f^{(k)}(c)}{k!}=\left\langle\frac{2(\Re f(z)-M)}{(z-c)^k}\right\rangle_R.`
+若边界满足 $`\Re f\le M`，则 $`M-\Re f` 非负，其平均值为 $`M-\Re f(c)`。由此
+$$`|f^{(k)}(c)|\le\frac{2k!}{R^k}(M-\Re f(c)).`
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_re_sub_div_sub_pow}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_sub_re}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_taylorCoeff_le_of_re_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_center_le_of_re_le_sphere}
+
+# 内点导数的 Cauchy 角积分核
+%%%
+tag := "interior-cauchy-mean-kernel"
+file := "interior-cauchy-mean-kernel"
+%%%
+
+将求导点移到 $`w`，仍沿 $`|z-c|=R` 作角平均。Cauchy 公式中的核变为
+$$`K_k(z,w)=\frac{z-c}{(z-w)^{k+1}},\qquad
+\frac{f^{(k)}(w)}{k!}=\langle K_k(z,w)f(z)\rangle_R.`
+分子 $`z-c` 来自沿圆周积分时的微分。若 $`|w-c|\le r<R`，则 $`|z-w|\ge R-r`，所以 $`|K_k|\le R/(R-r)^{k+1}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.interiorCauchyKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_interiorCauchyKernel_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.continuousOn_interiorCauchyKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_interiorCauchyKernel_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedCauchyDenominator_ne_zero}
+
+# 圆周反射与共轭项的消去
+%%%
+tag := "reflected-cauchy-kernel"
+file := "reflected-cauchy-kernel"
+%%%
+
+在 $`|z-c|=R` 上，{ref "interior-cauchy-mean-kernel"}[内点导数核]的共轭可以写成
+$$`\overline{K_k(z,w)}=\frac{R^2(z-c)^k}
+{(R^2-\overline{w-c}(z-c))^{k+1}}.`
+只要 $`|w-c|<R`，右端分母在闭圆盘上处处非零。对 $`k>0`，右端延拓得到的全纯函数还在 $`c` 处为零。乘以 $`f` 后用均值性质并取共轭，可得 $`\langle K_k(z,w)\overline{f(z)}\rangle_R=0`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedCauchyKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedCauchyKernel_on_sphere}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.differentiableOn_reflectedCauchyKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.reflectedCauchyKernel_center}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_interiorCauchyKernel_mul_conj}
+
+# 内圆盘的高阶导数估计
+%%%
+tag := "borel-caratheodory-interior-derivatives"
+file := "borel-caratheodory-interior-derivatives"
+%%%
+
+对 $`|w-c|\le r<R` 和 $`k\ge1`，消去共轭项后得到
+$$`\frac{f^{(k)}(w)}{k!}=2\langle K_k(z,w)(\Re f(z)-M)\rangle_R.`
+若 $`f` 在圆内全纯，在闭圆盘上连续，且圆周上 $`\Re f\le M`，由核的模长上界及均值性质得到
+$$`|f^{(k)}(w)|\le \frac{2k!R}{(R-r)^{k+1}}(M-\Re f(c)).`
+在 $`r=0` 时就回到了{ref "taylor-coefficients-from-real-parts"}[圆心的系数估计]。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.circleAverage_interiorCauchyKernel_mul_re_sub}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_le_of_re_le_sphere}
+
+# 开圆盘上的高阶 Borel–Carathéodory 定理
+%%%
+tag := "borel-caratheodory-open-disk"
+file := "borel-caratheodory-open-disk"
+%%%
+
+当 $`f` 只在 $`|z-c|<R` 全纯，且在这个开圆盘内有 $`\Re f\le M` 时，可以对半径 $`r<\rho<R` 应用{ref "borel-caratheodory-interior-derivatives"}[内圆盘估计]。固定 $`r` 并令 $`\rho\uparrow R`，即得
+$$`\max_{|w-c|\le r}|f^{(k)}(w)|\le
+\frac{2k!R}{(R-r)^{k+1}}(M-\Re f(c)).`
+这个极限只涉及右侧的显式函数，允许 $`f` 在外圆周上有奇点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_le_of_re_le_sharp}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_center_le_of_re_le_sharp}
+
+# Carathéodory 系数界的最优性
+%%%
+tag := "sharp-caratheodory-constant"
+file := "sharp-caratheodory-constant"
+%%%
+
+对任意 $`k\ge1`，在单位圆盘内取
+$$`F_k(z)=\frac{2z^k}{1+z^k}.`
+由于 $`1-\Re F_k(z)=(1-|z|^{2k})/|1+z^k|^2>0`，可以取 $`M=1`。又有 $`F_k(0)=0`，且 $`F_k^{(k)}(0)/k!=2`。因此在开圆盘上，系数估计中的常数 $`2` 对每一阶都无法缩小。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.taylorCoeff_of_pow_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.caratheodoryExtremal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.differentiableOn_caratheodoryExtremal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.caratheodoryExtremal_re_lt_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.taylorCoeff_caratheodoryExtremal}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.two_le_caratheodory_constant}
+
+# 内点导数界的等号例子
+%%%
+tag := "extremal-for-interior-derivative-estimates"
+file := "extremal-for-interior-derivative-estimates"
+%%%
+
+同一个函数可以同时达到所有正阶导数的界。取 $`F(z)=2+2/(z-1)`，则 $`F(0)=0`，且 $`\Re F<1` 于单位圆盘内。对 $`0\le r<1`，
+$$`|F^{(k)}(r)|=\frac{2k!}{(1-r)^{k+1}},\qquad k\ge1.`
+这恰是{ref "borel-caratheodory-open-disk"}[开圆盘导数界]中 $`R=M=1` 时的右端。等号例子在 $`z=1` 处有极点。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.caratheodoryDiskExample}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.caratheodoryDiskExample_spec}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_caratheodoryDiskExample}
+
+# 无零圆盘中的归一化对数
+%%%
+tag := "landau-logarithm-on-zero-free-disk"
+file := "landau-logarithm-on-zero-free-disk"
+%%%
+
+设 $`f` 在 $`|z-c|<R` 内全纯且无零点。取全纯函数 $`h` 满足 $`h(c)=0`、$`e^{h(z)}=f(z)/f(c)`。若 $`|f(z)/f(c)|\le M`，则 $`\Re h\le\log M`，并且 $`h'=f'/f`。在圆心使用一阶导数估计，得到 $`|f'(c)/f(c)|\le 2\log M/R`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.exists_holomorphic_log_on_ball}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.landau_logDeriv_center_le_of_ne_zero}
+
+# 无零圆盘中对数导数的高阶界
+%%%
+tag := "landau-higher-logarithmic-derivatives"
+file := "landau-higher-logarithmic-derivatives"
+%%%
+
+对{ref "landau-logarithm-on-zero-free-disk"}[归一化对数]应用 $`m+1` 阶导数估计。对每个 $`m\ge0` 和 $`|w-c|\le r<R`，有
+$$`\left|\left(\frac{f'}{f}\right)^{(m)}(w)\right|
+\le\frac{2(m+1)!\,R}{(R-r)^{m+2}}\log M.`
+取 $`m=0`，得到内圆盘上的统一界 $`2R\log M/(R-r)^2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.norm_iteratedDeriv_logDeriv_le_of_ne_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.landau_logDeriv_le_of_ne_zero_improved}
 
 # 相邻正实截点的复幂差
 %%%

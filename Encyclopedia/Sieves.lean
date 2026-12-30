@@ -49,6 +49,13 @@ import AnalyticNumberTheory.SieveMethods.PureBrunPrimeBounds
 import AnalyticNumberTheory.SieveMethods.PureBrunEstimate
 import AnalyticNumberTheory.SieveMethods.PureBrunRange
 import AnalyticNumberTheory.SieveMethods.PureBrunAsymptotic
+import AnalyticNumberTheory.SieveMethods.EratosthenesError
+import AnalyticNumberTheory.SieveMethods.BuchstabRemainders
+import AnalyticNumberTheory.SieveMethods.IntervalSieve
+import AnalyticNumberTheory.SieveMethods.RoughHarmonic
+import AnalyticNumberTheory.SieveMethods.EratosthenesPrimeCounting
+import AnalyticNumberTheory.SieveMethods.EratosthenesLogCutoff
+import AnalyticNumberTheory.SieveMethods.RoughIntervalAsymptotic
 import VersoManual
 
 open Verso.Genre Manual
@@ -100,6 +107,108 @@ file := "sifted-sets-local-densities-and-remainders"
 {docstring AnalyticNumberTheory.SieveMethods.SieveData.eulerProd}
 
 {docstring AnalyticNumberTheory.SieveMethods.SieveData.eulerProd_eq_sum_divisors}
+
+# 埃拉托色尼筛的主项和带符号余项
+%%%
+tag := "eratosthenes-main-term-and-signed-error"
+file := "eratosthenes-main-term-and-signed-error"
+%%%
+
+在完整容斥式中，将每个模数的计数分成主项和余项，可得 $`S=XV+R`，其中 $`R=\sum_{d\mid P}\mu(d)r_d`。先保留符号，便能追踪不同模数之间的抵消。若只知道 $`|r_d|\le\rho(d)`，逐项取绝对值给出 $`|R|\le\prod_{p\mid P}(1+\rho(p))`。当 $`P` 含有 $`k` 个不同的素因子且每个 $`\rho(p)\le A` 时，最后这个乘积至多为 $`(1+A)^k`。
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.legendreError}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.siftedCount_eq_main_add_error}
+
+{docstring AnalyticNumberTheory.SieveMethods.SieveData.abs_legendreError_le_prod}
+
+{docstring AnalyticNumberTheory.SieveMethods.eratosthenes_sieve_bound}
+
+# Buchstab 恒等式中的主项与余项
+%%%
+tag := "buchstab-identity-for-signed-sieve-remainders"
+file := "buchstab-identity-for-signed-sieve-remainders"
+%%%
+
+这里采用严格截点，$`P(z)` 只含选定的 $`p<z`。把筛限从 $`w` 增至 $`z`，新删去的元素按首次使它出局的素数 $`w\le p<z` 分类。对筛余数目和局部乘积各做一次分解，可以看出两者怎样同步变化。
+
+在 $`q` 的倍数中筛去与 $`q` 互素的素数时，主项的总量改为 $`X\rho(q)/q`，余项改为 $`R(q,z)=\sum_{d\mid P(z)}\mu(d)r_{qd}`。按除数的最大素因子分组，利用 $`\mu(pd)=-\mu(d)`，得到 $`R(q,w)-R(q,z)=\sum_{w\le p<z}R(qp,p)`。这个余项恒等式对任意实值函数 $`r` 都成立。
+
+{docstring AnalyticNumberTheory.SieveMethods.sieve_buchstab_window}
+
+{docstring AnalyticNumberTheory.SieveMethods.sieveEulerBelow_sub}
+
+{docstring AnalyticNumberTheory.SieveMethods.signedSieveErrorBelow}
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedCountOf_multiples_eq_main_add_error}
+
+{docstring AnalyticNumberTheory.SieveMethods.signedSieveErrorBelow_sub}
+
+{docstring AnalyticNumberTheory.SieveMethods.signedSieveErrorBelow_eq_sub_sum}
+
+# 在实区间内筛去小素因子
+%%%
+tag := "sieving-translated-real-intervals"
+file := "sieving-translated-real-intervals"
+%%%
+
+设 $`x,u\ge0`。区间 $`(x,x+u]` 内 $`d` 的倍数共有 $`\lfloor(x+u)/d\rfloor-\lfloor x/d\rfloor` 个。两个取整误差相减，绝对值至多为一，与起点 $`x` 无关。每个素数只筛掉零剩余类，故 $`\rho(p)=1`。筛去所有 $`p\le z` 后，筛余数目与 $`u\prod_{p\le z}(1-1/p)` 之差的绝对值至多为 $`2^{\pi(z)}`。
+
+{docstring AnalyticNumberTheory.SieveMethods.card_sieveMultiple_Ioc}
+
+{docstring AnalyticNumberTheory.SieveMethods.abs_card_sieveMultiple_Ioc_sub_le_one}
+
+{docstring AnalyticNumberTheory.SieveMethods.intervalSieveData}
+
+{docstring AnalyticNumberTheory.SieveMethods.intervalSieveData_eulerProd}
+
+{docstring AnalyticNumberTheory.SieveMethods.intervalSieveData_pureBrunBounds}
+
+{docstring AnalyticNumberTheory.SieveMethods.interval_eratosthenes_discrepancy}
+
+# 用调和和估计筛乘积
+%%%
+tag := "harmonic-sums-and-sieve-products"
+file := "harmonic-sums-and-sieve-products"
+%%%
+
+给每个正整数 $`n\le N` 赋权 $`1/n`。在与 $`D` 互素的数中，若 $`n=pm`，则 $`m` 也与 $`D` 互素，而 $`1/n=(1/p)(1/m)`。因此再筛掉 $`p` 的倍数，至多损失原权重的 $`1/p`。
+
+逐个筛去 $`p\le z`，取 $`N=\lfloor z\rfloor`。当 $`z>1` 时只剩下 $`1`，故 $`H_N\prod_{p\le z}(1-1/p)\le1`。再用 $`H_N\ge\log(N+1)` 得到乘积上界 $`1/\log z`。
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedHarmonic}
+
+{docstring AnalyticNumberTheory.SieveMethods.siftedHarmonic_mul_prime_le}
+
+{docstring AnalyticNumberTheory.SieveMethods.harmonic_mul_prod_le_siftedHarmonic}
+
+{docstring AnalyticNumberTheory.SieveMethods.prime_survival_prod_le_inv_log}
+
+# 用完整容斥估计区间中的素数
+%%%
+tag := "prime-counts-from-the-eratosthenes-sieve"
+file := "prime-counts-from-the-eratosthenes-sieve"
+%%%
+
+对 $`(x,x+u]` 作筛，区间中大于 $`z` 的素数都会留下。小于或等于 $`z` 的素数可能已被筛掉，另计至多 $`\pi(z)` 个。对任意 $`z>1`，由此得到 $`\pi(x+u)-\pi(x)\le u/\log z+2^{\pi(z)}+\pi(z)`。取 $`x=0` 即为素数计数函数的上界。
+
+{docstring AnalyticNumberTheory.SieveMethods.primePi_sub_le_interval_siftedCount_add}
+
+{docstring AnalyticNumberTheory.SieveMethods.eratosthenes_primePi_interval}
+
+{docstring AnalyticNumberTheory.SieveMethods.eratosthenes_primePi_le}
+
+# 如何为完整容斥选择筛限
+%%%
+tag := "logarithmic-cutoff-in-the-eratosthenes-sieve"
+file := "logarithmic-cutoff-in-the-eratosthenes-sieve"
+%%%
+
+增大 $`z` 可以减小 $`u/\log z`，却会增加容斥中的除数项数。试取 $`z=\log u`。由 $`\pi(z)\le z`，除数误差至多为 $`2^{\log u}=u^{\log 2}`。因为 $`\log 2<1`，它与另计的 $`\log u` 都是 $`o(u/\log\log u)`。给定 $`\varepsilon>0`，只要长度充分大，所有非负起点都满足同一上界 $`(1+\varepsilon)u/\log\log u`。
+
+{docstring AnalyticNumberTheory.SieveMethods.eratosthenes_primePi_log_cutoff}
+
+{docstring AnalyticNumberTheory.SieveMethods.eventually_eratosthenes_primePi_interval}
 
 # 纯 Brun 筛的奇偶截断
 %%%
@@ -198,6 +307,20 @@ file := "the-asymptotic-formula-for-bruns-pure-sieve"
 令 $`X,z` 都趋于无穷，筛素数集合和被筛序列都可以变化。固定满足 $`ue^{1+u}<1` 的正数 $`u` 和 $`0<a<u/(AB)`。在 $`\log z\le a\log X/\log\log X` 的范围内，若局部界与算术余项界成立，就有 $`S/(XV)\to1`。例如筛限可以取 $`\exp(a\log X/\log\log X)`。要把筛限推进到 $`X` 的固定正次幂，可以对不同大小的素因子分别限制个数，见{ref "brun-weights-with-nested-prime-cutoffs"}[分层 Brun 筛权]。
 
 {docstring AnalyticNumberTheory.SieveMethods.tendsto_pure_brun_ratio}
+
+# 移动区间中无小素因子整数的渐近公式
+%%%
+tag := "rough-numbers-in-translating-intervals"
+file := "rough-numbers-in-translating-intervals"
+%%%
+
+记 $`\Phi(x,u,z)` 为 $`(x,x+u]` 中没有素因子 $`p\le z` 的整数个数。设 $`u,z` 同时趋于无穷，且 $`\log z\le a\log u/\log\log u`，其中 $`a>0` 满足 $`2a e^{1+2a}<1`。例如可取 $`a=1/8`。起点 $`x` 可以随区间变化，只需最终非负。
+
+区间筛的局部参数可取 $`A=1,B=2`。纯 Brun 筛说明 $`\Phi` 与 $`u\prod_{p\le z}(1-1/p)` 之比趋于一。再用 Mertens 第三定理，得到 $`\Phi(x,u,z)\log z/u\to e^{-\gamma}`。
+
+{docstring AnalyticNumberTheory.SieveMethods.tendsto_rough_interval}
+
+{docstring AnalyticNumberTheory.SieveMethods.tendsto_rough_interval_eighth}
 
 # 按大素因子个数分层的 Brun 筛权
 %%%

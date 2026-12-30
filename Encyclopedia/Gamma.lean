@@ -23,6 +23,8 @@ import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingComparison
 import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingSharpBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.StirlingRealBounds
 import AnalyticNumberTheory.AnalyticTools.Gamma.FactorialBounds
+import AnalyticNumberTheory.AnalyticTools.Gamma.VerticalDecay
+import AnalyticNumberTheory.AnalyticTools.Gamma.VerticalOrder
 import VersoManual
 
 open Verso.Genre Manual
@@ -860,6 +862,36 @@ $$`\frac{1}{|\Gamma(\sigma+it)|}=
 {docstring AnalyticNumberTheory.AnalyticTools.Gamma.inv_gammaStripAmplitude}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Gamma.abs_inv_norm_Gamma_div_sub_one_le}
+
+# 从递推公式得到竖直带上的快速衰减
+%%%
+tag := "gamma-recurrence-rapid-decay"
+file := "gamma-recurrence-rapid-decay"
+%%%
+
+当 $`\Re s>0` 时，积分表示给出 $`|\Gamma(s)|\le\Gamma(\Re s)`。在任一固定带 $`a\le\Re s\le b` 上，选取足够大的整数 $`k\ge m` 使 $`a+k>0`。递推公式的每一个因子都满足 $`|s+j|\ge|\Im s|`，故对 $`|t|\ge1` 有
+$$`|t|^m|\Gamma(s)|\le|\Gamma(s+k)|\le\max_{a+k\le u\le b+k}\Gamma(u).`
+
+若原带已在右半平面内，还可用连续性补上低处的紧矩形。
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_Gamma_le_real}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_Gamma_strip_rapid_decay}
+
+{docstring AnalyticNumberTheory.AnalyticTools.norm_Gamma_positive_strip_weight}
+
+# Gamma 与倒数的增长阶
+%%%
+tag := "gamma-signed-vertical-order"
+file := "gamma-signed-vertical-order"
+%%%
+
+任意高次幂都可用于加权控制 $`\Gamma(x+it)`，所以每条竖线上都有 $`\mu_\Gamma(x)=-\infty`。又因 $`|t|\ge1` 时 $`x+it` 不会是非正整数，Gamma 函数在这些点非零。由{ref "signed-order-inversion"}[快速衰减函数的倒数]即得
+$$`\mu_{1/\Gamma}(x)=+\infty.`
+
+{docstring AnalyticNumberTheory.AnalyticTools.signedVerticalOrder_Gamma}
+
+{docstring AnalyticNumberTheory.AnalyticTools.signedVerticalOrder_inv_Gamma}
 
 # 反射 Gamma 因子的统一渐近式
 %%%

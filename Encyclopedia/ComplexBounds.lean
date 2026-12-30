@@ -46,6 +46,12 @@ import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripFamilies
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripBoundaryExample
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HalfStripHeightPowers
 import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HighStripInterpolation
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.SignedVerticalOrder
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.LogarithmVerticalOrder
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.FiniteStripOrder
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.SignedOrderConvexity
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.RapidDecayPropagation
+import AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.VerticalOrderInversion
 import VersoManual
 
 open Verso.Genre Manual
@@ -775,6 +781,173 @@ $$`|f(x+it)|\le C |t|^{k(x)}\quad (|t|\ge T).`
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.rpow_le_exp_abs_mul_height}
 
 {docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.phragmen_lindelof_high_strip}
+
+# 竖线上的增长阶与可用指数
+%%%
+tag := "signed-vertical-order"
+file := "signed-vertical-order"
+%%%
+
+{index}[竖线增长阶]固定 $`x`。若存在 $`C\ge0` 和 $`T\ge1`，使 $`|t|\ge T` 时有 $`|f(x+it)|\le C|t|^\lambda`，就称 $`\lambda` 为这条竖线上的可用指数。定义
+$$`\mu_f(x)=\inf\{\lambda\in\mathbb R:\lambda\text{ 是可用指数}\}.`
+
+下确界取在扩展实数中。若每个实指数都可用，阶为 $`-\infty`。若所有实指数都不可用，阶为 $`+\infty`。例如 $`1/s^2` 在高处的模与 $`|t|^{-2}` 同阶，故其阶为 $`-2`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasHeightPower}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasHeightPower.mono}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasHeightPower.order_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder_eq_bot_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder_eq_top_iff}
+
+# 下确界与任意小的指数损失
+%%%
+tag := "vertical-order-epsilon"
+file := "vertical-order-epsilon"
+%%%
+
+当 $`\lambda>\mu_f(x)` 时，存在严格小于 $`\lambda` 的可用指数。利用 $`|t|\ge1`，可以把指数提高到 $`\lambda`。由此得到
+$$`\mu_f(x)\le u\quad\Longleftrightarrow\quad
+\forall\varepsilon>0,\quad f(x+it)=O_\varepsilon(|t|^{u+\varepsilon}).`
+
+这里每个 $`\varepsilon` 可以有自己的常数与起始高度。若可用指数恰好组成闭射线 $`[u,\infty)`，下确界等于 $`u` 且能取到。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hasHeightPower_of_order_lt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder_le_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder_eq_of_iff}
+
+# 阶为零却无界的对数函数
+%%%
+tag := "vertical-order-logarithm"
+file := "vertical-order-logarithm"
+%%%
+
+主值对数满足 $`\Re\log s=\log|s|` 与 $`|\Im\log s|\le\pi`。沿任意竖线 $`s=x+it`，当 $`|t|\ge\max(1,|x|)` 时，有 $`|t|\le|s|\le2|t|`。前一个不等式说明实部无界，后一个不等式与 $`\log u\le u^\varepsilon/\varepsilon` 说明每个正指数都可用。
+
+因此可用指数集合恰为 $`(0,\infty)`。增长阶是零，取指数零却无法控制函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.not_hasHeightPower_log_zero}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.hasHeightPower_log_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder_log}
+
+# 带域高处的有限阶条件
+%%%
+tag := "finite-order-on-a-strip"
+file := "finite-order-on-a-strip"
+%%%
+
+只要求在 $`a\le x\le b,\ |t|\ge T` 上有共同的幂界 $`A|t|^\gamma`，并在这两个半带上连续、内部全纯。这个条件在缩小横坐标区间后仍成立，也为每一条竖线提供可用指数 $`\gamma`。
+
+在此处，“有限阶”表示存在某个有限的上界，允许某些竖线上的增长阶等于 $`-\infty`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.mono}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.exists_height_power}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.order_ne_top}
+
+# 从可用指数到增长阶插值
+%%%
+tag := "signed-order-interpolation"
+file := "signed-order-interpolation"
+%%%
+
+若 $`\alpha,\beta` 是两条边界竖线上的可用指数，取足够大的共同起始高度后，双向半带插值给出中间竖线上的可用指数
+$$`k(x)=\alpha\frac{b-x}{b-a}+\beta\frac{x-a}{b-a}.`
+
+若只知道 $`\mu_f(a)\le\alpha`、$`\mu_f(b)\le\beta`，在两端同时加 $`\varepsilon>0`，插值得到 $`k(x)+\varepsilon`。对任意正的 $`\varepsilon` 都成立，故 $`\mu_f(x)\le k(x)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.interpolate}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.linearInterp_add_same}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.order_le_linearInterp}
+
+# 用实数下界截断增长阶
+%%%
+tag := "truncated-vertical-order"
+file := "truncated-vertical-order"
+%%%
+
+给定实数 $`m`，令 $`\mu_m(x)=\max(m,\mu_f(x))`。在有限阶带域上，这个截断将可能出现的 $`-\infty` 替换为有限值，保留 $`m` 以上的所有阶。
+
+用 $`\mu_m` 的两个端点值作插值。所得直线既控制 $`\mu_f`，又处处不低于 $`m`，因此控制 $`\mu_m`。这证明每个 $`\mu_m` 都是实值凸函数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.truncatedVerticalOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.coe_truncatedVerticalOrder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.truncatedVerticalOrder_le_iff}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.convexOn_truncated}
+
+# 扩展实数值增长阶的凸性
+%%%
+tag := "vertical-order-epigraph"
+file := "vertical-order-epigraph"
+%%%
+
+{index}[增长阶的凸性]考虑增长阶的上图集
+$$`\{(x,u)\in[a,b]\times\mathbb R:\mu_f(x)\le u\}.`
+
+任取其中两点，把截断下界选为两点纵坐标的较小者。这两点仍在截断函数的上图集中。该集合是凸的，故整条线段也在原上图集中。这个论证允许增长阶等于 $`-\infty`。若所有阶都是实数，便得到通常的实值凸性。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.convex_order_epigraph}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.convexOn_order}
+
+# 快速衰减如何传到带域内部
+%%%
+tag := "rapid-decay-propagation"
+file := "rapid-decay-propagation"
+%%%
+
+若左边界线上任意负指数都可用，固定右边界的一个可用指数，再令左端指数充分小，就能在每条内部竖线上得到任意负幂界。右边界的情形同理。
+
+若已知快速衰减的竖线位于内部，沿它把带域分成两个较小带域。这样，闭带中任一条竖线上的快速衰减都会传到所有内部竖线。这个论证不对另一条外边界作推断。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.bot_of_left}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.bot_of_right}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.bot_on_interior}
+
+# 增长阶在开区间内的连续性
+%%%
+tag := "signed-order-continuity"
+file := "signed-order-continuity"
+%%%
+
+在有限阶带域中，若一条内部竖线的阶为实数，则整个闭区间上都没有 $`-\infty`。否则快速衰减会传到这条内部竖线，产生矛盾。此时增长阶是实值凸函数，因而在开区间 $`(a,b)` 上连续。
+
+无论是否有快速衰减，每个从下方截断的增长阶在开区间内都连续。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.continuousOn_order_of_ne_bot}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasFiniteStripOrder.continuousOn_truncated}
+
+# 乘积幂界与快速衰减函数的倒数
+%%%
+tag := "signed-order-inversion"
+file := "signed-order-inversion"
+%%%
+
+两个因子的可用指数相加，得到乘积的可用指数。若 $`f` 在高处非零，且 $`\mu_f(x)=-\infty`，则 $`1/f` 不可能有任何多项式上界。否则取倒数的可用指数 $`\nu`，再为 $`f` 取指数 $`-1-\nu`，就会得到 $`1=O(|t|^{-1})`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.HasHeightPower.mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.ComplexAnalysis.signedVerticalOrder_inv_eq_top_of_bot}
 
 # Stechkin 的反射极点不等式
 %%%

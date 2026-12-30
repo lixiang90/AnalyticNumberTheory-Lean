@@ -36,6 +36,8 @@ import AnalyticNumberTheory.DirichletSeries.PolylogHankelParameter
 import AnalyticNumberTheory.DirichletSeries.PolylogSlitPlane
 import AnalyticNumberTheory.AnalyticTools.SeparatedFrequencyIntegral
 import AnalyticNumberTheory.AnalyticTools.WeightedExponentialIntegrals
+import AnalyticNumberTheory.DirichletSeries.SignedOrderComparison
+import AnalyticNumberTheory.DirichletSeries.SignedOrderExamples
 import VersoManual
 
 open Verso.Genre Manual
@@ -721,6 +723,45 @@ file := "vertical-two-sided-power-comparison"
 {docstring hasVerticalOrder_iff_of_power_bounds}
 
 {docstring verticalOrder_eq_of_power_bounds}
+
+# 非负阶与允许负值的增长阶
+%%%
+tag := "signed-order-comparison"
+file := "signed-order-comparison"
+%%%
+
+竖线上的渐近估计 $`f(x+it)=O((|t|+2)^\lambda)` 与充分大高度处的显式 $`|t|^\lambda` 型界等价，即使 $`\lambda<0` 也成立。狄利克雷级数中常用的非负阶只让 $`\lambda\ge0` 参与下确界。在存在至少一个可用指数的前提下，它与{ref "signed-vertical-order"}[允许负值的增长阶]满足
+$$`\mu_+(x)=\max(0,\mu_f(x)).`
+
+因此只在带域上下两端要求全纯性、连续性和共同的幂界，就足以推出非负阶的凸性。若模与 $`|t|^\lambda` 有双边比较，带符号的阶恰为 $`\lambda`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.hasHeightPower_iff_hasVerticalOrder}
+
+{docstring AnalyticNumberTheory.DirichletSeries.verticalOrder_eq_truncated}
+
+{docstring AnalyticNumberTheory.DirichletSeries.signedVerticalOrder_eq_of_power_bounds}
+
+{docstring AnalyticNumberTheory.DirichletSeries.convexOn_verticalOrder_of_high_strip}
+
+# 实数幂与指数函数的竖线增长阶
+%%%
+tag := "vertical-orders-powers-and-exponentials"
+file := "vertical-orders-powers-and-exponentials"
+%%%
+
+若 $`|F(s)|=|s|^\lambda`，则 $`|t|\le|x+it|\le2|t|` 在高处给出双边比较。负指数时两个不等号随取幂而反向，但增长阶仍为 $`\lambda`。这包括主值实数幂和所有整数幂。
+
+沿固定竖线，$`|e^s|=e^x`，增长阶恰为零。相比之下，$`|e^{s^2}|=e^{x^2-t^2}`，增长阶为 $`-\infty`。
+
+{docstring AnalyticNumberTheory.DirichletSeries.signedVerticalOrder_of_norm_rpow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.signedVerticalOrder_cpow_real}
+
+{docstring AnalyticNumberTheory.DirichletSeries.signedVerticalOrder_zpow}
+
+{docstring AnalyticNumberTheory.DirichletSeries.signedVerticalOrder_exp}
+
+{docstring AnalyticNumberTheory.DirichletSeries.signedVerticalOrder_exp_sq}
 
 # 逐带多项式控制与增长阶的凸性
 %%%

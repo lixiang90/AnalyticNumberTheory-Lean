@@ -44,6 +44,11 @@ import AnalyticNumberTheory.AnalyticTools.Summation.AbelFrequencies
 import AnalyticNumberTheory.AnalyticTools.Summation.AbelMainTerm
 import AnalyticNumberTheory.AnalyticTools.Summation.WeightedDiscrepancy
 import AnalyticNumberTheory.DirichletSeries.WeightedFrequency
+import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliRecursion
+import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliPolynomials
+import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliFourier
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerSign
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerBounds
 import VersoManual
 
 open Verso.Genre Manual
@@ -157,6 +162,106 @@ file := "differentiably-weighted-dirichlet-cutoffs"
 {docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.summatory_abel_weight}
 
 {docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_summatory_weight_sub_integral}
+
+# 锯齿函数与周期 Bernoulli 函数
+%%%
+tag := "normalized-periodic-bernoulli-functions"
+file := "normalized-periodic-bernoulli-functions"
+%%%
+
+令 $`\{x\}=x-\lfloor x\rfloor`，记 $`b_j(x)=B_j(\{x\})/j!`。除以阶乘后，各阶之间的积分递推不再带系数。一次函数 $`b_1(x)=\{x\}-1/2` 在每个整数处取右极限 $`-1/2`。在 Euler–Maclaurin 公式中，这个取值决定了整数端点的贡献。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sawtooth}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.periodicBernoulli}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_periodic}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_one}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.continuous_bernoulliKernel}
+
+# 零均值原函数与 Bernoulli 函数的唯一性
+%%%
+tag := "mean-zero-bernoulli-primitives"
+file := "mean-zero-bernoulli-primitives"
+%%%
+
+任取 $`j\ge 1` 与实数 $`a,b`，有
+$$`\int_a^b b_j(t)\,dt=b_{j+1}(b)-b_{j+1}(a).`
+
+取 $`b=a+1` 即知每个正阶函数在一个周期内的积分为零。反过来，从 $`b_1` 出发，将 $`b_j` 从零积分到 $`x`，再减去所得原函数在 $`[0,1]` 上的平均值，就唯一确定了 $`b_{j+1}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_bernoulliKernel}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_bernoulliKernel_period}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.meanZeroPrimitive}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.eq_meanZeroPrimitive_of_integral}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_succ_eq_meanZeroPrimitive}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_unique}
+
+# 低阶周期 Bernoulli 函数的显式公式
+%%%
+tag := "low-degree-periodic-bernoulli-polynomials"
+file := "low-degree-periodic-bernoulli-polynomials"
+%%%
+
+令 $`u=\{x\}`。前几阶的多项式为
+
+$$`\begin{aligned}
+ b_2(x)&=u^2/2-u/2+1/12,\\
+ b_3(x)&=u^3/6-u^2/4+u/12,\\
+ b_4(x)&=u^4/24-u^3/12+u^2/24-1/720.
+\end{aligned}`
+
+取 $`u=0` 就得到整数端点处的校正系数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_two}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_three}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_four}
+
+# 周期 Bernoulli 函数的 Fourier 级数
+%%%
+tag := "fourier-series-of-periodic-bernoulli-functions"
+file := "fourier-series-of-periodic-bernoulli-functions"
+%%%
+
+对 $`m\ge 1` 与任意实数 $`x`，有绝对收敛的展开
+
+$$`\begin{aligned}
+ b_{2m}(x)&=2(-1)^{m+1}\sum_{n\ge1}\frac{\cos(2\pi nx)}{(2\pi n)^{2m}},\\
+ b_{2m+1}(x)&=2(-1)^{m+1}\sum_{n\ge1}\frac{\sin(2\pi nx)}{(2\pi n)^{2m+1}}.
+\end{aligned}`
+
+因此偶数阶函数是偶函数，三次以上的奇数阶函数是奇函数。一阶的正弦展开在整数处收敛到左右极限的平均值，详见{ref "midpoint-sawtooth"}[锯齿函数在跳点的 Fourier 值]。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_bernoulliKernel_cos}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasSum_bernoulliKernel_sin}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_even_neg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_odd_neg}
+
+# 偶阶 Bernoulli 函数的符号与极值
+%%%
+tag := "signs-of-even-bernoulli-values"
+file := "signs-of-even-bernoulli-values"
+%%%
+
+将 $`x=0` 代入余弦展开，得到 $`(-1)^{m+1}b_{2m}(0)=2\zeta(2m)/(2\pi)^{2m}>0`。又因各余弦的绝对值至多为一，$`|b_{2m}(x)|\le |b_{2m}(0)|`。因此带符号的差 $`(-1)^{m+1}(b_{2m}(0)-b_{2m}(x))` 在整条实轴上非负。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_even_sign}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_even_sub_nonneg}
 
 # 复值函数在实截点的 Euler–Maclaurin 公式
 %%%
@@ -274,6 +379,44 @@ $$`H_N=\log N+\gamma+C_m(N)-\int_N^\infty r_m(t)\,dt.`
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_euler_expansion}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_eulerMascheroniConstant_sub_harmonic_approx}
+
+# 调和数展开中余项的严格符号
+%%%
+tag := "strict-sign-of-the-harmonic-remainder"
+file := "strict-sign-of-the-harmonic-remainder"
+%%%
+
+记 $`E_m(N)=H_N-\log N-\gamma-C_m(N)`。在余项的积分中，给核函数乘上 $`(-1)^{m+1}` 后，被积函数处处非负。只保留区间 $`[N,N+1]`，并把分母换成这段上的最大值。利用零均值，可得
+
+$$`(-1)^m E_m(N)\ge \frac{(2m)!\,|b_{2m}(0)|}{(N+1)^{2m+1}}>0.`
+
+这就排除了余项恰好为零的可能。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicEulerDensity_tail_lower}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicEulerDensity_tail_sign}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_euler_remainder_sign}
+
+# 用首个省略项控制调和数的误差
+%%%
+tag := "first-omitted-term-for-harmonic-numbers"
+file := "first-omitted-term-for-harmonic-numbers"
+%%%
+
+相邻两次截断的余项符号相反，所以真值严格落在两个截断值之间。对所有正整数 $`m,N`，有
+
+$$`0<(-1)^m E_m(N)<\frac{(2m-1)!\,|b_{2m}(0)|}{N^{2m}}.`
+
+例如令 $`L_N=\log N+\gamma+1/(2N)-1/(12N^2)`，就有 $`L_N<H_N<L_N+1/(120N^4)`。将这个不等式移项，也能从有限调和数得到欧拉常数的上下界。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicEulerCorrection_succ}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_euler_remainder_bounds}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_eulerMascheroniConstant_sub_harmonic_approx_lt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_between_quadratic_and_quartic}
 
 # Bernoulli 数的有理递推
 %%%

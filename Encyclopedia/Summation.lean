@@ -32,6 +32,13 @@ import AnalyticNumberTheory.AnalyticTools.Summation.LogarithmicWindowTails
 import AnalyticNumberTheory.AnalyticTools.Summation.DyadicUniformBounds
 import AnalyticNumberTheory.AnalyticTools.Summation.ComplexEulerMaclaurin
 import AnalyticNumberTheory.AnalyticTools.Summation.HalfLineEulerMaclaurin
+import AnalyticNumberTheory.AnalyticTools.Summation.ComplexEulerMaclaurinExpansion
+import AnalyticNumberTheory.AnalyticTools.Summation.IntegerEulerMaclaurin
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerMaclaurin
+import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerTail
+import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliValues
+import AnalyticNumberTheory.AnalyticTools.Summation.LogTwoPrecision
+import AnalyticNumberTheory.AnalyticTools.Summation.EulerConstantPrecision
 import VersoManual
 
 open Verso.Genre Manual
@@ -63,6 +70,161 @@ file := "complex-euler-maclaurin-at-real-endpoints"
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalIntegrable_bernoulliKernel_mul_complex}
 
 {docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_Ioc_real_complex}
+
+# 跨过零点的 Euler–Maclaurin 求和
+%%%
+tag := "euler-maclaurin-across-zero"
+file := "euler-maclaurin-across-zero"
+%%%
+
+当 $`a\le b` 可以为负时，必须保留整数部分的符号。整数区间 $`a<n\le b` 恰好是 $`\lfloor a\rfloor<n\le\lfloor b\rfloor`。例如 $`(-1.5,1]` 包含 $`-1,0,1`。若先把端点向下取整到自然数，前两项就会消失。
+
+一阶求和公式在整个实轴上成立。将复值函数分别投影到实部和虚部，两次应用实值公式即可。两端点非负时，整数与自然数两种指标的和相等。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_first_order_Ioc_int_complex}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_Ioc_natFloor_eq_intFloor}
+
+# 复值 Euler–Maclaurin 公式的任意阶展开
+%%%
+tag := "complex-euler-maclaurin-at-any-order"
+file := "complex-euler-maclaurin-at-any-order"
+%%%
+
+令 $`b_j(t)=B_j(\{t\})/j!`，其中 $`B_j` 为 Bernoulli 多项式。设 $`D_0=f`，且对 $`0\le j<\ell` 有 $`D_j'=D_{j+1}`，最后的 $`D_\ell` 连续。反复分部积分可得
+$$`\sum_{a<n\le b} f(n)=\int_a^b f(t)\,dt+
+\sum_{j=1}^{\ell}(-1)^j[b_j(t)D_{j-1}(t)]_a^b+
+(-1)^{\ell+1}\int_a^b b_\ell(t)D_\ell(t)\,dt.`
+若已知导数的闭式，可直接传入函数族 $`D_j`。若想保留导数记号，也可令 $`D_j=f^{(j)}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.eulerMaclaurinBoundary}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.integral_bernoulliKernel_mul_complex}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_of_derivatives}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_higher_order_Ioc_int_complex}
+
+# 保留全部偶数阶校正项的误差界
+%%%
+tag := "error-after-even-euler-maclaurin-corrections"
+file := "error-after-even-euler-maclaurin-corrections"
+%%%
+
+取 $`\ell=2m` 并保留到第 $`2m` 阶的全部端点项。由 $`|b_{2m}(t)|\le |b_{2m}(0)|`，余项的模至多为 $`|b_{2m}(0)|\int_a^b|D_{2m}(t)|\,dt`。这里的核上界在整数点取到。这个误差界适用于实截点，端点的奇数阶项不能一概删去。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_euler_maclaurin_even_error}
+
+# 整数端点与移入余项的末次校正
+%%%
+tag := "integer-boundaries-and-shifted-bernoulli-remainder"
+file := "integer-boundaries-and-shifted-bernoulli-remainder"
+%%%
+
+当 $`M,N` 都是整数时，$`b_1(M)=b_1(N)=-1/2`，高于一阶的奇数阶核在两端都为零。首个端点项因而是 $`(f(N)-f(M))/2`，其余校正只涉及奇数阶导数。
+
+将第 $`2m` 阶端点差改写为导数的积分，便能把最末校正项与余项合并为 $`\int_M^N(b_{2m}(0)-b_{2m}(t))D_{2m}(t)\,dt`。显式校正和中只剩下 $`1\le j<m` 的偶数阶项。$`m=1` 时该和为空。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_intCast_eq_zero_arg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_odd_intCast}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.eulerMaclaurinEvenTerm}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.sum_eulerMaclaurinBoundary_even}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_integer_remainder}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.euler_maclaurin_nat_remainder}
+
+# 调和数在两个截点之间的精确差分
+%%%
+tag := "finite-differences-of-the-harmonic-expansion"
+file := "finite-differences-of-the-harmonic-expansion"
+%%%
+
+函数 $`f(t)=1/t` 的第 $`j` 阶导数为 $`(-1)^jj!/t^{j+1}`。代入整数端点公式，定义
+$$`C_m(x)=\frac1{2x}-\sum_{1\le j<m}\frac{(2j-1)!\,b_{2j}(0)}{x^{2j}},
+\quad r_m(t)=\frac{(2m)![b_{2m}(0)-b_{2m}(t)]}{t^{2m+1}}.`
+若 $`1\le M\le N`，则 $`H_N-\log N-C_m(N)` 与 $`H_M-\log M-C_m(M)` 的差恰好等于 $`\int_M^N r_m(t)\,dt`。此时无需知道极限常数的数值。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.reciprocalDerivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.hasDerivAt_reciprocalDerivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicEulerCorrection}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicEulerDensity}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_euler_difference}
+
+# 调和数的任意阶展开与欧拉常数
+%%%
+tag := "harmonic-expansion-with-integral-remainder"
+file := "harmonic-expansion-with-integral-remainder"
+%%%
+
+固定 $`m\ge1`，让差分公式的右端点趋于无穷。有限校正和趋于零，而 $`H_N-\log N\to\gamma`，故每个阶数给出的常数都是同一个 $`\gamma`。对任意正整数 $`N`，
+$$`H_N=\log N+\gamma+C_m(N)-\int_N^\infty r_m(t)\,dt.`
+分别估计核的两项，再积分 $`t^{-2m-1}`，得到 $`|\gamma-(H_N-\log N-C_m(N))|\le 2|B_{2m}|/(2mN^{2m})`。截点与阶数可以独立选取。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.tendsto_harmonicEulerCorrection}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonicEulerDensity_tail}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_euler_expansion}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_eulerMascheroniConstant_sub_harmonic_approx}
+
+# Bernoulli 数的有理递推
+%%%
+tag := "exact-bernoulli-numbers-through-sixteen"
+file := "exact-bernoulli-numbers-through-sixteen"
+%%%
+
+采用 $`B_0=1,\ B_1=-1/2` 的约定。对 $`n\ge1`，恒等式 $`\sum_{k=0}^n\binom{n+1}{k}B_k=0` 中末项的系数是 $`n+1`，所以已知低阶值就能确定 $`B_n`。结合 $`B_2=1/6` 与高阶奇数项为零的性质，可在有理数域中逐步算到 $`B_{16}=-3617/510`。这些等式给出了后面估计欧拉常数所需的全部系数。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_4}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_6}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_8}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_10}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_12}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_14}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulli_eq_16}
+
+# 用有理级数估计二的自然对数
+%%%
+tag := "rational-approximation-to-log-two"
+file := "rational-approximation-to-log-two"
+%%%
+
+在 $`-\log(1-x)=\sum_{j\ge1}x^j/j` 中取 $`x=1/2`。前七十项全是有理数，余和小于 $`\sum_{j>70}2^{-j}=2^{-70}`。把部分和与有限小数比较，即可严格证明 $`|\log 2-0.69314718055994530942|\le10^{-20}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_log_two_sub_decimal_le}
+
+# 欧拉常数的可核验数值估计
+%%%
+tag := "a-certified-approximation-to-eulers-constant"
+file := "a-certified-approximation-to-eulers-constant"
+%%%
+
+取 $`N=16,\ m=8`，计算 $`H_{16}` 并扣除含半端点项和七个偶数阶校正项的 $`C_8(16)`。将对数项写为 $`4\log2`，则近似值为
+$$`\frac{43491640226352101483047}{12983337293753855508480}-4\log 2.`
+十六阶余项的绝对值至多为 $`5\cdot10^{-20}`。再计入 $`\log2` 的近似误差和有限小数的舍入误差，得到 $`|\gamma-0.57721566490153286062|\le10^{-19}`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.bernoulliKernel_zero_arg}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.harmonic_sixteen_sub_euler_correction}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_eulerMascheroniConstant_sub_rational_log_two_le}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abs_eulerMascheroniConstant_sub_decimal_le}
 
 # 半直线上的二阶 Euler–Maclaurin 求和
 %%%

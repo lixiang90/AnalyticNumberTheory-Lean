@@ -39,6 +39,11 @@ import AnalyticNumberTheory.AnalyticTools.Summation.HarmonicEulerTail
 import AnalyticNumberTheory.AnalyticTools.Summation.BernoulliValues
 import AnalyticNumberTheory.AnalyticTools.Summation.LogTwoPrecision
 import AnalyticNumberTheory.AnalyticTools.Summation.EulerConstantPrecision
+import AnalyticNumberTheory.AnalyticTools.Summation.AbelSteps
+import AnalyticNumberTheory.AnalyticTools.Summation.AbelFrequencies
+import AnalyticNumberTheory.AnalyticTools.Summation.AbelMainTerm
+import AnalyticNumberTheory.AnalyticTools.Summation.WeightedDiscrepancy
+import AnalyticNumberTheory.DirichletSeries.WeightedFrequency
 import VersoManual
 
 open Verso.Genre Manual
@@ -58,6 +63,100 @@ file := "abel-summation"
 从 $`1` 积到无穷远，余项产生 Euler 常数 $`\gamma`。截断在 $`x` 处时，调和数与 $`\log x+\gamma` 的距离至多为 $`1/x`。这个误差界对非整数端点同样成立。
 
 {docstring abs_sum_inv_sub_log_sub_gamma_le}
+
+# 任意实数位置上的 Abel 分部求和
+%%%
+tag := "abel-summation-at-real-locations"
+file := "abel-summation-at-real-locations"
+%%%
+
+在有限个位置 $`p_i` 放置复数权重 $`c_i`，令 $`P(t)=\sum_{p_i\le t}c_i`。对每一个位置分别应用微积分基本定理，再交换有限求和与积分，得到
+
+$$`\sum_{a<p_i\le b}c_i w(p_i)=P(b)w(b)-P(a)w(a)-\int_a^b P(t)w'(t)\,dt.`
+
+同一点可以放置多个权重。若 $`p_i=a`，这个位置对两个边界项之差的贡献恰好被积分抵消。若 $`p_i=b>a`，它保留在右边界项里。这个区别决定了左开右闭的求和约定。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.weightedPrefixAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalIntegrable_weightedPrefixAt_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_finset}
+
+# 从有限集到趋于无穷的实数序列
+%%%
+tag := "abel-summation-along-a-sequence"
+file := "abel-summation-along-a-sequence"
+%%%
+
+只要 $`\{i:p_i\le b\}` 有限，区间 $`[a,b]` 上的全部部分和就能在同一个有限集中计算。因此求和指标可以取任意集合。对于自然数下标，条件 $`p_n\to+\infty` 已经足够。
+
+例如 $`p_{2k}=p_{2k+1}=k` 时，每个整数处的跳跃为 $`c_{2k}+c_{2k+1}`。公式仍逐项计数，无需预先合并相同位置。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.discretePrefixAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.discretePrefixAt_eq_weightedPrefixAt}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalIntegrable_discretePrefixAt_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_of_finite_below}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.finite_below_of_tendsto_atTop}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_sequence}
+
+# 从部分和的主项提取加权主项
+%%%
+tag := "abel-summation-main-term"
+file := "abel-summation-main-term"
+%%%
+
+设 $`P=F+E`，其中 $`F` 连续可微。把 $`F` 的贡献单独分部积分，得到
+
+$$`\sum_{a<p_i\le b}c_iw(p_i)-\int_a^b F'(t)w(t)\,dt=E(b)w(b)-E(a)w(a)-\int_a^b E(t)w'(t)\,dt.`
+
+若处处有 $`|E(t)|\le M`，则右边的模至多为 $`M\left(|w(a)|+|w(b)|+\int_a^b |w'(t)|\,dt\right)`。这个界对振荡的复权同样适用。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_main_term}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_abel_main_term}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_finset_main_term}
+
+# 正整数求和的复权误差
+%%%
+tag := "complex-weights-on-integer-sums"
+file := "complex-weights-on-integer-sums"
+%%%
+
+取 $`P(t)=\sum_{1\le n\le t}c_n`。在 $`0\le a\le b` 下，求和范围精确地写成 $`\lfloor a\rfloor<n\le\lfloor b\rfloor`。给出权函数的导数后，下面的公式可以直接用于这个整数区间。
+
+若 $`w` 为非负实函数且 $`w'\le 0`，则 $`\int_a^b |w'|=w(a)-w(b)`，故一般的误差界化为 $`2Mw(a)`。
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_Ioc_derivative}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.intervalIntegrable_Icc_sum_mul}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.abel_summation_Ioc_main_term}
+
+{docstring AnalyticNumberTheory.AnalyticTools.Summation.norm_weighted_sum_sub_integral_complex}
+
+# 一般 Dirichlet 级数截断和的可微权
+%%%
+tag := "differentiably-weighted-dirichlet-cutoffs"
+file := "differentiably-weighted-dirichlet-cutoffs"
+%%%
+
+固定复数 $`s`，取 $`P(t)=\sum_{\lambda_n\le t}a_n e^{-s\lambda_n}`。设 $`C(t)` 是不超过 $`t` 的频率个数。下标从零起算，故 $`u<\lambda_n\le v` 等价于 $`C(u)\le n<C(v)`。即使首个频率等于零，这个约定也保持不变。
+
+对系数再乘 $`w(\lambda_n)`，即可用 $`P` 的边界值与积分表示新的截断和。这里的和都是有限和，所以 $`s` 可以位于收敛半平面之外。
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.discretePrefixAt_eq_summatory}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.tsum_Ioc_eq_sum_Ico}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.summatory_abel_weight}
+
+{docstring AnalyticNumberTheory.DirichletSeries.DirichletFrequency.norm_summatory_weight_sub_integral}
 
 # 复值函数在实截点的 Euler–Maclaurin 公式
 %%%
